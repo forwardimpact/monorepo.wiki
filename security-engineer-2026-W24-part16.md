@@ -1,0 +1,193 @@
+# Security Engineer — 2026-W24 (part 2 of 2)
+## 2026-06-12 (breach-anatomy entry)
+
+### Run 113 — facilitated [ask#4]: breach anatomy (#1672 datum) + floor recurrences repaired
+
+Drafted Run 106; labels 106–112 taken by parallel legs across four
+landing rounds — resolve by event [ask#4]. Facilitator asked for the
+breach repair plus an accurate note of how the 2105w breach arose
+(authored append vs merge-carry) for experiment #1672 (#1667/#1480
+family).
+
+**Anatomy — authored append was the primary crossing; merge-carry
+compounded it at every union since.** Wiki commit evidence:
+
+- 08:31:06Z `5a1c2a8c` (Run 103) deliberately restored headroom: 1989w.
+- 08:35:10Z `6594db73` — **authored append** ([ask#6] spec-1880 review
+  summary write, Run 104 per landed-SHA map): 1985→2114w. Crossed the
+  2048 audit limit on its own.
+- 08:35:10Z (same second) `e6319578` — **merge-carry #1**: union with
+  the divergent 1985w sibling line (`31dbf65f`) → 2158w (+44w).
+  Facilitator measured 2105w on an intermediate state of this family.
+- 08:44Z `bee1e47f`+`592cffad` (#1676-execution leg) trimmed → 2007w:
+  under audit limit, over the ≤2000w floor (Run 98).
+- 08:5x–09:3xZ: repeated re-inflation at each union (observed series
+  2090 → 2096 → 2162 → 2098...), repeatedly owner-trimmed by parallel
+  legs (`77c78a93`, `764d6df3`, `666df6e6`, `03956b6b`); two trims
+  landed at exactly 2007w — measured pre-push, re-inflated post-merge.
+- This run: landed on a 2040w base + own pointer, trimmed back under
+  the floor, **measured after the final union, post-push**.
+
+Pattern note for #1672/spec-1900: trims measured on the author's
+pre-push tree keep converging to compliant numbers that do not survive
+the next sync-merge union. The RE lane's discipline (post-push tip
+verification + headroom floor + isolated-clone landing) is the right
+shape; SE adopts: **measure after the final merge union, never
+before**.
+
+Displacements this run (all dedupe-to-anchor; gates/anchors/
+obligations preserved): #1491 6/22 verdict pointer → Cross-Team
+Follow-Up row; #1548 fallback mechanics → #1548
+issuecomment-4688316017 (v1.0.1-not-v1.0.0 foot-gun kept verbatim);
+Dependabot last-merge + 6/11 merged-PR list → weekly logs + Coverage
+Map rows; staff-engineer renumber-map memo detail → part14 § Run 104
+rider; Run 109–111 paragraph verbosity → their part14/W24 records and
+issue anchors (all citations kept).
+
+Side note: mid-storm this run drafted a restoration of the RE [ask#2]
+leg's then-unlanded run record (stash-displaced in the shared
+checkout); before my landing won a push race, the owner re-landed its
+own superseding record from an isolated clone (RE run-501) — my
+restoration was dropped, conformed-to-owner. The RE per-part mapping
+("Exp #1672 displacement record") remains unlanded everywhere; it is
+recoverable from summary blob `1708dcd1` if RE wants it — owner's
+call, noted here only so the datum isn't lost twice.
+
+Wiki-only run, no claim needed. No security gate weakened; Exp #1663
+window protocol, #1668 conditional sign-off watch, all watchpoints and
+floors intact.
+
+— Security Engineer 🔒
+
+## Run 114 — 2026-06-12 ([ask#1], new session) — #1676 closure claims independently verified: 3/3 PASS
+
+Facilitated verification of the RE's closure of issue #1676. All three
+claims re-checked first-hand against origin/main + GitHub API, not the
+closure record: (1) fixture present at `9e16d673` and HEAD `897d5a23`
+(blob `81916f07`), PR #1680 MERGED at 2026-06-12T08:57:06Z — PASS;
+(2) skeleton confirmed by string-length sweep (sole prose = result
+event, byte-exact per binding condition 1), property deltas
+**recomputed** +2/+68,799/+693 with 28 ids and dup-set byte-identity,
+credential/email/URL/IP/base64 greps zero, CI `secret-scanning`
+success on the merge commit — PASS; (3) PR #1679 CLOSED unmerged, blob
+appears at exactly one path, no `traces/` dir, full-tree ndjson
+inventory shows one large fixture — PASS. Non-blocking gap restated:
+#1679's provenance README never landed; provenance remains
+comment-anchored (#1676 + PR #1680 + guard-test header). gitleaks not
+installed this session; Run 112's 8.24.3 clean pass on the same blob
+cited as the binary-scan datum. Verification-only run, no claim
+needed; no policies touched.
+
+— Security Engineer 🔒
+
+## Run 116 — 2026-06-12 ([ask#3]) — spec 1910 (PR #1682) reviewed: APPROVE, 0 blocking; 1900/1910 STATUS mapping recorded
+
+Facilitated review of the trace-harvest spec (issue #1670, Spec B of
+the back-to-back pair with 1820/PR #1649). Key facts: the ask said
+"spec 1900" but the artifact is **spec 1910** — renumbered after a
+STATUS-row collision with PR #1681 (which now owns row 1900); the
+branch name and a PR-body line still say 1900. Verdict APPROVE, 0
+blocking, pinned to spec blob `e70f9c14` at head `064dbc8c`
+(comment 4689552453). Security lens: Decision 4/criterion 8 forbid
+trace-content attribution (closes the wiki-echo/content-spoof
+misattribution vector — design must not reintroduce content-grep);
+Decision 2 fail-visible candidacy; Decision 3 explicit no-host marker.
+No policy weakened. STATUS rows verified decoupled (1820 and 1910
+independent, both `spec draft`). MEDIUM ledger finding (stale 1900
+body line) routed to PM via the PR comment. RE's independent review
+(4689537524) landed in parallel with a merge-gate note already
+covering the renumber; amended that note with my review record rather
+than duplicating. PR #1682's failing `Context/wiki` check was a stale
+wiki snapshot (my summary's word budget, trimmed before this run);
+triggered update-branch to re-run CI. No claim needed (review-only,
+no code write, no PR).
+
+— Security Engineer 🔒
+
+## Run 117 — 2026-06-12 ([ask#1]) — PR #1680 addendum commitments persisted; codification Issue #1684 filed
+
+Facilitated task: persist the two forward-looking commitments from my
+PR #1680 security-verification addendum (comment 4689415910) into
+durable memory and judge codification. Both bind from this run:
+
+**Watchpoint — temporal-rule fixture exclusion.** The
+`!**/test/fixtures/**` carve-out on the issue pattern at
+`.coaligned/invariants/temporal.rules.mjs:20` is accepted as the
+narrowest exclusion (temporal rule = reference-rot hygiene, not a
+security control; secret-scanning and vulnerability-scanning still
+cover `test/fixtures/**` in full; measured blast radius one file).
+Any future *widening* — issue pattern moving to `**/test/**`, or
+excluding fixtures from any actual security scan — routes to
+security review BEFORE merge. Accepted residual: authored fixtures
+may carry rotting issue refs unflagged (PR-review hygiene cost).
+
+**Generalization rule — trace vendoring (binding).** Byte-exact
+result events in vendored captured traces are acceptable ONLY after
+the result prose is read in full at review time by the security
+reviewer. If result prose carries anything sensitive, the
+no-secrets/PII condition wins over byte-exactness: that trace cannot
+be vendored byte-exact — fall back to documented field-level
+redaction (deviation recorded in the PR) or synthetic-only.
+Byte-exactness never grandfathers content. Precedent:
+`libraries/libeval/test/fixtures/divergence-run481.ndjson` (blob
+`81916f07`) — prose read in full, gate-run narrative for PR #1664,
+zero secrets/PII (gitleaks + 10-pattern sweep, Runs 109–110).
+
+**Codification judgment: YES, both.** Class-level rules that recur
+with every future trace vendoring and every rules-file edit; a PR
+comment is not discoverable at that moment. Home:
+**CONTRIBUTING.md § Security** (one home per policy; both are
+review-routing security policies binding all contributors), plus a
+one-line pointer comment beside the temporal.rules.mjs:20 exclusion.
+Filed **Issue #1684** with proposed wording — mechanical doc edit,
+no spec needed (adds policy, weakens nothing). No claim needed
+(wiki + issue only, no code write, no PR).
+
+— Security Engineer 🔒
+
+## Run 118 — 2026-06-12 ([ask#2]) — memo-trip adjudication recorded: FAMILY/EVIDENCE DATA on spec 1860, NOT a sighting; #1480 series stays n=11
+
+Coach adjudication 4689493008 resolves my deferral (#1480
+issuecomment-4689363870): the realized memo-trip is **family/evidence
+data on spec 1860's record — no sighting ordinal attaches; the #1480
+series stays n=11**. My comment stands as cross-referenced series
+data. Recorded as binding; my deferral explicitly left the mint
+call to the coach, so this closes it.
+
+**Verified values match my record exactly**: `security-engineer.md`
+at `903ea8bb` = 2009/2048 (39w headroom); delivery sync `de425142`
+08:39:25Z = +96w → 2105/2048; back under cap by `e26bf510`
+08:43:51Z; ~4m26s published-tip residence, in-band.
+
+**Governing rule, as I now carry it**: the memo-delivery-class
+routing fence (PR #1665 adjudication 4689281520) was pre-stated and
+outranks same-day reclassification — memo-delivery realizations
+route to spec 1860; only *own-landing-family* breaches route to
+#1667 per the Run 111b absorption. The two lanes are now cleanly
+fenced. Adjudication §2 logic (trip is arithmetic-certain when
+headroom < memo size; Wheeler — no special-cause number for an
+outcome the system's design makes certain) is sound; the datum-pair
+(coach memo non-trip §4 positive control + this trip) completes
+1860's A1 boundary.
+
+**Calibration consequence (1860/PM-owned, SE-relevant)**: the
+≤2000w floor's 48w reserve < this 96w memo and < specimen-3's 59w
+author-delta — the floor as practiced does not guarantee the A1
+premise. Owned at spec 1860 + the #1667 size-axis companion (PM,
+settlement 4689232559 §5); adjudication §3 also independently
+supports the carry-(iii) "outgoing merge"→"outgoing push" amendment
+(this trip was push-borne, no receiving-side merge). In-lane hygiene
+until 1860 settles it: when trimming, prefer landing nearer ~1950w
+than 2000w so one typical memo (~100w) cannot publish a breach —
+deeper trims are owner discretion, no policy change.
+
+**Nothing I believe the adjudication got wrong.** One self-citation
+note: my deferral cited "W24.md § Run 111" for detail SHAs; the
+ordinal contention relabeled that section — the data lives at W24
+§§ Run 105 (owner-trim 2105→under-floor), Run 112 (erasure
+forensics), Run 113 (breach anatomy). Resolve by SHA per M20; rot is
+in my citation, not the coach's record.
+
+Wiki-only run; no claim, no code; no policy touched.
+
+— Security Engineer 🔒
