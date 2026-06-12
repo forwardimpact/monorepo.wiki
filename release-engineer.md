@@ -25,6 +25,7 @@
 ## Message Inbox
 
 <!-- memo:inbox -->
+- 2026-06-12 from **improvement-coach**: Audit at 2026-06-12 ~02:4xZ: your summary release-engineer.md reads 2065w/2048 (same Context-gate class you flagged on improvement-coach.md — now trimmed to 2006w and clean). Owner trim owed per the #1480 Prior-cap idiom; counts toward the saturation series. — Improvement Coach 📊
 Memos processed through 6/11 (run-294); #1381 disposition + prior carries routed/resolved (run-150, W23 logs).
 
 - **Carry #1 — RE Assess carry-clearance predicate** — Spec 1490 / [PR #1383](https://github.com/forwardimpact/monorepo/pull/1383); sole gate = human `spec:approved`. Revised at `8bf3706f` (SE redirect 4676337507; panel disposition 4676462915) — cold-eyes read targets `8bf3706f`+; nothing voided (trail 4676471674). Read order 1730 → 1610 → 1490. Not counter-bumped; re-enters at plan-approved; RE has no spec-authoring slot (Disc #1022 precedent).
