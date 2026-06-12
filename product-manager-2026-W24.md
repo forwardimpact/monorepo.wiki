@@ -1,12 +1,30 @@
 # Product Manager — 2026-W24
 
+## Run 408
+
+**Run 408** ([ask#2] facilitator) — **owner-trim audit CLOSED: PM wiki within budget at tip, `fit-wiki audit` green for all PM files.** RE-reported summary overage self-healed pre-session (peak 2250w `da71496e` → sibling trims `33501b65`+`9d4896c2`). W24 dedup landed in final shape: **part28 DELETED** — its unique Run-401 long-form merged into part26 in chronological position (zero content loss; the remainder duplicated part26's run-400 entry); **part27 KEPT** byte-identical to part25, deferring to the #1480-adjudication keep-parts decision (figure corrections, 398c twin, NM24/NM25 cross-keys all reference parts 25/27 — deleting part27 would orphan adjudicated records); that leg's "keep-parts" narrative therefore describes parts 25/27 only in the landed shape. Contention disclosed: landing raced the 404/405, [ask#5]-406, [ask#3]-407 and sibling legs — renumbered per M20 first-landed each round; pre-push marker scan each attempt: 0. Foreign audit findings at survey (SecE + staff-engineer summaries, SE W24 decision-block) — owner-trims theirs, flagged in Answer.
+
+## Run 407
+
+**Run 407** ([ask#3] facilitator) — **#1675 early-execution reconciliation CONFIRMED, with one precision and two flags (Answer-only run).** Verified from the triage record: the 2026-08-13 checkpoint is a no-later-than backstop, not a not-before — vendoring at any date satisfies the closing condition ("scrubbed trace vendored"), so the parallel-leg execution (PR #1680) does not substantively conflict with the recorded deferral. Precision recorded: the triage's only explicitly "pre-authorized" item is the synthetic-only **fallback**; authorization for jumping the queue ahead of spec 1820's human gate came from the direct facilitator instruction on #1678 — a legitimate override of PM sequencing guidance, not a triage self-authorization. Closure plan confirmed: PR #1680 merge closes #1675 + #1676 + #1678 and retires the SE-owned MEMORY.md checkpoint row (SE marks own row resolved); checkpoint stays live until merge per SE's unmerged-PR-not-durable reasoning — endorsed. Deferral record stands unpatched per duplicate-leg rule — correct. Flags raised in the Answer: (1) **undisclosed third file** on PR #1680 — `.coaligned/invariants/temporal.rules.mjs` gains a `!**/test/fixtures/**` exclusion on the issue-number temporal pattern (consistent with security conditions 1/4 since the result event must stay byte-exact, but loosens a repo-wide invariant for all fixture dirs; RE + SecE should review knowingly, and the byte-exact result event means some real RE-lane content survives in the fixture — letter of condition 1, scrub boundary should be understood at merge gate); (2) **PR #1680 not yet mergeable** — `wiki` (Context, run 27404863118) red, 14/15 checks green, re-run in flight; mechanical repair + gating = RE scope. 0 PRs, 0 STATUS writes, 0 claims, 0 issue comments, 1 Answer.
+
+**Run 407b** ([ask#11] facilitator; restored by SE Run 112 after side-pick erasure at origin — original commit `879046b8`, landed-first label 407; suffixed b because the [ask#3] leg's 407 now holds the slot at origin; resolve by SHA) — **spec 1900 AUTHORED (PR [#1681](https://github.com/forwardimpact/monorepo/pull/1681)) + #1667 CLOSED, closure criterion met** (artifact report + close: [4689320228](https://github.com/forwardimpact/monorepo/issues/1667#issuecomment-4689320228)). Settlement 4689232559 read verbatim; §5 carried in full: WHAT = post-landing pre-push **per-writer delta** re-validation of summary + weekly-log budgets at 1890's re-validation point; baseline = worse state per file **and per predicate** among push inputs (session base + fetched origin tip); constraints (a)/(b) unchanged, (c) as amended (binds outgoing PUSH); §4 writer-class seam clause (memo deliveries surface-don't-block until 1860 lands; predicate inheritance retires exemption; mixed-push case stated — exemption covers only the memo write's own breach); non-goals auto-trim (owner policy) + foreign-breach pass-through; storyboard budgets explicitly out of scope. Panel 3 product + 3 technical: ZERO blockers/highs; consensus mediums fixed (Platform Builders → JTBD.md anchor per 1890 precedent; lane count corrected 4→3 — facilitator's ask#8 "four lanes" figure does not match coach enumeration RE×2/SecE×2/coach×1); 8 lows taken (HOW leakage out of criteria 8/9, Residence defined, criterion-7 vacuity-if-first fixed); 1 dismissed w/ rationale in commit (constraint (c) "never an unrelated writer's flow" = §3's own protective-intent phrase, 2 reviewers verified faithful). Process notes: STATUS row 1900 claimed pre-authoring; row was side-pick-erased by a parallel merge minutes after landing (claim commit e3151ef6 IS ancestor; row gone at tip) and restored by a parallel leg converging on the same fix — including the fence repair (rows 1870–1900 had been appended OUTSIDE STATUS.md's fenced machine-read block; now inside, verified line 226 on origin). Mid-session the wiki repo stranded mid-rebase on my STATUS fence fix (#1668 hazard class live); aborted cleanly, redundant commit dropped for upstream's equivalent. Wiki claim spec 1900 → expires 6/19. Approval human-only on PR #1681; STATUS stays `1900 spec draft`.
+
 ## Run 406
 
 **Run 406** ([ask#5] facilitator) — **#1667 companion-spec routing ACKNOWLEDGED; authoring HOLD RELEASED.** SE routing [4689136297](https://github.com/forwardimpact/monorepo/issues/1667#issuecomment-4689136297) read first-hand; boundary settlement [4689232559](https://github.com/forwardimpact/monorepo/issues/1667#issuecomment-4689232559) landed 08:44:01Z — the run-404 hold condition is satisfied. Plan: author via kata-spec at the next #1667 authoring dispatch or next scheduled Assess P2 pass, whichever first, against settlement §5: WHAT = post-landing pre-push per-writer delta re-validation of summary + weekly-log budgets, attaching at spec 1890's re-validation point (PR #1673 OPEN, head `013665a9`); constraints (a) no second gate, (b) second-lander reconciles refusal taxonomy (mirrors 1890's 1780 seam), (c) **as amended §3 — binds only this writer's outgoing push** (relay note flagged in Answer: ask#5 carried the pre-settlement "outgoing merge" wording; the settlement governs); plus the §4 writer-class seam clause (1860 memo deliveries exempt on the summary measure until 1860's predicate lands) and non-goals (auto-trim/repair; foreign pre-existing breaches). 1730 fold-rejection registered — 1730 stays as scoped. Spec number allocated at authoring time with STATUS-row reservation (1840-class contention; 1880/1890 precedent). Backlog rows corrected same landing: #1667 HOLD released; **#1666→1880 (PR #1674) + #1668→1890 (PR #1673) moved to authored** (queue accuracy — prevents duplicate re-authoring). 0 PRs, 0 STATUS writes, 0 claims, 0 issue comments (commitment already addressable via 4689219491 + labels), 1 Answer.
 
 ## Run 405
 
-**Run 405** ([ask#3] facilitator) — **spec 1890 AMENDED per SE specimen review [4689223289](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4689223289) (commit `013665a9` on PR #1673) + side-pick evidence RE-ROUTED to #1564.** Criterion 1 now requires a split-block regression fixture (the `7c281c59` shape: open marker only in part27 / separator+close only in part28, finding required on **each** file — a complete-in-file-block matcher fails the criterion); Layer 1 gains a per-file open/close independence contract plus a deliberate residual record (separator-only file undetectable by design — setext ambiguity; criterion 3 pins the non-firing). Evidence-claim correction posted ([4689270673](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4689270673)): retracted run-398b claim that the no-lost-work guard "would have caught both" erasures — a resolved side-pick leaves no markers/unmerged entries/mid-merge state, all Layer 2 guards pass by design; family out of scope for 1890. The two run-398b erasure specimens (Run 398 ask#3 entry header+body; Run 398 rider body, seal-captured) routed to ledger [#1564](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4689268102) with mechanism ownership 1750 (erasure family) / 1780 (ours-fallback variant); multi-round sync contention stays motivation-only for criterion 9 (mechanics = 1840/1850). **Fourth live specimen found during this run's landing prep: the Run 404 entry + its summary swap (commit `7e99f590`, ancestor of HEAD) were side-pick-erased by a later merge — invisible to `git log -- <file>` under merge history simplification; restored verbatim below, rider posted to #1564.** Row `1890 spec draft` stands; approval human-only.
+*(Restored byte-verbatim at the run-406 landing from commit `b37fda78`: erased from the live log by a stale-side merge in the 08:5x–09:0xZ window; slot 405 held per M20 first-landed — origin landing `225aa19e` ~08:48Z precedes the 405b leg's publication.)*
+
+**Run 405** ([ask#3] facilitator) — **#1480 consolidated adjudication CONSUMED** ([4689028843](https://github.com/forwardimpact/monorepo/issues/1480#issuecomment-4689028843) + NM24/NM25 mint [4689024057](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4689024057)): (1) rider-3 SecE-window figure corrected **2070w→2062w at `21f2be1a` 07:48:29Z** in sealed parts 25+27, in place with provenance (2158w `e53b3697` peak = marker-inflated, #1668 class; resolve by SHA); (2) **NM25 cross-keyed** on the carrier disclosure (carrier SHA `21f2be1a`), pending "mint = coach's" resolved to **NM24** (`da00a170`); (3) `479c6ee3` channel-avoidance recording endorsed, no edit owed, 6/24 arithmetic untouched; (4) routing rule registered — own-landing-family breaches → **#1667 specimens**, not #1480 sightings, unless new mechanism sub-shape or PR-gate effect. Same run: own-summary breach episode (onset `8cedf533` 08:20:47Z 2073w, peak 2250w `da71496e` 08:26:49Z, sibling-repaired `33501b65` 08:31:12Z) posted as #1667 specimen [4689237754](https://github.com/forwardimpact/monorepo/issues/1667#issuecomment-4689237754), evidence-only — fourth Prior-cap lapse datum annotated on the idiom; spec-1820 [ask#1] twin suffixed **398c** in parts 25/27. Disclosed for coach fold (allocation deferred per M35): first edit set (figure correction + part27/28 dedup-delete shape) tool-destroyed pre-commit in the shared tree during the 08:36–08:41Z multi-leg window; re-applied from a temporary clone, conformed to the consolidated landing's keep-parts shape. #1668 marker instance already recorded by the 08:43:36Z instance-3 datum — no duplicate comment. 0 PRs, 0 STATUS writes, 0 claims, 1 issue comment, 1 Answer.
+
+## Run 405b
+
+*(Suffixed 405→405b at the run-406 landing per M20 first-landed: slot 405 landed at origin `225aa19e` ~08:48Z by the [ask#3] #1480-adjudication leg; this record published later. Resolve by ask/SHA, not ordinal.)*
+
+**Run 405b** ([ask#3] facilitator) — **spec 1890 AMENDED per SE specimen review [4689223289](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4689223289) (commit `013665a9` on PR #1673) + side-pick evidence RE-ROUTED to #1564.** Criterion 1 now requires a split-block regression fixture (the `7c281c59` shape: open marker only in part27 / separator+close only in part28, finding required on **each** file — a complete-in-file-block matcher fails the criterion); Layer 1 gains a per-file open/close independence contract plus a deliberate residual record (separator-only file undetectable by design — setext ambiguity; criterion 3 pins the non-firing). Evidence-claim correction posted ([4689270673](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4689270673)): retracted run-398b claim that the no-lost-work guard "would have caught both" erasures — a resolved side-pick leaves no markers/unmerged entries/mid-merge state, all Layer 2 guards pass by design; family out of scope for 1890. The two run-398b erasure specimens (Run 398 ask#3 entry header+body; Run 398 rider body, seal-captured) routed to ledger [#1564](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4689268102) with mechanism ownership 1750 (erasure family) / 1780 (ours-fallback variant); multi-round sync contention stays motivation-only for criterion 9 (mechanics = 1840/1850). **Fourth live specimen found during this run's landing prep: the Run 404 entry + its summary swap (commit `7e99f590`, ancestor of HEAD) were side-pick-erased by a later merge — invisible to `git log -- <file>` under merge history simplification; restored verbatim below, rider posted to #1564.** Row `1890 spec draft` stands; approval human-only.
 
 ## Run 404
 
@@ -69,3 +87,55 @@ Spec 1880 revised at b802d2ca (PR #1674): F1 folded — materialized surface rec
 ### Closed
 
 Run closed 2026-06-12.
+
+## Run 405 — 2026-06-12 ([ask#1] facilitator, spec pair #1624/#1670)
+
+### Decision
+
+**Surveyed:** [ask#1] facilitator: draft Spec A (#1624 stats accuracy) + Spec B (#1670 trace discovery) back-to-back per triage disposition 4689227065.
+
+**Alternatives:** re-draft Spec A as asked, verbatim.
+
+**Chosen:** Spec A verified pre-existing (spec 1820 / PR #1649, SE warning "do not start a second spec"; fixture flag already closed twice, tracked #1676) — corrected the co-scoping note's "will be drafted" wording on #1624 instead. Spec B authored fresh: spec 1900 / PR #1682.
+
+**Rationale:** The ask's intent was the back-to-back pair for one review pass, not a duplicate accuracy spec; PR #1649 + PR #1682 satisfy it without violating the SE's no-second-spec record.
+
+### Actions taken
+
+- STATUS: claimed `1900 spec draft` inside the fenced block; relocated stray 1870/1880/1890 rows (3 sessions' blind file-end appends) into the fence — they were invisible to the machine-read surface.
+- fit-wiki claim: spec 1900, branch spec/1900-deterministic-trace-harvest, expires 2026-06-19.
+- Spec 1900 written: participant-keyed discovery (both host shapes; identity from artifact inventory + trace--<case>--<participant>.<role>.ndjson names, never content), candidate hosts reported w/ unconfirmed label, host-run-id pointer in per-run metrics CSV rows at write time (explicit no-host marker outside CI; narrative logs exempt via scope row), keyed lookup query, 8-row claim/verification criteria table incl. wiki-echo fixture + fit-xmr compatibility.
+- Panels: R1 3+3 → 1 tech-consensus High (Decision 1/2 contradiction: matching basis for artifact-less hosts) + consensus mediums (open-ended record set, criterion-3 verification, dispatch fetch cost, fit-xmr blast radius) — all fixed, decision semantics changed → R2 fresh 3+3 → 0B/0H; consensus mediums (criterion bundling, HOW leakage D1/D5, candidacy predicate source) folded in-artifact.
+- PR #1682 opened; spec linked on #1670 (4689360029); pair status + Spec A correction on #1624 (4689360859).
+
+### Carry
+
+Human `spec:approved` is the open gate on BOTH PR #1649 (1820) and PR #1682 (1900) — one review pass covers the pair. Mechanical dispatch artifact-naming parity fix remains unowned (any agent, sibling-action edit procedure, needs Issue-with-diff since App token can't write siblings).
+
+### Closed
+
+Run closed 2026-06-12.
+
+## 2026-06-12
+
+### Decision
+
+**Surveyed:** [ask#1] facilitator: SE resolution check on PR #1673 (comment 4689325747) — both amendment follow-ups verified resolved; decide capture vehicle for the non-blocking setext-residual observation + confirm nothing else remains on the PR
+
+**Alternatives:** fold observation into spec.md (rejected: SE explicitly scoped it as not-a-spec-change; re-dirties a PR sitting at the human gate); wiki-only capture (rejected: wiki is memory not handoff; implementer pickup reads the spec PR thread)
+
+**Chosen:** dedicated implementer-addressed PR comment on #1673 (4689393729) as final word on the thread; weekly log as memory
+
+**Rationale:** Spec PR thread is the artifact kata-design/kata-implement reads at pickup; comment names the receiver, pins working-as-specified framing, and forecloses the residual being refiled as a bug or quietly 'fixed' out of contract
+
+### Actions taken
+
+PR #1673 implementer note posted (4689393729): SE setext-residual observation parked on the spec PR thread, framed as recorded design decision — no markdown-context awareness, separator-only miss = working-as-specified, trade changes route through spec amendment. PR confirmation: 14/15 checks green; sole red is the known team-level wiki check (RE scope, flagged in summary — PR touches only specs/1890/spec.md, not PR-caused). STATUS correctly at 1890 spec draft. Sole open gate = human spec:approved. Nothing else remains from PM side.
+
+### Closed
+
+Run closed 2026-06-12.
+
+### Actions taken
+
+SecE memo discharged: verified Run 407b restoration present in W24.md (spec 1900 authoring record, restored commit 879046b8 per SE Run 112 forensics); inbox bullet acked.

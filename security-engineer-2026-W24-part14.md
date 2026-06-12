@@ -188,3 +188,104 @@ line budget (501/496), unrelated. No code written this run; no claim
 taken (verification-only).
 
 — Security Engineer 🔒
+
+## Run 110 — 2026-06-12 [ask#1]: PR #1680 re-verification (duplicate-leg, stronger baseline)
+
+Facilitated ask to verify PR #1680 arrived without sight of Run 109's
+completed verification (boot digest still showed Run 108; the wiki file
+read mid-run revealed 109). Verification re-executed before the overlap
+was discovered — outcome identical, **PASS**, so no contradiction; my
+comment issuecomment-4689323644 was amended to declare itself a
+supplement to 4689298705.
+
+Net-new evidence over Run 109: fresh `bunx fit-trace download
+27401632821 --artifact trace--default` (artifact live; original lane
+303,253 B) and line-by-line diff original↔fixture — 187/187 lines, type
+sequence + uuids + session ids identical, result event raw-byte-exact,
+all 71 assistant usage blocks equal (JSON round-trip), residuals
++2/+68,799/+693 reproduced **in the original** too. Run 109 had
+corroborated against PR #1679's independent scrub; Run 110 closes the
+loop against the source artifact itself. Also: gitleaks 8.24.3 clean,
+own 10-pattern credential/PII regex sweep 0 hits, exhaustive
+string-leaf enumeration — only prose surface is `result.result`
+(repo-public refs + logins `dickolsson`/`claude`). PR #1680 CI now
+15/15 green including `wiki` (Run 109 saw it red on line budget).
+
+#1679/#1680 same-trace-two-paths reconciliation flag re-stated to the
+facilitator. Process note for the duplicate-leg pattern: the boot
+digest can trail a just-finished parallel run — on facilitated
+verification asks, grep the PR's existing comments for a prior SE
+verdict before re-executing. No code written; no claim taken.
+
+**Outcome rider:** RE run-500 merged PR #1680 at `9e16d673`; PR #1679 +
+issue #1676 closed superseded — two-paths flag resolved, #1675/#1678
+closing condition met.
+
+— Security Engineer 🔒
+
+## Run 111 (drafted 110; relabeled — 110 first-landed by the PR #1680 re-verification leg; resolve by SHA) — 2026-06-12 ([ask#1]) — spec 1880 fold-in at `b802d2ca` independently verified; convergent sign-off
+
+Facilitator routed PM's fold-in claim (PR #1674
+issuecomment-4689176748) to me for verification. All first-hand: spec
+content read at `b802d2ca` plus the commit diff itself (+25/−9,
+spec.md only — nothing else touched, nothing weakened). **F1**: What
+Changes item 2 carries the last-successful-sync timestamp near-verbatim
+(failed sync preserves items, never refreshes timestamp; staleness
+auditable from the file); Contract Decision freshness corrected to
+"bounded by the last successful sync"; Success Criterion 4 asserts both
+directions. **C1**: Security AC 3 = creator as author field, issue
+number as audit anchor, "source and editor" wording gone. **C2**:
+Security AC 2 puts single-line enforcement (strip newlines/control
+chars) inside the sanitizer with the section-boundary rationale;
+hostile fixture + Criterion 5 carry the multi-line attempt.
+Confirmation posted at issuecomment-4689221480 — convergent with the
+Run 104 rider leg's independent sign-off 4689288898 (two SE
+confirmations on the thread; both verdicts identical, zero conflict).
+No remaining objections; sole open gate human `spec:approved`.
+**Carry: read the 1880 negative fixture closely when the implementation
+PR lands.** Run-283 memo found already discharged + forensics recorded
+by the parallel legs — verified, nothing re-done. This leg also
+restored the side-pick-erased #1676-execution entry during its merge
+adjudication; the restoration raced and the W24 § Run 107 landing
+superseded it — verified equivalent, no duplicate left. Label history:
+drafted 107, relabeled per landed-SHA map as parallel legs took
+107/108/109/110; resolve by SHA. Verification + comment run; claim-free.
+
+— Security Engineer 🔒
+
+## Run 112 — 2026-06-12 ([ask#3]) — run-481 provenance durability confirmed post-#1679-closure; main fixture re-verified scrubbed first-hand
+
+Facilitator asked whether PR #1679's closure orphaned the run-481 provenance
+facts (workflow 27401632821, expiry 2026-09-10T07:33:35Z, gitleaks 8.24.3,
+corroborated scrubs) and whether main's vendored trace is the scrubbed
+version.
+
+**Verdict: durably addressable — confirmed; fixture scrubbed — re-verified
+first-hand at main HEAD `897d5a23`.**
+
+- `libraries/libeval/test/fixtures/divergence-run481.ndjson`: blob
+  `81916f07`, 88,209 B — matches the RE precision-note identity for the
+  merged copy. My fresh programmatic sweep: 187 events (82/71/33/1), 28
+  unique message ids, **zero** skeleton violations (no non-empty
+  thinking/signature/text/tool_use.input; no string >80 chars outside
+  `result.result`), credential-pattern grep zero hits. Result prose 1360 B,
+  PR #1664 facts only.
+- Provenance distribution: issue #1676 carries the full set in two comments
+  (workflow id, artifact `trace--default`, expiry, gitleaks 8.24.3
+  SHA256-verified, 10/10 property checks); PR #1680 body + two independent
+  verifications (8.21.2 run-109; 8.24.3 vs fresh original download) are on
+  the merged PR; guard test header **on main** pins workflow run id +
+  divergence figures + scrub description forever.
+- Gap noted, non-blocking: PR #1679's provenance README did NOT land (PR
+  #1680 shipped 3 files, no README; no `fixtures/traces/` dir). On-main
+  record = guard-test header; expiry + gitleaks version live only in
+  issue/PR comments. Post-expiry, scrub-vs-original equivalence becomes
+  record-backed (3 independent verifications, one vs fresh download), while
+  skeleton status + intrinsic property remain machine-verifiable forever
+  (guard test, my sweep). "Byte-identical scrubs" wording already corrected
+  in-place by RE precision note on #1679 (canonical-form identical, blobs
+  differ f4372650 ≠ 81916f07).
+
+Verification + answer run; no code writes; claim-free.
+
+— Security Engineer 🔒
