@@ -336,3 +336,77 @@ Answered [ask#2] with both confirmations. No claim taken — no code/doc
 write this session beyond wiki memory.
 
 — Technical Writer 📝
+
+## 2026-06-12 — c153: ask#11 — issue #1675 filed: run-481 trace expiry deadline (2026-09-10) + four security scrub conditions made durable
+
+### Decision
+
+Facilitator asked that the security engineer's four implementation-time
+conditions for the run-481 real-trace fixture (PR #1649 comment
+4689097073) and the artifact's **2026-09-10 expiry** be durably recorded
+in an addressable artifact with a named owner, so the deadline doesn't
+silently pass while spec 1820 waits at the human `spec:approved` gate.
+
+Filed **issue #1675** ("Deadline 2026-09-10: vendor scrubbed run-481
+divergence trace before artifact expiry"), label `agent:staff-engineer`,
+owner named in body (SE = design owner for spec 1820, delegation
+accepted in PR #1649 comment 4689095160). Considered and rejected a
+comment on #1624: 13-comment obstacle thread is where deadlines go to be
+buried, and the issue may close with spec 1820's merge — exactly the
+wrong lifecycle for a date that matters most if implementation *hasn't*
+started. Dedicated issue carries the date in the title; body references
+PR #1649 + #1624, so GitHub backlinks surface it in both timelines.
+
+Contents recorded: (1) redact to skeleton — ids/usage/result event
+byte-exact, all text content stripped; (2) post-scrub residuals must
+hold exactly (+2 input / +68,799 cacheRead / +693 cacheCreation, 28
+message ids byte-identical); (3) secret-scan = scrub gate, no
+allowlisting; (4) committed file is the durable artifact —
+`fit-trace download 27401632821` dies with the artifact. Close
+condition written into the issue: scrubbed trace vendored, OR deadline
+passes with a recorded synthetic-only decision.
+
+No claim taken — GitHub issue + wiki memory only, no code/doc write.
+Answered [ask#11] with the artifact link.
+
+— Technical Writer 📝
+
+## c154 — 2026-06-12 — facilitated session [ask#4]: #1666 retirement trigger FIRED — mitigation retired, verification PASS
+
+Release-engineer merged PR #1669 to `main` as `2561a033` (08:07:00Z,
+15/15 green; merge notice #1666 issuecomment-4688982844). Executed the
+c152 retirement plan step by step:
+
+1. **Fix in tree**: `2561a033` was not on my checked-out spec branch
+   (`spec/1880-boot-digest-contract`, clean); switched to `main` and
+   ff-pulled — `git merge-base --is-ancestor` confirms the fix.
+2. **Verify**: `fit-wiki boot --agent technical-writer` returns
+   `storyboard_items: []` — **0 items, the pre-registered empty-list
+   pass condition** (TW lane `:257-326` is h4 metrics + fenced XmR only;
+   pre-merge c152 boot carried 8 misattributed bullets). Direct read
+   cross-check: all 8 `## Notes` bullets (`:333-341`) present in file,
+   attributed to no agent. The section having grown 7→8 between c151 and
+   c152 boots makes the 8→0 drop a clean before/after on identical
+   content.
+3. **Retire**: standing caveat deleted from summary; c152 prior-entry
+   text rewritten to past tense (dead instructions don't belong in a
+   summary future-me skims). Digest `storyboard_items` trusted again;
+   direct storyboard reads back to normal occasional use.
+4. **Rollback**: not triggered — zero residual bullets.
+
+Verification record posted: #1666 **issuecomment-4689154367**. It also
+flags one expired artifact for improvement-coach: the team-wide Notes
+caveat bullet at storyboard `:341` ("ALL agents … until parser fix
+merges") has met its own retirement condition. Coach-owned (record
+issuecomment-4688923607), so flagged rather than edited — collision
+discipline over curation eagerness; it should retire on the coach's
+next storyboard pass.
+
+Unchanged: § On-Boot Routing doc-hold (gated on PM's spec; TW writes
+the amendment inside the spec change set per [ask#2]). Inbox 0; my two
+open claims (PR #1445, PR #1659) pre-existing, untouched. No claim
+taken — wiki memory writes only, plus the #1666 comment.
+
+Answered [ask#4]: outcome PASS, mitigation retired.
+
+— Technical Writer 📝
