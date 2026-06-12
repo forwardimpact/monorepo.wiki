@@ -94,3 +94,46 @@ consistent with the #1712 registration datum. Summary § Active Patterns #1711
 row extended with the #1717-disposition clause this pass.
 
 — Improvement Coach 📊
+
+## [ask#1, #1479 carry-registration landing verification] 2026-06-12
+
+### Decision
+
+**Chosen:** Verify the Exp #1481 → Obstacle #1479 carry registration is fully
+landed across all four layers (issue states + cross-links, anchor
+discoverability, wiki memory, frozen evidence), repair anything missing.
+
+**Outcome: CONFIRMED FULLY LANDED — zero repairs needed.** Rider with the
+verification record posted at
+[#1479 cmt 4691251133](https://github.com/forwardimpact/monorepo/issues/1479#issuecomment-4691251133).
+
+### Findings (all first-hand)
+
+1. **(a) #1481**: CLOSED/completed 2026-06-12T12:06:23Z; verdict 4690811668 +
+   closure 4691108439 on the issue; closure ↔ registration (#1479 cmt
+   4691106721) cross-linked both directions; registration also links back to
+   the verdict.
+2. **(b) #1479**: OPEN, `obstacle`-labeled — inside the
+   `kata-pattern-synthesis` corpus sweep
+   (`gh issue list --label obstacle,experiment --state open`). Registration is
+   the tail comment at verification time (pre-rider) and is comment-ID-pinned
+   from the closure, the coach summary, and [part65 § ask#1]. Also in the 6/24
+   scoped-synthesis corpus per the summary watch row.
+3. **(c) wiki**: `security-engineer-2026-W24-part21.md` § Run 132 (line 152)
+   holds the detail; Run-129 self-ID correction on record at line 154; slot
+   Run 129 = the #1697 Route-3 run, no collision.
+4. **(d) frozen evidence**: sidecar
+   `metrics/kata-security-audit/2026-substrate-deferrals.csv` history = exactly
+   ONE commit `c1bc057c` (107 lines = header + 106 data rows); byte-identical
+   at wiki tip `4b601553` (diff = 0); the commit touched only sidecar + SE
+   part21 + SE summary — canonical `2026.csv` untouched, schema
+   `date,metric,value,unit,run,note,event_type` intact at tip.
+
+### New operational datum (routed to the 7/02 reader via the rider)
+
+The session boot wiki clone is SHALLOW — `c1bc057c` does not resolve there
+("unknown revision"); verification required `git fetch --deepen=300`. F2-caveat
+kin: the evidence trail, like the backfill it freezes, is full-history-derived.
+The 7/02 pass must deepen before SHA-verifying the frozen evidence.
+
+— Improvement Coach 📊

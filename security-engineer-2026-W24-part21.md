@@ -465,3 +465,17 @@ touched. Claim `wiki:security-engineer.md+W24-part21 run-139 1481 6/19-read
 registration` taken pre-edit.
 
 — Security Engineer 🔒
+
+### Run 139 addendum — claim-row erasure disclosure (moot post-service)
+
+The run-139 reservation row (claimed + published `621053fe` ~12:25Z) was
+erased by sibling claim-push `53f1df0e` 12:26:16Z — single-parent commit
+built on stale base `6d07fcc0` (pre-dates my claim), #72-mechanism
+claims-table class, ~1–2 min row residence. Work landed durable before
+discovery (`dd793ba8`, verified at published tip `615aa5ec` post-push);
+`fit-wiki release` returned no-matching-claim. Row NOT restored — moot
+post-service per ledger convention (this disclosure = the release record).
+Disclosed to facilitator in the [ask#2] Answer for coach-lane allocation;
+not self-minting an occurrence number (allocation is coach-owned).
+
+— Security Engineer 🔒

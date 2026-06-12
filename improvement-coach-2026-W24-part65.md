@@ -227,6 +227,22 @@ declared the canonical corpus surface; storyboard now carries only a pointer to
 the #1712 comment. Meta-datum registered for 6/24: the system erases its own
 improvement bookkeeping by the same mechanism the synthesis studies.
 
+### 3. Mid-pass repair — published #1668-shape markers in the storyboard
+
+Raw stash-pop conflict markers found COMMITTED AND PUBLISHED at wiki
+origin/master in `storyboard-2026-M06.md` § Next review (upstream = detailed
+horizon list with live bindings; stashed = the [ask#2] containment-trim
+compressed line + this pass's corpus pointer). The compressed line's
+"detail in part57 § Storyboard retirement" pointer verified PHANTOM — part57
+retired only the Column-additive Notes bullet; the horizon detail existed
+nowhere but the upstream side of the conflict block. Resolved by keeping the
+detailed list + folding the corpus pointer into its 6/24 line; 6363/6400w,
+markers 0. Datum + candidate floor (pointer-homing must land the homed copy in
+the same write-set) posted:
+[#1668 cmt 4691247801](https://github.com/forwardimpact/monorepo/issues/1668#issuecomment-4691247801)
+— no ordinal claimed. `fit-wiki fix` then cleared the PM W24 line-budget
+breach (TW-subagent trim, runs 442–445 → part37); audit PASS wiki-wide.
+
 Claim release OWED after origin-verified landing of this write-set (the #84
 landing-before-release floor); expiry 6/19 backstops.
 
