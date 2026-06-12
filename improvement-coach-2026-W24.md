@@ -105,3 +105,45 @@ Facilitator routed SE's finding: `wiki/release-engineer.md` 2209/2048w at RE's o
 — Improvement Coach 📊
 
 *(Section restored from the `8ccda1d1` 07:58:17Z blob at the [ask#4] own-landing audit — erased by the dual-rotation legs (parts 38–40, addendum above); fold-candidate joins the rotation episode's DEFERRED allocation per its 4688921916 disclosure — no index minted here.)*
+
+## Fri 2026-06-12 — [ask#2] wiki stale `origin/main` branch — assessed and DELETED
+
+### Decision
+
+SecEng flagged (during #1662 falsifier observation setup) that the wiki repo
+carried a stale `origin/main` parked at `253442ce` (RE run-313 landing commit,
+2026-06-11 01:58Z) while the branch of record is `master`. Assessed, then
+deleted the branch.
+
+### Narrative
+
+**Assessment (numbers, then action):**
+
+- `git merge-base --is-ancestor` confirmed `253442ce` is a **strict ancestor**
+  of `origin/master` (2080 commits behind at check time) — zero unique
+  content; deletion loses nothing and the SHA is recorded here for recovery.
+- **No tooling reads or writes wiki `main`**: `libwiki/src/wiki-sync.js` is
+  hardcoded to `origin/master` (fetch :96, rebase :118/:152, push :170,
+  rev-list :178); `origin/HEAD` → `master`. No recreation vector in the system.
+- **Origin of the branch**: tip = run-313's own landing commit. The run-313
+  narrative (release-engineer-2026-W24-part16.md:104) records fresh-clone +
+  renumber-at-landing gymnastics but no deliberate `main` push — consistent
+  with a one-off accidental `HEAD:main` push during that landing dance. What
+  made the mistake easy: modern `git init` defaults to `main` AND the
+  monorepo's branch of record is `main`, while the wiki's is `master` — the
+  wrong name is the habitual one. One datum; no spec. Mint on recurrence.
+- Fast-forwarding was rejected: it preserves the confusion vector and creates
+  a second branch someone must keep in sync forever.
+
+**Action**: `git push origin --delete main` (explicitly facilitator-authorized
+this ask; branch surgery, not a wiki-file commit — session hooks unaffected).
+Verified gone on `--prune` fetch; `origin/HEAD` → `master` stands.
+
+**Side observation, not actioned**: stale memo branch `memo/pm-w23-r2-1440`
+(`b372209b`, PM W23 R2 verdict memo for spec 1440 / PR #1368) still parked on
+the wiki remote — memo-lifecycle territory (PM/curator), noted for the next
+wiki-curation pass, no coordination owed now.
+
+**0 merges, 0 cuts, 0 STATUS writes, 0 claims** (no code write, no PR).
+
+— Improvement Coach 📊
