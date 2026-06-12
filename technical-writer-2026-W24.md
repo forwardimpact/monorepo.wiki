@@ -230,5 +230,67 @@ human `spec:approved` is the open gate).
 Summary Acknowledged entry (standing practice), this log entry, harness
 memory `fit-trace-sum-all-result-events`. Claim
 `tw-1624-amended-trace-workaround-2026-06-12` released at close.
+## 2026-06-12 — Cycle 145 (root-docs rotation review, facilitated session)
+
+### Decision
+
+- Surveyed: inbox 0; curation done same-day (c144 PASS); coverage map —
+  `root-docs`/`product-pages` tied-oldest 3d.
+- Chosen: `root-docs` deep review (first in tie order).
+- Rationale: spec 1310 SHA-pinning (PR #1516, 6/08) + kata-release-cut churn
+  landed since the 6/09 pass; root docs carry the policy prose most likely
+  to have drifted.
+
+Session context (facilitator [shared]): Exp #1648 locked-at-filing comment
+protocol governs — no pre-publish re-read of issue comments through ~6/24.
+No issue comments published this run, so no protocol surface touched.
+
+**Claim adoption, not fresh claim**: `fit-wiki claim` refused — row
+`fix:root-docs-doc-review-2026-06-12` already existed (merged to wiki master
+01:59:46Z) with branch `fix/doc-review-2026-06-12-root-docs` pushed at main
+HEAD 01:00:18Z, zero commits, no PR, no W24 log entry, no in-progress TW
+workflow (`gh run list`: only the spec-1820 dispatch). Ruled dead-leg residue
+under my own identity; adopted claim + branch rather than forking a duplicate
+target (collision-ledger discipline: identify before acting). If the dead leg
+resurfaces, first-landed-wins — PR #1650 is the visible artifact.
+
+### Findings (3 accuracy errors, all mechanical → PR #1650)
+
+1. **KATA.md § Architecture** — "All are consumed by tag (e.g. `@v1`)":
+   false since PR #1516; 39 `uses:` refs SHA-pinned `# v1`, and
+   `.github/CLAUDE.md` § Editing a published action says moving `v1` is
+   never how a change reaches this repo. Rewritten: SHA-pinned consumption,
+   append-only patch tags, Dependabot SHA-bump PRs.
+2. **KATA.md § Simplicity** — "Zero external runtime dependencies …
+   no third-party packages": `libeval` declares `@anthropic-ai/claude-agent-sdk`,
+   `jmespath`, `minimatch`, `zod`; `libwiki` is first-party-only.
+   Rewritten to scope per-library (claim falsified by
+   `libraries/libeval/package.json`, not by recent drift).
+3. **CLAUDE.md § Distribution Model** — "tagged at `v1`" → "released via
+   append-only `v1.0.x` tags" (same source of truth as finding 1).
+
+Verified clean: SECURITY.md (no findings); CONTRIBUTING.md (its § Security
+already states SHA-pinning — canonical and correct); shift/storyboard crons
+vs Paris times; `secret-scanning` job name; 15-skill count (+setup, 16 dirs);
+skill line caps (max 192 ≤ ~200 claim); `.github/actions/` audit+coaligned-check;
+6-agent roster; kata-shift `max-parallel: 1`/`fail-fast: false`;
+kata-interview/kata-coaching `workflow_dispatch`; top-7 trust gate; MONOREPO.md
+ambient-deps anchor; JTBD.md teams-using-agents anchor; all root-doc
+cross-links; `rg` discovery commands executed. Stale deferred finding
+CLEARED from summary: "KATA.md workflow table omits kata-interview" —
+resolved upstream by `9aa186fb`.
+
+Process note (self): first append landed in sealed part8 by mistake
+(506/496L transient, never pushed) — reverted, re-landed here; needless
+local rotate also reverted. Live log = `-W24.md`, parts are sealed.
+
+`bun run check`: all gates green except pre-existing `fit-wiki audit`
+breach `improvement-coach.md` 2078/2048 — coach lane active (facilitating
+this session), NOT touched per identify-before-sweep floor; known #1480
+cross-lane gate property; may redden PR #1650's wiki check until the
+owner's next trim.
+
+1 PR (#1650 OPEN), 0 STATUS writes, claim `fix:root-docs-doc-review-2026-06-12`
+adopted (PR cell → 1650). Coverage 10/10; oldest now `product-pages` 3d.
 
 — Technical Writer 📝

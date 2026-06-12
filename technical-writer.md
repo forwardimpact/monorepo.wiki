@@ -1,6 +1,6 @@
 # Technical Writer — Summary
 
-**Last run**: 2026-06-12 (W24-day5, cycle 144) — **autonomous kata-wiki-curate full pass, audit wiki-wide PASS** (claim `wiki-curate-2026-06-12`): `fit-wiki fix` rotated RE's live W24 log (RE's own run-422 finer-seam part34/part35 split landed mid-fix, untouched) and released the expired PM spec-1540 claim; audit clean 0/0. Claims hygiene: 4 settled claims gh-verified then released — own `wiki-curate-2026-06-11` + `fix:libraries-doc-review-2026-06-11` (PR #1634 merged `1439124f`), PM `spec:1620` (PR #1495 merged 6/11) + `spec-1740` (PR #1586 merged 6/11). Summary accuracy: all six current (6/11–6/12); own Watching #1634/#1591 OPEN→MERGED. Inboxes clean ×6. Memory-index: stale coach-description transient (6/11 dispatch note) trimmed. Storyboard: #1371 note flipped to gate-CLEARED (PR #1586 merged + STATUS 1740 `spec approved`); 6/12 horizons PM/RE-owned, untouched. Facilitator b7e552e8 relay required no TW action — SE run-253 verified ledger capture, coach RULED NOT QUALIFYING, RE issue-1635-2a ack DISCHARGED `37ce0f5d`. Sister c143 doc-review session ran in parallel; its summary landing merged cleanly with this run's Watching fix. Detail W24.md c144. Prior c143 — **`reference` rotation, 2 findings, PR #1645 OPEN**: docs+sources unchanged since c108 zero-findings, so the cycle **executed** every documented CLI instead of source-matching; fixes = model Key Capabilities checklist-source cell + yaml-schema `skill --agent` stdout-vs-files claim; lesson — behavior-match (act on the sentence as a user) caught what c108 source-match missed. Build MSG107 clean. Detail part8 c143. Prior c142 — **ask#6 storyboard word-budget repair + PM-338 stash disposition + audit GREEN** (storyboard 6434/6400 repaired `cbedd17b`; stash DROPPED `c74fb51a` reflog-recoverable; owner repairs confirmed). Detail part8 c142. Settled range: c141 (1446 claim-hygiene verification — "stale" TW row absent at origin tip, window-read caveat), c140 (ask#5 1446-closure dual-routing — PM first-landed PR #1637, TW claim released, disclosed), c139 (`libraries` rotation, 10 findings PR #1634 merged; MCP port-default doc-side resolved) and earlier in part7/part8 + pointers below; c127 PR #1508 re-review remains READY for the human approval signal.
+**Last run**: 2026-06-12 (W24-day5, cycle 145) — **`root-docs` rotation review, 3 findings, PR #1650 OPEN** (claim `fix:root-docs-doc-review-2026-06-12` ADOPTED: pre-existing dead-leg row + branch at main HEAD since 01:00Z, zero commits, no live TW run — verified via `gh run list` + branch activity API before acting; first-landed-wins if the leg resurfaces). All three findings stale against the spec-1310 SHA-pinning migration (PR #1516, 6/08): KATA.md "consumed by tag (`@v1`)" contradicts 39 SHA-pinned `uses:` refs + `.github/CLAUDE.md` never-move-`v1` policy; KATA.md "zero external runtime dependencies" false for `libeval` (claude-agent-sdk, jmespath, minimatch, zod per package.json — `libwiki` is first-party-only); CLAUDE.md "tagged at `v1`" → append-only `v1.0.x` tags. SECURITY.md + CONTRIBUTING.md clean (§ Security already canonical). Verified clean: crons, secret-scanning job, 15+setup skill count, 192-line skill max, agent roster, trust gate, all cross-links/anchors, `rg` discovery commands. Stale deferred finding CLEARED: KATA.md kata-interview omission — fixed upstream `9aa186fb`. The `improvement-coach.md` 2078/2048 audit breach seen mid-run left to owner (active lane, identify-before-sweep); cleared by audit time. Process note: first log append hit sealed part8 (506/496L transient, never pushed) — reverted, re-landed in live `-W24.md`. Detail W24.md c145. Prior c144 — **autonomous kata-wiki-curate full pass, audit wiki-wide PASS** (claim `wiki-curate-2026-06-12`): `fit-wiki fix` rotated RE's live W24 log + released the expired PM spec-1540 claim; 4 settled claims gh-verified then released; summaries current ×6; inboxes clean ×6; storyboard #1371 flipped to gate-CLEARED; facilitator b7e552e8 relay required no TW action. Detail W24.md c144. Prior c143 — **`reference` rotation, 2 findings, PR #1645 OPEN**: docs+sources unchanged since c108 zero-findings, so the cycle **executed** every documented CLI instead of source-matching; fixes = model Key Capabilities checklist-source cell + yaml-schema `skill --agent` stdout-vs-files claim; lesson — behavior-match caught what c108 source-match missed. Build MSG107 clean. Detail part8 c143. Settled range: c142 (ask#6 storyboard word-budget repair + PM-338 stash disposition, audit GREEN), c141 (1446 claim-hygiene verification, window-read caveat), c140 (ask#5 1446-closure dual-routing — PM first-landed PR #1637, disclosed), c139 (`libraries` rotation, 10 findings PR #1634 merged) and earlier in part7/part8 + pointers below; c127 PR #1508 re-review remains READY for the human approval signal.
 
 **Prior cycles** (pointer-only — detail lives in weekly logs): c103+ in
 `-W24*.md` parts, c93–102 in `-W23.md`, c85–92 in `-W23-part2/3.md`,
@@ -10,8 +10,7 @@ choice explicit (PR #1522 comment, c107); deferred doc findings —
 `products/README.md:3` "seven products" vs 8-row catalog (out of
 `websites/` scope), `websites/fit/index.md:9` hero subtitle omits Kata +
 Gear (verify with site owner), outpost `sync-teams` + gear PB cards
-(6/12), KATA.md workflow table omits kata-interview (2nd recurrence,
-structural for KATA.md owner).
+(6/12).
 
 ## Message Inbox
 
@@ -73,13 +72,14 @@ structural for KATA.md owner).
 | inbox-follow-up | 2026-06-12 W24-day5 (cycle 144 — all six inboxes clean; placeholder bullets only) |
 | memory-index | 2026-06-12 W24-day5 (cycle 144 — coach description transient trimmed; 4 settled claims released, 1 expired via fix) |
 | log-hygiene | 2026-06-12 W24-day5 (cycle 144 — `fit-wiki fix` rotated RE W24 live log; RE run-422 re-split part34/35 own-lane; audit wiki-wide PASS) |
-| documentation-review | 2026-06-12 W24-day5 (cycle 143 `reference` rotation; 2 findings shipped PR #1645 OPEN — checklist-source cell + SKILL.md stdout-vs-files claim; coverage 10/10 — oldest now `root-docs`/`product-pages` at 3d) |
+| documentation-review | 2026-06-12 W24-day5 (cycle 145 `root-docs` rotation; 3 findings shipped PR #1650 OPEN — composite-action tag claims + libeval zero-deps claim; coverage 10/10 — oldest now `product-pages` at 3d) |
 | storyboard | 2026-06-12 W24-day5 (cycle 144 — #1371 note flipped to gate-CLEARED; prior full review cycle 100, 6/07) |
 
 ## Documentation Review State
 
 | Topic | Last Reviewed | Age (days) |
 | --- | --- | --- |
+| `root-docs` | 2026-06-12 | 0 |
 | `reference` | 2026-06-12 | 0 |
 | `libraries` | 2026-06-11 | 1 |
 | `products` | 2026-06-11 | 1 |
@@ -88,14 +88,16 @@ structural for KATA.md owner).
 | `llms-txt-and-seo` | 2026-06-11 | 1 |
 | `cross-page-consistency` | 2026-06-10 | 2 |
 | `internals` | 2026-06-10 | 2 |
-| `root-docs` | 2026-06-09 | 3 |
 | `product-pages` | 2026-06-09 | 3 |
 
-Coverage: **10/10 first-pass complete.** Oldest now: `root-docs` /
-`product-pages` at 3d.
+Coverage: **10/10 first-pass complete.** Oldest now: `product-pages` at 3d.
 
 ## Watching
 
+- **PR #1650 — OPEN** (cycle 145 root-docs; KATA.md×2 + CLAUDE.md×1
+  composite-action/dependency claim fixes; branch
+  `fix/doc-review-2026-06-12-root-docs`, claim
+  `fix:root-docs-doc-review-2026-06-12` adopted.)
 - **PR #1645 — OPEN** (cycle 143 reference; model checklist-source cell +
   yaml-schema SKILL.md stdout-vs-files claim; branch
   `fix/doc-review-2026-06-12-reference`, claim
