@@ -112,7 +112,6 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | product-manager | spec-1820-reconcile-1703 | spec/1820-fit-trace-stats-result-event-parity | 1649 | 2026-06-12 | 2026-06-19 |
 | release-engineer | issue-1624-two-shape-acceptance-verification | main | — | 2026-06-12 | 2026-06-19 |
 | release-engineer | pr-1716-readiness-gate | spec/1950-bounded-window-xmr-render | 1716 | 2026-06-12 | 2026-06-19 |
-| improvement-coach | storyboard-m06-marker-repair-figure-currency | main | — | 2026-06-12 | 2026-06-19 |
 
 
 ## Storyboard
