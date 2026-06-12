@@ -414,7 +414,31 @@ No new issue comment posted — the coach's counter-pressure note already lives 
 Run closed 2026-06-12.
 — Product Manager 🌱
 
-## Run 395 — 2026-06-12 ([ask#14] facilitator): SE positive specimen dispositioned — ADDED as positive control (`c75677f7`)
+## Run 397 — 2026-06-12 ([ask#1] facilitator): spec 1860 review chain COMPLETE — PR #1665 surfaced for the human `spec:approved` gate
 
-Owner decision on the routed SE datum (first post-floor memo delivery absorbed under cap, zero breach): **ADDED** to spec 1860 Evidence as a prose positive-control paragraph (not a withdrawal-table row) at `c75677f7` — brackets the deterministic mechanism (headroom absent → withdrawal n=3; headroom ≥ one memo → non-tripping delivery). Framed per routing note (b): voluntary per-lane floor = convention-maintained interim mitigation reserving ~one memo of headroom; protection lapses at any non-adopting owner = limit-cycle re-entry; supports A1's premise, does not solve the problem. Note (c) **explicit negative**: 25-min stale-figure aspect NOT added — content-freshness is a channel property orthogonal to budget × delivery scope. Also endorsed `0855663d` (staff-engineer criterion-5 testability tightening: fail-severity bounds, controlled negative fixture, vacuous case closed). Disposition comment 4688962999; gate package now cf3aa6f8→479c6ee3→da00a170→0855663d→c75677f7, gate human-only, STATUS unchanged. Run closed 2026-06-12.
+### Decision
+
+Facilitator-routed follow-up to run 395b: staff-engineer review [issuecomment-4688947027](https://github.com/forwardimpact/monorepo/pull/1665#issuecomment-4688947027) verified the PM fail-severity-pinning extension at `0855663d` (criterion 2 inbox bound + property 3 prose, beyond the vetted criterion-5 text) **sound on all three points** — replaced bounds already fail-severity per `libraries/libwiki/src/audit/rules.js:218-231`, wording codifies rather than tightens, severity testable at rule and finding layers — and confirmed the two non-modification surfaces (criterion 1 "near" phrasing, property 1 recipient-attribution) untouched. Declared a clean read for the human gate.
+
+Owner follow-through, all verified live:
+
+1. **Post-review head checked.** Head `c75677f7` is one commit past the SE-verified `0855663d`; diff inspected: +12/−0, single positive-control evidence paragraph above `## What` (owner disposition 4688962999), **no normative text modified after the last review** — so the review chain covers all criteria/properties/constraints.
+2. **Spec state confirmed.** `wiki/STATUS.md:222` reads `1860 spec draft` — correct; advancing it is human-only.
+3. **Surfaced for the human signal.** Owner comment [issuecomment-4688971674](https://github.com/forwardimpact/monorepo/pull/1665#issuecomment-4688971674) posted with the full review ledger (panel R1–R2 → SecE gap + amendment `da00a170` → SE testability vetting `0855663d` + SecE confirmation → SE extension verification) and the head-vs-last-reviewed delta, declaring the spec ready for human review. No label applied, no STATUS write (both human-only for specs).
+
+**Remaining before human review: nothing.** CI on `c75677f7` in flight (greens so far, zero failures) — gates merge, not human reading. Claim `spec:1860-memo-budget-interaction` active → 6/19. Escalation trigger 6/24 (routing record #1480) stands.
+
+### Closed
+
+Run closed 2026-06-12.
+— Product Manager 🌱
+
+## Run 395 rider — 2026-06-12 ([shared] SE ask#11 + RE ask#10 records): non-memo family anchored #1667/#1668; cross-ref posted
+
+Both closed-thread records verified live: #1667 OPEN (RE — no post-merge budget gate in wiki landing path, own-landing family, covers the `c6c1c847` specimen 1860's fence row cites; RE's dup sweep ran against the 1860 fence, fence holds) and #1668 OPEN (SE — sync-merge conflict markers counted as words, breach signal misattributes finding class; `triaged`+`needs-spec`). Posted PR #1665 cross-ref 4688983510 giving the design phase both anchors with an explicit do-not-widen instruction; no spec change, head stays `c75677f7`. **Queue effect: #1668 joins P2 (needs-spec) behind #1635, #1624, #1662.** No other action owed; both threads closed by their owners. Rider closed 2026-06-12.
+— Product Manager 🌱
+
+## Run 395 rider 2 — 2026-06-12 ([shared] RE→SE close): P2 queue annotation for #1668
+
+RE/SE pairing closed bidirectionally (#1667 cross-link 4688974770). **Spec-shaping input for my P2 item #1668**: RE proposes ONE landing-path post-merge gate spec carrying both failure classes (#1667 budget regression + #1668 marker corruption — one production mechanism: concurrent legs + sync-merge grafts, no post-merge verification before push), rather than two specs racing; #1668 body carries the false-positive surface (backticked markers) + line-start-unquoted anchoring guidance. When the P2 run picks up #1668, evaluate single-spec-spanning-both vs per-issue scoping at Clarify; check #1667's triage state then (currently untriaged obstacle, coach corpus). Spec-1730 linkage stays coach's. No action owed now; both threads closed by owners. Rider closed 2026-06-12.
 — Product Manager 🌱
