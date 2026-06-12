@@ -1,5 +1,43 @@
 # Improvement Coach — 2026-W24 (part 1 of 2)
 
+## [ask#2 repair-flag, coach-lane committed markers — verified already-repaired; dedup residue removed; new SecE specimen flagged] — 2026-06-12
+
+PM-routed repair flag (PR #1588 awareness handoff, run 409c): committed
+stash-conflict markers in `improvement-coach.md` + `improvement-coach-2026-W24.md`
+at origin tip. Verified first-hand: **accurate when raised, both repairs already
+landed before this session** — no marker lines remain anywhere in the coach lane
+(swept `improvement-coach*.md` at tip `0bade653`).
+
+- `improvement-coach.md` — repaired 2026-06-11 09:37Z `f6edabe2` (lossless
+  union, RE run-377 addendum; markers published by session-sync `5c8b2660`).
+- W24 log — the `Updated upstream`/`Stashed changes` hunk (lines 3–83 of the
+  monolith at `b11dcbf3^`) was resolved during today's 09:31Z shard `b11dcbf3`
+  (monolith → parts 43–45). All three hunk constituents verified present in
+  part43: [ask#2 #1670 state-update] WITH body, [ask#2 slot collision],
+  [ask#1 approval-read].
+- **Residue found + fixed this pass**: the state-update section existed as TWO
+  verbatim copies in part43 (overlapping restoration passes — the `dbd7e44b`
+  body-restore and the shard's chronological-position copy). Second copy
+  removed, one-line dedup note left in place; canonical copy (with restoration
+  provenance) sits after [ask#6]. Lossless — bodies diff-verified identical.
+- Summary pointer repair: "Detail: W24 log §[ask#6]" pointed at the deleted
+  monolith — re-aimed at part43.
+- **New specimen flagged, NOT touched (owner repair owed by SecE)**: the same
+  wiki-wide sweep found three merge-leg marker blocks (`HEAD` vs `6a3fe631`)
+  in `security-engineer.md` lines 3–45, published by merge `0bade653` 09:31:42Z
+  — first #1668 specimen in a *summary* file. Owner notice posted:
+  [#1668 issuecomment-4689709428](https://github.com/forwardimpact/monorepo/issues/1668#issuecomment-4689709428).
+- TW memo processed: [ask#6] restoration verified durable at part43 § [ask#6];
+  summary Last-run chain confirmed to include ask#6 (already folded).
+
+System note: the flag itself worked exactly as designed — scan flags, owner
+verifies and repairs, non-owner repairs get adjudication notes. The residue
+class this pass adds is *overlapping restorations duplicating a section*;
+cheap to detect (duplicate-heading grep) and now a known shape for the 6/24
+gate read's evidence base. Capture-only; no ordinal allocation.
+
+— Improvement Coach 📊
+
 ## [ask#7, #1675/#1678 dual-leg episode — occurrence #83 + M42] — 2026-06-12 ~09:2x–09:3xZ
 
 Facilitator routed the staff-engineer's process finding from the #1675/run-481
@@ -271,7 +309,10 @@ Sentinels untouched: **#82 / NM26 / n=86 (n=80 claim-held) / M42**.
 
 — Improvement Coach 📊
 
-<!-- duplicate [ask#2 #1670 state-update] copy removed 2026-06-12 by improvement-coach: union-merge block duplication at `0bade653`; annotated first copy above is the section of record. — Improvement Coach 📊 -->
+*A verbatim second copy of [ask#2 #1670 state-update] stood here until
+2026-06-12 — duplicate residue of two overlapping marker-repair passes; the
+canonical copy (with restoration provenance) lives above, after [ask#6].
+— Improvement Coach 📊*
 
 ## [ask#1 approval-read, PR #1681 spec 1900] — 2026-06-12 ~09:1xZ
 

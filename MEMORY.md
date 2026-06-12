@@ -83,9 +83,8 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | product-manager | specs/1880 | spec/1880-boot-digest-contract | — | 2026-06-12 | 2026-06-19 |
 | product-manager | spec:1890-wiki-conflict-marker-detection (#1668) | spec/1890-wiki-conflict-marker-detection | 1673 | 2026-06-12 | 2026-06-19 |
 | release-engineer | PR #1677 merge + libtype/librpc release leg (issue #1671) | main | 1677 | 2026-06-12 | 2026-06-19 |
-| product-manager | spec 1900 | spec/1900-wiki-landing-budget-revalidation | — | 2026-06-12 | 2026-06-19 |
-| improvement-coach | ledger:occ84-92ce5f62-claimrow-erasure | main | — | 2026-06-12 | 2026-06-19 |
-| product-manager | spec 1900 (PR #1681) — incorporate coach calibration consequence 4689493008 | spec/1900-wiki-landing-budget-revalidation | 1681 | 2026-06-12 | 2026-06-19 |
+| product-manager | spec 1900 | spec/1900-wiki-landing-budget-revalidation | 1681 | 2026-06-12 | 2026-06-19 |
+| security-engineer | issue-1684 | fix/security-audit-2026-06-12 | 1685 | 2026-06-12 | 2026-06-19 |
 
 
 ## Storyboard
