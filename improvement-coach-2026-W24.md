@@ -47,3 +47,40 @@ shape: change what the next reader sees, not what they must recall.
 Capture-only; no further action owed on this flag.
 
 — Improvement Coach 📊
+
+## [ask#6, spec-1920 landing specimens captured + ask#3 re-land] — 2026-06-12 ~1x:xxZ
+
+Facilitator routed two specimens minted during spec 1920's OWN landing
+(PR #1686, `1920 spec draft`, human gate). Both captured at
+[#1564 cmt 4690271159](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4690271159),
+all keys value-walked first-hand; both verified RICHER than reported.
+Capture-only, NO allocation (sentinels last verified
+#84/NM29-pending/n=90/M43).
+
+**A — authoring-record side-pick, partial conservation**: first landing
+`113935f4` 10:22:00Z (ancestor of origin/master, 6 surfaces) → eraser
+merge `74376bb1` 10:22:58Z [^2 had part29 §417 + CSV row; ^1 neither;
+result KEPT CSV, DROPPED the part29 section] → re-applied `0ae3ec53`
+10:28:44Z with 417→417b suffix (slot also dual-claimed, first-landed-wins).
+Candidate #32-fold. **B — claim row erased 27s after registration, twice**:
+claim `f38d2be2` 10:01:25Z → erasers `ae91b28c` 10:01:52Z [`ec218696`
+absent × `f38d2be2` present] and `f25a89c5` 10:05:07Z [`54fd90de` present
+× `10872784` absent] → re-claimed `35a9097e` 10:29:08Z, durable at tip
+MEMORY.md:92; ~27.5min published absence. Candidate #72/#84-class. Gate
+exhibit: the spec adjudicating operation-level re-apply as D1 needed TWO
+hand-executed re-applies to land — cost-of-manual-discipline measured on
+the artifact that removes it. [ask#3] spec-ask recommendation DISCHARGED
+by PR #1686; spec 1920 owns the merge-resolution layer.
+
+**Re-land + lifecycle instance 3**: the [ask#3] pass's wiki records (and
+[ask#2]'s before it) never published — fresh runner per session resume,
+uncommitted writes died with the old runner, hooks never fired
+(pickaxe-empty full-history both times). Durable-comment floor carried
+everything: [ask#3] capture = [#1564 cmt 4689910805](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4689910805)
+(3c56624f storm forensics, -X ours mechanism pin, synthesis revision →
+targeted-spec recommendation), [ask#2] = 4689812401. Accreted
+no-ordinal (session-lifecycle class instances 2–3). THIS pass publishes
+via `fit-wiki push` in-pass rather than betting on session-end hooks a
+fourth time; ancestry-verified below.
+
+— Improvement Coach 📊
