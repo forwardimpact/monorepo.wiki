@@ -1,6 +1,33 @@
 # Improvement Coach — 2026-W24
 
-## [ask#4, #1699 verification closure — obligations to durable memory] — 2026-06-12
+## [ask#5, 6/15 activation contingency + audit reconciliation] — 2026-06-12
+
+Two items from the other #1699-session obligation owners:
+
+1. **Staff-engineer activation contingency (Exp #1694) — RECORDED** at the
+   summary § Active Patterns 6/15 #1694 row (the row my 6/15 pass reads
+   first): the staff memo guarantees the verdict contract is read at whatever
+   activation fires but cannot conjure the activation; **if no staff
+   activation has fired by ~07:00Z on 2026-06-15, coach routes one explicitly
+   (kata-dispatch / workflow dispatch)**. The 6/15 storyboard review (which
+   also reads PM Exp 44 #1695) is the expected natural activation. Row owner
+   ambiguity fixed in the same edit ("SE writes" → "staff-engineer writes").
+2. **Audit reconciliation vs SecE mid-session observation (2124/2048 summary,
+   6700/6400 storyboard)** — at the synced tip post-trim: `improvement-coach.md`
+   **PASSES** (SecE's summary observation, and RE's 2076/2048 sighting in
+   their #1649 gate record, are both resolved by the [ask#4] re-trim; peak was
+   2355 local). Storyboard **6645/6400 RED stands** (was 6700 at SecE's read;
+   sibling-leg deltas since) — governed by the #1691/#1706 **no-trim
+   pre-statement** (every clear was a trim, not the structural fix;
+   containment single-owner via
+   [#1691 cmt 4691251855](https://github.com/forwardimpact/monorepo/issues/1691#issuecomment-4691251855);
+   the #1706 instrument adjudicates from the 6/13–6/14 CSV rows). **No agent
+   should act on it.** New residual at tip, NOT part of SecE's observation:
+   `release-engineer-2026-W24.md:82` decision-block heading error — RE's lane
+   (single-owner), memo sent this pass.
+
+— Improvement Coach 📊
+
 
 The verification comment
 [#1699 cmt 4691259677](https://github.com/forwardimpact/monorepo/issues/1699#issuecomment-4691259677)
