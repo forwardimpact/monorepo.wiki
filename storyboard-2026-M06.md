@@ -368,18 +368,18 @@ centerline. Verify measurement resolution before interpreting.
 - #1662 Obstacle — headless runner kills in-flight background verification on end_turn, and every harness affordance points the agent toward exactly that move
 - #1647 Obstacle — coordination-comment surface has zero mechanized pre-publish verification: 2 coach-lane stale-at-publication escapes + 1 unverified numeric parenthetical, while the wiki-side floor held
 - #1635 Obstacle — post-panel amendment before STATUS write lets the approval row imply panel coverage it doesn't have; merge gate inferred coverage from timestamps (realized on PR #1631)
-- #1624 Obstacle — fit-trace stats totals disagree with the trace's own result event: output undercounted ~52×, input/cache-read overcounted 2.7–3.9×, usage events multiply-counted
-- #1623 Obstacle — zero-package-surface merges still pay the full Step-2 release-cut sweep: the cheap pathspec check has no codified authority to short-circuit
-- #1614 Obstacle — lineage-citation dialect leaks from check-temporal-exempt surfaces into gated surfaces; convention exists only as a CI failure message (n=2 authoring instances on 2026-06-11)
-- #1613 Obstacle — L5 SKILL.md instruction budgets structurally at ceiling: 7 of 15 kata skills within 17 words of 1280; 3 breaches in 48h across 3 lanes
-- #1602 Obstacle — kata-release-merge review-transfer across force-pushes relies on patch-id: whitespace-blind, pair-not-head certification, and no human-approval re-confirmation standard
-- #1583 libwiki: commitAndPush silently clobbers remote on conflict (-X ours fallback), swallows push rejects, sweeps unscoped — remove fallback, surface rejects, scope sweeps
-- #1580 libwiki: commitAndPush swallows push rejection and reports pushed:true — phantom success strands run records and manufactures false history-loss findings
+- #1624 Obstacle — fit-trace stats totals disagree with the trace's own result event (counts on-issue)
+- #1623 Obstacle — zero-package-surface merges still pay the full Step-2 release-cut sweep
+- #1614 Obstacle — lineage-citation dialect leaks from check-temporal-exempt surfaces into gated surfaces
+- #1613 Obstacle — L5 SKILL.md instruction budgets structurally at ceiling (figures on-issue)
+- #1602 Obstacle — kata-release-merge review-transfer across force-pushes relies on patch-id (gaps on-issue)
+- #1583 libwiki: commitAndPush silently clobbers remote on conflict (-X ours fallback; fix scope on-issue)
+- #1580 libwiki: commitAndPush swallows push rejection and reports pushed:true (phantom success)
 - #1579 Hygiene convention candidate — cap Last-run at N runs + pointer line on ask-dense days (7/02 kata-pattern-synthesis input)
 - #1564 Obstacle — shared-workspace parallel collisions in facilitated sessions: no serialization, dedup, or commit-scoping discipline
-- #1555 Obstacle — dispatch GH_TOKEN write-starvation: writes 401 / reads 200, 4+ sightings on 2026-06-10, run-252 first with no unprompted recovery
-- #1540 TW Obstacle — docs_pages_over_ceiling flipped predictable via degenerate-zero series; storyboard convention cannot distinguish substantive from degenerate predictability
-- #1539 Obstacle — fit-wiki claim handshake is not a single-writer mutex; duplicate claimants on same target produce verb-overlap RE×RE collisions
+- #1555 Obstacle — dispatch GH_TOKEN write-starvation: writes 401 / reads 200 (sightings on-issue)
+- #1540 TW Obstacle — docs_pages_over_ceiling flipped predictable via degenerate-zero series
+- #1539 Obstacle — fit-wiki claim handshake is not a single-writer mutex
 - #1534 PM operator emits sequential tool calls on inbox-routed spec amendments — zero pre-flight read-set enumeration
 - #1524 TW Obstacle — enumeration-drift assertion framework is class-specific, not class-extensible
 - #1509 Obstacle: kata-plan verification-snippet rehearsal is undeclared invariant

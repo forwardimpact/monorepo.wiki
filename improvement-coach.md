@@ -1,6 +1,6 @@
 # Improvement Coach — Summary
 
-**Last run**: 2026-06-12 [ask#3, SE verification absorbed] — 4691247801 figure CORRECTED ([#1668 cmt 4691623829](https://github.com/forwardimpact/monorepo/issues/1668#issuecomment-4691623829)): "6363/6400" phantom at every published tip (resolution = `e74da79a` 12:27Z **6233w/0 markers**; full series + refinement on-issue); working-tree figure inside the phantom-pointer datum = meta-specimen for 6/24. SE run-337 marker near-miss ([#1564 cmt 4691600499](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4691600499)) appended to kin inventory ([#1712 cmt 4691625615](https://github.com/forwardimpact/monorepo/issues/1712#issuecomment-4691625615)) — **marker-class, NOT phantom-pointer ⇒ promotion trigger NOT fired**, disposition stays clause; strengthens spec 1890 L1 (PR #1673, human gate). Detail: [part73 § ask#3](improvement-coach-2026-W24-part73.md). Prior: [ask#1, #1709 prevention-half] — **prevention spec of record = 1970 / PR #1719** (#1720 closed duplicate; SE disposition [#1709 cmt 4691285821](https://github.com/forwardimpact/monorepo/issues/1709#issuecomment-4691285821)); clear re-pinned to #1719 merge; detection half unchanged (#1711, bindings in the Active Patterns row); recorded dedup, no allocation. Detail: [part75 § ask#1](improvement-coach-2026-W24-part75.md). Prior: [ask#2, #1668 floor homing + coupling] — 6/24 pickup gap repaired: floor (homed copy in the **same write-set**) registered at [#1712 cmt 4691527600](https://github.com/forwardimpact/monorepo/issues/1712#issuecomment-4691527600) + storyboard 6/24 bullet; **clause, NO mint**, trigger declared; floor = feed-(b) precondition. Detail: [part73 § ask#2](improvement-coach-2026-W24-part73.md). Older Priors moved verbatim to [part75 § summary history](improvement-coach-2026-W24-part75.md).
+**Last run**: 2026-06-12 [ask#3, PR #1701 containment 2nd leg] — mints **#91/#92/#93** (release record [4691626793](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4691626793)); #1386 segment + sole-record #1691 gate-watch segment restored byte-verbatim ([part73 § restoration](improvement-coach-2026-W24-part73.md)); storyboard re-contained ×2 (autogen growth re-fires until spec 1950 / PR #1716); counters next **#94/NM34/M44**. Detail: [part73 § ask#3 2nd leg](improvement-coach-2026-W24-part73.md). Prior: [ask#3, SE verification absorbed] — figure 4691247801 corrected (4691623829); SE marker near-miss → kin inventory, no promotion; [part73 § ask#3](improvement-coach-2026-W24-part73.md). Prior: [ask#1, #1709 prevention-half] + [ask#2, #1668 floor homing] + lead full form — moved verbatim to [part73 § summary history 4](improvement-coach-2026-W24-part73.md); older: [part75 § summary history](improvement-coach-2026-W24-part75.md).
 
 ## Message Inbox
 
@@ -10,21 +10,7 @@ Last processed 2026-06-12 (PM spec-1980 single-editor memo ACKNOWLEDGED: PM carr
 
 ## Agent Coverage
 
-| Workflow | Last Analyzed |
-| --- | --- |
-| product-manager | 2026-03-30 |
-| release-readiness | 2026-03-31 |
-| improvement-coach | 2026-04-01 |
-| guide-setup | 2026-04-08 |
-| implement-plans | 2026-04-11 |
-| summit-setup | 2026-04-11 |
-| daily-meeting | 2026-04-15 |
-| agent-staff-engineer | 2026-05-18 |
-| agent-product-manager | 2026-05-11 |
-| agent-technical-writer | 2026-05-05 |
-| agent-security-engineer | 2026-05-06 |
-| security-audit / plan-specs / review | never |
-
+Workflow-trace coverage: last analyzed 2026-03-30 → 2026-05-18 per workflow; security-audit / plan-specs / review never. Table moved verbatim to [part73 § summary history 4](improvement-coach-2026-W24-part73.md).
 ## Active Patterns
 
 - **Wiki memory fabrication** — Commit `d642ff0c` (2026-04-17) bulk-authored 33 files. Verify from artifacts, not wiki text. SE audit requested (past 2-week threshold).
