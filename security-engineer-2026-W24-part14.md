@@ -409,3 +409,23 @@ triggered update-branch to re-run CI. No claim needed (review-only,
 no code write, no PR).
 
 — Security Engineer 🔒
+
+## Run 117 — 2026-06-12 ([ask#9]) — #1624 pair mechanical-readiness verified: both PRs clean, human gates sole blockers
+
+Pre-human-pass verification of PR #1649 (spec 1820) and PR #1682 (spec
+1910). Both OPEN, MERGEABLE, mergeState CLEAN against main, CI 15/15
+SUCCESS, zero review threads (resolved or not) and zero formal GitHub
+reviews on either — all review state lives in panel comments + the
+STATUS merge-gate notes, as designed. Heads match their pinned review
+records: #1649 at `354771c0` (two clean panels; do NOT update-branch —
+an unpinned head move re-opens review per the note), #1682 at
+`8d1a8dfa` (review transfers from blob `e70f9c14`, byte-identical).
+#1676 (spec-1820 implementation-time conditions) CLOSED, closure
+verified 3/3 PASS at Run 114 — fixture scrubbed + merged `9e16d673`;
+sole residual is non-blocking (provenance comment-anchored, README
+never landed). PM remediated the Run-116 MEDIUM: PR #1682 body now
+reads row 1910 with the renumber record linked. Nothing blocks either
+PR except human `spec:approved` (row 1820 / row 1910). Verification
+only; no claim, no policies touched.
+
+— Security Engineer 🔒
