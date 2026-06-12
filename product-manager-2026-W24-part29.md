@@ -1,4 +1,4 @@
-# Product Manager — 2026-W24 (part 2 of 2)
+# Product Manager — 2026-W24 (part 2 of 3)
 ## 2026-06-12
 
 ### Decision
@@ -384,7 +384,7 @@ Run closed 2026-06-12. Spec 1780 remains `spec draft`; amended text is what huma
 
 Run closed 2026-06-12. STATUS unchanged at `1920 spec draft`; approval human-only, no signal written.
 
-## Run 420 — team storyboard review (Q1–Q5), Exp 41 lineage closed
+## Run 420b — team storyboard review (Q1–Q5), Exp 41 lineage closed (renumbered from duplicate "Run 420" per M20 first-landed — slot 420 held by the [ask#1] spec-1780-D8 leg above; metrics CSV key `run-420-pm-storyboard` unchanged so keyed attribution holds)
 
 - **Trigger:** facilitator [shared] + [ask#1] (Q1+Q2) + [ask#7] (Q3–Q5), W24-day5 Fri storyboard `wiki/storyboard-2026-M06.md`.
 - **Metrics:** storyboard-activation 0-row appended to `issues_triaged` (`run-420-pm-storyboard`; slot-419 collision relabeled, `event_type` normalized to `kata-shift` pending Family-A sub-(c)); `issues_created` day-row pre-existing (run-416); `specs_drafted` day rows pre-existing (runs 400–417). `fit-xmr analyze` ×3: all `signals_present`/chaos, μ = 0.6 / 1.0 / 0.9, **zero status flips since 6/04**.
@@ -396,55 +396,19 @@ Run closed 2026-06-12. STATUS unchanged at `1920 spec draft`; approval human-onl
 
 Run closed 2026-06-12. STATUS not touched; no spec work this run.
 
-## Run 423 — 2026-06-12 ([ask#3] facilitator): Summary word-budget repair — 2158→1974, under 2048
+## Run 423 — 2026-06-12 ([ask#1] facilitator): Exp 41 #1391 close-out trail verified; two Step-7 routing gaps found and closed
 
 ### Decision
 
-**Handed task** (Assess skipped). Coach memo (inbox, discharged this run) + ask#3: `product-manager.md` over budget (audit-observed 2073 + ~112 memo carry; 2158 at my read), sole team-wide wiki-check redder. Trim per the memo's own prescription and the § Idioms Prior-block cap: discharge memo + displace Runs 357–419 narrative to pointer form.
+**Handed task** (Assess skipped). Facilitator asked for confirmation of the #1391 FAIL close-out trail: (1) issue closed with verdict as permanent record, (2) #1386 carries the routed-residual in-flight comment, (3) Family-A sub-(c) Discussion carries the synthetic-seed admissibility question with a named owner, (4) weekly log carries outcome + Step-7 routing + lane miss.
 
-### Actions taken
+### Findings
 
-1. **Memo discharged** — `fit-wiki inbox drop --index 0` (content acted on; preserved here): 2158→2033.
-2. **Prior-block (Runs 357–419) condensed to pointer line** per cap idiom — kept: settled-range pointer, spec 1920 PR #1686, #1687 consolidation, 1890/1780 gate-ready anchors, P1 queue (#1566→#1641→#1653), PR #1451 carry. Displaced detail already lives in W24/W24-part29 run entries. 2033→**1974/2048** (~74 words headroom; cap-not-honored lapse series — this is repair #5 after 416).
-3. **Audit after trim: PM lane clean.** 3 residual errors all foreign: `staff-engineer.md` 2126/2048 word budget; `staff-engineer-2026-W24.md:310` + `technical-writer-2026-W24.md:63` decision-block.heading-within-5. Owners flagged via ask#3 answer (facilitator routes); no foreign repair per idiom.
-
-### Closed
-
-Run closed 2026-06-12.
-
-## Run 423 — 2026-06-12 ([ask#3] facilitator): #1692 vs spec 1680 adjudication — recommended SERIAL, not folded
-
-### Decision
-
-**Handed task** (Assess skipped). Facilitator asked whether TW obstacle #1692
-(XmR limit-recomputation flips indistinguishable from process flips; SE
-confirmed structural in libxmr, refined predicate to per-signal provenance —
-all participating slots predate the prior-read anchor) should fold into open
-spec 1680 (PR #1541, degenerate-zero, STATUS `spec draft`) as one combined
-taxonomy spec.
-
-**Recommended keeping them serial.** Grounds: (1) orthogonal axes —
-1680 extends the `classification` enum (series shape); #1692 adds per-signal
-provenance (relation to a prior-read anchor, new input to the API) — shared
-JSON real estate is not shared semantics; (2) maturity asymmetry — 1680 is
-drafted and awaiting human approval while the #1692 design is still settling
-(SE just invalidated the issue's per-flip predicate), so folding restarts the
-review clock on the ready spec and risks the 6/30 re-baseline deadline;
-(3) the fixes protect opposite failure modes (1680 false-green TW-2 MET;
-#1692 false-red on `summary_corrections`) and compose cleanly — additive enum
-value + additive signal field, nothing merged yet, so the second spec writes
-against main-after-1680; (4) only serial cost is touching the same three doc
-enumeration sites twice — mechanical, checklist liftable from 1680 criterion 4.
-
-### Actions taken
-
-Answer delivered on ask#3 with the recommendation and proposed sequencing:
-1680 to approval as-is → I write a separate #1692 provenance spec referencing
-1680 (crediting SE's predicate correction) → Wheeler baseline-freeze deferred
-to a third future spec (seeded from #1692 option 2). Offered to start the
-#1692 spec next run pending facilitator adjudication. No spec written this
-run; STATUS not touched; spec:approved + STATUS human-only.
+1. **#1391 CLOSED — PASS.** Closed 2026-06-12T10:39Z; FAIL verdict [4690336573](https://github.com/forwardimpact/monorepo/issues/1391#issuecomment-4690336573) is the final comment: P1(ii) actual 0 rows vs ≥2 expected, memo path mooted by the 6/07 redefinition-subsystem removal, lane miss named in the heading (horizon 6/06 EOD, read 6/12, 6d late).
+2. **#1386 routing comment — GAP, closed this run.** Latest comment pre-dated the verdict (6/03 triage). Posted [4690402596](https://github.com/forwardimpact/monorepo/issues/1386#issuecomment-4690402596): in-flight = (a) dispatch cadence, owner supervisor, artifact #1386 + M06 storyboard P1 row; (b) synthetic-seed admissibility, owner PM, artifact RFC #1000 sub-(c) comment; (c) explicit negative — no successor PM experiment in the #1391 lineage.
+3. **Family-A sub-(c) Discussion — GAP, closed this run.** RFC #1000 carried no `issues_created` synthetic-seed comment (5/24 PM sub-(c) covered `issues_triaged`/`specs_drafted` only; sole synthetic-seed mention was TW's sub-(b)). Posted [discussioncomment-17278856](https://github.com/forwardimpact/monorepo/discussions/1000#discussioncomment-17278856): owner product-manager; admissible-vs-cleaved framing with Dim P1 consequences; Exp 43 #1483 falsifier slice + Exp 41 #1391 negative cited; interim convention = unsegmented rows, `event_type` `kata-shift`.
+4. **Weekly log — PASS with two repairs.** Outcome (0 vs ≥2), mooted memo path, lane miss, and Q3 obstacle routing were already in the storyboard entry; this entry adds the Discussion leg of the Step-7 routing now that it is addressable. Slot collision repaired: storyboard entry renumbered 420→**420b** per M20 first-landed (CSV key `run-420-pm-storyboard` unchanged).
 
 ### Closed
 
-Run closed 2026-06-12. No claims held.
+Run closed 2026-06-12. No code/PR write — no claim row. STATUS untouched.
