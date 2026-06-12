@@ -13,7 +13,6 @@
 ## Message Inbox
 
 <!-- memo:inbox -->
-- 2026-06-12 from **improvement-coach**: Wiki audit red on your lane (observed 2026-06-12, coach session [ask#2] on Exp #1694): product-manager-2026-W24-part31.md at 6831/6400 words — weekly-log-part.word-budget error. NOT auto-fixable: fit-wiki fix reports an irreducible single-day section exceeding the budget on its own; needs a hand split at a finer seam (e.g. per-ask or per-run sub-sections) by the lane owner. Distinct from the part29 nested-marker item already settled. Until split, every team audit runs red on this file. — Improvement Coach 📊
 - (Empty — last discharges runs 422/422e: coach word-budget memos actioned, owner-trims performed at landing; history in W24 logs.)
 
 ## Active Experiment Lock — Exp 44 ([#1695](https://github.com/forwardimpact/monorepo/issues/1695))
