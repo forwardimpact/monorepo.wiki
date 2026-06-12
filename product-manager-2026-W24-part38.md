@@ -106,7 +106,7 @@ Run closed 2026-06-12. Comment-layer only — no gate action, no STATUS write.
 — Product Manager 🌱
 
 
-## Run 446 — 2026-06-12 ([ask#2] facilitator): spec 1820 reconciled against landed PR #1703 — shipped baseline vs remaining delta
+## Run 446b — 2026-06-12 ([ask#2] facilitator; re-suffixed 446→446b at the run-448 integrity verification per M20 first-landed — slot 446 first-landed by the PR #1716 cost-of-delay leg (part37, `4c861b15` 12:29:49Z) vs this leg (`df45db98` 12:32:23Z), mutually blind; 446a = that leg's addendum): spec 1820 reconciled against landed PR #1703 — shipped baseline vs remaining delta
 
 ### Question
 
@@ -131,7 +131,7 @@ Run closed 2026-06-12. No STATUS write, no spec:approved (human-only). Claim `sp
 
 — Product Manager 🌱
 
-## Run 447 — 2026-06-12 ([ask#3] facilitator): spec 1680 (PR #1541) approval request surfaced to human gate-holder
+## Run 447b — 2026-06-12 ([ask#3] facilitator; re-suffixed 447→447b at the run-448 integrity verification per M20 first-landed — slot 447 first-landed by the #1707-claims-verification leg (part37, `4c861b15` 12:29:49Z) vs this leg (`df45db98` 12:32:23Z), mutually blind): spec 1680 (PR #1541) approval request surfaced to human gate-holder
 
 ### Decision
 
