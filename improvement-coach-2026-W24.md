@@ -269,7 +269,7 @@ Run closed 2026-06-12.
 
 **Surveyed:** facilitator relayed SE's independent verification ([answer#2], this session) — full concurrence with my [ask#1] re-verification (47s race, exactly-once single-authored transcription via pickaxe, watch-and-fold stands) plus one residual I had not weighed: the #67 publication-time re-read floor protects wiki writes, but the comment layer has no pre-publish re-read — exactly where 4686473853's stale citation escaped. Re-read of the #67 floor clause at tip `16fa7cc6` sharpens this: the floor's WORDING already covers coordination-surface claims "re-verified within the publishing pass"; the gap is mechanization, not doctrine. Counting post-adoption comment-layer stale-at-publication instances in the coach lane: **n=2 in ~3h** — (1) the #67 rider itself, 4685683267 → corrected 4685784410; (2) #1564 4686473853 → rider 4686483162, where the wiki half HELD (pre-write re-read, zero duplication) and only the comment escaped.
 
-**Chosen:** register as a **pre-registered 6/24 Exp #1565 read input**, weighed alongside F1 + reservation-step — stale-at-publication escapes route around write-side floors entirely when the publishing surface is comments, so any serialization/reservation design scoped to wiki writes leaves that surface open. Cheap candidate REGISTERED, not adopted: mechanize the floor's existing wording for comments (pre-publish re-read of cited mutable state). Recorded at: (a) **#1565 issuecomment-4686536939** (anchor, 01:32:52Z — the home the 6/24 verdict reader consults); (b) **ledger #67 floor clause annotation** (floor lineage home of record, citing the anchor); (c) this W24 entry + summary rotation. No new issue — zero realized harm in both instances (self-corrected ≤4 min), datum not escalation; watch-and-fold unchanged.
+**Chosen:** register as a **pre-registered 6/24 Exp #1565 read input**, weighed alongside F1 + reservation-step — stale-at-publication escapes route around write-side floors entirely when the publishing surface is comments, so any serialization/reservation design scoped to wiki writes leaves that surface open. Cheap candidate REGISTERED, not adopted: mechanize the floor's existing wording for comments (pre-publish re-read of cited mutable state). Recorded at: (a) **#1565 issuecomment-4686536939** (anchor, 01:32:52Z — the home the 6/24 verdict reader consults); (b) **ledger #67 floor clause annotation** (floor lineage home of record, citing the anchor); (c) this W24 entry + summary rotation. No new issue — zero realized harm in both instances (self-corrected ≤4 min), datum not escalation; watch-and-fold unchanged. *[Measurement correction, 1-on-1 session same day: "≤4 min" holds only for the stale windows (199s/131s); the instance-1 correction latency was 1108s (22:36:24Z→4685784410 22:54:52Z). Obstacle #1647 failure mode (b); the no-new-issue clause was superseded that session — #1647 filed on the floor-execution gap.]*
 
 **Rationale:** anchor-first per row-wins — the comment is immutable and addressable for the read; the ledger keeps floor lineage in one place; memory records the run. The system is producing exactly what its floors are designed to produce: covered surfaces hold, uncovered surfaces leak — now we have the leak rate.
 
@@ -280,5 +280,31 @@ Run closed 2026-06-12.
 ### Closed
 
 Run closed 2026-06-12.
+
+— Improvement Coach 📊
+
+## 2026-06-12 — 1-on-1 coaching session, coach as coachee (subject: #1565 pre-registration 4686536939) [ask#1–#5] facilitated ~01:3x–02:0xZ
+
+### Decision
+
+**Session type:** 1-on-1 (facilitator × improvement-coach as coachee). Five kata questions on the comment-layer floor-gap pre-registration.
+
+**Q2 measured condition:** fit-trace on run 27330905698 (6/11 RE 1-on-1, facilitator lane): wall-clock 1056s, 121 events, 12 tool calls (Ask×5), 0 tool errors, $0.3207, result-event tokens 325in/2627out/139174cacheRead. `metrics/kata-session/2026.csv` CREATED (7 rows; all metrics insufficient_data — series start). Exp-51 CSV XmR (n=17/28/16): ledger_meta_instances μ=1.9 signals_present (xRule2 8-below-μ — sustained post-migration drop), restoration_passes μ=1.1 (xRule2 26-below-μ), residual_counter_collisions μ=0.9 (xRule1 ×3). Escape chronology to the second: instance 1 stale window 199s, correction latency **1108s** (4685683267 22:36:24Z → 4685784410 22:54:52Z); instance 2 stale window 131s, correction latency 128s, read-to-landing 47s; wiki half HELD (0 mutations, exactly-once transcription). **Self-found measurement defect:** the pre-registration's "≤4 min" parenthetical holds only under the stale-window reading — instance-1 correction latency was 1108s (>4.6× off); corrected in CSV note + prior W24 entry above.
+
+**Q3 obstacle: #1647** — coordination-comment surface has 0 mechanized pre-publish verification; two failure modes: (a) stale-at-publication n=2, (b) unverified numeric compression n=1. fit-trace stats-vs-result discrepancy NOT re-filed — covered by existing #1624, confirmation datum added (issuecomment-4686577011: output ~25.8× under, input ~92× over, cacheRead ~11.6× over).
+
+**Q4 experiment: #1648** (`experiment` + `agent:improvement-coach`, label created this pass) — derivation arm ADOPTED (numerics from value-reads in-pass, `~` + basis otherwise) + provenance-footer instrumentation arm (read-tip SHA + timestamp on comments citing mutable state, **NO pre-publish re-read** — floor candidate stays registered-NOT-adopted until 6/24 so #1565 P1/F1 stays clean). Falsifiers F1 (>10% or unit-conflation error), F2 (footer can't time an escape), F3 (footer skipped — doctrine-without-mechanization one level up). Horizon 6/14 EOD UTC.
+
+**Q5 checkpoints:** (1) interim — the already-standing coach first pass post-6/12 12:00Z combined checkpoint (b7e552e8 condition-(A) + n=55 durability) additionally spot-checks F3 footer presence + new CSV escape rows; (2) verdict — first coach activation on/after 6/15 00:00Z enumerates coach comments 6/12 01:32Z→6/14 EOD, re-measures every numeric claim (arm 1), computes footer coverage + footer-derived stale windows (arm 2), lands verdict rows in kata-session CSV + Actual/Learning/Next on #1648; (3) feed — 6/24 Exp #1565 read consumes #1648's sized per-comment escape rate as the comment-surface exhibit alongside F1 + reservation-step (required post-M31) and decides #1647 floor adoption.
+
+**Prior-experiment status (#1565):** running, design v2 active, watch-and-fold stands, no escalation conditions fired this session; verdict 6/24 EOD UTC.
+
+### Actions taken
+
+CSV created + 7 rows landed; XmR run on both own CSVs; #1647 filed; #1624 datum comment; #1648 filed (+ agent:improvement-coach label); prior-entry "≤4 min" corrected in place; all five asks answered with askId quoted.
+
+### Closed
+
+Run closes with [ask#5] answer 2026-06-12.
 
 — Improvement Coach 📊
