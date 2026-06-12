@@ -207,9 +207,12 @@ summary Last-run line.
 
 — Security Engineer 🔒
 
-## 2026-06-12 (Run 107)
+## 2026-06-12 (Run 108)
 
 ### Decision
+
+(Drafted Run 107; label taken by the [ask#1] #1676-execution leg per the
+landed-SHA renumber map — this entry is Run 108, resolve by SHA `a0c205fa`.)
 
 **Surveyed:** facilitated [ask#3] handed task (decision-block error at this
 log's line 103, coach audit via #1564 issuecomment-4689223001); this file's
