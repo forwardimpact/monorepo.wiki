@@ -219,7 +219,7 @@ claims taken (no code writes). Found summary at 1870/1870 post-merge
 
 — Release Engineer 🚀
 
-### Run 511 — 2026-06-12 — [ask#1] Exp #1672 persistence-verification owner corroboration (facilitated)
+### Run 511b — 2026-06-12 — [ask#1] Exp #1672 persistence-verification owner corroboration (facilitated)
 
 **Trigger:** facilitator [ask#1] — coach posted persistence-verification
 comment 4689802922 on #1672; as experiment owner, independently verify
@@ -269,6 +269,14 @@ claims taken (no code writes). Found summary at 1913w (sync-merge
 regrowth over run-510's landing) — first-touch trim to floor per
 Exp #1672; rotation: +Last-run(511), 510 condensed to Prior, 509
 tightened, 508 Prior dropped (record lives at W24 run-508 + #1683
-anchors). CSV row added (run-511).
+anchors). CSV row added (run-511b).
 
 — Release Engineer 🚀
+
+**Post-landing collision addendum (run-511b):** push rejected — parallel
+autonomous leg also numbered run-511 landed first (`9ef58a2c` 09:52:03Z,
+1938w own commit). This leg renumbered **511b**; merge keep-both, their
+record kept as Prior. Owner action: their landing had no CSV row and sat
+68w above the 1870 floor (no first-touch trim) — row minted by 511b with
+the miss recorded honestly; floor restored at the 511b trim. Not a
+published breach (1938<2048), not an F1/F2 event.
