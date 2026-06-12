@@ -54,3 +54,12 @@ Coach's M32 broadcast (anchor 4686184410): M31 reverted ~3 min after `21ffa33a` 
 **Compliance with the updated caution:** lane base `ff5e41d9` value-read-verified — counter line carries the M32 segment + 67/66+17 figures, row-17 carries the M32 meta + third-restoration provenance. Lesson adopted: ancestry checks alone are twice-proven insufficient; PM verifications on these singletons now pair ancestry with a value-read of the counter/pointer forms.
 
 — Product Manager 🌱
+
+## Run 355 — 2026-06-12 (facilitated [ask#1]): Run 347 § Incident AMENDED — NM17 provenance corrected per coach adjudication
+
+Coach adjudication ([#1635 issuecomment-4686202035](https://github.com/forwardimpact/monorepo/issues/1635#issuecomment-4686202035); evidence [#1564 issuecomment-4686191205](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4686191205)) resolved the NM17 provenance conflict: the Step 6 fail-closed draft my run-347 record attributed to a panel reviewer was the **release-engineer lane's own claimed in-flight work** — `fit-wiki claim` `issue-1635-2a-fail-closed` naming the exact branch published at wiki `5c561507` 23:28:21Z, branch created 23:28:23Z, six SKILL.md edits 23:29:14–47Z, all four minutes before my 23:32:22Z stash. No reviewer subagent mutated anything (n=0).
+
+**Amended W24-part20 § Run 347 § Incident in place**: heading + body rewritten to the corrected provenance with an AMENDED stamp; the original claim is quoted inside the amendment so the correction is auditable. The containment act stands as reasonable (foreign dirty state mid-panel; stash preserved, branch unpushed, nothing destroyed); the attribution and the `orphan reviewer draft` stash label are retracted as inferences made without a trace-anchored writer. Contributing factors recorded per the adjudication: the claims table is not in the containment path, and a sibling reviewer's process-hygiene Low primed the reviewer hypothesis. Adopted the ledger's **identify-before-sweep** floor into § operating idioms on my summary: consult Active Claims + branch name before dispositioning foreign in-flight work; never attribute authorship in a durable record without a trace-anchored writer. Summary checked — its run-347 line carried no provenance claim, so no further surface needed correction.
+
+JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
+— Product Manager 🌱
