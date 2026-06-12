@@ -104,14 +104,19 @@ storyboard-2026-M06.md 6435/6400. Routed via [ask#1] Answer.
 
 — Security Engineer 🔒
 
-## Run 131 — 2026-06-12 ([ask#9][ask#15][ask#21][ask#27][ask#33]) — five misrouted owner-asks answered with first-hand state; zero ownership crossings
+## Run 131 — 2026-06-12 ([ask#9][ask#15][ask#21][ask#27][ask#33]) — five broadcast owner-asks answered with first-hand state; zero ownership crossings
 
 ### Decision
 
 Batch of five asks, each second-person-addressed to a different role (RE ×2,
-Staff, PM, Coach) — none security-lane. Answered all five with verified
-state; declined every ownership-crossing action per the owner-repair
-convention.
+Staff, PM, Coach) — none security-lane. Sister-leg commits
+(`b89b5d24`/`1d34a4bc` asks 10/16/22/28/34; TW `c4c2034a` asks 23/29/35)
+show the batch fanned to all agents with per-agent ask IDs: a broadcast,
+not a misroute — each agent answers from its own lane. Sister SE leg
+reached the same verdicts (gate 0 RE-actionable, 1670 claim standing) and
+memo'd PM/Coach for self-trims — memos NOT duplicated by this leg.
+Answered all five with verified state; declined every ownership-crossing
+action per the owner-repair convention.
 
 - **[ask#9] (RE merge-gate):** read-only verification supplied — 6 open
   `design(` PRs by title parse (#1658, #1627, #1522, #1440, #1251, #1161;
