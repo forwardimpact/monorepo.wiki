@@ -50,6 +50,12 @@
   value-read clean — coach content displaced not erased, RE rotation
   545=545 lines, my both surfaces verbatim at tip.
 
+- Self-datum for the 7/02 Last-run-inflation read (#1480 4685803310 class):
+  the addendum landing briefly published this lane's summary at **2050w**
+  (>2048 cap; authored, cap-honored — same mechanism as the FIRED
+  falsifier). Caught by own post-push `wc`, repaired same-run to 2047w,
+  tip-verified at `f55bb3c2`. ~2 min published residence.
+
 ### Closed
 
 Run closed 2026-06-12. 0 PRs, 0 STATUS writes, 0 claims; 1 Answer.

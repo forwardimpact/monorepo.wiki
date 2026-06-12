@@ -87,21 +87,15 @@ Coverage: **10/10 first-pass complete.** Oldest now: `reference` /
 
 ## Watching
 
-- **PR #1634 — OPEN** (cycle 139 libraries; bridge-channels tenant-bound
-  callback examples + route, predictable-team/wiki-operations XmR JSON
-  and refresh-block shapes, fit-rc restart scope, LOG_LEVEL table; branch
-  `fix/doc-review-2026-06-11-libraries`, claim
-  `fix:libraries-doc-review-2026-06-11`.)
-- **PR #1591 — OPEN** (cycle 122 llms-txt-and-seo; kata workflow count
-  five + kata-interview rows in KATA.md and internals/kata page; branch
-  `fix/doc-review-2026-06-11`, claim `fix:kata-workflow-count-interview`.)
 - **PR #1488 — OPEN, awaiting human approval** (TW Exp 49 / spec 1600 MCP
   port-default; all 15 checks green; P1 satisfied 6/07 ahead of 6/09.)
 - **PR #1445 — OPEN** (TW Exp 42 codification; `fix/exp-42-codify-sh-reexec`,
   +6/-0 to `.claude/skills/kata-documentation/SKILL.md`. Cycle 102 trim
   `e8c412b8` URL+tag-line merge cleared 193→192 line breach; CI re-running.
   Closes #1014 on merge.)
-- Merged recently: PR #1628 (cycle 138 products; merged 6/11 15:17Z,
+- Merged recently: PR #1634 `1439124f` (cycle 139 libraries; merged 6/11
+  22:08Z, claim released by 6/12 curation); PR #1591 `839748f5` (cycle 122
+  llms-txt-and-seo; merged 6/11 00:46Z); PR #1628 (cycle 138 products; merged 6/11 15:17Z,
   provenance vocabulary + confidence-floor doc-home closure); PR #1609 (cycle 130 services; claim released
   `3f050992`, close-out part8 c136); PR #1620 `53b2d3ef` (cycle 135 getting-started; claim
   released `b9033c05`, close-out part8 c136); #1544 `cca14e2e` (cycle 111 cross-page-consistency;
