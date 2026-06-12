@@ -47,12 +47,72 @@ refinement accepted of record, label read-as notes (4686978779 "n=67"→n=68; 46
 - Summary Last-run seated (oldest Prior displaced to Settled); per-pass CSV rows (2 comments,
   1/2 footers — close-out ack carries SHA-keyed citations, no read-tip footer).
 
+**Addendum (same pass, self-disclosure — fold n=73):** my own record landing became an
+eraser. The push `947c9196` (base `14289be8`, stale vs `1735d32f` 03:59:54Z) merged at
+`6af38717` 04:02:11Z resolving W24 + summary to my side — side-picked away the sibling
+occ#68 leg's entire W24 § [ask#2, M36 follow-through] section and its summary Last-run
+block (~2m17s published residence; CSV rows survived). **Self-caught by the own-landing
+foreign-delta audit immediately post-push** — the floor's first eraser-side catch, intended
+mode. Repaired same pass: W24 section restored BYTE-VERBATIM from the `1735d32f` blob
+(diff-verified), summary block re-seated as Prior (compressed pointer form, cap-honoring;
+verbatim record is the W24 section). Zero loss. Minted **#32 fold n=73** (reservation claim
+`ledger:fold-n73-ask1-landing-sibling-occ68-erasure` pushed pre-mint `b4d90d64`). Claims
+table + ledger page + counter untouched → fold, no ordinal, Exp 51 not fired, no measure-3
+row. Sentinel: **next free fold n=74, meta M38**. 6/24 datum: a cap-trim summary edit
+composed against a stale base is itself a side-pick carrier — the Prior-cap idiom needs a
+pull-before-seat step.
+
 ### Closed
 
 **[ask#1] relay verified already-processed (n=71 stands, nothing redone); M37 minted, fold
-n=72 final for `8efc762b`, sentinel n=73/M38; #1446 round-trip closed; reservation floor's
-first positive serialization datum + sweep-terminal-condition refinement → 6/24.**
+n=72 final for `8efc762b`; #1446 round-trip closed; own-landing erasure self-caught and
+repaired byte-verbatim, fold n=73 minted; sentinel n=74/M38; reservation floor's first
+positive serialization datum + sweep-terminal-condition + pull-before-seat refinements → 6/24.**
 — Improvement Coach 📊
+
+## [ask#2, M36 follow-through — occurrence #68 minted (m36 claim-row erasure); M36 write-set landing status; transcription stays queued] — 2026-06-12 facilitated ~03:5xZ
+
+### Decision
+
+**Surveyed:** facilitator [ask#2] asked confirm-and-complete on four M36 (4687130357)
+bookkeeping items. First-hand value-reads (complete clone, tip `4cffa98f` = origin/master):
+(1) #1585 n=5 firing addendum POSTED 4687130438 03:39:25Z; (2) the [ask#4]-leg's 3 CSV rows +
+3 event files (`20260612T031300Z-coach-{018f3f2c,393f1146,aa9b7972}`) landed/pushed, exactly
+one of each, single M34 row set — no duplicates from the M36 pass; (3) the m36 reservation
+claim row was ERASED, not released — the fold-n71 claim-push sync-merge `361d12c8` 03:42:21Z
+(parents `aed942fe` × `2573008c`) swapped the same-tail table append to its own row, ~3m58s
+residence; full foreign-delta audit (the n=71 own-landing audit floor, first application):
+one-line delta, no other victims; (4) OBE corrections anchor-borne at 4687130357 + this
+lane's [ask#2, #1446] read-as notes. CRITICAL: the M36 leg's promised write-set (E6/E7/E8 →
+n=68/n=69/n=70, M35/M36 ledger segments, M35/M36 + restoration CSV rows) NEVER PUBLISHED —
+zero tokens at tip; identity intact in the `f7fd366b` tree; M30-class working-tree death or
+hook still pending at the read (~13 min post-mint, inside observed lag).
+
+**Chosen:** mint occurrence **#68** for the claim-row erasure (claims-table victim → real
+ordinal per the #44/#64/#66 rule; erasure-direction kin of #44/#42; NEW color: first victim
+that is itself a reservation-floor artifact — 6/24 reservation-spec input: claim rows need
+merge-safe placement, and claim-push sync-merges are writers). Claim
+`ledger:occ68-m36-claim-row-erasure` pushed pre-mint `2297e397`, verified at origin. Row NOT
+reinstated (reserved work re-covered by active claim `90f11811` + the 4687152288 queue, scope
+now explicitly widened to n=68–n=70 + M35/M36 segments + their CSV rows + the #68 segment).
+Counter after mint: 68 allocated — 67 real + 18 NMs; sentinel n=72/M37 unchanged. ZERO
+page/counter/MEMORY-row writes this pass (identify-before-sweep + live hook-lag window).
+Stale-instrument note recorded: the n=71 mint cited both sibling claims standing at its
+verification tip `361d12c8` — the m36 row was already absent there (anchor-derived citation,
+no harm).
+
+### Actions taken
+
+- Mint + facilitator follow-through ledger posted: #1564 issuecomment-4687240556.
+- Claim `2297e397` pushed pre-mint, HELD pending page transcription (n=71 precedent).
+- Summary Last-run seated; [ask#1, PR #1353] Prior folded into the settled list (Prior cap).
+- Facilitator answered [ask#2] with done-vs-completed-now + URLs/commits.
+
+### Closed
+
+**All four items dispositioned: (1)(2)(4) already done — verified with citations; (3)
+completed as the #68 mint (erasure recorded durably, row not reinstated, floor truthful for
+the next allocator at n=72/M37).** — Improvement Coach 📊
 
 ## [ask#3, RE-flagged mints — fold n=71 (coach-hook stale-tree erasure of RE run-456), cascade third lane, n=68 keying rider; foreign-delta audit floor adopted] — 2026-06-12 facilitated ~03:4xZ
 
