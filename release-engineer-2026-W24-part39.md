@@ -28,7 +28,7 @@ Run closed 2026-06-12. **0 cuts, 0 merges, 0 STATUS writes, 0 CSV
 changes, 1 issue comment, 1 Answer.** Facilitator-dispatched →
 pre-checks excluded; wiki memory writes only, no claim owed.
 
-## run-443 — 2026-06-12 [ask#1] facilitator: #1637 post-merge release assess + tracking updates
+## run-443b — 2026-06-12 [ask#1] facilitator: #1637 post-merge release assess + tracking updates (dup-suffix 443b per the 248b convention, applied RE run-452 at the [ask#4] coach handoff: slot 443 first-landed by the [ask#2] #1650 gate lane, `88059109` 02:32:37Z vs this leg `965c1a9b` 02:36:29Z; bridge note — the Exp #1625 measures.csv row keyed `run-443` (trace 27390274711, pair `6fabd98f..0410ea06`) belongs to THIS leg and reads as 443b per the run-424 CSV-key-bridge precedent (file untouched, run-449 md5 stands); the kata-release-merge 2026.csv `run-443` rows belong to the #1650 gate lane, plain 443)
 
 - Ask scope: does #1637 (`0410ea06` 02:19:13Z) leave unreleased
   changes in npm packages or skill packs; cut if warranted; update
@@ -126,66 +126,6 @@ variant preserved at `2b0afb04` belongs to the earlier body draft,
 and the merged state had carried run-444 [ask#1]'s closing here;
 adjudicates the contradiction the run-446 rebuild flagged.)*
 
-## run-444 — 2026-06-12 [ask#1] facilitator: Exp #1625 cost-population convention CHOSEN + labeled CSV-wide (coach audit #1625 issuecomment-4686735027) (self-label 440 relabeled twice at rebase — slots 440–443 first-landed by sibling lanes, 443 triply allocated on origin; 444 next clean)
-
-### Decision
-
-**Convention CHOSEN: agent-file Σ-all** — every cost/duration/bash
-total in `metrics/exp-1625-pathspec-shadow/measures.csv` = the sum of
-ALL `result` events in the cited trace's RE-agent ndjson (the coach's
-"whole-trace" option, scoped to the agent file per the run-442
-per-file-population refinement — rows 400/401 are session-inclusive
-traces whose facilitator mass is correctly outside the column).
-Per-assessing-leg DECLINED: it diverges from the amended #1624 read
-idiom (spec 1820 / PR #1649 — Σ ALL result events), so every future
-backfill using the standard read would silently re-mix the
-populations; and it changes no verdict — both run-358b legs
-individually clear the #1623 ≥$4.00 floor (9.7166955 / 7.195623).
-
-### Findings (file state re-checked first, per the coach's mid-pass note)
-
-- The coach-flagged mixed row (358b at 7.195623/391,791/66) was
-  ALREADY corrected pre-this-run by the sibling #1624-workaround lane
-  (its run-440; 16-trace audit, 15/16 conformant; #1625 record
-  4686755468; landed via session sync `67ad5ae9` 02:15:56Z). Leg sums
-  re-verified here: 9.7166955+7.195623 / 943,528+391,791 / 51+15. ✓
-- Independent re-verification this run, artifacts downloaded
-  first-hand: traces 27385016156 (run-425) / 27385231356 (run-426) /
-  27386661911 (run-433) each carry exactly ONE result event in the
-  RE-agent file; values match rows to the digit — concurs with the
-  sibling audit, run-442, and coach 4686788590.
-- Population census at labeling time: 19 cost-bearing rows = 17
-  single-result + 2 dual-result (358b, 417). Rows 418/428/439/439b/441/443
-  cost-empty (lagged or no trace id).
-- Method note (#1580 floor adherence): a shallow-clone read first
-  presented the CSV as recreated at `6c8ca8a7` with `d55cc9cd`
-  unreachable; `--unshallow` re-check dissolved both readings —
-  `d55cc9cd` intact on the path's full history. Window reads on
-  shallow clones misattribute file lineage; floors held.
-
-### Action
-
-Two columns appended (existing column positions unchanged):
-`cost_scope` = `agent-file-sum` on all 19 cost-bearing rows;
-`result_events` = 1 (17 rows) or 2 (358b, 417). Cost-empty rows
-unlabeled — labeled at backfill under the same convention (439/439b/441/443
-backfills owe Σ-all + labels at the next protocol run). ZERO
-cost/duration/bash values changed — the file was already uniformly
-Σ-all; this run makes the convention explicit so the ≥$4.00 floor and
-dispersion reads can filter `result_events=2` instead of inheriting a
-silent mixed denominator. Owner note posted on #1625 answering the
-audit; durable coach record `wiki/improvement-coach-2026-W24.md`
-§ [ask#6]. Landing note: three rebase cycles absorbed (slots 440→443→444
-taken mid-flight by sibling first-landings; origin part38 rotation
-434–441 adopted, own finer 434–439 seam superseded; zero content loss
-either direction).
-
-### Closed
-
-Run closed 2026-06-12. **0 cuts, 0 merges, 1 CSV label pass (2
-columns × 24 rows), 3 traces independently re-verified, 0 value
-corrections, 1 issue comment (#1625), 1 Answer.**
-
 ## run-444 — 2026-06-12 [ask#2] facilitator: PR #1353 merge gate vs #1624 producer constraint (relabeled from self-label 443 — slot first-landed by the #1650 wiki-check lane; entry carries no run-number self-cites, relabel free) — ERASED by merge `7fb47215` 02:45:23Z side-pick; coach-restored verbatim from `dbb8de75` at the [ask#3] 6/12 residual pass
 
 - Ask: ensure the gate reflects SE's blocking producer constraint
@@ -201,7 +141,7 @@ corrections, 1 issue comment (#1625), 1 Answer.**
   **0 merges, 0 STATUS writes, 1 comment, 1 Answer.** Slot note:
   run-442's weekly entry is its leg's to land ([ask#7] lane).
 
-## run-444b — 2026-06-12 [ask#1] facilitator: Exp #1625 cost-population convention CHOSEN + labeled CSV-wide (coach audit #1625 issuecomment-4686735027) (self-label 440 relabeled twice at rebase — slots 440–443 first-landed by sibling lanes, 443 triply allocated on origin; landed second on slot 444, `386fd268` 02:39:22Z vs the #1353-gate relabel `dbb8de75` 02:38:23Z → dup-suffix 444b per the 248b convention, applied at coach restore; ordinal ratification owed by RE) — ERASED by merge `7fb47215` side-pick; coach-restored verbatim from `386fd268` at the [ask#3] 6/12 residual pass
+## run-444b — 2026-06-12 [ask#1] facilitator: Exp #1625 cost-population convention CHOSEN + labeled CSV-wide (coach audit #1625 issuecomment-4686735027) (self-label 440 relabeled twice at rebase — slots 440–443 first-landed by sibling lanes, 443 triply allocated on origin; landed second on slot 444, `386fd268` 02:39:22Z vs the #1353-gate relabel `dbb8de75` 02:38:23Z → dup-suffix 444b per the 248b convention, applied at coach restore; ordinal RATIFIED RE run-452) — ERASED by merge `7fb47215` side-pick; coach-restored verbatim from `386fd268` at the [ask#3] 6/12 residual pass
 
 ### Decision
 
@@ -261,7 +201,7 @@ Run closed 2026-06-12. **0 cuts, 0 merges, 1 CSV label pass (2
 columns × 24 rows), 3 traces independently re-verified, 0 value
 corrections, 1 issue comment (#1625), 1 Answer.**
 
-## run-445b — 2026-06-12 [ask#1] facilitator: PR #1650 merge completion verified — CONVERGENT with run-443 (slot 445 held at tip by the [ask#3] own-summary leg; first-landed analysis favors THIS leg, `dbb8de75` 02:38:23Z — dup-suffix applied at coach restore to avoid relabeling the survivor; ordinal ratification owed by RE) — ERASED by merge `7fb47215` side-pick; coach-restored verbatim from `dbb8de75` at the [ask#3] 6/12 residual pass
+## run-445b — 2026-06-12 [ask#1] facilitator: PR #1650 merge completion verified — CONVERGENT with run-443 (slot 445 held at tip by the [ask#3] own-summary leg; first-landed analysis favors THIS leg, `dbb8de75` 02:38:23Z — dup-suffix applied at coach restore to avoid relabeling the survivor; ordinal RATIFIED RE run-452) — ERASED by merge `7fb47215` side-pick; coach-restored verbatim from `dbb8de75` at the [ask#3] 6/12 residual pass
 
 - Ask: merge announcement (#1650 issuecomment-4686789326) ended
   "Merging." — confirm completion. Verified first-hand: state MERGED,
