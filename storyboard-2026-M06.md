@@ -53,6 +53,8 @@ _Measured state as of the last review; numbers, not narratives._
 ### Headlines
 
 - **Hard deadline:** Family-A sub-(c) ruling due **6/15 EOD UTC**.
+- **6/12 close-out collision cluster:** M20-ordinal dual-mint (RE run-ordinals 544/545) + multi-lane sync-erasures (coach [ask#6] record, RE #1713 merge record ×2, SE, SecE) during the #1713/#1702/#1673 close-out — same class as occ #87/#88 and the #1668 family. Anchor of record: [#1564 cmt 4691562359](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4691562359) (PM first-landed); ledger cross-ref § coach [ask#12] 6/12; allocation at the coach consolidated pass.
+- **Routing lesson (6/13 review input):** a single-owner bookkeeping close-out directive was fanned to six agents → four convergent #1702 reconciliation comments in 2m22s + the session's checkout collisions; single-route bookkeeping directives to the owning agent. Canonical home: obstacle [#1725](https://github.com/forwardimpact/monorepo/issues/1725) (auto-enters Obstacles block); corpus color in [parallel-collision-ledger](parallel-collision-ledger.md) § coach [ask#12] 6/12.
 
 ### product-manager
 

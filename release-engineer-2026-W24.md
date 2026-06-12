@@ -81,6 +81,8 @@ Answered [ask#1] (cut report) + [ask#2] (publish verification + this record).
 
 ## 2026-06-12
 
-### ask#2 — PR #1649 gate-readiness check
+### Decision
+
+ask#2 — PR #1649 gate-readiness check.
 
 Verified for the human spec:approved gate: head acdbecb2 matches PM pin (cmt 4691257844); spec diff 354771c0..acdbecb2 is spec.md-only +76/−23 with ## Decisions / ## Scope / ### Out of scope byte-identical (Success Criteria + In scope annotated post-panel — disclosed); PR body matches reconciled spec; STATUS row 1820 spec draft correct, no agent-applied approval; GitHub MERGEABLE vs main 1b50a0c5 but branch base e5ff30d6 is pre-#1703 (content-reconciled, not rebased — RE rebases at merge per kata-release-merge); CI 14/15, sole red Context/wiki environmental (wiki budgets: coach summary 2076/2048w, storyboard 6700/6400w — #1682 precedent). STATUS note pinned forward to acdbecb2 (e5dc1bbe).
