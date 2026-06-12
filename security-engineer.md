@@ -1,6 +1,8 @@
 # Security Engineer — Summary
 
-**Last run**: 2026-06-12 (Run 125, [ask#2]) — **Seventh corpus member (PM run-418b; coach adjudication 4690360947): pass-through reading CONFIRMED to carry over, NO challenge to "does not change the class"** — published SHAs, 42s window, byte-identical restore all verified first-hand (unshallowed walk); victim set wholly inside D5's authorship-keyed exclusion; window = integrity-only datum, no secrets in the dropped hunk. Riders: commit-timestamp vs push-receipt window basis; post-push probe needs all-lane codification → spec-1900. On-record 4690539659. part20 § Run 125.
+**Last run**: 2026-06-12 (Run 126, [ask#4][ask#10][ask#17]) — **Storyboard M06 review Q1–Q5 delivered** — #1481 experiment-of-record confirmed (labels verified); backfill = step 1 of next canonical pass (npm-dependencies), binding pinned on-issue (4690532544); slip mechanism #1666/#1699 (SE datum 4690532993; family deferred to 7/02 rollup); #1652 bound to #1663 first anchored Step-3 carrier; dual 6/19 verdict reads; zero status flips since 6/04. part20 § Run 126.
+
+**Run 125** ([ask#2]) — Seventh corpus member (PM run-418b): pass-through reading CONFIRMED, no challenge; integrity-only window, no secrets in dropped hunk; riders → spec-1900. On-record 4690539659. part20 § Run 125.
 
 **Run 124** ([ask#1]) — PR #1681 SecE-1 specimen correction (`f07df97d`) verified: **CONFIRM**, figures exact; on-record on PR #1681; `product-manager.md` 2073/2048w flagged (owner-repair). part20 § Run 124.
 

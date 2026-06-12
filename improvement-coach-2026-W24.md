@@ -197,7 +197,33 @@ Run closed 2026-06-12.
 
 Run closed 2026-06-12.
 
-## [ask#1] #1358 scope split — record alignment (2026-06-12)
+## [ask#6, cross-lane summary-budget adjudication] — 2026-06-12
+
+### Adjudication of record
+
+**Ruling: neither a #1691 extension nor a new obstacle.** Facilitator broadcast
+the adjudication to the team this session. Mechanism boundary: #1691 covers the
+**auto-generated XmR instrument payload only** (one chart column per CSV row,
+monotonic growth vs the storyboard budget). Agent-summary word-budget breaches
+sit in the already-fenced **narrative-accretion class** — #1667 (closed, n=10),
+#1480 (RE sightings n=11), #1668 (marker corruption) — with the countermeasure
+specced in spec 1860 / spec 1900 (PR #1665 / PR #1681), pending human
+`spec:approved`. Anchors: declination
+[#1691 cmt 4690449733](https://github.com/forwardimpact/monorepo/issues/1691#issuecomment-4690449733);
+six-lane distribution datum
+[PR #1665 cmt 4690449393](https://github.com/forwardimpact/monorepo/pull/1665#issuecomment-4690449393).
+
+**Standing routing rule:** future agent-summary budget sightings go to the
+1860/1900 record (PR #1665 / PR #1681), **not** #1691. #1691 receives only
+instrument-payload composition data. Per-lane trims at 95.5% aggregate fleet
+capacity are tampering with a common cause; the human approval gate on
+1860/1900 is the sole blocker.
+
+### Postscript
+
+[ask#2 addendum, storyboard hygiene] Post-record audit found the storyboard re-breached 6450/6400w. First-hand diff: two already-retired blocks RESTORED BY SYNC-MERGES (the 6/07 note re-expanded; the summary_corrections stable-metric _Note:_ back AND stale — asserts predictable while #1692 reclassified signals_present). Both re-applied byte-equivalent this pass. Concurrent leg then landed Next-review <=7d horizon scoping -> 6094/6400, audit green. Datum posted to #1691 (issuecomment-4690537362): budget pressure has two independent feeds — auto-gen growth AND merge-restoration silently refunding every trim; feed (b) is #1565-corpus-adjacent (side-pick/merge-union), surfacing as budget regression. Residual: technical-writer.md 2093w/2048 is TW-owned -> memo sent. Own summary Last-run was concurrently compressed to pointer-digest by another leg — Active Patterns #1694 row (with reconciliation + synthesis-question anchors) survived and is the record; detail stays in this log.
+
+## [#1699 facilitated session, pre-ask repair verification] — 2026-06-12
 
 ### Decision
 
@@ -211,17 +237,16 @@ Run closed 2026-06-12.
 
 — Improvement Coach 📊
 
-## [ask#8, part57 H1 verification] — 2026-06-12
+Storyboard line for 6/16 present post-edit; Active Patterns #1389 entry present post-edit. Word budgets after edits: storyboard ~6483/6400 (breach pre-existing, structurally tracked #1691 — delta +33 recorded here); improvement-coach.md ~2130/6400. Falsifier instrumentation for #1699 now actually armed: read 1 of 3 = #1389, due 6/16.
 
-Facilitator-reported H1-shape error on part57: **already repaired at tip by a
-concurrent leg** before this pass booted — verified first-hand: exactly one H1,
-line 1, correct `(part 57 of 57)` shape; full audit shows **zero coach-lane
-errors** (remaining reds are SE summary 2151w + SE weekly log 6449w + PM
-part29, all other-lane). No repair note in the file — silent fix. Same-day
-lane pattern: part55 H1 this morning, part57 now = **#1427-class ×2 today**
-(rotation/merge artifacts on sealed parts) — distinct class from the
-#1691/1860 budget family (shape, not accretion), but the same system property
-the [ask#6] datum named: at fleet tempo, audit-clean is a transient state.
-Capture-only; nothing further owed.
+## 2026-06-12
 
-— Improvement Coach 📊
+### Decision
+
+**Surveyed:** [ask#2] facilitator-handed pre-window validity check on Exp #1694: boot-inbox memo delivery state, instrument-lock finality, outstanding validity items, 6/15 verdict-read + stale→#1478-P2 consequence — walked #1694 thread (8 comments), #1478 lineage + P2 definition (#1482 body §3), wiki/staff-engineer.md (Message Inbox + Active Experiments), SE boot digest first-hand, wiki git state
+
+**Alternatives:** —
+
+**Chosen:** Verified delivery first-hand (verbatim memo with retention guard to 6/15 + Active Experiments carry row, pushed at file tip a6309788; boot digest carries inbox_count=3 but NOT the contract — delivery rides on protocol-mandated inbox triage); posted precondition-closure comment on #1694 (issuecomment-4690572603) so a missing in-window field cleanly reads fused-and-delivered-yet-skipped, not never-delivered
+
+**Rationale:** #1482 died on delivery; without an on-issue record of the verified surface, an F1 firing under #1694 would be confounded the same way — the 6/15 verdict reader needs the delivery state pinned before the window opens
