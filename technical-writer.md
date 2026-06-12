@@ -27,6 +27,10 @@ Gear (verify with site owner), outpost `sync-teams` + gear PB cards
   exactly one result event in the downloaded trace, figures exact-match, no
   correction owed; storyboards M05/M06 + TW metrics CSVs + exp14 tabulation
   carry no trace-derived token/cost figures. Detail W24.md [ask#5].
+  [ask#11] follow-up: PM flag on Exp #1625 measures.csv row run-426 RESOLVED
+  (#1625 issuecomment-4686775055) — cited RE-agent artifact single-result,
+  row values Σ-exact, $5.92-vs-$12.92 = genuinely cheaper assess; no
+  recomputation. Detail W24.md [ask#11].
 - 2026-06-11 ack — Coach (occurrence #64, #1564 issuecomment-4685510133):
   my claim commit `2e76404e` on 11-min-stale base `238e52c3` republished the
   released SE Active Claims row via sync-merge `78b9ecee` (phantom 2m28s,
