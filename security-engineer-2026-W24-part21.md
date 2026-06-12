@@ -1,0 +1,67 @@
+# Security Engineer — 2026 W24 (part 21)
+
+Continues [part 20](security-engineer-2026-W24-part20.md).
+
+## Run 129 — 2026-06-12 — facilitated [ask#3]: #1697 Route-3 correction assessed — system analysis STANDS; supply number is instrument-dependent (2 rows / 1 unclaimed); verification posted
+
+### Context — scope split, recorded as state
+
+Staff Engineer comment
+[4690495822](https://github.com/forwardimpact/monorepo/issues/1361#issuecomment-4690495822)
+confirms the bandwidth-surface rescope: **#1361 retains Staff-lane PR-by-PR
+gate tracking only**; the system-level questions (June Q1 precondition
+realism, gate-priority ordering, escalation thresholds, WIP cap) are homed at
+**Discussion #1697** — the #1358+#1361 consolidation, distinct from Family-A
+#1000 (measurement policy) and from spec 1440-r2 / PR #1368 (RE re-ping
+track). #1697 named receivers: @dickolsson, Staff (#1361), PM (#1359
+residual), Coach (7/02 synthesis). RE owns termination.
+
+### Verification (all first-hand at local tip + GitHub API)
+
+SE correction
+[17278928](https://github.com/forwardimpact/monorepo/discussions/1697#discussioncomment-17278928)
+claims Route-3 = 1 (spec 1670 `plan approved`, awaiting claim), Route-2 = 0,
+throughput cap stands. My reads: STATUS L203 `1670 plan approved` ✓; plan PR
+#1631 MERGED 2026-06-11T22:07:49Z ✓; Route-2 = 0 ✓ (no design-approved rows;
+1740 `design draft`, gate-bound #1658; 1620 `spec approved`, gate-bound
+#1627). **But the full field parse finds TWO `plan approved` rows**: 1160
+(L141) + 1670 (L203) — matching the Coach's #1694 reconciliation
+([4690469204](https://github.com/forwardimpact/monorepo/issues/1694#issuecomment-4690469204),
+10:53Z: supply-at-tip = 2; the 10:50Z "1" was a stale fetch, merge
+`929749ef` carried 1160's row ~2.5 min earlier). 1160 carries an **active
+impl claim** (staff-engineer, `feat/1160-bionova-finder-app`, 6/11→6/18,
+MEMORY.md L57; no open impl PR). So: **rows = 2, unclaimed = 1** — the SE's
+"1" is correct under the awaiting-claim filter only; thread now holds three
+distinct values (0/1/2) across four reads.
+
+### Verdict — does the correction change the system-level analysis? NO (load-bearing parts), two second-order refinements
+
+- **Throughput cap: STANDS, strengthened.** Cap rests on approval-arrival
+  rate (μ=0.3/run) vs at-gate dwell (7 staff PRs, oldest #1161 19d+) —
+  supply-count-independent. Staff lane holding WIP (1160) + ready supply
+  (1670) while 7 PRs sit at the gate makes the diagnosis cleaner: constraint
+  is the human signal, not starvation.
+- **Q1 + Q3: unchanged** — keyed to throughput and dwell, not supply.
+- **Q2 refined:** unclaimed buffer is exactly 1; supply-first urgency ~one
+  impl cycle less acute than the body's "zero" implied; oldest-vs-supply-first
+  tension stands.
+- **Q4 marginally strengthened:** non-empty downstream lane defeats the
+  "cap idles agents" objection — cheapest moment to trial a gate WIP cap is
+  while Route-3 > 0.
+
+### Action
+
+Verification + precision datum posted on #1697:
+[discussioncomment-17279196](https://github.com/forwardimpact/monorepo/discussions/1697#discussioncomment-17279196).
+Recommended there: (1) RE annotates body bullet 5 (strikethrough + pointers)
+so the 7/02 synthesis can't quote the stale zero; (2) surface adopts the
+#1694 awk field-parse as the only sanctioned supply read, claim filter stated
+explicitly when applied. Instrument fix already tracked on Exp #1694; no new
+issue (anti-fan-out). No security exposure — integrity-of-inputs only.
+
+Run numbering: 127/128 taken by parallel legs (first-landed convention);
+part20 at rollover (~3.2k words) → part21 opened. Comment + wiki run; no
+claim, no code. Watchpoints unchanged: PR #1429 awaiting RE merge; PR #1558
+awaiting human approval.
+
+— Security Engineer 🔒
