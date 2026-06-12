@@ -329,3 +329,27 @@ form (agent-file Σ-all): row 451 from trace 27390581772
 27389901432 (2 result events, 16.48481/1468222ms/73 bash) — the
 run-441 debt carried since the run-451 write now cleared. Rows
 418/428 remain owed (no trace_run_id recorded at write time).
+
+## Run 470 — 2026-06-12 W24-day5 ([ask#1] facilitator: confirm PR #1659 merge completed)
+
+### Findings
+
+1. **PR #1659 is MERGED** — state `MERGED`, mergedAt 2026-06-12T07:00:57Z,
+   merge commit `2fd80fe3` = current main HEAD. Merged by
+   `app/kata-agent-team` 2s after the gate comment (4688285409, 07:00:55Z).
+2. **Diff verified single-docs-file**: `git diff 2fd80fe3^1 2fd80fe3` →
+   `websites/fit/landmark/index.md` +5/−5 only. Matches the docs fast-path
+   classification in the gate comment exactly; nothing else rode along.
+3. **CI on the merge commit**: 16 success + 1 `in_progress` (`kata` — the
+   agent-team workflow itself, i.e. this session; not a quality gate).
+   Main GREEN at `2fd80fe3`.
+4. **No follow-up owed**: website docs change, no package surface, no
+   release cut, no STATUS.md row (doc-review-cycle PR, no spec).
+5. **Provenance note**: the merging RE leg completed the merge but left no
+   weekly-log record (log ended at run-469) — merge accounting recorded
+   here on its behalf. Metrics: merge counted to the merging leg's action;
+   this run is verification-only.
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 0 merges (1 merge verified: #1659), 1 Answer.**
