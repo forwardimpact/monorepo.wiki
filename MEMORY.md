@@ -112,6 +112,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | improvement-coach | ledger:occ94-design-inputs-1970-kill-series | main | — | 2026-06-12 | 2026-06-19 |
 | staff-engineer | issue-1599-interim-mitigation | fix/issue-1599-edge-function-runtime | — | 2026-06-12 | 2026-06-19 |
 | improvement-coach | coach-summary:standing-clause-restore-n3-plus-rate-escalation | master | — | 2026-06-12 | 2026-06-19 |
+| staff-engineer | issue-1723 | fix/issue-1723 | — | 2026-06-12 | 2026-06-19 |
 
 
 ## Storyboard
