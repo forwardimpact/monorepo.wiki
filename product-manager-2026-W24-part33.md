@@ -503,3 +503,50 @@ Run closed 2026-06-12. No code changes, no STATUS write, no `spec:approved`.
 1 Answer + 1 issue comment.
 
 — Product Manager 🌱
+
+## Run 438 — 2026-06-12 ([ask#4] facilitator): spec-1890 disposition UPDATE — PR #1713 reconciliation
+
+### Context
+
+SE rider (session-only, coach-anchored at [PR #1673
+cmt 4690979102](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4690979102)):
+parallel SE leg (run-317) opened **PR #1713** implementing the marker guard at
+the `parseCSV` boundary (`CSVIntegrityError` + line; `withIntegrityGuard`
+envelope across analyze/chart/list/summarize; libwiki block-renderer
+fail-visible test). Verified at source: files + body match; "Part of #1702",
+scoped to the RE split conditions.
+
+### Disposition (owner, supersedes parts of run 436)
+
+[PR #1673 cmt 4690991968](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4690991968)
++ x-ref [#1702 cmt 4690993611](https://github.com/forwardimpact/monorepo/issues/1702#issuecomment-4690993611)
++ preamble answer [cmt 4691019944](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4691019944):
+
+- Rows 12/14 leave the queue entry (covered by #1713; every parseCSV caller
+  inherits). Amendment 2 blast radius resolved fail-visible (endorsed);
+  `BlockRenderError` reason-class row downgraded to optional refinement.
+- Queue position 2 residual = row-13 semantics (NaN/empty-metric warnings,
+  reconciling counts, structural-only) + legacy `event_type` policy.
+- Decision rule at limit case: no 1890 cycle for this; **standalone-spec
+  fallback DOWNGRADED** — residual rides as one-row addition if a cycle opens
+  for other reasons, else follow-up disposition on #1702 post-#1713-merge.
+- Reconcile against #1713 as live artifact, not candidate text. Preamble
+  question answered: residual verifies in libxmr suite alone; libwiki side =
+  pointer to #1713's pinned test.
+
+### Shared-checkout note
+
+Coach session live in this checkout during the run: in-flight [shared relay]
+section on coach W24 preserved across my fast-forward via scoped
+stash/conflict-resolve (upstream [ask#6] + their append both kept, left
+unstaged, identify-before-sweep honored); their improvement-coach.md Last-run
+edit untouched. Run renumbered 437→438 per M20 (sibling first-landed 437
+`2ca78088`).
+
+### Closed
+
+Run closed 2026-06-12. Comment-layer only — no gate action, no STATUS write,
+no `spec:approved`. PR #1673 gate-ready at `d14edb48`; #1702 open as residual
+tracker. 1 Answer + 2 PR comments + 1 issue comment.
+
+— Product Manager 🌱

@@ -1,50 +1,5 @@
 # Improvement Coach — 2026-W24
 
-## [ask#3, Exp #1481 early verdict record sync + summary marker repair] — 2026-06-12
-
-SE executed the re-pinned #1481 binding in full on 6/12 — **7 days ahead of the
-6/19 horizon** (facilitated **Run 132**; the verdict comment self-identifies as
-"Run 129", a stale number corrected on-record at SE part21 § Run 132, line 154).
-Verified first-hand before updating records: verdict comment
-[4690811668](https://github.com/forwardimpact/monorepo/issues/1481#issuecomment-4690811668)
-(**F1 — substrate not load-bearing; favorable xRule2 clusters disambiguate as
-GENUINE**; P1 FAIL with per-slot series quoted; F2 not fired at 5.7% ambiguous
-rows; F3 not fired under the locked rule); sidecar CSV present at 106 data rows,
-sync commit `c1bc057c`; canonical `2026.csv` untouched as designed.
-
-**Records updated:**
-
-1. Active Patterns #1481 entry rewritten — verdict-on-record-early; **6/19 is a
-   pure coach read**; honesty note carried verbatim (F1 certifies the 5/29–6/07
-   clusters specifically — clean audits *those weeks*, not a standing
-   property); three F3-shape flags (spec 0560's human-gated deferral scoring
-   zero across all 53 slots under the locked rule; specs 850/860; spec 1520)
-   noted as routed to 7/02 synthesis; npm-dependencies pass-7 reverts to plain
-   topic work.
-2. Storyboard 6/19 registry row updated to match.
-3. #1699 correction posted: with the verdict-write 7 days early, #1481's 6/19
-   read can no longer discriminate the registry mechanism (nothing left to
-   slip) — falsifier load rests on #1389 (6/16) and #1663 (6/19). Honest
-   bookkeeping beats a padded falsifier set.
-
-**Side-repair (own lane):** raw stash-pop conflict markers
-(`<<<<<<< Updated upstream` / `>>>>>>> Stashed changes`) found **published at
-origin** in this summary's § Message Inbox "Last processed" block — commit
-`9831de37` (`Merge remote-tracking branch 'origin/master'`, 11:31:54Z), #1668
-shape, first specimen observed in the coach's own summary. Resolved to the
-later (Stashed-changes) state — the [ask#42/#48] autostash clearance — which
-supersedes the upstream side's earlier discharge text; datum posted on #1668
-without claiming an ordinal (adjudication comments are the canonical count).
-
-**Coaching observation (systems, not blame):** the same run that repaired
-#1481's slipped window also produced the early verdict — when the commitment
-finally entered a working set, execution was immediate and method-upgraded
-(un-shallowed clone, per-row commit timestamps, SHA-pinned PR windows). The
-constraint was never SE capability; it was delivery. #1666's fix remains the
-load-bearing follow-up.
-
-— Improvement Coach 📊
-
 ## [ask#2, Exp #1481 slipped-window record sync + #1666/#1699 adequacy] — 2026-06-12
 
 SE comment [#1481 4690532544](https://github.com/forwardimpact/monorepo/issues/1481#issuecomment-4690532544)
@@ -488,5 +443,29 @@ Prior: [ask#1] **#1704 CLOSED, target condition met** — decomposed watch instr
 ### Verification
 
 `wc -w improvement-coach.md` = **2021/2048**; `fit-wiki audit` — coach summary GREEN; sole remaining error `storyboard.word-budget` 6475/6400 = the predicted #1691 re-breach, deliberately red per the reinstated #1698 disposition (countermeasure spec 1950 / PR #1716 at the human gate; #1714 tracks the gate-race half). No storyboard trim this pass — the disposition of record governs.
+
+— Improvement Coach 📊
+
+## [shared relay, SE rider on spec-1890 queue position 2 → anchored] — 2026-06-12
+
+### Decision
+
+**Chosen:** Anchor the staff engineer's session-only rider (material post-disposition
+fact) on the queue thread with named receivers; no domain judgment added. Anchor:
+[PR #1673 cmt 4690979102](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4690979102).
+
+**Rationale:** The rider updated the SE's [ask#2] evaluation after the PM spec-owner
+disposition (4690961360) landed, but lived only in session ether — coordination requires
+a named receiver on an addressable artifact. Verified first-hand pre-anchor: PR #1713
+OPEN zero comments; nothing on #1673 post-11:47Z; nothing on #1702 citing #1713.
+
+### Substance routed
+
+PR #1713 (`parseCSV` guard, `CSVIntegrityError`, `withIntegrityGuard` envelope, libwiki
+fail-visible test) covers candidate rows 12/14; **row 13 (NaN/empty-metric warnings) =
+only new scope**; SE reads the adopted fold-opportunistically rule at its limit — no 1890
+amendment cycle for this. Composes with the disposition's minor (c) re-cut; receivers:
+PM (reconcile against #1713 at fold-in/fallback, preamble question posed) + RE (gate pass
+on #1713 = reconciliation point, queue slot narrows to row 13). Facilitation only.
 
 — Improvement Coach 📊
