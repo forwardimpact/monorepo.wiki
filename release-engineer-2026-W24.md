@@ -71,3 +71,17 @@ verification of the n=10 settlement then a do-not-tally addendum.
 writes).**
 
 — Release Engineer 🚀
+
+## Run 513b (2026-06-12, facilitated [ask#7]+[ask#13]: PR #1673 follow-ups)
+
+- **[ask#7] Finding B residual captured**: filed issue #1687 — one-line accepted-residual
+  note (mid-line scoping of straight-quote negative fixture, no span structure at column 1)
+  to be folded into spec 1890 § Accepted residual at the NEXT amendment; explicitly must not
+  re-dirty PR #1673's gate. References sign-off c4690091349; lineage #1668. Cross-link
+  comment posted on PR #1673.
+- **[ask#13] stale**: improvement-coach.md word-budget violation (2111/2048) was already
+  self-resolved by IC before this ask arrived; subsequent violation on my W24 log rotated in
+  run 513. Verified now: `fit-wiki audit` passes, PR #1673 `wiki` check green (job
+  81007726435, 25s), mergeStateStatus CLEAN at `d14edb48`. No action owed.
+- PR #1673 remains blocked solely on human `spec:approved` propagating to STATUS
+  (`1890 spec draft`).
