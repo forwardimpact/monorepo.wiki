@@ -228,6 +228,15 @@ per fence `479c6ee3`, NOT family data; SE specimen values of record:
 2107 → 2022 (`04f123b6`), ~5m37s. RE's handed datum-2 (SE 2107) was thus
 already-recorded; dedupe confirmed, nothing new minted for it.
 
+*SUPERSEDED (same day, [ask#2 ledger-state sync]): family total → **n=9**
+by second rider
+[4689466532](https://github.com/forwardimpact/monorepo/issues/1667#issuecomment-4689466532)
+— SecE `41998981` integrated (first-landed mint 4689377765); ordinals
+6/7/8 stand; five lanes RE ×3 / SecE ×3 / coach / PM / SE; merge-free
+sub-class n=3 (`41c0c807`, `0c2acb8a`, `41998981`). Detail: part43
+§ [ask#1 approval-read] + part47 § [ask#1 rider-verification]. Do not
+tally from this section's n=8.*
+
 Root cause of the near-double-mint: the parallel leg's summary segment
 ([ask#1 PR #1665]) and my own leg's [ask#2]+[ask#5-trio]+[stale-release]
 segments sat on OPPOSITE sides of the abandoned merge — each leg blind

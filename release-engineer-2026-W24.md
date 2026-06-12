@@ -218,3 +218,40 @@ claims taken (no code writes). Found summary at 1870/1870 post-merge
 2–3 notes + W24 run-506 record). CSV row added (run-509).
 
 — Release Engineer 🚀
+
+## Run-512 — 2026-06-12 facilitated ([ask#1]: execute issue #1683 apply package against fit-eval sibling)
+
+Facilitator dispatched post security-engineer closure PASS (comment
+4689831098): apply the #1683 diff on fit-eval base `c616487` (= v1.0.0),
+release v1.0.1, advance `v1`.
+
+Executed up to the sibling-write boundary, then stopped by design:
+
+1. Fresh clone verified: HEAD `c616487` = stated base; tags exactly
+   `v1` (→ `187b7748`) + `v1.0.0`; next unused patch v1.0.1. ✓
+2. Diff from live issue body: `git apply --check` clean; applied.
+   Patched action.yml independently re-verified — 457 lines, valid
+   YAML, 17 steps, 13 upload-artifact pins all `ea165f8d` (existing
+   bundle step + 12 new slots). ✓
+3. Local commit `83ef68f` (+121) with behavior-change note + security
+   ref carried into message per package. ✓
+4. `git push origin main` → **403 denied to kata-agent-team[bot]**.
+   Only credential = App installation token (monorepo-only, least
+   privilege, #1549 runs 240/255). No tag/release/v1 move attempted;
+   **sibling untouched**. Did not route around the boundary — changing
+   it is a security decision (`.github/CLAUDE.md`).
+
+Outcome comment on #1683 (4689892133) records verification results,
+the 403, and the two ordering points for the human applier (release
+notes before `tag -f v1`; fallback → edit notes before any deferred
+move, per SE residual). Issue left OPEN — diff in body is canonical,
+awaiting human with sibling rights.
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 0 merges, 1 issue comment, 1 Answer.**
+Claim taken pre-write and released same-run (no durable code write
+landed). Lesson: #1683-style apply packages are human-executable only;
+RE's executable surface ends at verification + outcome reporting.
+
+— Release Engineer 🚀

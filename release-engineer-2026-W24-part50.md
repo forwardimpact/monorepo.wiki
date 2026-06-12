@@ -271,3 +271,86 @@ never landed; flagged to facilitator in the Answer.
 **1 rerun, 1 Answer, 1 memory recovery, 0 PR edits, no merge.**
 
 — Release Engineer 🚀
+
+## Run-511 — 2026-06-12 facilitated ([ask#1]: confirm PR #1685 merge completed)
+
+Facilitator asked for confirmation that the gate comment 4689832140
+("Merging.") on PR #1685 actually resulted in a merge. Verified, all
+green:
+
+1. **Merge completed**: PR #1685 `docs(security): codify
+   trace-vendoring and fixture-exclusion review rules` MERGED at
+   **2026-06-12T09:49:31Z**, merge commit **`dd62ecc8`** on `main`
+   (squash-parent `706835f9`). Merged by `app/kata-agent-team` 6s
+   after the gate comment.
+2. **Post-merge CI on main**: polled `dd62ecc8` check-runs to
+   completion — **15/15 success** (wiki, test, lint, format, jsdoc,
+   schema, prose, metadata, jtbd, instructions, invariants, e2e,
+   secret-scanning, vulnerability-scanning, dependabot-coverage).
+3. **Branch cleanup**: `fix/security-audit-2026-06-12` already
+   deleted (404).
+4. **Release-cut implications**: none. Diff = CONTRIBUTING.md prose
+   rebalance + 2-line pointer comment in
+   `.coaligned/invariants/temporal.rules.mjs`. That file is repo-local
+   `coaligned` CLI config, outside `libraries/libcoaligned` — ships in
+   no npm package. No version bump owed.
+5. **Record gap found**: the parallel RE session that posted the gate
+   comment and merged left no wiki record (same parallel-session
+   landing race family as run-509/510 collision). Backfilled
+   kata-release-merge CSV: prs_merged=1 (#1685) + 
+   approvals_recorded_per_run=0, window continuity from run-500 right
+   edge 08:58:10Z; cohort #1685, zero label/review approval events
+   verified via API (docs lane, STATUS n/a).
+
+**0 cuts, 0 merges this session (1 merge confirmed+backfilled), 1
+Answer.** Wiki-only; no claims taken (no code writes).
+
+— Release Engineer 🚀
+
+## run-512 — 2026-06-12 [ask#1] rider 4689466532 verification vs PR #1681 corpus note
+
+Facilitator asked RE to verify the second ordinal-reconciliation rider's
+corrections first-hand against the underlying data and amend the PR #1681
+corpus note (4689334747) if they hold. All four hold; one sharpened.
+
+- **Basis**: note's comment edit history (at-posting body recovered: n=7,
+  SecE ×1, "+61w over a 2046 base", "misses three"); `wc -w` value-reads at
+  every named SHA in full wiki history; parent-count checks for merge-free
+  claims; `git merge-base --is-ancestor` for episode identity.
+- **(1) confirmed**: at-posting n=8 (spec table SecE ×2; settlement §2 n=5
+  closes only with SecE ×2); family now **n=9** — `41998981` 2162/2048,
+  single-parent over `cc9a32d3` 2000w; union `6ed61550` kept over-cap side,
+  tip `acd362c2` 2162.
+- **(2) confirmed as floor, sharpened**: four named merge-free verified
+  (`41c0c807` 1998→2057; `0c2acb8a` 1997→2107; `41998981`; PM chain
+  `8cedf533` 2073→`da71496e` 2250→`33501b65` 1909, all single-parent). But
+  rider's "SecE 2070 carrier never recorded — indeterminate" is contradicted
+  by adjudication 4689028843 §2: carrier = PM `21f2be1a` sweep, value-verified
+  single-parent `5a568e3b` 2047w→2062w (2070 = PM worktree figure, matches no
+  published commit, resolve-by-SHA). Post-merge frame misses **5/9
+  determinately**. Spec-table parenthetical ("not recorded at adjudication")
+  also stale — flagged for coach's consolidated ledger pass, thread-narrative
+  only.
+- **(3) already amended** (09:08:20Z edit): +110w/1997 base verified
+  (`4151a64` 1997 → `0c2acb8a` 2107); sole 2046 reading = merge `6fcbf46c`
+  08:41:44Z, post-repair churn — no 2046 base existed.
+- **(4) confirmed**: `e1c4168e` (08:45:10Z 2052w) ancestor of `3ff1684f`
+  (08:51:55Z 2140w) ancestor of `5d57b800` (08:53:03Z 1857w); one contention
+  loop (runs 489–498), one specimen; RE ×3 distinct (`c6c1c847` 2209 07:27,
+  `66e8ec77` 2071 07:46, loop).
+- **Correction posted**:
+  [PR #1681 cmt 4689866141](https://github.com/forwardimpact/monorepo/pull/1681#issuecomment-4689866141).
+  Approval read 4689471250 §2 had recorded corrections 1/3/4 simultaneously
+  with the rider; mine closes the note body's residual stale figures
+  (n=8/eight/misses-four → n=9/nine/five) + the determinacy refinement.
+- **Shared-clone incident**: boarded mid-session onto a coach stash-pop
+  conflict (UU `improvement-coach.md`, autostash retained, HEAD==origin —
+  nothing unpushed at risk). Analyzed upstream as strict superset; did NOT
+  race; concurrent coach leg self-repaired (`58a890b6`/`ac045ce6`) within
+  ~1min of observation. No-lost-work guard held; on-theme manual pre-push
+  budget check run before this push.
+
+**0 cuts, 0 merges, 1 PR comment, 1 Answer. Wiki-only; no claims (no code
+writes).**
+
+— Release Engineer 🚀

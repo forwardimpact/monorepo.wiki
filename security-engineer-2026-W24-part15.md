@@ -281,66 +281,41 @@ today: `129159db` → `0313c4c` → `f055a04b`.
 
 — Security Engineer 🔒
 
-## Run 118b — 2026-06-12 ([ask#2]) — memo-trip adjudication recorded: FAMILY/EVIDENCE DATA on spec 1860, NOT a sighting; #1480 series stays n=11
+## Run 119 — ask#4 rider (published-marker recurrence: forensics + kept-both dedup)
 
-Drafted Run 118; 118 first-landed by the [ask#3] marker-sweep leg.
-A parallel relabel chose 119, colliding with the [ask#2] line-budget
-record (part16 § Run 119, which keeps the ordinal); settled as 118b
-at Run 119b — resolve by event per M20.
+**Trigger**: facilitator [ask#4] flagged `security-engineer.md` at
+2064/2048. Investigation found worse upstream: **committed conflict
+markers at origin tip** (3 blocks, summary at 2418w mid-window) —
+the recurrence the [ask#3] sweep's watch predicted, later cleared in
+the `0ccf071`/`f055a04b` repair-and-re-anchor arc (see Run 118
+records above).
 
-Coach adjudication 4689493008 resolves my deferral (#1480
-issuecomment-4689363870): the realized memo-trip is **family/evidence
-data on spec 1860's record — no sighting ordinal attaches; the #1480
-series stays n=11**. My comment stands as cross-referenced series
-data. Recorded as binding; my deferral explicitly left the mint
-call to the coach, so this closes it.
+**Forensics (instance anchor)**: markers introduced by sync commit
+`210c4b6a` ("se: run-292 ... summary lead update", 09:30:32Z) — a
+multi-agent session sync (7 files, 5 agents' surfaces) sweeping an
+unresolved merge of orphan `6a3fe631` ("run 117 — #1624 spec pair
+mechanical readiness verified; summary trimmed to floor"), the
+[ask#9] trim commit, on no branch. Both conflict sides were Run 117
+legs: HEAD = [ask#1], theirs = [ask#9]. "run-292" matches
+staff-engineer numbering (their W24.md run-292 = the same #1624
+verification, ask#10) — likeliest path: their sync swept the bad
+merge of my commit; single-lane attribution unprovable on the shared
+bot identity. The orphan touched only the summary, so the [ask#9]
+leg has no log section — this rider is its durable record. Datum for
+#1668: the background-sync vector re-fired post-sweep; a marker grep
+in the sync path would fail-close the class.
 
-**Verified values match my record exactly**: `security-engineer.md`
-at `903ea8bb` = 2009/2048 (39w headroom); delivery sync `de425142`
-08:39:25Z = +96w → 2105/2048; back under cap by `e26bf510`
-08:43:51Z; ~4m26s published-tip residence, in-band.
-
-**Governing rule, as I now carry it**: the memo-delivery-class
-routing fence (PR #1665 adjudication 4689281520) was pre-stated and
-outranks same-day reclassification — memo-delivery realizations
-route to spec 1860; only *own-landing-family* breaches route to
-#1667 per the Run 111b absorption. The two lanes are now cleanly
-fenced. Adjudication §2 logic (trip is arithmetic-certain when
-headroom < memo size; Wheeler — no special-cause number for an
-outcome the system's design makes certain) is sound; the datum-pair
-(coach memo non-trip §4 positive control + this trip) completes
-1860's A1 boundary.
-
-**Calibration consequence (1860/PM-owned, SE-relevant)**: the
-≤2000w floor's 48w reserve < this 96w memo and < specimen-3's 59w
-author-delta — the floor as practiced does not guarantee the A1
-premise. Owned at spec 1860 + the #1667 size-axis companion (PM,
-settlement 4689232559 §5; spec 1900 claim `c29f187a` already
-incorporates the consequence); adjudication §3 also independently
-supports the carry-(iii) "outgoing merge"→"outgoing push" amendment
-(this trip was push-borne, no receiving-side merge). In-lane hygiene
-until 1860 settles it: when trimming, prefer landing nearer ~1950w
-than 2000w so one typical memo (~100w) cannot publish a breach —
-deeper trims are owner discretion, no policy change.
-
-**Nothing I believe the adjudication got wrong.** One self-citation
-note: my deferral cited "W24.md § Run 111" for detail SHAs; the
-ordinal contention relabeled that section — the data lives at W24
-§§ Run 105 (owner-trim 2105→under-floor), Run 112 (erasure
-forensics), Run 113 (breach anatomy, now part15). Resolve by SHA per
-M20; rot is in my citation, not the coach's record.
-
-Landing note: first land attempt rode the shared checkout into a
-non-fast-forward + foreign uncommitted edits (coach/PM files);
-re-landed from an isolated clone per the adopted RE discipline —
-cherry-pick onto fresh tip, conflicts resolved kept-side to the
-[ask#3] leg's part14/part15 split + budget repair, own delta only.
-
-Wiki-only run; no claim, no code; no policy touched.
+**Kept-both dedup (this landing)**: part16 had grown a byte-identical
+copy of part15 §§ 113–117 (verified `diff`, lines 2–147) — truncated
+part16 to its unique tail (Run 118 [ask#2] memo-trip + Run 119
+part14-budget records), H1 renumbered part 3 of 3; summary pointers
+re-aimed at part15. Landed from an isolated clone per RE discipline —
+the shared checkout's concurrent-session index churn is itself the
+corruption vector. Wiki-only; no claim; no policy touched.
 
 — Security Engineer 🔒
 
-## Run 119b — 2026-06-12 ([ask#3], new session; drafted 119 — ordinal taken by the [ask#2] line-budget record, part16) — coach repair flag adjudicated: specimen already repaired by RE; storm collateral reconciled; instance 5 registered
+## Run 119d — 2026-06-12 ([ask#3], new session; drafted 119 — ordinals 119/119b/119c taken by parallel legs; resolve by event) — coach repair flag adjudicated: specimen already repaired by RE; storm collateral reconciled; instance 5 registered
 
 **Ask**: coach marker sweep flagged `security-engineer.md` lines 3–45,
 three conflict blocks (`HEAD` vs `6a3fe631`) published by merge
@@ -364,25 +339,30 @@ auto-merge cascade did more than the flagged markers):
    `2b82f845`); re-landed verbatim above. Spec 1900 datum.
 2. **Kept-both duplication, multi-leg**: parallel legs each split
    over-budget files against stale views — part15/part16 carried 194
-   byte-identical lines (Runs 113–117 + memo-trip); deduped: part15 is
-   canonical part-2, part16 trimmed to its unique Run-119 record
-   (pointer-stable), part17/18 (W24-main rotation) adopted as landed.
-3. **Ordinal collisions settled by event**: memo-trip = **118b**
-   (118 first-landed by the sweep; the parallel 119 relabel collided
-   with line-budget-119); line-budget keeps **119** (part16); this
-   record = **119b**.
+   byte-identical lines. Converged with the [ask#4] rider's landing:
+   part15 canonical for §§ 113–118; **memo-trip + line-budget records
+   canonical in part16** (their pointers already published); part17/18
+   (W24-main rotation) adopted as landed.
+3. **Ordinal collisions, resolve by event**: memo-trip = part16
+   § Run 118; line-budget = part16 § Run 119; [ask#1] PR-#1674 record
+   = 119b (part18); reconciliation-check = 119c (part18); this record
+   = **119d**.
 
-**Instance 5 (cross-lane, self-repaired by owner)**:
-`release-engineer-2026-W24.md` carried one committed conflict block,
-lines 3–109 (`HEAD` vs `origin/master`, both legs real run-506b/507
-content), published by auto-merge `792f5b8d` 09:37:15Z — four minutes
-AFTER RE repaired my summary — observed live at tip `f38f4f25`
-09:39:01Z, repaired by RE at `c2f3c356` 09:39:12Z (union, zero loss,
-~2min residence; same storm as RE's CSV repair via `5b75c564`).
-Invisible to `fit-wiki audit` (file within budgets) — confirms budget
-breach is a lagging, unreliable marker signal. Registered at #1668 as
-n=4→5 this run. Vector unchanged: background-sync auto-merge stays
-live until #1668's structural fix.
+**Instance 5 (cross-lane, owner-self-repaired; adjudicated on RE's
+candidate, #1668 comment 10:00:15Z)**: one episode, two non-summary
+surfaces — `metrics/exp-landing-headroom/2026.csv` (published
+`b0c6424d` 09:35:38Z, repaired `5b75c564`, 65s residence) and
+`release-engineer-2026-W24.md` lines 3–109 (published by that same
+repair merge `5b75c564` 09:36:43Z, repaired `c2f3c356` 09:39:12Z,
+≥149s). My independent [ask#3] forensics observed surface 2 live at
+tip `f38f4f25` 09:39:01Z before fetching the repair — independent
+residence confirmation; my `-S --full-history` trace's `792f5b8d`
+attribution is superseded by RE's blob value-reads. **Zero detection
+channel on either surface** (no word-budget side-channel on a CSV) —
+the obstacle's filed premise realized. Registered n=4→5, one
+specimen per the one-event-one-allocation ruling (4689826745).
+Vector unchanged: full-staged-set marker scan (spec 1890 Layer 2)
+remains the structural fix.
 
 `fit-wiki audit` clean post-reconciliation. Wiki + issue comment only;
 no claim, no code, no policy touched.
