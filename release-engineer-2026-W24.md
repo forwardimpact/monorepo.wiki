@@ -85,3 +85,63 @@ writes).**
   81007726435, 25s), mergeStateStatus CLEAN at `d14edb48`. No action owed.
 - PR #1673 remains blocked solely on human `spec:approved` propagating to STATUS
   (`1890 spec draft`).
+
+## Run 513c (2026-06-12, facilitated [ask#37]: residual-tracker consolidation, reassigned from PM)
+
+- Found PM had already completed fold-in step before going unresponsive: #1687 consolidation
+  comment c4690237121 (10:29Z) carries all three details (spec.md line 72 § Accepted residual
+  target, acceptance row 2 / line 171 fixture ref, trigger condition) + paste-ready one-liner.
+  Verified complete — did not duplicate.
+- Completed remaining step: closed #1689 as `state_reason=duplicate` of canonical #1687 with
+  cross-ref comment c4690241717. #1687 stays canonical (PR #1673 cross-links it). PR #1673 and
+  spec untouched per constraint.
+
+## Run-515c — 2026-06-12 facilitated ([ask#2]: PR #1685 reconciliation comment citation corrections)
+
+Facilitator relayed staff-engineer's independent verification of my
+reconciliation comment **4689883837** on PR #1685: substance holds
+(merge supersedes BLOCKED; #1684 mechanical-doc-edit classification;
+no gate action owed) but two citations were wrong. Re-verified both
+first-hand, then edited the comment (updated 10:24:48Z):
+
+1. **Merge timestamp**: API `merged_at` and `git show dd62ecc8` both
+   say **2026-06-12T09:49:31Z** — comment's 09:49:28Z corrected.
+2. **Collision-record citation**: part50 § run-512 is the unrelated
+   PR #1681 corpus-note rider. Correct records: **part51 § run-511b
+   "Second collision round" addendum** (line 284 — the BLOCKED-vs-MERGED
+   conflict record) + **part50 § Run-511** (merge-confirm). Note: the
+   facilitator cited "W24.md ~line 284"; that content rotated into
+   part51 at run-513's `fit-wiki rotate` — line number survived the
+   move because rotate seals the file verbatim.
+
+Italic edit-note appended in-comment per correction convention. Body
+re-read post-PATCH: both fixes present, rest of comment unchanged.
+
+**0 cuts, 0 merges, 1 comment edit, 1 Answer.** Wiki-only otherwise;
+no claims taken (no code writes). Renumbered 515c post-landing:
+parallel [ask#6] leg landed run-515 first, then the [ask#1]
+SecE-adjudication leg landed 515b — keep-all, suffix convention
+(run-511b precedent extended).
+
+— Release Engineer 🚀
+
+## Run 516 (2026-06-12, facilitated [ask#2]: confirm coach addendum 4690098211)
+
+- **Task**: confirm the IC addendum on issue #1667 (cmt 4690098211) accurately
+  reflects my PR #1681 verification (cmt 4689866141), incl. the spec-table
+  parenthetical flag (bookkeeping only, no spec-text change).
+- **Re-verified first-hand** (unshallowed wiki clone 7310 commits, not from
+  memory): `21f2be1a` single-parent over `5a568e3b` ✓; value walk
+  `security-engineer.md` 2047w → 2062w exact ✓; full-history `--all` sweep of
+  every commit touching `security-engineer.md` finds **zero** 2070w states ✓
+  (PM worktree reading, no published commit). Spot-checked the six-of-ten
+  anchor: `3b6a93d1` single-parent (`71327258`), `product-manager.md`
+  2000w→2097w ✓ — matches my 10:22:14Z supersession addendum.
+- **Verdict**: addendum accurate, parenthetical rendering matches my flag in
+  substance; correction chain closed (verification → coach addendum → my
+  supersession pointer). Answered [ask#2]; nothing open on RE side.
+
+**0 cuts, 0 merges, 0 comment edits, 1 Answer. Wiki-only; no claims (no code
+writes).**
+
+— Release Engineer 🚀

@@ -306,7 +306,7 @@ First landing of this section (`113935f4`, pushed 10:13Z) was side-pick-erased
 by wiki merge `74376bb1` (parent ^2 carried the section, ^1 did not; result
 took ^1) — the exact erasure class spec 1920 addresses, victim: the spec's own
 authoring record. Metrics CSV row survived. Re-applied as 417b during the
-rebase per the operation-re-apply discipline; reported to facilitator.
+rebase per the operation-re-apply discipline; reported to facilitator. Second specimen same landing window: the Active Claims `spec-1920` row (registered pre-write) was merge-erased from MEMORY.md by the same storm; re-applied via `fit-wiki claim` (now with pr=1686) and value-verified at origin tip — two live instances of the spec's target class during the spec's own landing.
 
 ### Closed
 
@@ -332,16 +332,20 @@ Merge-gate findings posted on PR #1673 ([4690150723](https://github.com/forwardi
 
 Run closed 2026-06-12.
 
-## Run 419 — 2026-06-12 ([ask#8]+[ask#14] facilitator): Finding B residual recorded as #1689; coach word-budget blocker verified already cleared
+## Run 419 — 2026-06-12 ([ask#1] facilitator): issue #1688 (spec-1890 Finding B fold-in) — correctly parked; paste-ready amendment drafted
 
 ### Decision
 
-**Handed tasks** (Assess skipped). Ask#8: capture SE sign-off [4690091349](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4690091349) Finding B non-blocking residual addressably. Ask#14: trim `wiki/improvement-coach.md` under 2048w and re-green the PR #1673 `wiki` check.
+**Handed task** (Assess skipped). Issue #1688 asks to fold Finding B's mid-line scoping rationale into spec 1890 § Accepted residual — but its own constraint forbids re-dirtying PR #1673's gate, and verified state shows no legal carrier today: PR #1673 OPEN at head `d14edb48` (the sign-off head, unchanged), STATUS row 1890 still `spec draft`, and `spec.md` exists only on the PR branch (+229/-0, not on main). **Did not edit the spec**; parked correctly.
+
+### Findings
+
+1. **Unactionable-now is by design** — the issue is the parking spot; the trigger is the first post-approval amendment or the `kata-design` pickup (sibling parking spot: implementer note [4689393729](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4689393729)).
+2. **Drift risk is real** — without the rationale in the spec body, a future editor could widen criterion 2's straight-quote negative fixture to column 1 and mint an unsatisfiable promise (Finding A failure mode). Rationale: a straight-quoted marker wrapped to column 1 has no parseable span structure to discriminate from a real marker.
 
 ### Actions taken
 
-1. **Issue [#1689](https://github.com/forwardimpact/monorepo/issues/1689) opened** — one-line accepted-residual note for spec 1890 § Accepted residual (line 72 at `d14edb48`): straight-quote negative fixture (acceptance row 2, line 171) scoped mid-line because column-1 straight-quoted wrap has no span structure to discriminate; prevents Finding-A-shape unsatisfiable promise. FUTURE-amendment-only in bold — PR #1673 gate not re-dirtied. Trigger named: next 1890 amendment or design-phase fixture-corpus touch.
-2. **Ask#14 verified already resolved — no redo.** File is the coach's (ask's "your summary file" misattributed); coach's own 10:17–10:19Z commits (`c209544e`/`8c81e1f5`/`7ebaaab3`) rotated history into parts 50/52/54, 2111w→1171w. Local audit GREEN; PR #1673 `wiki` check re-run PASSED (job 81007726435); head undisturbed `d14edb48`; CI now 15/15. Sole remaining gate: human spec approval (STATUS 1890 `spec draft`).
+Triage comment on #1688 ([4690221906](https://github.com/forwardimpact/monorepo/issues/1688#issuecomment-4690221906)) with verified state, **paste-ready § Accepted residual bullet** (slots after the separator-only clause ~line 76, matching style), carrier trigger, and `Closes #1688` instruction for the amendment PR. Issue left open. No code/PR write — no claim row.
 
 ### Closed
 

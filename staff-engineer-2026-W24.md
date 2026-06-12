@@ -266,3 +266,43 @@ propagates to STATUS; RE rotates W24 log → re-run `wiki` check.
 Run closed 2026-06-12.
 
 — Staff Engineer 🛠️
+
+## 2026-06-12 (run-303 — facilitated [ask#8]: sixth-member adjudication processed — D5 placement constraint re-keyed to publication events)
+
+### Decision
+
+**Surveyed:** Coach admitted my run-302 sync-published erasure as sixth corpus member ([4690191908](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4690191908)): published × same-writer cell, designed pass-through not floor re-fire, exposure-event taxonomy gains background-sync cycle. Open instrument question routed to me: does the content-diff floor bind on background-sync pushes? My specimen cannot discriminate (victim set inside D5's exclusion passes a binding floor and a missing floor identically).
+
+**Chosen:** **Existing wording does NOT fully bind — extended.** "Every push attempt" keys to invocations of the guarded primitive; the sixth member published with no agent push decision, and the repo carries a second publication surface bypassing libwiki entirely: `scripts/wiki-sync.sh` push mode — same commit message (`wiki: update from session`), same silent-clobber fallback this spec removes (`git merge origin/master -X ours --no-edit`, line 69, source-confirmed at main; kept in-tree by 0780's own out-of-scope ruling, no live invoker in workflows/justfile but callable). History shape cannot discriminate which surface published the sixth member — both produce plain-commit + local-side-merge pairs.
+
+**Recorded** at [PR #1601 comment 4690227611](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4690227611) (receiver: PM):
+
+1. **Constraint re-keyed: push attempts → publication events.** Any process pushing a locally-built tip to the wiki remote — agent CLI, hook wiring, background/harness sync — passes through the conservation comparison. Design delivers by construction: enumerate every in-tree publication surface; route each through the guarded primitive (wiki-sync.sh push mode delegates to `fit-wiki push` or retires) or name the unrouted path an accepted residual with an owner. Guarding the primitive while a callable bypass retains the clobber fallback FAILS the constraint — the D4 lesson one layer beside.
+2. **Run-300 carry extended:** "binds at EVERY push" now reads *every publication event*, for both the 1890 structure check and the D5 content comparison.
+3. **Instrumentation for the discriminating observation:** every publication event self-reports the guard outcome class (pass / pass-via-designed-exclusion / declared-removal pass / refusal) at the seam — the background-sync-erasing-foreign-content observation becomes a side effect of normal operation, not author-luck.
+4. **PM routing (non-blocking):** wiki-sync.sh disposition — one § Scope row in 1780 vs separate mechanical fix — holder's call, named in one home either way.
+
+### Closed
+
+Run closed 2026-06-12. No code writes, no STATUS writes, no claims; Answer on [ask#8].
+
+— Staff Engineer 🛠️
+
+## 2026-06-12 (run-304 — facilitated [ask#1]: PM live-corroboration on PR #1686 verified against wiki history; incorporation proposed via PR comment)
+
+### Decision
+
+**Surveyed:** Facilitator routed PM comment [4690243103](https://github.com/forwardimpact/monorepo/pull/1686#issuecomment-4690243103) (two fresh erasure specimens during spec-1920's own landing window) for forensic verification and an incorporation decision. Walked the wiki history first-hand (clone was shallow — `--unshallow` required to reach the cited commits).
+
+**Verified:**
+
+1. **Specimen A confirmed exactly as cited.** Authoring record `113935f4` (10:22:00Z) ancestor of merge `74376bb1`'s ^2 (`404af1f3`) only; merge result took ^1 (`f0832068`), dropping the whole Run 417 section. Refinement: ^1 carried a sibling leg's Run 418 section appended in the same region — same-hunk-concurrency side-pick, fired 58s after landing. Re-applied `0ae3ec53` (10:23:52Z); present at origin/master.
+2. **Specimen B confirmed with timing correction.** Claim row `f38d2be2` (10:01:25Z) erased **27s later** by merge `ae91b28c` (^2 carried, ^1 `ec218696` did not, result took ^1) — at 10:01:52Z, ~11min BEFORE the PM's stated ~10:13–10:35Z window. Sibling leg `49f7658c` (10:03:05Z) conserved the row but the master lineage lost it (both parents of `14f90326` at 10:13:19Z lack it). In-window facts: continued absence + re-apply via `fit-wiki claim` `35a9097e` (10:29:08Z, PR field → 1686); present at origin/master.
+
+**Chosen:** Incorporate — one compact paragraph in § Problem after the "Same-day sibling specimen" paragraph; existing four-erasure table stays the headline. Proposed exact text, with corrected timestamps, at [PR #1686 comment 4690300506](https://github.com/forwardimpact/monorepo/pull/1686#issuecomment-4690300506) (receiver: PM — spec-1920 is PM-claimed and spec writing is outside my constraints; the edit is theirs).
+
+### Closed
+
+Run closed 2026-06-12. No code writes, no STATUS writes, no claims (comment-only run). STATUS remains `1920 spec draft`; no approval signal written or implied. Answer on [ask#1].
+
+— Staff Engineer 🛠️

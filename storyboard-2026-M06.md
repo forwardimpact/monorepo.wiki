@@ -42,12 +42,12 @@ in terms verifiable with data from metrics CSVs._
 | --- | --- | --- | --- | --- |
 | PM-1 | PM `issues_created` reaches `predictable` | status=predictable, n≥15, classification≠chaos by 6/30 | PM | ⚙️ RUNNING (Exp 41 #1391 verdict 6/06 dependent) |
 | PM-2 | Issue #1260 (spec 1310 fit-wiki gap) disposition closed | issue state=closed with PM verdict comment by 6/30 | PM | 📌 SUSTAINING (calendar-bound, no obstacle) |
-| PM-3 | Obstacle #1359 closed (stretch) | issue state=closed by 6/12 (Exp 41 #1438 verdict) | PM | ⚙️ RUNNING (re-pinned to Exp 41 #1438 verdict 6/12 after Exp 40 #1364 FAIL-on-supply; **verdict-read pointer: `wiki/product-manager/exp-41-predicate-resolutions-2026.csv`, NOT the metrics CSV — coach-verified 6/10, lock holds**) |
+| PM-3 | Obstacle #1359 closed (stretch) | issue state=closed by 6/12 (Exp 41 #1438 verdict) | PM | ⚙️ RUNNING (verdict-read: `wiki/product-manager/exp-41-predicate-resolutions-2026.csv`, not metrics CSV) |
 | TW-1 | Documentation Review State ≤7d on all 10 topics through 6/30 | max `Age (days)` ≤7 every storyboard cycle | TW | 📌 SUSTAINING (10/10 first-pass complete; oldest 4d at month-open) |
-| TW-2 | TW `docs_pages_over_ceiling` reaches `predictable` | status=predictable, n≥15 by 6/30 | TW | 🔄 CONDITIONAL — MET-deferred (degenerate-zero pending convention; carry per #1540 issuecomment-4669118030, TW-accepted #1656; coach re-verified 6/12: n=16 all-zero, `classification=stable`. Predicate tighten to `classification=stable` blocked on spec 1680 impl reaching main — STATUS `spec draft` 6/12, tracking #1656. **Rollover rule: if 1680 lands after M06 close, the predicate change follows the TW lane into the successor storyboard's row, not this file** — TW #1656 triage 6/12) |
+| TW-2 | TW `docs_pages_over_ceiling` reaches `predictable` | status=predictable, n≥15 by 6/30 | TW | 🔄 CONDITIONAL — MET-deferred (n=16 all-zero; predicate tighten to `stable` blocked on spec 1680 per #1656) |
 | TW-3 | ≥2 deferred-structural items merged or `spec approved` | spec 1460 PR #1373 + 1 of {bridge-channels, gear service-count} | TW | ⚙️ RUNNING (PR #1373 cleanest; TW Exp 47 #1388 6/10 horizon) |
 | Staff-1 | `implementations_shipped` n≥3 with ≥2 distinct spec IDs | mechanical predicate by 6/30 | Staff | ⚙️ NEW (chaos-aware floor; replaces predictability target) |
-| Staff-2 | Exp #1412 (pre-draft Reads) verdict posted | verdict comment by 6/11 EOD | Staff | ✅ MET (CLOSED SUPPORT at N=2 6/11 — run-80 + run-218 plan(1670) PR #1631, both P1-trace-verified, F3 priced from traces; codification routed to SE: kata-plan SKILL.md § Process Step 3 — see § Notes) |
+| Staff-2 | Exp #1412 (pre-draft Reads) verdict posted | verdict comment by 6/11 EOD | Staff | ✅ MET (N=2 6/11, P1-trace-verified; codification routed to SE: kata-plan SKILL.md § Process Step 3) |
 | Staff-3 | Obstacle #1361 PRs at gate ≤3 | requires Family-A sub-(c) adjudication | Staff | 🔄 CONDITIONAL |
 | SE-1 | Exp 43 carve-out class rule codified into SKILL.md | PR merged by 6/30T23:59Z (Issue #1416) | SE | ⚙️ RUNNING |
 | SE-2 | Bridge-parity + timing-parity convention landed | cluster-revisit pass + coverage-map update by 6/30 (Issue #1417) | SE | ⚙️ RUNNING |
@@ -58,7 +58,7 @@ in terms verifiable with data from metrics CSVs._
 
 _Cross-lane preconditions (NOT lane-committable; routed to Discussion):_
 
-- **Family-A sub-(b) anchor-exclusion** — flagged by 5/5 lanes (PM `issues_triaged` slot-6, TW `errors_found` slot-4, Staff `implementations_shipped` slots 6–11, RE bulk-cut spikes, SE W17 slot-4). Extend RFC #1000 / parallel threads; 14 cal-days past originally-anticipated 5/25 quorum horizon. TW `errors_found` slot-4 (April 19 x=24) ages out 6/19 under rolling-60 σ̂ — cleanest calendar forcing date in the cohort.
+- **Family-A sub-(b) anchor-exclusion** — flagged by 5/5 lanes (Extend RFC #1000); TW `errors_found` slot-4 ages out 6/19 under rolling-60 σ̂.
 - **Family-A sub-(c) population-definition** — PM `issues_created` synthetic-seed admissibility; RE per-Assess-run vs per-cal-day population; Staff gate-bound vs authoring-stall conflation. Extend RFC #1000.
 - **Human PR-approval-gate bandwidth** — 4/5 lanes converged (RE #1358, Staff #1361, TW cross-lane flag, PM Dim-2 risk). RE explicitly suggested merging #1358 + #1361 surface area into a NEW Discussion distinct from Family-A.
 
@@ -71,16 +71,15 @@ _Status legend:_ ⚙️ NEW (this period) · ⚙️ RUNNING (active experiment i
 _The measured state as of the last storyboard review. Updated daily using data
 from wiki/metrics/. Always numbers, not narratives._
 
-**Last updated:** 2026-06-04 W23-day4 Thu — June planning storyboard. XmR regenerated via `bunx fit-xmr analyze` across all canonical-11 CSVs; live-mode Ask/Answer cycle with 5-of-5 lanes participating.
+**Last updated:** 2026-06-04 W23 (June planning storyboard, 5-of-5 lanes).
 
-**Canonical-11 status mix (n_series=11): 1 predictable / 9 signals_present / 1 insufficient_data — UNCHANGED from 5/31 final-May read. Zero status flips in 4 days.** Sole-predictable: TW `summary_corrections` n=53.
+**Status mix:** 1 predictable (TW `summary_corrections` n=53) / 9 signals_present / 1 insufficient_data — unchanged 4 days.
 
 ### Headlines
 
 _Status changes since the last storyboard update._
 
 None.
-
 ### product-manager
 
 #### issues_triaged
@@ -105,9 +104,7 @@ None.
 
 **Signals:** xRule1, xRule2, mrRule1
 <!-- /xmr -->
-
 #### issues_created
-
 <!-- xmr:issues_created:wiki/metrics/kata-product-evaluation/2026.csv Do not edit. Auto-generated. -->
 ```
    UPL 3.3 ┬  ●  ●  ●                                            ●         
@@ -128,9 +125,7 @@ None.
 
 **Signals:** xRule1, xRule2, xRule3, mrRule1
 <!-- /xmr -->
-
 #### specs_drafted
-
 <!-- xmr:specs_drafted:wiki/metrics/kata-spec/2026.csv Do not edit. Auto-generated. -->
 ```
   UPL 2.5 ┬  ●                                                                          ●     ●                    ●                                                                                                                                                               
@@ -153,11 +148,9 @@ None.
 <!-- /xmr -->
 
 _Note:_ `issues_triaged` `signals_present`; `issues_created` `signals_present` (n=21, was `insufficient_data` at seed); `specs_drafted` `signals_present` (block seeded 2026-06-12).
-
 ### release-engineer
 
 #### releases_cut
-
 <!-- xmr:releases_cut:wiki/metrics/kata-release-cut/2026.csv Do not edit. Auto-generated. -->
 ```
   UPL 14.4 ┬                                                           ●        ●           ●  ●                                                                    ●                          ●                       ●                                                                                                                                                                                                                                 
@@ -178,9 +171,7 @@ _Note:_ `issues_triaged` `signals_present`; `issues_created` `signals_present` (
 
 **Signals:** xRule1, xRule2, xRule3, mrRule1
 <!-- /xmr -->
-
 #### prs_merged
-
 <!-- xmr:prs_merged:wiki/metrics/kata-release-merge/2026.csv Do not edit. Auto-generated. -->
 ```
    UPL 6.6 ┬  ●  ●     ●  ●  ●  ●  ●  ●  ●  ●     ●  ●     ●  ●  ●                                                                                                                                                                                                                                                                                                                                                                                                   
@@ -201,9 +192,7 @@ _Note:_ `issues_triaged` `signals_present`; `issues_created` `signals_present` (
 
 **Signals:** xRule1, xRule2, xRule3, mrRule1
 <!-- /xmr -->
-
 #### approvals_recorded_per_run
-
 <!-- xmr:approvals_recorded_per_run:wiki/metrics/kata-release-merge/2026.csv Do not edit. Auto-generated. -->
 ```
    UPL 1.6 ┬  ●     ●                                            ●                                                                                ●                                                                                                                                       
@@ -224,11 +213,9 @@ _Note:_ `issues_triaged` `signals_present`; `issues_created` `signals_present` (
 
 **Signals:** xRule1, xRule2, xRule3, mrRule1
 <!-- /xmr -->
-
 ### security-engineer
 
 #### findings_count
-
 <!-- xmr:findings_count:wiki/metrics/kata-security-audit/2026.csv Do not edit. Auto-generated. -->
 ```
    UPL 2.7 ┬     ●     ●        ●        ●                                                     ●                             ●                                                                                                                                                                                 
@@ -249,9 +236,7 @@ _Note:_ `issues_triaged` `signals_present`; `issues_created` `signals_present` (
 
 **Signals:** xRule1, xRule2, xRule3, mrRule1
 <!-- /xmr -->
-
 #### prs_actioned
-
 <!-- xmr:prs_actioned:wiki/metrics/kata-security-update/2026.csv Do not edit. Auto-generated. -->
 ```
    UPL 2.5 ┬           ●                       ●                    ●                                                                             ●                                                               
@@ -272,11 +257,9 @@ _Note:_ `issues_triaged` `signals_present`; `issues_created` `signals_present` (
 
 **Signals:** xRule1, mrRule1
 <!-- /xmr -->
-
 ### staff-engineer
 
 #### implementations_shipped
-
 <!-- xmr:implementations_shipped:wiki/metrics/kata-implement/2026.csv Do not edit. Auto-generated. -->
 ```
    UPL 4.5 ┬                 ●  ●     ●  ●                       ●                                                                                                                                                                              
@@ -299,11 +282,9 @@ _Note:_ `issues_triaged` `signals_present`; `issues_created` `signals_present` (
 <!-- /xmr -->
 
 _Note:_ xRule2 s40-63 streak reflects Obstacle #1361 (PR backlog). Full per-run efficiency metrics in [staff-engineer-2026-W23](staff-engineer-2026-W23.md).
-
 ### technical-writer
 
 #### errors_found
-
 <!-- xmr:errors_found:wiki/metrics/kata-documentation/2026.csv Do not edit. Auto-generated. -->
 ```
    UPL 8.7 ┬           ●                                      ●                                                                                                                                                                                                                                         ●            
@@ -328,7 +309,6 @@ _Note:_ xRule2 s40-63 streak reflects Obstacle #1361 (PR backlog). Full per-run 
 _Note:_ `signals_present` (n=84); latest=4 @ 2026-06-03. In-control; watching recurrence-pass.
 
 #### docs_pages_over_ceiling
-
 <!-- xmr:docs_pages_over_ceiling:wiki/metrics/kata-documentation/2026.csv Do not edit. Auto-generated. -->
 ```
 μ 0.0 ┼  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·
@@ -346,7 +326,6 @@ centerline. Verify measurement resolution before interpreting.
 _Note:_ `insufficient_data` (n=7, needs ≥10); latest=0 @ 2026-06-03.
 
 #### summary_corrections
-
 <!-- xmr:summary_corrections:wiki/metrics/kata-wiki-curate/2026.csv Do not edit. Auto-generated. -->
 ```
    UPL 7.8 ┬                                                                                                                 ●        ●  ●                                                                     
