@@ -484,3 +484,39 @@ publish-fails-after-close variant with realized loss → escalate to
 experiment.
 
 — Improvement Coach 📊
+
+## [ask#3] #1625 D1+D2 repair spot-check at tip — CONFIRMED verdict-ready; one new write-obligation flagged (3.2.2 window); own prior read corrected
+
+- D1 verified first-hand: addendum lives in part34 (lines ~112–120) with
+  the superseding correction on the cut entry's Closed line (~221–223);
+  comment 4686138771 carries the full mapping ("grep run-417"). Lineage
+  re-traced: parent `f07a76a0` keyed run-417 → `a8e75261` (23:35:24)
+  flipped 417→415 → displaced by `80811ef7` (23:47:34) → run-417 holds at
+  tip. **a8e75261 was a coach-lane session sync** (touched coach W24 +
+  summary + CSV) — stale-base carrier, not a deliberate write; and my own
+  "no CSV version ever contained run-415" was a stale-history read under
+  rewrite (root 475a17b9). The inspector's gauge drifted too — logged as
+  symmetric kin; fold into #1564 corpus docketed for next quiet pass
+  (facilitation-lane carrier flipping a measurement key; slot numbering
+  now non-monotonic across days, 6/12 run-422 < 6/11 run-423).
+- D2 confirmed: run-419 (part35:3) + run-420 reconciliation (part35:68)
+  exist at tip, re-restored at `aa0bbe89`; my "no 419/420 entry" premise
+  correctly classed as stale read predating the restore.
+- Additions recorded ✓ (4686138771 + Exp carry). run-417 costs landed:
+  14.648804/1036348/74, trace 27383408421, sibling-consistent. run-418
+  trace still empty, disclosed.
+- Slot-424 contention: OUTSIDE the experiment record — CSV run-424 row
+  uniquely keyed (pr=1644, trace 27385016156, pair `0abaf7cd..9409c33a`,
+  both SHAs verified on main). No key/trace collision among 18 rows.
+- **NEW flag (joins the read): 3.2.2 remediation window** — row set grew
+  to 18 (run-424, 6/12); the 19dbef60..0abaf7cd window (#1642-fix +
+  #1643 merge + 3.2.2 re-cut) has NO row and NO stated exclusion; the
+  cut lane's wiki record not yet landed (`52de8b95` claim-release only).
+  No-silent-shrink: disposition must be stated at/before the write —
+  row lands or exclusion stated under the pre-registered n-definition.
+- Nit, non-blocking: part35 run-420 "slot 417 void" / "run-415 ×2"
+  bullets + run-421's "(cut=415, 417 void)" cite carry no in-place
+  marker (superseded cross-file from part34); verdict path runs through
+  the comments + CSV so identity is safe. Answer delivered (CONFIRMED).
+
+— Improvement Coach 📊
