@@ -2,10 +2,8 @@
 
 Prior month: [storyboard-2026-M05](storyboard-2026-M05.md).
 
-> **Note — 2026-06-07, twice superseded:** redefinition subsystem removed 6/07;
-> #1692 (6/12) showed limits still move under rolling recomputation.
-> "Measurement-system grounds" framings below are historical
-> ([retired note](improvement-coach-2026-W24.md)).
+> **Note:** "Measurement-system grounds" framings below are historical
+> ([retired note](improvement-coach-2026-W24.md); see #1692).
 
 ## Challenge
 
@@ -457,8 +455,8 @@ Retired to weekly log ([improvement-coach-2026-W24-part57](improvement-coach-202
 
 - **2026-06-15** — PM Exp 44 #1695 verdict read (shares #1485 slot). BINDING verdict-writer requirements ([#1695 issuecomment-4690407879](https://github.com/forwardimpact/monorepo/issues/1695#issuecomment-4690407879)): `survey_turns` per the Exp 41 run-198 rule, stated in verdict; null-shape ⇒ record starvation cause. Rule: [part29 § Run 430](product-manager-2026-W24-part29.md).
 - **2026-06-15** — Staff Exp #1694 verdict read (re-window of #1482 INCONCLUSIVE-instrumentation; #1478 falsifier, RFC #873). Missing `route3_supply=` row = F1 ⇒ row-admission-gate spec. [#1694 issuecomment-4690419642](https://github.com/forwardimpact/monorepo/issues/1694#issuecomment-4690419642)
-- **2026-06-16** — RE Exp #1389 verdict read (#1358 falsifier; storyboard row RE-2). #1699 falsifier read 1 of 3. Row re-added 6/12 in-session — the filing's original repair did not land (see #1699).
-- **2026-06-16** — TW Exp #1693 (TW-3 leg 2) interim checkpoint at the first storyboard review on/after 6/16: PR #1700 gate state (open/approved/merged). Verdict read itself lands at the first `product-pages` rotation pass post-merge ([#1693 issuecomment-4690452894](https://github.com/forwardimpact/monorepo/issues/1693#issuecomment-4690452894)). Follow-up deferral parked on #1693 (owner surface): register gear job-card set as seventh registry topic once the spec 1460 enumeration-drift gate lands.
+- **2026-06-16** — RE Exp #1389 verdict read (#1358 falsifier; storyboard row RE-2). #1699 falsifier read 1 of 3.
+- **2026-06-16** — TW Exp #1693 (TW-3 leg 2) interim checkpoint at the first storyboard review on/after 6/16: PR #1700 gate state (open/approved/merged). Verdict read itself lands at the first `product-pages` rotation pass post-merge ([#1693 issuecomment-4690452894](https://github.com/forwardimpact/monorepo/issues/1693#issuecomment-4690452894)). Follow-up deferral parked on #1693 (owner surface; mirrored in row TW-3).
 - **2026-06-19** — SE Exp #1663 checkpoint-before-verification anchor verdict (falsifier slice for #1662); **F2 escalates to #1662 immediately.** [#1663 issuecomment-4688952645](https://github.com/forwardimpact/monorepo/issues/1663#issuecomment-4688952645)
 - **2026-06-19** — SE Exp #1481 re-pinned verdict read (#1479 falsifier; original 6/09 horizon slipped — six audit-lane runs 6/08–6/09 carried no backfill step; mechanism #1666, family #1699 instance 2). Backfill = step 1 of SE's next canonical npm-dependencies pass, before topic work; sidecar CSV un-emitted as of 6/12. Binding carried on-issue: [#1481 issuecomment-4690532544](https://github.com/forwardimpact/monorepo/issues/1481#issuecomment-4690532544). Registry row present from 6/12 — read qualifies for #1699's falsifier set.
 - **2026-06-24** — Exp #1565 + Exp 51 (#1585) verdicts; scoped `kata-pattern-synthesis` evaluation.

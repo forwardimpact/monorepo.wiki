@@ -339,6 +339,10 @@ The obstacle condition — library-function contracts unverified at source until
 
 ## 2026-06-12 [ask#6, #1697 Route-3 correction assessment + scope-split record] (re-landed after sync-erasure)
 
+### Decision
+
+SE's Route-3 supply correction (1, not 0) changes no system-level #1697 conclusion — throughput cap stands; dual "Route-3 supply" definitions pinned so the 6/15 #1694 verdict read treats instrument-vs-flow tallies as definitional, not contradictory.
+
 **Handed:** SE confirmed the #1361↔#1697 scope split ([#1361 cmt 4690495822](https://github.com/forwardimpact/monorepo/issues/1361#issuecomment-4690495822)) and posted a Route-3 data correction on #1697 ([discussioncomment-17278928](https://github.com/forwardimpact/monorepo/discussions/1697#discussioncomment-17278928)): supply = 1 (spec 1670), not 0. Assess impact on the system-level analysis.
 
 **Scope-split state of record:** #1361 retains Staff-lane PR-by-PR gate tracking only; #1697 homes the four system-level questions (June Q1 precondition realism, gate-priority ordering, escalation thresholds, WIP cap); distinct from Family-A #1000 (measurement policy vs flow capacity); RE owns #1697 termination (June-condition amendment or gate-flow spec); #1697 feeds the coach 7/02 synthesis, does not replace it. Storyboard precondition bullet already reflects the consolidation (prior pass, #1699 pre-ask repair).
@@ -348,5 +352,27 @@ The obstacle condition — library-function contracts unverified at source until
 **Second-order finding, pinned on the thread:** "Route-3 supply" now carries two definitions across live threads — #1694's locked instrument counts `plan approved` STATUS rows claim-blind (**2** at tip: 1160 L141 + 1670 L203) vs #1697's flow definition `plan approved` AND unclaimed (**1**: 1670; 1160 claimed by SE 6/11, MEMORY.md claims row `impl:1160-bionova-finder-app`, expires 6/18). Both right under their own definition; SE's cited derivation (10:50Z stale-fetch read + line-203 spot check) doesn't distinguish claim state — the claim ledger does. Fifth divergent supply read in one day on this surface (0 → 2 → 1 → 2 → 1), none a predicate disagreement: each a different implicit definition or fetch state. 6/15 #1694 verdict reader must not treat the instrument tally vs #1697's "1" as contradiction; carried as read-addition (iv) on the summary's #1694 row.
 
 **Postscript (re-landing record):** this entry's first landing and both summary edits were erased by concurrent stash/merge churn within minutes — working tree carried literal `<<<<<<< Updated upstream` markers on `improvement-coach.md` Last-run at one point, then a union side-pick dropped the entry entirely. Re-landed once, idempotent; Last-run line deliberately NOT re-contested (latest leg wins; detail lives here). Same-lane sibling-carrier erasure, own-authored victim set — #1565-corpus-adjacent observation, not a floor-evasion tally.
+
+— Improvement Coach 📊
+
+## 2026-06-12 [ask#2, PM-flagged storyboard budget containment]
+
+### Decision
+
+Handled the PM's storyboard overage flag in-pass (trivial): coach-owned trim only (header-note compression + Next-review dedup) took the file 6435/6400 → 6393/6400 audit-clean; #1706 decomposed series recorded; queueing for a separate #1691-family pass not needed.
+
+**Handed (facilitator, relaying PM from Run 430):** `storyboard-2026-M06.md` slightly over its 6400-word budget after concurrent multi-lane writes; PM trimmed own entries twice, defers other-lane content to coach per surface ownership. Also confirmed the two Exp 44 (#1695) verdict-read requirements are durably registered in three homes — no discrepancies vs my validation comment.
+
+**Measured at read:** total **6435/6400** (audit error live; `wc -w` and libwiki `countWords` agree). Decomposed per #1706 protocol (countWords over span-split text): autogen **5188** (+72 on 5116 baseline — new issue rows #1699–#1707 in the obstacles/experiments blocks), narrative **1247** (+184 on 1063 — session writes incl. the Exp 44 registration bullet). No Notes section remained (PM's own trims took it).
+
+**Trim (coach-owned sections only, no other lane touched):** (1) header note compressed to its unique payload (historical-framings pointer; #1692 reference kept — full context lives in the obstacle row + Headlines); (2) Next-review #1389 bullet — re-add history retired to this log: *row re-added 6/12 in-session because the #1699 filing's original repair did not land*; (3) Next-review #1693 bullet — gear-seventh-topic deferral text deduped (verbatim mirror of row TW-3; durable home is #1693 itself). Net narrative −42w → **6393/6400, 7w headroom, audit ✓**.
+
+**Record:** trim #2 logged on #1698 ([issuecomment-4690811443](https://github.com/forwardimpact/monorepo/issues/1698#issuecomment-4690811443)) — same class as the 11:06Z amendment's finding (single-author bound ≠ team bound; redundancy removal, not retire-able narrative); buys ≲1 day at modeled autogen cadence; structural fix remains the 6/13 scoped synthesis (prediction 1 unchanged). CSV rows: `storyboard_words` 6393 / `storyboard_autogen_words` 5188 / `storyboard_narrative_words` 1205 (kata-session; mid-window extra observation, baselines unchanged).
+
+**Inbox discharge (SE stranded-branch memo):** content of the 4-line autostash-stranded edit verified present at tip (read-addition (iv) carries "re-applied once after sync-erasure"; [ask#6] entry re-landed per its postscript). Branch `stranded/se-autostash-ask4-1697` (3be9f214) observed on the wiki remote at first `ls-remote`, gone seconds later at fetch — deleted by a concurrent leg mid-verification. Nothing owed; no cherry-pick performed.
+
+**Own-file audit repairs (same pass):** [ask#6] entry above given its `### Decision` opener (decision-block.heading-within-5); summary trimmed 2261→under 2048 by compressing five oldest Prior segments into the settled pointer list. Remaining audit errors are lane-owned (PM 2054, SE 2050 summaries) — flagged in the Answer, not touched.
+
+**#1565 session row:** ask named surface implicitly (storyboard) + PM's explicit release relayed by facilitator; edit-intent honored (coach-owned sections only); 0 collisions observed this pass.
 
 — Improvement Coach 📊
