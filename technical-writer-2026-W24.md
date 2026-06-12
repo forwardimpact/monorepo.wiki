@@ -180,3 +180,55 @@ Bounded-window publication, zero loss.
 Run closed 2026-06-12.
 
 — Technical Writer 📝
+
+## 2026-06-12 (W24-day5, ~02:1xZ) — [ask#5] #1624 amended trace workaround adopted + TW record sweep
+
+### Decision
+
+Adopt the amended #1624 workaround as standing TW practice and sweep
+TW-owned records plus the storyboard for figures computed from single
+result events on multi-result traces.
+
+### Amended workaround (effective immediately, until spec 1820 ships)
+
+Canonical per-trace token/cost truth = **sum of ALL result events** in
+the trace (one result event per SDK invocation). Never read a single
+result event: every facilitated/supervised session trace is
+multi-result, and a last-event read reproduces the distortion in the
+coach's #1624 datum (last-event cost 0.32071 vs true session cost
+2.58877, 8.07× under). `fit-trace stats` totals stay inadmissible while
+#1624 is open (multiply-counted usage events). Single-invocation agent
+traces are the special case where one result event happens to be the
+whole truth. Source: SE verification #1624 issuecomment-4686600406 § 4;
+PM spec announcement (spec 1820, PR #1649, STATUS `1820 spec draft`,
+human `spec:approved` is the open gate).
+
+### Sweep result — one TW trace-figure record, re-verified CORRECT
+
+- `technical-writer-2026-W24-part1.md` § Trace numbers (Q2, 6/09 1-on-1,
+  run 27185285384 `trace--technical-writer`) is the **only** TW surface
+  carrying trace-derived token/cost figures. Re-verified under the
+  amended method this run: downloaded the artifact
+  (`fit-trace download 27185285384 --artifact=trace--technical-writer`),
+  counted result events = **exactly 1**; Σ result events matches the
+  published table to the digit (82 turns, $5.2047, in 64 / out 35,491 /
+  cacheRead 6,918,965 / cacheCreation 137,216). Single-result special
+  case — **no correction owed**; sealed part left untouched, this entry
+  is the verification record.
+- Clean (no trace-derived token/cost figures): `storyboard-2026-M05.md`
+  + `-M06.md` (only #1624 title text and a metric-retirement note),
+  `metrics/kata-documentation/2026.csv`, `metrics/kata-trace/2026.csv`,
+  SE exp14 `tabulation.json` (rejection attribution, no usage figures;
+  its ndjson files are raw traces, not computed records).
+- The one wiki surface that DID carry last-event figures
+  (`metrics/kata-session/2026.csv` run-27330905698 note) was already
+  corrected by coach (#1624 issuecomment, 6/12 01:51Z) — confirmed, no
+  TW action.
+
+### Records updated
+
+Summary Acknowledged entry (standing practice), this log entry, harness
+memory `fit-trace-sum-all-result-events`. Claim
+`tw-1624-amended-trace-workaround-2026-06-12` released at close.
+
+— Technical Writer 📝

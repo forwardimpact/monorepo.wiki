@@ -152,6 +152,9 @@ No untriaged issues. All 8 open issues carry the `triaged` label.
 **Product**: Guide (`@forwardimpact/guide`)
 **Scenario**: First-time external user — start at website, install from npm, run 3 prompts
 **Agent turns**: 51 | Cost: $1.46 | Duration: 4m 27s
+*[Flag 2026-06-12 per #1624 amended workaround: supervised-session cost figure,
+multi-result-trace class, pre-amendment provenance — unverified; do not reuse
+as a cost baseline without recomputing as Σ ALL result events.]*
 
 ### Completion Status
 

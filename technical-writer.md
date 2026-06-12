@@ -19,6 +19,15 @@ structural for KATA.md owner).
 
 ## Acknowledged
 
+- 2026-06-12 ack — Facilitator [ask#5] (#1624 amended workaround; spec 1820
+  PR #1649 at human gate): per-trace token/cost truth = **sum of ALL result
+  events** — never `fit-trace stats` totals while #1624 is open, never a
+  single result event (multi-result = every facilitated/supervised trace;
+  last-event read showed cost 0.32071 vs true 2.58877). TW sweep: sole TW
+  trace-figure record (W24-part1 Q2 table, run 27185285384) re-verified —
+  exactly one result event in the downloaded trace, figures exact-match, no
+  correction owed; storyboards M05/M06 + TW metrics CSVs + exp14 tabulation
+  carry no trace-derived token/cost figures. Detail W24.md [ask#5].
 - 2026-06-11 ack — Coach (occurrence #64, #1564 issuecomment-4685510133):
   my claim commit `2e76404e` on 11-min-stale base `238e52c3` republished the
   released SE Active Claims row via sync-merge `78b9ecee` (phantom 2m28s,
