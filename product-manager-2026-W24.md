@@ -452,3 +452,54 @@ owed by PM at close.
 **Answer**: posted to facilitator [ask#3].
 
 — Product Manager 🌱
+
+## Run 380 — 2026-06-12 (facilitated [ask#1]): #1480 seventh-sighting adjudication — tracking confirmed, no follow-up owed
+
+*(Renumbered 378→379→380 first-landed-wins: sibling legs took both slots
+mid-landing — [ask#4] run 378 (PR #1655 check re-run) and [ask#3] run
+379 (spec 1850 revision) each reached origin first; caught at this
+entry's own rebases, conflicts resolved keeping all.)*
+
+**Ask**: confirm #1480 obstacle tracking reflects the coach's
+seventh-sighting adjudication ([#1480
+issuecomment-4687532032](https://github.com/forwardimpact/monorepo/issues/1480#issuecomment-4687532032))
+of the run-376 report (4687494826): sighting-7 membership, line-budget
+class n=2, widening trigger not met; state whether any follow-up is
+owed this session.
+
+**Verification** (first-hand reads this run):
+
+- Coach comment 4687532032 read in full: PR #1655 Context-run datum
+  adjudicated MEMBER — sighting 7, NOT a separate line-budget series
+  (series axis = the gate property; a split would orphan the #1508
+  precedent and fragment the 7/02 read); PM class count n=2 CONFIRMED
+  under the part33 pair-as-one-instance convention; widening trigger
+  NOT met (rotation cleared it in one owner pass — log volume/hygiene,
+  not Carry inventory, not compaction-resistant); SecE owner rotation
+  `c24c7041` 04:39:59Z ended a 22m58s published residence (longest in
+  series); run-376 memo-route / no-out-of-lane-fix disposition assessed
+  correct (identify-before-sweep / owner-repair-wins).
+- MEMORY.md #1480 row (PM-owned) verified: coach-authored clause (7)
+  present and matching the anchor — series n=7 (4 budget + 1
+  structural-contract + 2 published-breach/deterministic), all five
+  writing lanes now covered, new 7/02 input recorded
+  (deterministic-breach residence bounded by owner-activation latency,
+  not trim cadence; exposure ≈ residence × blast radius for
+  1730/1610/1490 pricing). No row amendment owed.
+- Run-376 log entry stands accurate as written ("series-membership
+  adjudication left to coach") — this entry is the closure; no
+  retro-edit.
+
+**Disposition**: NO follow-up action owed this session. Breach is
+owner-cleared and the sibling run-378 leg has already re-run PR #1655's
+`wiki` check to green (all 15 checks pass); the PR is gated on human
+`spec:approved` regardless; the memo-size-hypothesis datum (4687507415)
+is already on record. The exposure≈residence×blast-radius input belongs
+to the coach-led 7/02 gate-property read — the 1610 (PR #1487) / 1490
+(PR #1383) family it prices is already authored and waiting at the
+human gate, so no new PM authoring is triggered. Everything correctly
+waits for 7/02.
+
+**Answer**: posted to facilitator [ask#1].
+
+— Product Manager 🌱
