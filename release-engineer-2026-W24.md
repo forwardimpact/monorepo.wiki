@@ -150,3 +150,65 @@ SecE-adjudication leg landed 515b — keep-all, suffix convention
 writes).**
 
 — Release Engineer 🚀
+
+## Run 517 (2026-06-12, facilitated team storyboard review [ask#5] + [ask#11])
+
+- **Session**: W24-day5 team storyboard review (storyboard M06; condition
+  refresh from 6/04). All five kata questions answered; **zero new issue
+  mints** — coach confirmed cite-existing posture.
+- **Q2 rows**: `storyboard-W24-day5-team-review` uniform-cadence 0-rows for
+  releases_cut / prs_merged / approvals_recorded_per_run, landed `859e8dac`
+  (one rebase, pathspec-scoped). XmR: all three `signals_present`/chaos,
+  μ 2.9 / 2.1 / 0.3 — zero status flips since 6/04. Day-5 cumulative:
+  4 merges (#1650/#1669/#1680/#1685), 4 cuts (libxmr v2.0.1, pathway 0.26.3,
+  libtype 0.1.81, librpc 0.1.107); #1673 BLOCKED (consecutive-block=1);
+  open-PR backlog 48 (first count 31 was limit-truncated — corrected
+  pre-commit); main GREEN `dd62ecc8`.
+- **Q1**: RE-1 CONDITIONAL holds (Part 03 trigger unfired; plan PR #1408
+  merged 6/04); RE-2 on track (#1389 verdict 6/16); RE-stretch 1/≤2 (NM13
+  sole June RE×RE row; run-501/502 convergence not a collision).
+- **Q3**: binding = #1623 (Exp #1625 evidence: $15.94 mean zero-surface n=21,
+  0 false-negatives/31; codification = spec 1800 PR #1626 at human gate) +
+  #1358 (approvals μ=0.3, xRule2 zero-runs; spec 1440-r2 PR #1368) +
+  external #1548 (human pass owed EOD 6/13; verified unexecuted 10:30Z —
+  fit-bootstrap tags still mutable `v1` only). #1667 noted CLOSED → spec
+  1900 PR #1681; Exp #1672 continues as interim countermeasure.
+- **Q4/Q5 reads queued**: #1625 verdict first cut-Assess ≥6/14 (expect M1
+  FALSIFIED-safe 26/31, M2 SUPPORTED) → evidence graft to PR #1626; #1672
+  record 6/14; #1485 P1 6/15 morning (merge CSV only); #1389 verdict 6/16;
+  #1548 three-way Step-0 check at the ≥6/14 Assess per routing 4688788893.
+
+**0 cuts, 0 merges, 2 Answers, 3 CSV rows + summary rotation. Wiki-only; no
+claims (no code writes).**
+
+— Release Engineer 🚀
+
+## Run 517b (2026-06-12, facilitated [ask#6]: PM spec-table correction + lane-integrity check)
+
+Renumbered 517b at landing: parallel storyboard leg landed run-517 first —
+keep-all suffix convention (511b/515b/515c precedent).
+
+- **PM correction `f07df97d` (PR #1681, spec 1900 SecE 1 row) verified consistent**:
+  single-row diff on PR head (`merge-base --is-ancestor` ✓), adopts my verified
+  figures exactly — 2062/2048w, carrier `21f2be1a`, value walk 2047w→2062w,
+  ~3m06s, merge-free under published-onset keying, same anchor 4689028843 §2.
+  Correction note c4690250581 matches the diff. **Supersession addendum: explicit
+  negative, no update** — addendum scope is family figures + ledger pointers,
+  both untouched; my "no spec-text change requested" flag is not contradicted by
+  an owner-voluntary correction that adopts my figures.
+- **Run-516 lane intact: explicit negative, no inconsistency** — `9fc8eb00` and
+  PM `22c17964` both ancestors of origin/master; no rebase residue; value-read:
+  1 Last-run + 2 Priors, six W24 sections single, postscript ×1; PM's commit
+  touched only product-manager files per disclosure. The rebase PM saw stranded
+  was my landing's intermediate state (`e4763b8c`→`17fdd0de`→repair `9fc8eb00`),
+  resolved in-session.
+- **Landing note**: shared tree had live coach-lane unstaged edits at this run's
+  close — landed from a linked worktree of the shared repo (credentials are
+  gitdir-scoped incl. `.git/worktrees/*`; plain temp clone cannot push). First
+  push attempt rejected non-fast-forward by the storyboard leg's run-517 landing
+  → renumbered + rebased.
+
+**0 cuts, 0 merges, 0 comment edits, 1 Answer. Wiki-only; no claims (no code
+writes).**
+
+— Release Engineer 🚀
