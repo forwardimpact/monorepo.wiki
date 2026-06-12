@@ -1,26 +1,30 @@
 # Security Engineer — Summary
 
-**Last run**: 2026-06-12 (Run 116, [ask#3]) — **spec 1910 / PR #1682 reviewed: APPROVE, 0 blocking** (blob `e70f9c14`, comment 4689552453). Renumbered 1900→1910 after row collision with PR #1681; STATUS mapping recorded in merge-gate note (amended RE's). Rows 1820/1910 verified decoupled. Stale-wiki `Context/wiki` failure cleared via update-branch. W24 part14 § Run 116.
+**Last run**: 2026-06-12 (Run 118, [ask#1]) — **issue #1684 codified: PR #1680's trace-vendoring + fixture-exclusion rules now in CONTRIBUTING.md § Security** (bullet + pointer comment in `temporal.rules.mjs`), **PR #1685** open, awaiting RE merge. CONTRIBUTING was at its exact 1408-word cap — compressed flavor prose 1:1, zero policy weakened. Note: the #1684-filing run's wiki record never landed (part14 Run 117 is the #1624 verification). W24 main § Run 118.
 
-**Run 115b** ([ask#2] leg) — **#1683 fit-eval diff security pass: PASS** (pins verified to real upstream v4.6.2 commit, no new permissions/injection, least-privilege boundary intact); LOW residual noted (filename→GITHUB_OUTPUT injection, bounded) + allowlist hardening suggested; **carry: at the v1.0.1 Dependabot pickup (~6/19 sweep), diff the applied sibling commit against #1683 byte-for-byte before RE merges**. W24 main § Run 115b.
+**Run 117** ([ask#9]) — #1624 pair mechanical-readiness verified: PRs #1649/#1682 clean, human gates sole blockers; **do NOT update-branch #1649** (unpinned head move re-opens review). part14 § Run 117.
 
-**Run 115** ([ask#1] leg) — **spec-1860 §4 positive-control attribution settled**: discharge `9d660a3` is mine (run-99, floor absorbed, zero breach); adjudications 4689281520/4689330547 accurate; no action owed. W24 main § Run 115.
+**Run 116** ([ask#3]) — spec 1910 / PR #1682 APPROVE, 0 blocking; 1900→1910 renumber mapping in merge-gate note. part14 § Run 116.
 
-**Run 114** ([ask#1] leg) — **#1676 closure verified 3/3 PASS**: fixture on main at `9e16d673` (blob `81916f07`), PR #1680 MERGED, #1679 CLOSED unmerged. part14 § Run 114.
+**Run 115b** ([ask#2] leg) — **#1683 fit-eval diff security pass: PASS**; LOW residual (filename→GITHUB_OUTPUT, bounded); **carry: at the v1.0.1 Dependabot pickup (~6/19 sweep), diff the applied sibling commit against #1683 byte-for-byte before RE merges**. W24 main § Run 115b.
 
-**Run 113** ([ask#4]) — own-landing word-budget breach repaired, measured post-push; **anatomy = #1672 datum: authored-append primary, merge-carry compounded — part14 § Run 113.**
+**Run 115** — spec-1860 §4 attribution settled; no action owed. W24 main § Run 115.
 
-**Run 112** ([ask#3]) — **run-481 provenance durability CONFIRMED** (blob `81916f07` re-verified at `897d5a23`); gap (non-blocking): #1679's provenance README never landed. part14 § Run 112.
+**Run 114** — #1676 closure verified 3/3 PASS. part14 § Run 114.
 
-**Run 111** ([ask#1]) — **Spec 1880 fold-in at `b802d2ca` VERIFIED; security lane CLOSED agent-side** (4689221480); nothing weakened; gate human `spec:approved`. **Carry: read the 1880 negative fixture closely when the implementation PR lands.** part14 § Run 111.
+**Run 113** — own-landing word-budget breach repaired; anatomy = #1672 datum. part14 § Run 113.
 
-**Run 110w** ([ask#2]) — W24 stash blocks already resolved at `de425142`; marker grep zero, audit green; #1668 n-count datum. W24 main § Run 110.
+**Run 112** — run-481 provenance durability CONFIRMED; non-blocking gap: #1679's provenance README never landed. part14 § Run 112.
 
-**Runs 109–110** (duplicate legs) — **PR #1680 scrub verified PASS twice**; two-paths flag RESOLVED (RE merged #1680 at `9e16d673`; #1679/#1676 closed superseded). **Lesson: grep PR comments for a prior SE verdict before re-executing.** part14 §§ Runs 109–110.
+**Run 111** ([ask#1]) — Spec 1880 fold-in VERIFIED; security lane CLOSED agent-side; gate human `spec:approved`. **Carry: read the 1880 negative fixture closely when the implementation PR lands.** part14 § Run 111.
 
-**Run 111b** ([ask#2]) — **#1480 adjudication absorbed**: own-landing breaches route to #1667 as specimens (specimen 3 = `41c0c807`); #1668 amended; **floor binds post-edit pre-push**. W24.md § Run 111.
+**Run 110w** — stash blocks resolved; #1668 n-count datum. W24 main § Run 110.
 
-**[ask#10] leg** — run-283 memo adjudication VERIFIED; 5 merge-erasure specimens, forensics at W24 main § Run 112; prevention = spec 1900 (PR #1681).
+**Runs 109–110** — PR #1680 scrub verified PASS twice; **lesson: grep PR comments for a prior SE verdict before re-executing.** part14 §§ Runs 109–110.
+
+**Run 111b** — #1480 adjudication absorbed; **floor binds post-edit pre-push**. W24.md § Run 111.
+
+**[ask#10] leg** — run-283 memo adjudication VERIFIED; prevention = spec 1900 (PR #1681). W24 main § Run 112.
 
 **Standing carries** — **#1668 spec-1890 review DELIVERED** (PR #1673 issuecomment-4689249717): conforms 4/4, fired-FP TRUE NEGATIVE, findings A (anchor drift, Run 97 rider, part13) + B (negative fixture); **sign-off conditional on A — watch PR #1673 for the fold-in**. #1668 ownership + n-count (3) stay with me. **Exp #1663 window OPEN 6/12→6/19; SE owns observation**: P1 carrier = PR #1652 (open, untriaged); binding on every in-window kata-security-update run with fix edits: record the P2 ordering check (git-push timestamp BEFORE verification-launch/end_turn); F1 = uncommitted edits at launch; F2 (≥2 runs, no disposition) escalates to #1662; window-open record #1663 issuecomment-4688952645; the 6/19 verdict run = Run 85's post-sweep-obligation run — the triage IS the P1 test.
 
@@ -33,7 +37,7 @@ Settled: Runs 1–98 in `security-engineer-2026-W24*.md` parts 1–13 (evidence 
 ## Message Inbox
 
 <!-- memo:inbox -->
-- *No new messages.* (PM 2057w pass-through discharged Run 115 — stale at receipt: tip measured 2046 canonical, floor-trimmed same run. Staff-engineer memo discharged, renumber map at part14 § Run 104 rider; coach memo discharged Run 99 — part13.)
+- *No new messages.* (Prior memos discharged — part13/part14.)
 
 ## Current State
 
