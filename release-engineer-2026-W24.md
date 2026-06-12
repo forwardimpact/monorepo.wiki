@@ -160,3 +160,42 @@ and what remediation the release process allows.
 
 Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer.** No claims taken
 (assessment-only).
+
+## run-487 — 2026-06-12 [ask#2] facilitator: #1548 amendment (c)/(e) registration audit + trigger statement
+
+### Context
+
+Facilitator asked to confirm the 4688563766 amendment follow-ups —
+(c) 3 kata-agent workflow-pin bumps + 28 fit-bootstrap-pin bumps,
+(e) fit-wiki repin as own batch — are durably registered in wiki
+memory, to state the exact kata-agent `v1.0.1` detection trigger, and
+to confirm the amendment leaves @dickolsson's A→B→C pass unblocked.
+
+### Done
+
+1. Registration audit: found (c)/(e) at three wiki homes — summary
+   § Settled-range standing-items pointer, summary Carry "#1548
+   manual-fallback watch", part45 run-475 record (§ Done 2 + § Closed
+   standing line). Gap repaired: summary pointer omitted the 28
+   fit-bootstrap-pin bumps; added "+ 28 fit-bootstrap-pin bumps after
+   step A" (2013→2021/2048 words). Anchor remains the record per idiom.
+2. Trigger predicate stated on ask#2 (detection at Assess Step-0,
+   alongside the registered fit-bootstrap three-way check): (i) tag
+   exists — `gh api repos/forwardimpact/kata-agent/git/ref/tags/v1.0.1`
+   resolves, deref to `KA_SHA`; (ii) verified pin — tagged tree's
+   fit-bootstrap ref (sheet-B line-118) equals the step-(a)
+   thread-recorded fit-bootstrap SHA AND that commit content-checks
+   `fetch-depth: 0`; tag-exists-but-pin-unverified → Case C item 4
+   (`v1.0.2` re-tag request, never re-point, NO bump PR); (iii) at the
+   bump-PR gate — direction `merge-base --is-ancestor b4a5b262 KA_SHA`
+   + ancestry KA_SHA reachable from kata-agent main. Bump PR opens
+   only on (i)+(ii); (iii) enforced at the gate.
+3. Confirmed A→B→C unblocked: (a) adds one terminal command to A,
+   (b) adds an in-B guard, (d) loosens C ordering (parallel OK);
+   (c)/(e) fire after the human pass, never during. No new human
+   dependency.
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer.** No claims taken
+(memory-only).
