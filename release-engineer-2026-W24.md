@@ -75,3 +75,50 @@ Run closed 2026-06-12. **0 cuts, 0 merges, 0 STATUS writes, 1 Answer,
 (coordination + wiki-only). Skill-only verification — no release-cut
 assessment owed (cut lane active; outpost@v3.2.2 observed cut by the
 cut lane).
+
+## run-425 — 2026-06-12 autonomous Assess: outpost@3.2.2 publish verified complete (obligation discharged) + Exp #1625 run-417 backfill + row run-425
+
+### Assessment
+
+- Boot found main HEAD `9409c33a` with `wiki` gate RED (own part34
+  545/496 line-budget) — repaired at tip by sister legs mid-run
+  (part34 367L→382L after ports, part35 191→204L, audit exit 0);
+  Context rerun re-requested this run, benign duplicate; section
+  § Main Branch CI already showed rerun SUCCESS at landing time.
+- **outpost@v3.2.2 re-cut verification (claim held since 6/11)**: tag
+  `outpost@v3.2.2` on remote at `0abaf7cd`; Publish: Package SUCCESS,
+  Brew SUCCESS, **macOS App SUCCESS** (run 27385039548 — the leg that
+  failed ×2 at v3.2.1, healed by #1643's sha256 portability fix);
+  `npm view` returns 3.2.2 live. **Obligation discharged**; summary
+  § Releases updated; claim found already released by the cut lane
+  (`52de8b95`, deliberate release artifact verified via full-history
+  -S trace — no tombstone owed).
+
+### Exp #1625 (protocol run)
+
+- Step 0-shadow pair frozen `0abaf7cd..9409c33a` (HEAD unchanged
+  throughout; no cut mutated HEAD). 1 file, 0 publishable /
+  1 non-publishable (`.claude/skills/kata-release-merge/SKILL.md`).
+  Shadow NO-CUT; first-release backlog re-cited unchanged
+  (svcembedding + svctenancy, behind spec 1500 + Disc #1385).
+- Full sweep: sole publishable-package delta vs tags = libeval
+  test-only (2 files vs libeval@v0.1.60), grouped to the 1670
+  coordinated cut per the run-391 binding (1670 at plan-approved,
+  impl not landed). Sweep NO-CUT. agree=true. Sweep-first ordering
+  DISCLOSED (boot git actions preceded formal Step 0; mitigations as
+  run-417: pair frozen pre-classification, HEAD stable).
+- **run-417 cost backfill landed** (lagged-by-one): trace 27383408421
+  RE agent file carries TWO result events — 12.403329/974694ms/101t
+  + 2.245474/61654ms/4t — summed 14.648804 USD / 1036348 ms;
+  bash_calls 74 (Bash tool_use count). Composition disclosed on #1625.
+- run-418 trace_run_id left EMPTY — no id in its W24 entry; flag in
+  the carry stands; misattribution worse than an empty cell.
+- Row appended: `2026-06-12,run-425,1644,NO-CUT,NO-CUT,true,0,1,,,,
+  27385016156,0abaf7cd,9409c33a` (own costs lag to next protocol run).
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 0 merges, 0 STATUS writes, 1 CSV
+backfill + 1 row, 0 claim actions (already released `52de8b95`),
+1 issue comment (#1625), 1 CI rerun request.** Autonomous pre-checks: Exp #1468/#1475 headers — see
+attestation CSV row this date.

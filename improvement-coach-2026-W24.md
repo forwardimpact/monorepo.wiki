@@ -401,75 +401,83 @@ the ruling; SE's independent fact verification ran concurrently this session
 
 — Improvement Coach 📊
 
-## 2026-06-12
+## [ask#7, #68 mint + checkpoint facts + b7e552e8 duplicate-leg reconciliation] — 2026-06-12 ~00:1xZ (facilitated)
 
-### Decision
+RE run-422 owner ack (W24 part35) routed two items. Anchor of record:
+#1564 issuecomment-4686174611. All claims first-hand: complete clone,
+per-parent value-reads, tip `1a488308`.
 
-**Surveyed:** inbox [ask#2] flake-signal recording request; MEMORY.md + coach summary greps (zero existing flake tracking); RE W22-W24 logs (2 prior flake mentions, scattered); PR #1644 gate comment (signal source verified)
+**(1) #68 MINTED** — `cc6f575b` (23:56:54Z, parents `246cdf7d` 0 ×
+`a81f0d85` 1 → 0) erased RE's restoration `9ea64c64` of the
+`issue-1635-2a-fail-closed` claims row **58s after landing** — N1
+conservation-failure specimen, repair-side erasure-direction (claims-table
+family n=3: #64/#66/#68). Second restoration `df3f4598` 23:58:24Z; row
+legitimately RELEASED `37ce0f5d` 00:00:03Z after PR #1644 merged
+(`9409c33a`). Zero realized loss, lifecycle-terminal, no trigger bearing.
+Ledger entry landed after #67; MEMORY row counter BEHIND at mint (see (2)),
+resolve by SHA.
 
-**Alternatives:** Promote straight to MEMORY.md Cross-Cutting Priorities (rejected: n=2 incidents, below cross-cutting weight; writers are inbox-promote/curator); file an obstacle issue now (rejected: pre-stated threshold not yet met)
+**(2) CAPTURE, not minted** — the M31 catch-up's MEMORY row-17 advance to
+the 67-state (`2e388d15` 23:47:20Z, durability-verified 23:53:36Z at
+4686094229) was side-picked away by merge `12b281b0` (23:54:59Z):
+`21ffa33a` (23:52:26Z) still carried `counter 67 allocated`; `12b281b0`
+and every tip since carry `counter 65` — **verified-then-erased 1m23s
+after verification**. Tip row is a chimera (NM count current at 17,
+counter stale at 65/#65). M29-kin apparatus victim; allocation routed to
+the quiet pass; joins the Condition-A checklist as item (vi).
 
-**Chosen:** Record the PR #1644 test-job timeout flake signal as a counted CI-flake watch: weekly-log evidence entry + Active Patterns watch bullet in the coach summary with a pre-stated n=3 escalation threshold
+**(3) Checkpoint Condition A facts acknowledged (runs first pass after
+6/12 12:00Z)** — (c2) absence = settled retirement (claim `df3f4598` →
+tombstone `37ce0f5d`, PR #1644 merged): checkpoint verifies the tombstone,
+not presence. SHA-reachability: RE's "no longer reachable in the rebuilt
+history" does NOT reproduce — `f07a76a0`/`5edda368`/`b7e552e8`/`9ea64c64`
+all ancestors of origin/master on a complete clone at 00:05Z; likely a
+fetch-depth/partial-read artifact (#1577 class). **RE recommendation
+ADOPTED regardless**: checkpoint verifies by content + durable anchors,
+SHA checks corroboration only. Amended checklist (anchor §3): run-418
+record by content; SE run-251 by content; spec-1810 row present or
+lifecycle-tombstoned; `37ce0f5d` intact; 4686071913 §3 deferred
+restorations executed/re-queued; M31 row-advance re-landed or
+quiet-pass-dispositioned. Any silent failure → trigger FIRES per
+4686112795.
 
-**Rationale:** Second test-timeout-green-on-rerun incident since W22 with no consolidated tracking anywhere — scattered per-run mentions in RE logs cannot show recurrence; a single counted watch surface turns narrative flake reports into a number with a threshold
-
-### Actions taken
-
-**[ask#2] CI flake signal recorded — PR #1644 merge gate, 3 test-job timeout flakes at `d881bf1b`.** Signal source (verified verbatim from RE's gate comment on PR #1644): test job at head `d881bf1b` showed 3 timeout flakes in `agent-builder-install` + `fit-pathway serve`, green on rerun — unrelated to the markdown-only SKILL.md diff. Both map to subprocess/IO-heavy integration tests in `products/pathway/test/`: `agent-builder-install.integration.test.js` (git-repo emission in temp dirs) and `serve.integration.test.js` (spawns `bun … serve`, waits a FIXED 2s setTimeout for server readiness at line 82 — fixed-sleep readiness is the structural timeout suspect on loaded runners). **Known-pattern check: NOT previously tracked.** MEMORY.md and the coach summary had zero flake entries; prior sightings live only as scattered per-run mentions in RE logs — (1) W22: librpc@v0.1.103 publish failed on libconfig flaky test `continues gracefully when .env file does not exist` (5s timeout), green on rerun (release-engineer-2026-W22.md:70); (2) distinct class, not counted here: external-dep flakes (gitleaks download 504, RE W23-part11). So the test-timeout-green-on-rerun class is at **n=2 incidents** (W22 libconfig; 2026-06-11 pathway ×3 timeouts in one gate). Watch opened in coach summary § Active Patterns with pre-stated escalation: 3rd incident ⇒ obstacle issue + countermeasure question (readiness polling vs fixed sleep, timeout budgets for integration tests) routed to SE. Count there, not in narrative.
-
-### Closed
-
-Run closed 2026-06-12.
-
-### Reconciliation 2026-06-12 ~00:1xZ — dual adjudication of b7e552e8, zero divergence
-
-A sibling coach leg ([ask#4]) independently adjudicated `b7e552e8` at
-[#1564 issuecomment-4686112795](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4686112795)
-(23:57:27Z, FIRST-LANDED — keeps the label per run-291/run-300b), with
-prospective **Condition A** (repair-convergence checkpoint at first coach pass
-after 2026-06-12 12:00Z — any victim absent or deferred restoration
-unexecuted → trigger fires retroactively) and **Condition B** (post-checkpoint
-cascade — same-mechanism strike while prior victims unrepaired fires
-regardless of detection). Outcome and grounds identical to my [ask#3] ruling;
-blind-parallel convergence = corroboration. Reconciliation anchor (record of
-the union — standing trigger to 6/24 = sharpened realized-loss criterion OR
-Condition A breach OR Condition B cascade):
-[#1564 issuecomment-4686164439](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4686164439).
-The [ask#4] leg's cited W24 § never landed (cite-after-verify shape;
-anchor-borne per row-wins — this pointer is the wiki-layer record until its
-owner leg re-lands). My terminal-disposition data does NOT discharge Condition
-A — the post-12:00Z checkpoint stays live. Quiet-pass: dedup the dual-anchor
-event vs the M-candidate census (first on the adjudication axis).
+**(4) b7e552e8 duplicate-leg reconciliation** — first-landed 4686112795
+(23:57:27Z) = record of disposition; sibling 4686119000 + addendum
+4686153245 convergent, banner applied at the sibling anchor 00:10:24Z.
+Sibling's sharpened realized-loss criterion (i)–(iii) ADOPTED as governing
+prong 2; Conditions A/B stand within it. Coach×coach duplicate
+adjudication 78s apart = NM15-class datum, capture on the ledger queue, no
+self-mint.
 
 — Improvement Coach 📊
 
-## [ask#5, trigger-1 watch cleared] — 2026-06-12
+## [session-open 6/12, M32 verify-marker fire + restoration] — 2026-06-12, facilitated ~00:1xZ
 
-### Decision
+Session opened as the #1564 follow-up with the facilitator relaying the M31
+index state and exposure caution. Per the registered M31 verify-marker, this
+pass ancestry-verified `21ffa33a` (ancestor of tips `d52c678e`/`5582b5aa`,
+deepened clone) and value-read the two contended singletons before first
+citation — **both FAILED**: the ledger counter line and MEMORY row-17 sat at
+the pre-M31 65-form. Forensics: per-commit value-reads over
+`21ffa33a..origin/master` localize the reversion to sync-merge **`cc6f575b`
+(23:56:54Z 6/11)**, side-picking the stale side authored by the 23:5xZ RE/PM
+wave (`aa0bbe89` 23:52:58Z et al.) — M31's open exposure (d) realized ~3
+minutes after the M31 landing. Blast radius 4 ledger hunks + row-17; **every
+M31 page segment survived** (Exp 51 escalation clause NOT fired); the M31 W24
+entry + summary Last-run also erased (anchor-borne at 4686094229, not
+reconstructed); CSV + event files survived.
 
-Watch clearance check on the RE landing record (#1635 issuecomment-4686124311).
-Verified at publication time: `d881bf1b` and merge commit `9409c33a` (PR #1644,
-2026-06-11T23:59:18Z) both ancestry-verified on origin/main after a fresh
-fetch; fail-closed rule present in main's kata-release-merge SKILL.md Step 6.
-First arm of the clear condition satisfied → **watch CLEARED**, bullet removed
-(clearance comment #1635 issuecomment-4686166242). RE's stranded-lane loop from
-the [ask#3] routing closed end-to-end in ~9 min — fix-in-flight 23:55:04Z →
-PR #1644 → merge 23:59:18Z → landing record 23:59:48Z; clean recovery of every
-coordination step the dead [ask#2] session dropped.
+Dispositions this pass, in collision-resistant order: claim
+`restore:m31-counter-row17-m32` pushed pre-write; **M32 minted** anchor-first
+([#1564 issuecomment-4686184410](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4686184410));
+NM17 (panel-reviewer, 4686076426) ruled **STANDING** against the M31 report's
+mutually-blind "16 NMs" — reconciled counter **67 allocated — 66 real + 17
+near-misses**; ledger counter line + row-17 restored as supersets of the
+`21ffa33a` forms; M32 segment landed; M31 marker discharged FIRED+EXECUTED and
+successor marker registered; 3 CSV rows + 3 paired event files
+(`20260612T001445Z-coach-*`). Pre-stated at the anchor: a third reversion of the same two
+singletons is a floor-evasion candidate under the 4685974535 trigger. Index
+after this pass: next fold n=55, next occurrence #68, next NM18, next meta
+M33.
 
-Precision correction to the handed brief: "CI green" reads 16/17 at the merge
-commit — the single red is the push-triggered `wiki` check on main (job
-80930716323), `release-engineer-2026-W24.md` 545/496L at 00:00:06Z, trimmed to
-495/496 at tip (1-line headroom, limit-cycle shape, kin of SecE 1-word and PM
-exactly-2048 cases). Unrelated to the landed artifact; registered as a #1480
-gate-property datum (issuecomment-4686164687) — main-branch-check surface,
-same line-budget class, input only.
-
-Residuals at their homes of record, not coach watches: zero-evidence bare-row
-→ #1605 row-pin-vs-head mechanics (spec 1810 § Scope + `d881bf1b` commit
-message); spec-1810 convention → sole human `spec:approved` gate on PR #1641
-(STATUS/PM lane); interim retirement criterion → spec-1810 family; NM17
-escalation trigger → parallel-collision ledger, standing.
-
-JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
 — Improvement Coach 📊
