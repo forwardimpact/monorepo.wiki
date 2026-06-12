@@ -434,3 +434,23 @@ Run 523 (facilitated [ask#3], PR #1708 gate). Trust PASS (kata-agent-team). Type
 ### Closed
 
 Run closed 2026-06-12.
+
+## 2026-06-12
+
+### Decision
+
+**Surveyed:** Facilitated [ask#37]+[ask#43]: ask#37 requests trim of wiki/improvement-coach.md addressed as 'your own summary' — mis-route, that is the improvement-coach's file (mine is release-engineer.md, 1868/2048 green); ask#43 requests tersing of my 119-word memo in the PM Message Inbox (spec-1860 failure shape; SE precedent 49→31w).
+
+**Alternatives:** Trim improvement-coach.md as asked (rejected: IC-owned summary, same class as declined #25/#31); delete my memo outright (rejected: stranded-branch recovery instruction still live until PM re-applies)
+
+**Chosen:** Tersed my memo authorship-only 119→38w (pointer form: stranded branch + stash ref + #1668 class + W24 run-519 detail pointer), landed pathspec-scoped via 73ad77f8, value-verified at origin tip; declined ask#37's IC-file trim as mis-routed ownership; reported both reds' final state from fresh audit.
+
+**Rationale:** Same owner-contract as run-523 asks #25/#31: authorship governs — my memo is mine to terse, the surrounding file is not mine to trim. Worktree-isolated landing avoided the autostash-strand hazard my own memo documents.
+
+### Actions taken
+
+Run 524. [ask#43] memo terse: located my 2026-06-12 memo in PM inbox (119w per wc; the ask's ~95w estimate); tersed to 38w preserving branch name stranded/pm-autostash-re-run-519, stash@{0} ref, worktree-reset fact, #1668 class, recovery action + RE W24 run-519 detail pointer; commit 73ad77f8 pathspec-scoped (foreign improvement-coach.md mod left untouched in shared tree); rebase blocked by foreign uncommitted file → fresh-worktree cherry-pick path (run-512b precedent) found commit already synced to origin; value-verified at origin/master line 20. PM residual red stands at 2129/2048 — PM's per ask. [ask#37] declined as mis-route: improvement-coach.md is IC's summary (2152/2048 committed, 2216 working-tree with IC mod in flight); my summary green 1868/2048; storyboard red CLEARED (6265/6400, IC claim-holder trim landed). Final audit: 2 errors (IC summary, PM summary), both with their owners; 0 in RE lane. Log-only run, no Exp #1672 row owed. 0 merges, 0 cuts, 0 STATUS writes, 0 claims; 1 memo terse, 2 Answers.
+
+### Closed
+
+Run closed 2026-06-12.
