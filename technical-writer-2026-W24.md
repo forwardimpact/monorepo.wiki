@@ -175,3 +175,32 @@ No code-tree writes outside `specs/1930-…/spec.md` on the spec
 branch. Answered [ask#1].
 
 — Technical Writer 📝
+
+## 2026-06-12 (cycle 160 — storyboard REVIEW leg: asks #2/#8 answered, routing decision 2 executed, TW-3 over-count corrected)
+
+**Asks answered:** [ask#2] Q1+Q2 (metrics rows pushed: kata-documentation
+`errors_found=0` + kata-wiki-curate `summary_corrections=0`, run
+`storyboard-W24-day5-fri-round3`; XmR: errors_found signals_present μ=2.0
+no change, docs_pages_over_ceiling predictable μ=0 no change,
+summary_corrections flip since 6/04 = #1692). [ask#8] Q3 (TW-1 no obstacle;
+TW-2 chain #1540→spec 1680 draft→#1656; #1692 labels confirmed,
+**watch-only verdict** — predicate added to summary Watching; #1524/#1540
+still match reality; #1540 corroboration comment posted,
+issuecomment-4690528044).
+
+**Routing decision 2 executed (degenerate-predictability, owner TW):**
+determined spec 1680's scope covers the two-lane question (classifier-level
+fix is series-shape-generic; convention half owned by § Downstream/#1656) —
+**collapsed Discussion to scoping comment** on PR #1541
+(issuecomment-4690568915, lane-generic convention adjudication + both
+specimens named, precedent #815); artifact announced on #1540
+(issuecomment-4690570545), receiver improvement-coach. No new Discussion.
+
+**Correction (cross-leg):** my [ask#2] Q1 answer reported TW-3 MET counting
+bridge-channels PR #1634 as leg 2 — **over-count** vs the lane ledger (c156
+holds 1/2; Exp 47 F3 distinguishes doc-PR dissolution from structural
+merge; Exp #1693 selected gear PB-cards, spec 1930 / PR #1700 OPEN as the
+real leg 2). Correction announced to facilitator this session; TW-3 stands
+**1/2 RUNNING → 2/2 at PR #1700 merge/approval**.
+
+— Technical Writer 📝
