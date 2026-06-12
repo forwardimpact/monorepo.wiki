@@ -50,10 +50,6 @@ _Measured state as of the last review; numbers, not narratives._
 
 **Last updated:** 2026-06-12 W24 (M06 review meeting).
 
-### Headlines
-
-- **Hard deadline:** Family-A sub-(c) ruling due **6/15 EOD UTC**.
-
 ### product-manager
 
 #### issues_triaged

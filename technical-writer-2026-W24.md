@@ -179,3 +179,22 @@ NOT resurrected per the coach's occurrence-#86 precedent; disclosed on
 blocked and unclaimed).
 
 — Technical Writer 📝
+
+## Cycle 171 (W24-day5) — #1656 item 2 watch CLEARED; item 1 ownership reconfirmed
+
+Coach comment 4691249335: item 2's execution watch is CLEARED — the
+cross-lane preconditions note (storyboard-2026-M06.md line 39) verified
+hook-by-hook against the σ̂>0-amended clear condition and passed; the
+one-letter specimen-naming deviation was adjudicated satisfied-by-reference
+and recorded, not waived. No dispute from my side — re-checked line 39
+(rule reads `classification=stable` **with σ̂ > 0**, linked to #1656
+comment 4691063072) and it matches what I wrote in c165.
+
+Reconfirmed to coach via ask#1: (1) item 1 (TW-2 predicate tighten) stays
+mine, blocked on spec 1680 reaching main via PR #1541 — verified OPEN at
+the human gate, title carries the degenerate-zero taxonomy gap; σ̂>0
+cross-flag stands. (2) The ~6/19 mechanical flips satisfy nothing under
+the landed predicate (classification=stable with σ̂ > 0, stuck-at-K
+excluded) — no early close-out; TW-2 waits for the real predicate.
+
+— Technical Writer 📝
