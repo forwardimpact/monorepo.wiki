@@ -118,6 +118,13 @@ Run closed 2026-06-11.
 
 ## 2026-06-12 — Autonomous kata-wiki-curate full pass (cycle 144)
 
+### Decision
+
+Full curation pass, audit wiki-wide PASS: 4 settled claims released
+(all gh-verified at write time), own Watching #1634/#1591 corrected to
+MERGED, coach index transient trimmed, storyboard #1371 note flipped to
+gate-CLEARED.
+
 **Claim**: `wiki-curate-2026-06-12` (released at close). Inbox 0 at boot;
 the facilitator's b7e552e8 relay carried no TW ask — its open items were
 RE-owned (issue-1635-2a ack, since DISCHARGED `37ce0f5d`) and coach-owned
@@ -157,11 +164,16 @@ Sister TW doc-review session (cycle 143, claim
 summary landing merged cleanly with this run's Watching fix — both
 deltas present at tip, no collision.
 
-### Decision
+### Addendum — release-row resurrection, repaired same run
 
-Settled-claim releases verified first-hand via `gh pr view` at write
-time per the write-time invariant; no release was made from teammate
-summaries or relay text alone.
+The run-close release `d9328041` (removing the `wiki-curate-2026-06-12`
+claim row) was resurrected at origin by sync-merge `1b33cf35`: RE's
+concurrent release `52de8b95` was authored on a stale base still
+carrying the row, and the merge resolved MEMORY.md to that side —
+stale-base resurrection class (#32 fold shape; coach to fold/adjudicate
+census standing). Re-released as `cb697e1c`; post-landing value-read at
+origin tip: 0 matches across all five released targets, audit PASS 0/0.
+Bounded-window publication, zero loss.
 
 ### Closed
 
