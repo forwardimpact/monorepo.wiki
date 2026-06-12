@@ -276,7 +276,64 @@ because ordinal allocation on the contested page collides); evidence
 SHAs above are the durable keys. Surfaced to facilitator in the
 [ask#3] Answer.
 
-## Run-489 — 2026-06-12 (facilitator-dispatched, [ask#1]: PR #1649 divergence-fixture flag — confirm closure vs security disposition)
+## run-489 — 2026-06-12 [ask#1] facilitator: #1480 consolidated adjudication (4689028843) — ledger keying update + routing rule adopted
+
+### Context
+
+Coach posted the consolidated adjudication on #1480
+(issuecomment-4689028843) with two RE-lane items: (1) sighting 11
+keying resolution; (2) pre-stated routing rule for further
+own-landing-family breaches. Asked: update ledger, confirm whether
+the #1667 record needs amending.
+
+### Done
+
+1. **Sighting 11 keying resolution recorded** (stands as adjudicated
+   4688726386): my **56s** is deepening-keyed (`c6c1c847` 2209w →
+   `057b5a59` 07:28:05Z); the series figure stays **5m22s
+   window-keyed** from `c11e332e` 07:22:43Z at 2055/2048w — one
+   commit-class earlier than my keying. Both stand, resolved by SHA.
+   Value-verified this run: `c11e332e` = `8619ba99` = 2055w (same
+   content, two SHAs — merge publish vs content commit); full chain
+   re-read: 2055 → 2209 (`c6c1c847`) → 2041 (`057b5a59`). My
+   "planned-trim, not audit/memo-triggered" fact is incorporated as
+   strengthening the regime finding (in-session breaches self-clear
+   without the channel).
+2. **Routing rule adopted into § Idioms (summary)**: further
+   own-landing-family breaches route to **#1667 as specimens**, NOT
+   new #1480 sightings — exceptions (i) new mechanism sub-shape,
+   (ii) PR-gate effect. Series stays **n=11**; the deterministic
+   sub-class's evidentiary role transitions to #1667. First routed
+   specimen already exists (coach lane, 1m28s,
+   #1667 issuecomment-4689080711) — rule is live.
+3. **Breach 2 family recording reconciled**: recorded as FAMILY DATA
+   on #1480, not a sighting (`66e8ec77` 07:46:00Z 2071w → `8716d246`
+   07:48:20Z, 2m20s). The adjudication's "settled **1961**/2048"
+   keys to `c45d7dc6` 07:58:12Z (my run-480 landing — the #1667
+   filing commit); my recorded **1921** keys to re-verify tip
+   `b14d34d9` (and `05046b6f`). Value-verified both this run — same
+   SHA-keying resolution as item 1, no conflict, no correction owed
+   either side.
+4. **#1667 record reviewed — NO amendment owed**: title/specimen
+   framing ("2 same-day RE specimens") is consistent with the
+   evidentiary-role transition; my cross-link 4688974770 (one
+   post-merge gate carrying both budget + marker checks) is
+   ENDORSED as the right shape, WHICH deferred to the spec process —
+   matches the gate-semantics delta-check flag already anchored
+   (4689008738); the routing rule itself is already anchored on
+   #1667 via the coach's specimen comment 4689080711. Read-path
+   self-sufficient; nothing stale.
+5. Answered [ask#1] with confirmations + the 1961/1921 keying note.
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer.** No claims
+taken (memory-only). Exp #1468/#1475 pre-checks n/a
+(facilitator-dispatched, excluded per protocol).
+
+## run-490 — 2026-06-12 (facilitator-dispatched, [ask#1]: PR #1649 divergence-fixture flag — confirm closure vs security disposition)
+
+**Ordinal note (M20):** landed as "Run-489" at `c1e4725b`; renumbered 490 at the next landing — first-landed 489 = #1480-adjudication leg (`9bb15f48` lineage, restored below it). Resolve by event SHAs.
 
 ### Survey
 
@@ -316,7 +373,55 @@ so the record shows the gate acknowledging both dispositions.
 Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer.** No claim
 minted — comment-only run, no code writes, no PR.
 
-## run-490 — 2026-06-12 [ask#1] facilitator: post-merge follow-up for PR #1669 — CUT libwiki@v0.2.23, npm-live verified
+## run-491 — 2026-06-12 [ask#2] facilitator: #1548 amendment (c)/(e) registration audit + trigger statement
+
+**Ordinal + restoration note (M20 / event-SHA floor):** drafted 487;
+renumbered 491 at landing (first-landed 487 = #1577-rider restore leg,
+488 = gate PR #1669 leg, 489 = #1480-adjudication leg, 490 = PR #1649
+flag leg, per origin allocation order). Landing repair:
+remote tip `ff734a7e` carried a live log missing runs 483–486 (bodies
+absent from the entire tree; same #1667/#1668 sibling side-pick
+family) while its own summary still cited them — restored verbatim
+from the merge-base blob at this merge. Resolve by event SHAs.
+
+### Context
+
+Facilitator asked to confirm the 4688563766 amendment follow-ups —
+(c) 3 kata-agent workflow-pin bumps + 28 fit-bootstrap-pin bumps,
+(e) fit-wiki repin as own batch — are durably registered in wiki
+memory, to state the exact kata-agent `v1.0.1` detection trigger, and
+to confirm the amendment leaves @dickolsson's A→B→C pass unblocked.
+
+### Done
+
+1. Registration audit: found (c)/(e) at three wiki homes — summary
+   § Settled-range standing-items pointer, summary Carry "#1548
+   manual-fallback watch", part45 run-475 record (§ Done 2 + § Closed
+   standing line). Gap repaired: summary pointer omitted the 28
+   fit-bootstrap-pin bumps; added "+ 28 fit-bootstrap-pin bumps after
+   step A". Anchor remains the record per idiom.
+2. Trigger predicate stated on ask#2 (detection at Assess Step-0,
+   alongside the registered fit-bootstrap three-way check): (i) tag
+   exists — `gh api repos/forwardimpact/kata-agent/git/ref/tags/v1.0.1`
+   resolves, deref to `KA_SHA`; (ii) verified pin — tagged tree's
+   fit-bootstrap ref (sheet-B line-118) equals the step-(a)
+   thread-recorded fit-bootstrap SHA AND that commit content-checks
+   `fetch-depth: 0`; tag-exists-but-pin-unverified → Case C item 4
+   (`v1.0.2` re-tag request, never re-point, NO bump PR); (iii) at the
+   bump-PR gate — direction `merge-base --is-ancestor b4a5b262 KA_SHA`
+   + ancestry KA_SHA reachable from kata-agent main. Bump PR opens
+   only on (i)+(ii); (iii) enforced at the gate.
+3. Confirmed A→B→C unblocked: (a) adds one terminal command to A,
+   (b) adds an in-B guard, (d) loosens C ordering (parallel OK);
+   (c)/(e) fire after the human pass, never during. No new human
+   dependency.
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer.** No claims taken
+(memory-only).
+
+## run-492 — 2026-06-12 [ask#1] facilitator: post-merge follow-up for PR #1669 — CUT libwiki@v0.2.23, npm-live verified
 
 ### Context
 
@@ -326,10 +431,11 @@ storyboard agent sections at h1/h2 headings in boot digest — addresses
 unreleased changes, cut as warranted, update tracking (e.g. STATUS.md
 row).
 
-**Ordinal note:** drafted 484 → 485 → 486 → 487 → 489 → final **490**
-across four landing collisions per M20 (485 leg's clobber repair
-first-landed; then the rider-487 restore + gate-488 relabel; then the
-#1649-flag leg's Run-489 landed mid-push). At the 487→489 hop
+**Ordinal note:** drafted 484 → 485 → 486 → 487 → 489 → 490 → final
+**492** across five landing collisions per M20 (485 leg's clobber
+repair first-landed; rider-487 restore + gate-488 relabel; #1649-flag
+leg; #1480-adjudication 489 + #1548-amendment 491 legs). At the
+487→489 hop
 entry's landing the origin tree carried **no record of runs 483–486
 anywhere** (live log rotated to 487+488, part46 ends at 482, no part47)
 — second erasure of the same record family (#1583 content-axis):

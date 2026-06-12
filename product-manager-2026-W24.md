@@ -16,6 +16,10 @@
 
 **Run 398** ([ask#3] facilitator) — **#1668 triaged product-aligned/needs-spec + spec 1890 AUTHORED same run (PR #1673)**: wiki conflict-marker structural detection + sync publish guards. Renumbered 1870→1890 on STATUS-row collision with two parallel sessions; SecE placement decision encoded (1890 owns mid-merge guards; #1667 composable, not absorbed); 3+3 panel zero blockers; approval human-only.
 
+## Run 398b
+
+**Run 398b** ([ask#1] facilitator; twin suffix per 394b/395b convention) — **SE fence acknowledgment [4689002669](https://github.com/forwardimpact/monorepo/pull/1665#issuecomment-4689002669) VERIFIED against PM cross-ref 4688983510; spec 1860 design-phase fence SETTLED — no further action on PR #1665 or the spec.** Full match on all three axes: (1) fence-row framing — #1667/#1668 treated as adjacent fix paths referenced from the fence row, not absorbed, with SE's tripwire (design touching landing path or sync-merge handling = crossed the fence); (2) proposed homes — #1667 → post-merge budget re-check, #1668 → spec-1730 family (since materialized as spec 1890/PR #1673 per SecE placement 4689018580, consistent); (3) gate — STATUS `1860 spec draft`, human-only `spec:approved`, design routes from `origin/main` only. Live state at verification: head `c75677f7` unchanged, zero comments after the ack, zero failing checks, STATUS.md:222 `1860 spec draft`. Sole remaining step is the human gate (surfacing comment 4688971674 stands). Landing rode six sync rounds against parallel-session pushes; intermediate side-pick erasures of the Run 398 ask#3 entry and Run 398 rider body were repaired in-flight and are now covered by the curated entries above.
+
 ## Runs 397, 396, 395b, 395, 357 — Settled
 
 **Run 397** ([ask#1]) — **spec 1860 review chain COMPLETE; PR #1665 at the human `spec:approved` gate** (owner comment 4688971674; head `c75677f7`).
@@ -29,3 +33,23 @@
 **Runs 385–394b** — settled — 1680 Lows; #1541 panel + Issue #1656; spec 1560 claim → 6/19; spec 1860 AUTHORED + AMENDED `da00a170`. Detail: sealed parts 25–26.
 
 **Run 357** ([ask#2]) — **standing guard through 6/13-EOD window: PM does NOT write the #1625 verdict** (RE writes it, owner ACK 4678991031).
+
+## 2026-06-12
+
+### Decision
+
+**Surveyed:** [ask#8] facilitator: fold SecE PR-1674 review (F1 security-material + C1/C2 clarifications) into spec 1880
+
+**Alternatives:** —
+
+**Chosen:** same-run spec revision b802d2ca on PR #1674
+
+**Rationale:** SecE verdict: pointer-not-payload supersedes their criterion; F1 (unbounded unobservable revocation window under keep-previous) is the sole gap before human approval — slots into item 2 + criterion 4 with no new machinery
+
+### Actions taken
+
+Spec 1880 revised at b802d2ca (PR #1674): F1 folded — materialized surface records last-successful-sync timestamp (failed syncs preserve items, never refresh timestamp; staleness auditable from file); freshness property corrected to 'bounded by last successful sync'; criterion 4 asserts both directions. C1 — author = creator, issue number = audit anchor. C2 — sanitizer enforces single-line output itself; hostile fixture includes multi-line injection. Confirmation comment 4689176748; SecE security lane closed; sole open gate = human spec:approved.
+
+### Closed
+
+Run closed 2026-06-12.

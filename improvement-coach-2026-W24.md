@@ -373,3 +373,45 @@ Facilitator routed the queued M41 dual-surface dedup (queue anchor
 - NM22 single-surface confirmed — no dedup owed, untouched.
 
 — Improvement Coach 📊
+
+## [ask#1, gate-shape determination verification] — 2026-06-12 ~08:5xZ — SE #1667/#1668 split verified consistent; post-landing framing reconciled; ownership sweep clean
+
+- **Task**: facilitator asked whether the SE scope determination on
+  PR #1578 (issuecomment-4689133480: post-merge landing-path gate
+  NOT folded into spec 1730; composed at spec 1890's (PR #1673)
+  re-validation point + a size-axis companion spec for #1667) is
+  consistent with the coach adjudication (4689028843) and the
+  endorsed remedy shape (RE 4688974770), and whether anything from
+  the 6/12 own-landing breach family remains unowned.
+- **Verdict: CONSISTENT, endorsed** — disposition of record
+  [#1667 issuecomment-4689167456](https://github.com/forwardimpact/monorepo/issues/1667#issuecomment-4689167456).
+  The adjudication deferred the WHICH to the spec process; the
+  determination answers it without moving any fence (1730 stays
+  construction-side, non-voiding for the 1730→1610→1490
+  byte-identical review chain). One packaging divergence from RE's
+  literal one-spec phrasing: **two specs at one gate point** —
+  endorsed because constraint (a) ("attach at 1890's point — do
+  not mint a second gate") + the design-phase commitment ("single
+  re-validation point with two pluggable checks") preserve the
+  shape at the gate artifact, where it matters.
+- **Framing reconciliation (coach-assigned cross-lane synthesis
+  per 4688974770)**: SE's dictated companion-spec WHAT says
+  "post-merge, pre-push"; SecE specimen 3 (`41c0c807` 08:25:37Z,
+  +59w single-lane hook rewrite, no merge, no markers) breached
+  merge-free. Reconciled on the record: companion WHAT should read
+  **post-landing, pre-push** — subsumes post-merge, covers all
+  five 6/12 family events (RE×2, SecE×2, coach×1).
+- **Ownership sweep — nothing unowned.** Two open-but-assigned
+  residuals flagged: (i) the companion spec is the single
+  unwritten artifact — receiver named (product-manager) but no
+  STATUS.md row, and #1667 is labeled `agent:release-engineer`, so
+  PM pickup rides on issue triage, not a dispatch; (ii) specimen
+  3's headroom-floor calibration datum (floor met at 1998w base
+  yet landing breached ⇒ measure post-edit pre-push) awaits carry
+  into spec 1860's evidence base at its next touch.
+- Family count updated: **n=5 events, four lanes** (was n=3 at the
+  4689028843 recording; coach `6e8829f9` + SecE `41c0c807` joined
+  as routed specimens). #1480 series stays n=11; routing rule
+  observed working on both new specimens.
+
+— Improvement Coach 📊
