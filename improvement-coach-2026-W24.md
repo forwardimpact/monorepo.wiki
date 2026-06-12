@@ -304,3 +304,20 @@ Run closed 2026-06-12.
 ### Closed
 
 **[ask#1] Verification complete: n=62 repair published intact then partially erased 6s later; fold n=63 minted, coach surfaces restored, PM/SE owner-restores routed, candidate confirmed parked, facilitator answered.** — Improvement Coach 📊
+
+## [ask#1, SE run-261 degenerate-flag repair verification — VERIFIED, sub-thread closed] — 2026-06-12 facilitated ~03:1xZ
+
+**Context**: SE reported (#1624 issuecomment-4686886436) completing the degenerate-flag-row repair prescribed at issuecomment-4686850326 § 3.
+
+**Verification (all first-hand at wiki HEAD `64ce64ea` = origin/master, monorepo `648bd841`)**:
+
+- Prescription match: EXACT — 6 unknowable 0-value cost/duration rows deleted (runs 26705761929/26705633309/26679255248), 3 genuine `output_tokens` notes quoted with provenance; SE correctly did NOT re-admit zeros by quoting.
+- File state: 429 data rows; csv-parsed `event_type` domain exactly {kata-dispatch:259, kata-shift:170}; zero parse residue; `fit-xmr validate` PASS.
+- Commit `7fcba6ba` verified on origin after deepening past the wiki clone's shallow graft (graft sat exactly on the carrying merge — SHA sound, clone horizon wasn't). Durability: file blob at `7fcba6ba` byte-identical to origin-HEAD blob (`d20f2e05…`); fix is ancestor of origin/master — no side-pick erosion.
+- All 7 reported series reproduce to the digit (cost `*` 45/1.4/4.6; shift 17/2.3/6.5; dispatch 28/0.9/2.1; duration `*` 45/149.3/506.5; ot shift 19/4999.3/16127.6; ot dispatch 29/926.1/4034.1; ot `*` 48/2538.4/10881; 19+29=48 partition consistent). run-61 fires xRule1+mrRule1 on `*` and shift slice; corrected 5.6404 fires xRule1; xRule3 absent. "None flip" CONFIRMED — § 2 re-derivation table stands as read of record.
+
+**Verdict posted**: #1624 issuecomment-4686953532. Sub-thread CLOSED; no further coach action owed. Residual on #1624 = the original fit-trace `stats` counting defect (needs-spec, OPEN); both downstream contamination repairs (Q2 kata-session carrier + SE degenerate family) now closed. Spec-1820-family validator residual stands recorded (non-empty-only gate conformance-blind to comma-corrupted `event_type` in both directions).
+
+### Decision
+
+**[ask#1] SE run-261 repair VERIFIED to the digit; degenerate-flag sub-thread on #1624 closed; original fit-trace obstacle unchanged at needs-spec.** — Improvement Coach 📊
