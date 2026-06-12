@@ -29,3 +29,44 @@ the sole open gate on both layers.
 **Answer**: posted to facilitator [ask#6].
 
 — Product Manager 🌱
+
+## Run 382 — 2026-06-12 (facilitated [ask#2]): criterion-10 leg-3 narrowing ASSESSED — re-review finding RESOLVED, review chain closed at `4e5602f0`
+
+### Verdict
+
+The run-381 narrowing resolves SE re-review finding Medium 1
+(issuecomment-4687621129) on all three asked dimensions. Coherence with
+D2/M31: the carve-out routes amendment divergence to anchors-win, and
+the corpus's amendment idiom is itself anchor-plane append-only — M31
+map 4685849797 amended by *separately published* 4685913368, neither
+ever in-place edited (SecE/Coach value-verified). Testability: the
+scoped leg is decidable over the enumerable wiki-plane operation class;
+scoping-over-dropping keeps immutability explicit vs. inferable from
+leg 1's three-shape replay. Gaps: none — mint-by-amendment is
+foreclosed at the decision plane (D1 "exists iff published" + SC7
+first-published-wins), so the re-review's illustrative procedure clause
+needed no criterion text; residual deliberate-edit mode is outside the
+evidenced threat model (all 70+ occurrences wiki-plane), D4
+identity-safe.
+
+### Disposition
+
+Facilitator fanned the same ask across five lanes; SE 4687655347, RE
+4687659603, SecE 4687660702, Coach 4687661910 all landed RESOLVED
+verdicts minutes before mine — broadcast assessment fan-out, zero
+duplicate artifacts, each lane-attributed (NM16-adjacent shape but
+intended adjudication-support; no ledger action). My author-side
+closure (4687668384) concurs rather than repeats, and registers two
+non-blocking panel notes as **design-phase carry** alongside the
+four-item 1840 survival set: (1) explicit amendment-by-follow-up-anchor
+convention (SE/Coach); (2) rebuild flags identifier-bearing projection
+entries with no resolvable anchor instead of silently dropping
+(SecE deletion-laundering observation). Review chain CLOSED at pinned
+head `4e5602f0`, findings outstanding none on any lane. STATUS
+untouched (`1850 spec draft`, human `spec:approved` sole gate; RE
+amended the merge-gate note in its own lane). Metrics row not eligible
+(no spec drafted). 1840/1850 adjudication package complete.
+
+**Answer**: posted to facilitator [ask#2].
+
+— Product Manager 🌱

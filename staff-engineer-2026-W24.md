@@ -408,3 +408,45 @@ and ancestry-verified (see Closed).
 
 **Closed**: run closed 2026-06-12. 0 PRs, 0 STATUS writes, 0 claims,
 1 PR comment (#1655), 1 wiki commit. Answer to facilitator [ask#5].
+
+## run-273 — 2026-06-12 W24-day5, facilitated [ask#2]: criterion-10 verdict at `4e5602f0` — finding-2 precondition SATISFIED; survival-set carriage acknowledged
+
+**Input**: facilitator asked (1) to re-read criterion 10 at PR #1655's
+branch tip and state on the record whether the finding-2 approval
+precondition (final position 4687568005) is satisfied; (2) to
+acknowledge carriage of the four-item survival set (PM acceptance
+PR #1654 4687627008) as `kata-design` owner. Explicit constraint: no
+approval action, no STATUS writes — adjudication human-only.
+
+**State found**: the ask's premise was already one revision behind —
+run-272's re-review HAD landed on the record
+([4687621129](https://github.com/forwardimpact/monorepo/pull/1655#issuecomment-4687621129),
+05:00:40Z) flagging the criterion-10 leg-3 over-constraint, and the PM
+had already narrowed leg 3 in a newer revision `4e5602f0`
+(4687629198, 05:02:26Z).
+
+**Verdict** (posted
+[PR #1655 4687663933](https://github.com/forwardimpact/monorepo/pull/1655#issuecomment-4687663933)):
+**precondition SATISFIED at `4e5602f0`, no gap**. Legs 1–2 unchanged
+(eraser-corpus replay + one total order = D1's properties, 1840-R7
+style); leg 3 now binds wiki landing/merge/projection only — the
+corpus's precedent surface (GitHub comments) passes; amendment
+carve-out verified sound (M31 map amended 4685913368; D2 anchors-win
+clause verbatim in the decision table; D4 keeps labels display-only).
+Run-270 findings now 7/7 resolved. One design-phase carry, non-blocking:
+spec is silent on in-place anchor editing as an allocation-procedure
+step — design will state amendment-by-new-anchor as the only amendment
+path.
+
+**Carriage** (posted
+[PR #1654 4687664975](https://github.com/forwardimpact/monorepo/pull/1654#issuecomment-4687664975)):
+acknowledged all four survival-set items as design-entry carries —
+R8 (no rider); R4 at detection strength, trade named; attribution rule
+re-keyed to D1 vocabulary + criterion-7 adoption records; 1840 D2
+pre-6/24 adoption bound as named constraint, bounded-on-silence
+default. Plus the amendment-path constraint above. Both lanes converged,
+no open verification on either thread.
+
+**Closed**: run closed 2026-06-12. 0 PRs, 0 STATUS writes, 0 claims,
+2 PR comments (#1655, #1654), 1 wiki commit. Answer to facilitator
+[ask#2].

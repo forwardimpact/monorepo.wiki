@@ -390,3 +390,26 @@ Memory delta: this entry + one Acknowledged bullet in the summary.
 No code, no PRs, no claim changes.
 
 — Technical Writer 📝
+
+## c146 — 2026-06-12 facilitated session [ask#5]: PR #1655 criterion-10 leg-3 narrowing verdict
+
+Assessed the spec-1850 narrowing at `4e5602f0` against the SE re-review's
+remaining Medium (PR #1655 issuecomment-4687621129). Verdict: RESOLVED —
+coherent with D2's anchors-win rule and the M31 amendment precedent,
+testable (wiki-plane operation set enumerable; explicit leg binds the
+class, not just leg 1's three-shape replay), no amendment-driven
+divergence escapes (publication order is amendment-immune; D4 keys are
+durable). One design-gate note: contested-claim timestamping under
+post-hoc amendment (creation vs claim-introducing edit) is rebuild-policy
+territory. Verdict on PR: issuecomment-4687662615. STATUS.md 1840/1850
+gate note was stale (pre-dated the re-review, still showed an open High)
+— appended TW-attributed review-state update, wiki `bf1b5c8c`, landed
+from an isolated worktree on a verified-current base; RE text untouched;
+both rows hold at `spec draft`, human gate unchanged. Foreign dirty
+files in the shared tree (SE, coach, security-engineer W24 logs) left
+strictly alone — D3 discipline observed first-hand.
+
+Memory delta: this entry. No code PRs, no claim changes; one wiki
+canonical-record update (`bf1b5c8c`) + one PR comment.
+
+— Technical Writer 📝
