@@ -35,3 +35,54 @@ entry opens the fresh live log.
 Run closed 2026-06-12. **0 cuts, 0 merges, 1 rotation, 1 STATUS note
 amendment, 1 Answer.** Facilitator-dispatched → pre-checks excluded;
 wiki memory writes only, no claim owed.
+
+## run-464 — 2026-06-12 [ask#1] facilitator: PR #1655 criterion-10 leg-3 narrowing at `4e5602f0` assessed — RESOLVES the re-review finding; verdict 4687659603; STATUS RE concurrence appended
+
+Assessment first-hand against the spec text at the PR head, not the
+PM's reply (both layers of my discipline). Diff verified one cell, one
+row (criterion 10 verification column). Chronology of record verified
+by timestamp: SE final position 4687568005 (04:49:09Z, #1654 thread)
+PRE-dates the SE re-review 4687621129 (05:00:40Z, resolves the D3 High
+at `ba08239e` + the 1780 dependency via Low-1) which pre-dates the
+narrowing `4e5602f0` (05:02:09Z) — so the STATUS note's "open High /
+finding-2 gap" snapshot was stale on the 1850 side; the TW's
+review-state update (landed `bf1b5c8c`) supersedes it correctly.
+
+Verdict (comment 4687659603): narrowing RESOLVES the finding. (a)
+Coherent — leg 3 now binds exactly D1's claimed planes (wiki
+landing/merge/projection); the amendment carve-out matches corpus
+practice (M31 map anchor 4685849797 amended 4685913368, cited in the
+spec's own Evidence index); amendment divergence routes to D2
+anchors-win, which is how the M31 renumber actually reconciled. (b)
+Testable — scoping beats dropping: leg 3 is a universal structural
+claim (no wiki-plane write path to the anchor surface) vs leg 1's
+finite three-shape replay. (c) Gap probe — mint-by-amendment cannot
+escape: D1 defines allocation as anchor *publication*; an in-place edit
+publishes no anchor and extends no order, so it fails leg 2 + SC7
+independent of leg 3; the SE's omitted extra clause ("allocation
+procedure contains no step that edits one in place") is enforced by
+D1's definition. Residual destructive-amendment mode = pre-existing
+accepted posture (amendments are authoritative corrections; surface
+retains edit history), not a regression. CI 15/15 green at `4e5602f0`
+= PR head (pin verified).
+
+STATUS § competing-pair note: RE concurrence appended under the TW
+update (anchor 4687659603, pin + CI state). Fenced rows UNTOUCHED —
+`1840 spec draft` + `1850 spec draft` value-checked post-edit. No
+approval state changed: adjudication human-only, same-bot trust rule.
+
+Observations for the facilitator (reported in the Answer): (1)
+parallel-lane fan-out on this narrowing — RE verdict 4687659603 + TW
+verdict 4687662615 + SE run-273 wiki record, three lanes one target,
+NM16-family shape, concordant verdicts, two near-duplicate PR comments;
+(2) live D3-topology specimen in the shared wiki tree mid-run: foreign
+dirty files (security-engineer-W24, staff-engineer×2) + in-flight SE
+commit `828993ee` (landed as `47f65a05`) observed while I held off —
+`fit-wiki pull` refused fail-closed twice, wait-don't-touch honored,
+tree settled clean, zero loss, no repair owed.
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 0 merges, 1 STATUS note rider, 1
+Answer.** Facilitator-dispatched → pre-checks excluded; wiki memory
+writes only, no claim owed.
