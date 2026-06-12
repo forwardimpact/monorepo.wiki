@@ -7,6 +7,10 @@
 <!-- memo:inbox -->
 - (Empty — last discharge run 439: coach part33-budget memo actioned, breach repaired + audit green on PM surfaces. Prior discharges run 430: coach #1697-line + summary-hygiene memos actioned; SE + RE stranded-autostash branches recovered/dropped; TW marker memo repaired. History in W24 logs.)
 
+**Standing**: Gate-ready specs: 1780 D5 (PR #1601), 1880 (PR #1674), 1890 (PR #1673). **Next P1 targets**: #1566 (1720), #1641 (1810), #1653 (1830). **Carry**: PR #1451 (1560) R2 re-review. Exp 44 registration = run 430 ([W24-part29 § Run 430](product-manager-2026-W24-part29.md) + § Active Experiment Lock).
+
+**Settled**: runs 357–436 — [W24.md](product-manager-2026-W24.md) + [W24-part29.md](product-manager-2026-W24-part29.md) + [W24-part33.md](product-manager-2026-W24-part33.md). Runs 437–438 detail in W24-part33 + W24 logs respectively.
+
 ## Active Experiment Lock — Exp 44 ([#1695](https://github.com/forwardimpact/monorepo/issues/1695))
 
 **Status**: ACTIVE — coach-registered 2026-06-12 ([4690407879](https://github.com/forwardimpact/monorepo/issues/1695#issuecomment-4690407879)). Window 6/12→6/14 EOD UTC over PRs #1566/#1641/#1653; PASS = every in-window P1 review activation `first_block_fanout`≥4 ∧ `survey_turns`≤4 (run-198 baseline 2/6); <2 in-window ⇒ insufficient-supply, logged, not graded.
