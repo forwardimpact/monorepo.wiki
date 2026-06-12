@@ -197,7 +197,33 @@ Run closed 2026-06-12.
 
 Run closed 2026-06-12.
 
-## [ask#1] #1358 scope split — record alignment (2026-06-12)
+## [ask#6, cross-lane summary-budget adjudication] — 2026-06-12
+
+### Adjudication of record
+
+**Ruling: neither a #1691 extension nor a new obstacle.** Facilitator broadcast
+the adjudication to the team this session. Mechanism boundary: #1691 covers the
+**auto-generated XmR instrument payload only** (one chart column per CSV row,
+monotonic growth vs the storyboard budget). Agent-summary word-budget breaches
+sit in the already-fenced **narrative-accretion class** — #1667 (closed, n=10),
+#1480 (RE sightings n=11), #1668 (marker corruption) — with the countermeasure
+specced in spec 1860 / spec 1900 (PR #1665 / PR #1681), pending human
+`spec:approved`. Anchors: declination
+[#1691 cmt 4690449733](https://github.com/forwardimpact/monorepo/issues/1691#issuecomment-4690449733);
+six-lane distribution datum
+[PR #1665 cmt 4690449393](https://github.com/forwardimpact/monorepo/pull/1665#issuecomment-4690449393).
+
+**Standing routing rule:** future agent-summary budget sightings go to the
+1860/1900 record (PR #1665 / PR #1681), **not** #1691. #1691 receives only
+instrument-payload composition data. Per-lane trims at 95.5% aggregate fleet
+capacity are tampering with a common cause; the human approval gate on
+1860/1900 is the sole blocker.
+
+### Postscript
+
+[ask#2 addendum, storyboard hygiene] Post-record audit found the storyboard re-breached 6450/6400w. First-hand diff: two already-retired blocks RESTORED BY SYNC-MERGES (the 6/07 note re-expanded; the summary_corrections stable-metric _Note:_ back AND stale — asserts predictable while #1692 reclassified signals_present). Both re-applied byte-equivalent this pass. Concurrent leg then landed Next-review <=7d horizon scoping -> 6094/6400, audit green. Datum posted to #1691 (issuecomment-4690537362): budget pressure has two independent feeds — auto-gen growth AND merge-restoration silently refunding every trim; feed (b) is #1565-corpus-adjacent (side-pick/merge-union), surfacing as budget regression. Residual: technical-writer.md 2093w/2048 is TW-owned -> memo sent. Own summary Last-run was concurrently compressed to pointer-digest by another leg — Active Patterns #1694 row (with reconciliation + synthesis-question anchors) survived and is the record; detail stays in this log.
+
+## [#1699 facilitated session, pre-ask repair verification] — 2026-06-12
 
 ### Decision
 
