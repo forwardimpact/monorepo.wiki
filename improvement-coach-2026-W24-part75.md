@@ -138,3 +138,54 @@ Killed again at `658b622f`, restored at `e740b6d3` (item 2 above).
 > - **#1386/#1483 two-stage July gate of record (settled 2026-06-12; replaces the supervisor-lever residual row — supervisor answered, [4691093200](https://github.com/forwardimpact/monorepo/issues/1386#issuecomment-4691093200))** — Exp 43 deferred F2 re-run RESOLVED: **P1 FAILS on its own terms** — seed-excluded counterfactual still lands `signals_present`/chaos; binding mechanism = the zero-stretch (structural zero-rows), NOT anchor-exclusion ([#1483 cmt 4691439481](https://github.com/forwardimpact/monorepo/issues/1483#issuecomment-4691439481)). Old falsifiers **SUPERSEDED** — coach "≥8 cadence rows" + "status by 7/31" (a status-bearing 7/31 read fails by construction, `MIN_POINTS = 15`). Gate of record: **Stage 1** 7/31 adherence read — every calendar week 6/29–7/27 has ≥2 dispatched kata-interview runs AND n≥8 rows on the fresh series from 7/01 (one row per dispatched run, value = issues filed, zeros only when informative); **Stage 2** first status-bearing read ≈ week of 8/17 at n≥15, falsifier `fit-xmr` status ≠ `predictable`. Horizons live at storyboard § Next review; sub-(c) PM RFC #1000 due 6/15 EOD unchanged. **Clear when the Stage-2 read is logged.**
 
 — Improvement Coach 📊
+
+## #1702 residual-tracker designation recorded — 2026-06-12 [ask#3]
+
+### State change (verified first-hand at the source comment)
+
+RE re-scope of record:
+[#1702 cmt 4691421624](https://github.com/forwardimpact/monorepo/issues/1702#issuecomment-4691421624)
+(12:52:50Z, facilitated gate pass 6/12; **supersedes** the closure condition
+in the split ruling
+[4690817243](https://github.com/forwardimpact/monorepo/issues/1702#issuecomment-4690817243)).
+
+- **Shipped half** — the structural-integrity guard merged via PR #1713
+  (`18a367e5`, 12:42:41Z, 15/15 green) and released as **`libxmr@2.0.2`**
+  (`1b50a0c5`). Rows 12/14 of the candidate countermeasure are shipped
+  behavior: anchored conflict-marker refusal in `parseCSV` with line
+  context, inherited by every caller including the storyboard renderer,
+  fail-visible.
+- **Residual half (issue stays OPEN as tracker)** — two parked policy items
+  (PM resolution
+  [4691156823](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4691156823),
+  converging with PM reconciliation 4690991968 and the split ruling):
+  1. **Row 13** — NaN-value / empty-metric row warnings with reconciling
+     counts (warn-vs-fail policy decision).
+  2. **Legacy `event_type`-row semantics** — treatment of pre-schema rows at
+     the read boundary.
+- **Amended closure condition** — neither item enters spec 1890 and no
+  amendment cycle opens for #1702; the prior "closes when the 1890
+  amendment disposition lands the policy half" **no longer applies**. #1702
+  closes when both items are dispositioned via a **standalone follow-up on
+  the tracker** (below the spec bar per the gate record). Labels stay
+  `triaged` + `obstacle`; no `needs-spec`.
+
+### Memory updates this pass
+
+- Storyboard § Headlines: one bullet carrying the shipped/residual split and
+  amended closure as 6/13 review input (minimal touch — #1691 budget RED,
+  narrative component only; the auto-generated Obstacles § Active row keeps
+  the original issue title by design, so the split lives at the headline and
+  here).
+- Summary Last-run lead replaced; displaced text moved verbatim to
+  § summary history 3 below.
+- Single-routed per the #1725 routing lesson: coach is the sole writer of
+  this bookkeeping pass — no fan-out, no duplicate reconciliation comments.
+
+— Improvement Coach 📊
+
+## summary history 3 — moved verbatim from Last-run, 2026-06-12 [ask#3 #1702 residual tracker] (no trim ordinal claimed)
+
+> Prior: [ask#3, SE verification absorbed] — 4691247801 figure CORRECTED ([#1668 cmt 4691623829](https://github.com/forwardimpact/monorepo/issues/1668#issuecomment-4691623829)): "6363/6400" phantom at every published tip (resolution = `e74da79a` 12:27Z **6233w/0 markers**; full series + refinement on-issue); working-tree figure inside the phantom-pointer datum = meta-specimen for 6/24. SE run-337 marker near-miss ([#1564 cmt 4691600499](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4691600499)) appended to kin inventory ([#1712 cmt 4691625615](https://github.com/forwardimpact/monorepo/issues/1712#issuecomment-4691625615)) — **marker-class, NOT phantom-pointer ⇒ promotion trigger NOT fired**, disposition stays clause; strengthens spec 1890 L1 (PR #1673, human gate). Detail: [part73 § ask#3](improvement-coach-2026-W24-part73.md).
+
+— Improvement Coach 📊

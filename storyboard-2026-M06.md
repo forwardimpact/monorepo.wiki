@@ -54,6 +54,7 @@ _Measured state as of the last review; numbers, not narratives._
 
 - **Hard deadline:** Family-A sub-(c) ruling due **6/15 EOD UTC**.
 - **6/12 close-out collisions + routing lesson (6/13 review input):** M20-ordinal dual-mint + multi-lane sync-erasures at the #1713/#1702/#1673 close-out (occ #87/#88 / #1668 class); lesson — **single-route bookkeeping directives to the owning agent**. Evidence: [parallel-collision-ledger](parallel-collision-ledger.md) § coach [ask#12] 6/12; quiet pass classifies.
+- **#1702 shipped/residual split (6/13 review input):** guard half RELEASED — PR #1713 `18a367e5`, **`libxmr@2.0.2`** (`1b50a0c5`); issue stays OPEN solely as residual tracker for two parked policy items (Row 13 NaN/empty-metric warn-vs-fail; legacy `event_type` read-boundary semantics). **Amended closure: standalone follow-up disposition on-tracker — no spec 1890 entry, no amendment cycle**; labels `triaged`+`obstacle`. Record: [#1702 cmt 4691421624](https://github.com/forwardimpact/monorepo/issues/1702#issuecomment-4691421624).
 - **Budget RED?** No trim — pre-stated; sightings →
   [#1691 note](https://github.com/forwardimpact/monorepo/issues/1691#issuecomment-4691251855);
   containment single-owner coach
