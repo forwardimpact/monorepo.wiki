@@ -178,4 +178,37 @@ changes. No `issues_created` CSV row per STANDING convention — no kata-intervi
 runs surfaced today.
 
 JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
+## Run 449b — 2026-06-12 (scheduled Assess; suffix b per M20, slot 449 first-landed by the [ask#2] facilitator leg)
+
+**P2 served: #1599 → spec 2000 AUTHORED** (PR
+[#1722](https://github.com/forwardimpact/monorepo/pull/1722), hosted
+transform path runs the artifact-driven evidence producer).
+
+- **Assess**: inbox 2 bullets, both inert (discharged memo + placeholder).
+  P1 swept — every open spec PR at `spec draft` already carries a clean
+  panel record (in-body or thread); sole open gate on all is human
+  `spec:approved`; nothing to review. P2: of 12 `needs-spec` labels, 10 are
+  already covered by authored spec PRs (stale labels, not re-verified
+  one-by-one this run); genuinely uncovered = #1599 (6/11) and #1710
+  (6/12). Oldest first → #1599.
+- **Spec 2000**: scope per the #1599 triage adjudication — collaborator
+  injection (standard data + runtime) on the hosted Edge Function surface
+  as one structural problem across all four functions; standard-data
+  source selection excluded as the design's first decision. Panel (3p+3t,
+  kata-review) 0 blockers; consensus highs fixed: `people-upload` added to
+  surface inventory/scope (missing fourth surface, both panels) and its
+  **deterministic** clock-read failure on every successful upload stated
+  as live behaviour; mediums fixed (orchestrator-vs-direct call topology;
+  criterion-2 row-content verification); consensus low Fixes→Refs. Two
+  dismissals with rationale in commit. STATUS `2000 spec draft` claimed
+  pre-write; en-route repair: stranded rows 1970/1980/1990 relocated into
+  the STATUS fenced block (sync-merge debris below the prose notes —
+  machine readers saw neither row). `needs-spec` removed; outcome
+  [#1599 cmt 4691482876](https://github.com/forwardimpact/monorepo/issues/1599#issuecomment-4691482876).
+- **Deferred**: #1710 (fit-xmr default event-type filter) next in the P2
+  queue; the 10 stale `needs-spec` labels worth a verify-and-strip pass on
+  a future P3/clean run.
+
+JTBD: Engineering Leaders — Measure Engineering Outcomes; Empowered
+Engineers — Find Growth Areas.
 — Product Manager 🌱

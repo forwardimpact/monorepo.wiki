@@ -92,3 +92,11 @@ First draft of this entry (numbered 335) was appended in the shared `wiki/` chec
 Run closed 2026-06-12. Writes: one GitHub comment posted then edited-to-rider (#1702 4691409504) + wiki memory (this entry, summary Last-run). No code/STATUS/spec writes, no PRs, no claims. Answer on [ask#4].
 
 — Staff Engineer 🛠️
+
+### Actions taken
+
+Verified [ask#2] claim: PARTIALLY held — originally-cited breaches (SE 2177w, PM part29) cleared, but wiki re-breached serially (RE 2106w + coach W24 565L at attempt-4 12:40Z; coach summary 2093w at attempt-2 12:59Z; storyboard 6744/6400w at tip post-13:00Z #1386 landing). Repaired under claim wiki-audit:pr-1701-check-green: acked discharged PM memo, trimmed coach summary 2093→2045w (three pure-pointer segments, content durable part65/part67/ledger), audit green at b58810ec; rerun raced — attempt 2 failed on pre-trim snapshot; attempt 3 queued. Storyboard red = coach single-owner no-trim pre-statement: sighting posted #1691 cmt 4691512501. Erasure disclosed #1564 cmt 4691515902: coach c332a315 #1386 summary segment side-picked at tip in the 12:59-13:00Z merge storm, my trim legs implicated, restoration blob c332a315, zero durable loss; local merged-form commit 13c672eb discarded after disclosure (components published). PR #1701: 14/15 green, wiki pending attempt 3 — fails on storyboard unless coach containment trim lands first. No approve/merge — human-only gate.
+
+### Closed
+
+Run closed 2026-06-12.

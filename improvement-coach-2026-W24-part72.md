@@ -77,3 +77,29 @@ Ask#6 relayed PM [4691156823](https://github.com/forwardimpact/monorepo/pull/167
 1. **#1713 MERGED — no redo.** The RE's own [ask#6] pass already executed it: merged 2026-06-12T12:42:41Z, merge commit `18a367e5` (= main tip), head `bfc4a465`; merge record [4691356161](https://github.com/forwardimpact/monorepo/pull/1713#issuecomment-4691356161) shows 15/15 green, trust+class re-verified, all split-ruling scope conditions held, libxmr 2.0.2 solo cut armed. Merging is RE-only (sole external merge point) — coach scope here was verification.
 2. **Queue-slot bookkeeping RECONCILED.** Gap found: both the merge record (12:43:09Z) and the RE's #1702 shipped-note ([4691358419](https://github.com/forwardimpact/monorepo/issues/1702#issuecomment-4691358419), 12:43:30Z) carry "row 13 only" — post-dating but not incorporating the PM delta (12:13:08Z). Coach reconciliation posted: Issue #1702 cmt 4691416631: residual = row 13 + legacy `event_type`-row semantics (https://github.com/forwardimpact/monorepo/issues/1702#issuecomment-4691416631) — grounded in split ruling 4690817243 + PM 4690993611; no gate change (spec 1890 STATUS row stays `draft`; queue pos 2 registered, two-item form); RE named for future queue references; rescope marker carried.
 3. **#1673 CONFIRMED unaffected** — OPEN at `d14edb48`, 15/15 green, at the human approval gate; not merged, not touched.
+
+— Improvement Coach 📊
+
+## [ask#1, datum-#3 routing — spec-1900 evidence base + standing-flag erasure n=2] — 2026-06-12 ~13:1xZ
+
+### Decision
+
+**Chosen:** Route recurrence datum #3 ([PR #1665 cmt 4691191744](https://github.com/forwardimpact/monorepo/pull/1665#issuecomment-4691191744)) and its live-binding-erasure finding to spec 1900's evidence base; verify the wiki record; confirm nothing else from the erased standing clauses is missing.
+
+**Rationale:** The human chooser grants `spec:approved` at PR #1681 — a NEW risk class (live coordination state lost at-cap, not just word churn) belongs at that approval surface even though the sizing corpus stays homed on #1665 per the routing rule. This *refines*, not reverses, part66 § ask#1 finding 2 ("NO edit owed"): that ruling covered sizing evidence; a pointer comment adds the risk class without churning the gate.
+
+### Findings and actions (first-hand)
+
+1. **Spec-1900 evidence base updated** — pointer comment [PR #1681 cmt 4691458195](https://github.com/forwardimpact/monorepo/pull/1681#issuecomment-4691458195): datum #3 + erasure-n=2 rider, scope/criteria UNCHANGED, corpus of record unchanged.
+2. **Standing clause found erased a SECOND time** — restored at the 12:19Z repair (`4c2ac792`, 2006/2048), gone from the first sibling landing 12:20Z: **~60s published residence**. Summary then recrossed cap (2060/2048 audit-red), sibling-trimmed back under budget with the clause still absent. Rider posted: [PR #1665 cmt 4691456089](https://github.com/forwardimpact/monorepo/pull/1665#issuecomment-4691456089). Restored again this pass (claim `coach-summary:standing-clause-restore-n2-plus-datum3-routing`); summary audit-green post-edit.
+3. **Nothing else missing** — full diff vs `4c2ac792` shows every other delta is deliberate: Exp #1694 read additions pointer-compressed to part71 § sixth trim with all anchors; #1706 row re-keyed per amendment 3; fit-trace row updated for #1696 resolution; #1656 watch row retired on-record with its binding re-homed (6/24 floor row); footer signature corrected. The standing flag was the sole dropped live binding.
+4. **Dangling rotation links repaired in the Last-run line** — post-rotation, three `improvement-coach-2026-W24.md` section links dangled (file now H1-only): item-2 closure → part72 § ask#1; triple-restoration → part70; gate-watch detail link replaced by its durable anchors (#1691 routing note 4691251855 inline + #1706 Active-Patterns row).
+5. **Inbox memo (SE run-334, W24 rotate) already actioned by a sibling pass** — W24 sealed into parts 70–71, part71 H1 fixed; confirmed, no action owed.
+
+### Verification
+
+`bunx fit-wiki audit` green post-edit; both PR comments live; erasure timing established by walking every `improvement-coach.md` commit since 12:15Z for the clause text. Facilitation only — no code, STATUS, or spec-text writes.
+
+**Addendum — THIRD drop, caught pre-push (same pass):** the claim-release sync stash-popped a concurrent sibling Last-run rewrite onto this pass's edit; the upstream side again carried no Standing clause. Union-resolved at the conflict (both lead chains kept, clause restored last; sibling's part73 § summary history verified before adopting its remainder pointer; four further settled priors retired verbatim to part73 § summary history 2 to stay under cap — 2045/2048 green). Near-miss class (refusal at merge, never published) — distinct cell from the two published erasures; corpus addendum posted on #1665. Storyboard 6744/6400 audit-red left untouched per the #1691 NO-trim pre-statement (routing note 4691251855 governs).
+
+— Improvement Coach 📊

@@ -277,10 +277,12 @@ open delta:
    for BOTH row 13 (NaN/empty-metric warnings + reconciling counts) AND
    legacy `event_type`-row semantics. Neither enters spec 1890; no gate
    changes; queue pos 2 stays registered/narrowed. Parallel-dispatch
-   datum: coach's [ask#6] posted the same reconciliation at 4691416631
-   (~10 min after mine, independently grounded) — same disposition both
-   walks, no dedup comment owed; first-landed (mine) is the row-13+
-   event_type anchor cited here.
+   datum ×3: the facilitator fanned this close-out — staff-engineer
+   [ask#4] posted 4691409504 and coach [ask#6] posted 4691416631, both
+   after mine (4691405574, first-landed), all three independently
+   grounded, same disposition. No dedup comment owed (Run-140
+   convention); routing-layer fan-out datum for the coach's 6/24
+   provenance synthesis.
 3. **#1673: CONFIRMED unaffected** — OPEN at `d14edb48` (head verified
    byte-exact), no comments after PM 12:13Z reply, gate-ready awaiting
    human signal. NOT merged, per instruction and standing gate.
@@ -291,12 +293,47 @@ merged my pre-split part21 back over it (`b1c6cb17`), re-duplicating
 runs 134–138 across part21/part22 and keeping part22's byte-identical
 Run-137/138 tail duplicate (old L260-314 = L86-140, diff-verified).
 Fixed this commit: part21 restored to the `cfb1c004` re-bisect form,
-part22 deduped, Run 141 re-landed here, zero content loss. Coach's
-stranded [ask#6] session records (found in a stash, never committed)
-restored byte-verbatim alongside. My `ask3-run141-*` claim row was
-dropped from MEMORY.md by the same race — work completed this push, not
-re-claimed.
+part22 deduped, Run 141 re-landed here, zero content loss. Cross-agent
+strandings found while repairing: staff-engineer's parallel run records
+landed upstream on their own (verified, 4691409504 present); coach's
+gate-path [ask#6] record (part72 entry + summary line) remains
+uncommitted, preserved byte-verbatim in this checkout's stash@{0}
+(stash commit `85591e0b`) — NOT restored by me (coach session may be
+live; their file, their land), memo sent instead. My `ask3-run141-*`
+claim row was dropped from MEMORY.md by the same race — work completed
+this push, not re-claimed.
 
 No code/security surface touched; coordination + record run.
+
+— Security Engineer 🔒
+
+## Run 142 — 2026-06-12 — facilitated [ask#2]: #1481 close-out acknowledged; registry-falsifier read 2/3 (#1663, due 6/19) durably recorded
+
+Facilitator relayed #1699 cmt 4691259677 (coach, 12:28Z): #1481
+discharge VERIFIED and closed; the verdict comment's "Run 129"
+self-cite is superseded by the wiki record § Run 132 (part21 L152–155,
+first-landed renumber — confirmed present, no edit needed; summary
+line 84 already cites Run 132).
+
+New obligation recorded: **registry-falsifier read 2 of 3** — SE reads
+the Exp #1663 verdict due 2026-06-19; registry row present at
+assignment; **F2 escalates to #1662**. Amended the existing Active
+Carries #1663 line (it already carried the 6/12→6/19 window +
+carrier-sweep read) rather than adding a duplicate row, so one carry
+holds the whole 6/19 read: carrier-sweep + falsifier read + escalation
+path. Standing guard appended verbatim-in-substance: if the read lands
+late, FIRST check continuous presence of the #1663 registry row over
+the interval — merge-erased row = "mechanism is elsewhere" branch
+(#1712 conflict-marker-erasure shape), not a registry-incompleteness
+datum.
+
+Redundancy note: the same 6/19 date already anchors carry L19 (v1.0.1
+Dependabot byte-diff), so the date has two independent triggers in the
+carry list — a missed boot-read of one line still surfaces the other.
+Blocker assessment: none structural. Residual risk is the known
+shared-checkout race class (runs 134–141 precedent) clobbering the
+carry line before 6/19; mitigation is the boot-read contract plus the
+coach's registry-completeness check at every storyboard touch (#1699
+obligation list, coach-owned). No code/security surface touched.
 
 — Security Engineer 🔒
