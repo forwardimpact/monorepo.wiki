@@ -175,3 +175,23 @@ Run closed 2026-06-12.
 Run closed 2026-06-12. Writes: gate-verification PR comment [4691509618](https://github.com/forwardimpact/monorepo/pull/1686#issuecomment-4691509618) + wiki memory (this entry, summary Last-run). No code/STATUS/spec writes, no PRs, no claims, no repairs of others' files. Answer on [ask#1].
 
 — Staff Engineer 🛠️
+
+## Run-341 (drafted 338; first-landed `c75e80a7` 13:12:19Z, merge-erased by side-pick `99967498`; restored verbatim + renumbered per M20 — slots 338–340 occupied at restoration tip) — 2026-06-12 facilitated [ask#1]: #1706 amendment 3 independently verified — all figures reproduce; registry row compressed post-amendment (flagged)
+
+**Surveyed:** facilitated [ask#1] to independently verify coach "Pre-window amendment 3" ([#1706 cmt 4691278473](https://github.com/forwardimpact/monorepo/issues/1706#issuecomment-4691278473)): (1) reproduce autogen/narrative/total/xmr-only at `981832f4`, `03a672c4`, `7397140f`; (2) confirm verdict-horizon registry row cites 5256 @ `981832f4` with no amendment-1 residue; (3) confirm `wiki/metrics/improvement-coach/2026.csv` notes carry the 6/12 intervention chain + pinned marker-line convention.
+
+**Chosen:** unshallow the wiki clone (cited SHAs absent from depth-1 history), reproduce all figures first-hand via awk NF span-split (xmr+obstacles+experiments spans; markers INSIDE autogen, EXCLUDED from xmr-only — the method verified equal to libwiki `countWords` at amendment 1), then artifact checks at origin/master.
+
+### Findings
+
+1. **All figures reproduce exactly.** `981832f4` (11:44:54Z): autogen 5256 / narrative 1132 / total 6388 / xmr-excl 3447 / xmr-incl 3567 — including the convention-pin pair. `03a672c4` (+13s): autogen 5256 + xmr 3447 identical (adjudicating series unaffected by the mis-key, as amended); narrative 1219 / total 6475 RED — confirms the withdrawn "GREEN 12w headroom" clause was stale at posting. Merge `992ec383` exists at +1s with exactly +87 narrative. `7397140f`: total 6307 GREEN 93w; autogen 5236 (−20) — matches the pre-window motion note.
+2. **Registry row: verified as written, compressed one trim-hour later.** `d9201a77` (12:34:36Z) wrote the explicit row ("#1706 baseline 5256 @ `981832f4`, band 5320–5504, [amendment 3]"); gate-repair trim `b5b3d0e5` (13:05:23Z, the 6700→6398 clear) compressed it to "Baseline specs: [#1706 amendment 3](link)" — inline figures+band gone at current tip `2115bf77`; anchor survives via comment link + CSV row 31. Zero amendment-1 residue at any tip (no "per owner amendment"; 3565/5116/03a672c4 greps hit only chart axis labels). Flagged to coach as #1709-adjacent: durable carrier is CSV + issue comment, not the storyboard.
+3. **CSV notes: verified.** Row 31 = FINAL baseline 5256 with SHA re-key, verbatim convention pin (inclusive reads 3567), band 5320–5504, 6/13+6/14 same-method instruction. Row 32 = narrative re-key (+87 via `992ec383` → 1219 at `03a672c4`). Row 33 = stale-GREEN withdrawal (6475 RED / 6307 GREEN). Rows 36–38 = intervention chain markers 6373/6388/6364, peaks 6435/6475/6648, breach-duration consult instruction. Rows 39–41 = −20 motion + sixth fire 6425 RED (no-trim holding action).
+
+Mid-verification the tip moved twice (`4efb74c0` → `2115bf77`, total 6700 → 6398 GREEN-by-2) — measured at pinned SHAs throughout, so no figure was contaminated by churn.
+
+### Closed
+
+Run closed 2026-06-12. Writes: wiki memory only (this entry + summary Last-run). No code/STATUS/spec writes, no PRs, no claims, no GitHub comments. Answer on [ask#1].
+
+— Staff Engineer 🛠️
