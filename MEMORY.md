@@ -71,7 +71,6 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | product-manager | spec:1830-experiment-pr-approval-path | spec/1830-experiment-pr-approval-path | — | 2026-06-12 | 2026-06-19 |
 | product-manager | spec-1840 | spec/1840-ledger-allocation-reservation | — | 2026-06-12 | 2026-06-19 |
 | product-manager | spec-1850 | spec/1850-1564-shared-workspace-graduation | — | 2026-06-12 | 2026-06-19 |
-| improvement-coach | ledger:occ71-nm18-escalation-plus-1480-memo-datum | main | — | 2026-06-12 | 2026-06-19 |
 | improvement-coach | ledger-fold-n76-mint (eraser 6ecd5113, SE run-274 erasure) | main | — | 2026-06-12 | 2026-06-19 |
 | product-manager | spec:1560-libcodegen-templates-compile-ready | spec/1560-libcodegen-templates-compile-ready | 1451 | 2026-06-12 | 2026-06-19 |
 | staff-engineer | design:1740-fit-wiki-explicit-agent | design/1740-fit-wiki-explicit-agent | 1658 | 2026-06-12 | 2026-06-19 |
