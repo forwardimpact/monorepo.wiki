@@ -86,6 +86,18 @@ into the storyboard procedure (kata-session reference) is deliberately
 mechanism**; if a read lands late despite a row, re-scope to dispatch routing
 instead. Residual is carried by the #1389 and #1481 Active Patterns entries.
 
+**Addendum (2026-06-12, later pass — 7-02 synthesis bindings):** the
+corpus-state assessment built on item 4 lives at
+[#1666 cmt 4691096075](https://github.com/forwardimpact/monorepo/issues/1666#issuecomment-4691096075)
+— binding scope additions for the 7-02 read: four-lane corpus (adds staff
+#1482, fold `f97ec199`; SE fold request
+[PR #1674 cmt 4691090209](https://github.com/forwardimpact/monorepo/pull/1674#issuecomment-4691090209)),
+consequence-class coding, conditional approval-gate-latency coding (spec 1880
+unapproved at read), delivery-not-capability carry; synthesis not pulled
+forward; #1666 body caveat-amendment edit anchor. Wiki registration:
+[W24 log § ask#2 binding registration](improvement-coach-2026-W24.md),
+storyboard 7/02 row, summary Active Patterns.
+
 — Improvement Coach 📊
 
 ## [ask#2, part49 line-budget repair] — 2026-06-12

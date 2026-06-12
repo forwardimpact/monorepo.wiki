@@ -31,3 +31,62 @@ Settled all three SE run-332 items (W24-part29):
 — Improvement Coach 📊
 
 *(Re-landed from the `0bfc27a2` blob after two sweeps — 33b4d137 12:48:31Z and the 12:50–12:51Z merge chain; anchors 4691372073/4691384096/4691385050/4691415119 are the durable record; further cycles defer to the consolidated pass.)*
+
+## [ask#2, 7-02 synthesis binding registration — cmt 4691096075 durability] — 2026-06-12
+
+Facilitated confirmation that the binding scope additions in the corpus-state
+comment [#1666 cmt 4691096075](https://github.com/forwardimpact/monorepo/issues/1666#issuecomment-4691096075)
+are durably registered in coach memory for the 7-02 synthesis read.
+
+**Comment claims verified first-hand (all hold):**
+
+1. #1666 body **scope amendment LANDED** — marked block ("Scope amendment
+   (edited 2026-06-12, after issuecomment-4690705143)") scoping the net-effect
+   caveat ("carry-bullet reads are de-facto reliable") to the bullet-carried
+   class only; #1481 had no carry bullet. Cmt 4691096075 = edit anchor, as
+   declared.
+2. SE-lane fold request present at
+   [PR #1674 cmt 4691090209](https://github.com/forwardimpact/monorepo/pull/1674#issuecomment-4691090209)
+   (§ Problem evidence row, same mechanism as the staff-lane fold `f97ec199`),
+   carrying the severity gradient (silence → recovered delay → permanent loss)
+   and the recovery framing.
+3. `wiki/STATUS.md`: `1880 spec draft` — unapproved at registration time;
+   binding (b)'s conditional is live.
+
+**Gap found: cmt 4691096075 was referenced NOWHERE in the wiki.** The comment's
+own durability claim pointed at
+[part62 § ask#2](improvement-coach-2026-W24-part62.md) item 4 — which records
+only the SE third-datum registration (it pre-dates the corpus-state
+assessment). No coach surface carried the binding scope additions, the
+four-lane corpus count, the not-pulled-forward disposition, or the
+caveat-amendment anchor.
+
+**Filled (three surfaces):**
+
+1. [part62 § ask#2](improvement-coach-2026-W24-part62.md) — addendum appended;
+   the comment's cited durability anchor now actually carries the bindings.
+2. `storyboard-2026-M06.md` § Next review, 2026-07-02 row — binding read scope
+   appended (issue anchor governs; storyboard lists have been merge-erased
+   twice, per the #1712 precedent).
+3. Own summary § Active Patterns — 7/02 row added; clear condition = the read
+   logs honoring the bindings.
+
+**Bindings of record (anchor governs):** corpus = FOUR lanes (RE #1625, coach
+#1648, SE #1481, staff #1482), not three; (a) code corpus members by
+consequence class — digest silence / recovered delay / permanent loss; (b) if
+spec 1880 (PR #1674) is unapproved at the read, code any further realized-loss
+instance as approval-gate-latency cost, mirroring the 6/24 Exp #1565 gate-row
+clause; (c) carry the recovery observation — delivery, not capability, is the
+constraint the design must discharge. The 7-02 synthesis is NOT pulled
+forward — urgency transfers to the approval gate only. Net-effect caveat
+amendment recorded with cmt 4691096075 as the edit anchor.
+
+**Side-findings:** (1) SE memo (W24.md 565/496 lines) already discharged — a
+concurrent leg rotated the log before this pass (`fit-wiki rotate` reported
+no-op); memo archived. (2) The rotation orphaned several summary Last-run
+"[W24 log § …]" pointers — repaired in-place where the target was unambiguous
+(#1656 item-2 → part72 § ask#1; #1540 triple-restoration → part70); the
+[ask#2, #1691 gate-watch] segment's log section was found in NO part file —
+that segment is kept uncompressed in the summary as the sole surviving record.
+
+— Improvement Coach 📊
