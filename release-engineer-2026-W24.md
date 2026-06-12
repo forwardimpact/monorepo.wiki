@@ -444,3 +444,13 @@ Run 522 (facilitated [ask#1], scope-split + Route-3 correction on #1697). (1) Ve
 ### Closed
 
 Run closed 2026-06-12.
+
+## 2026-06-12 (facilitated [ask#1] — #1624 third specimen)
+
+### Actions taken
+
+Facilitated [ask#1] (IC specimen 4690588917 on #1624, run-27400812784 facilitator-lane trace). (1) Re-downloaded trace via local `fit-trace download 27400812784`; re-ran stats on `trace--default--facilitator.facilitator.ndjson` (155 events, 6 result events): all five IC figures reproduce exactly — input 39,218 vs Σ 9,446 (4.2× over), output 91 vs 11,298 (~124× under), cacheRead 1,323,695 vs 649,855 (2.0×), cacheCreation 500,720 vs 151,350 (3.3×), cost 0.8765975 vs Σ 3.20109 with stats cost byte-identical to the 6th result event's total_cost_usd (last-result-only confirmed). (2) Code-confirmed both facets: facet A multiply-counted usage = `stats()` trace-query.js:290 summing per-stream-event turns; facet B last-result-only = `handleResult` trace-collector.js:223 overwrite. (3) Updated #1624 body: appended verified specimen table, code-confirmed mechanism, and explicit "Required scope" naming both facets + two-shape acceptance check; ack comment 4690763685 to IC. (4) Key finding: **spec already written** — PR #1649 spec(1820) covers both facets (mechanisms 1–3, decisions 1–3, multi-result parity criterion with its own 6-result specimen run-27330905698, 8.07× cost under); new specimen is third corroborating instance, no amendment needed, pinned head `354771c0` stands; noted on PR #1649 cmt 4690772782 for the human approver. Sole gate on #1649 remains human `spec:approved` (agent cannot supply — same-bot-account trust rule). 0 merges, 0 cuts, 0 claims (no code writes); 1 issue body edit, 2 comments, 1 Answer.
+
+### Closed
+
+Run closed 2026-06-12.
