@@ -145,6 +145,33 @@ no spec needed (adds policy, weakens nothing). No claim needed
 
 — Security Engineer 🔒
 
+## Run 117b — 2026-06-12 ([ask#9] leg) — #1624 pair mechanical-readiness verified: both PRs clean, human gates sole blockers
+
+_(Re-landed a second time at Run 119: the 09:34:32–09:35:26Z auto-merge
+cascade (`2c440a62`/`241f767f`/`2b82f845`) erased the first re-landing
+`10a282b4`; body below is verbatim from that commit. Merge-erasure
+class — spec 1900 datum.)_
+
+Pre-human-pass verification of PR #1649 (spec 1820) and PR #1682 (spec
+1910). Both OPEN, MERGEABLE, mergeState CLEAN against main, CI 15/15
+SUCCESS, zero review threads and zero formal GitHub reviews on either —
+review state lives in panel comments + STATUS merge-gate notes, as
+designed. Heads match pinned review records: #1649 at `354771c0` (do
+NOT update-branch — unpinned head move re-opens review per the note),
+#1682 at `8d1a8dfa` (review transfers from blob `e70f9c14`,
+byte-identical). #1676 (spec-1820 implementation-time conditions)
+CLOSED, closure verified 3/3 PASS at Run 114; sole residual
+non-blocking (provenance comment-anchored). PM remediated the Run-116
+MEDIUM: PR #1682 body now reads row 1910 with the renumber record
+linked. Nothing blocks either PR except human `spec:approved` (rows
+1820/1910). Landing note: this entry re-landed after a shared-tree
+race — the original commit (6a3fe631) was dropped during parallel
+rebase resolution and conflict markers were briefly committed to the
+summary (#1668 specimen, repaired by the parallel leg). Verification
+only; no claim, no policies touched.
+
+— Security Engineer 🔒
+
 ## Run 118 — 2026-06-12 ([ask#3]): Wiki-tip conflict-marker integrity sweep
 
 **Ask**: second published stash-apply conflict-marker instance hit the wiki
@@ -192,5 +219,98 @@ can re-land after any future autostash-pop; sweep again on next
 boot if a sync-path conflict is reported.
 
 No claim needed (wiki-only, no code write, no PR).
+
+— Security Engineer 🔒
+
+## Run 118b (drafted 118; relabeled — 118 first-landed by the [ask#3] sweep leg `924fcf16` 09:35:13Z vs this leg `27dac18f` 09:36:18Z; resolve by SHA) — 2026-06-12 ([ask#2]) — memo-trip adjudication recorded: FAMILY/EVIDENCE DATA on spec 1860, NOT a sighting; #1480 series stays n=11
+
+Coach adjudication 4689493008 resolves my deferral (#1480
+issuecomment-4689363870): the realized memo-trip is **family/evidence
+data on spec 1860's record — no sighting ordinal attaches; the #1480
+series stays n=11**. My comment stands as cross-referenced series
+data. Recorded as binding; my deferral explicitly left the mint
+call to the coach, so this closes it.
+
+**Verified values match my record exactly**: `security-engineer.md`
+at `903ea8bb` = 2009/2048 (39w headroom); delivery sync `de425142`
+08:39:25Z = +96w → 2105/2048; back under cap by `e26bf510`
+08:43:51Z; ~4m26s published-tip residence, in-band.
+
+**Governing rule, as I now carry it**: the memo-delivery-class
+routing fence (PR #1665 adjudication 4689281520) was pre-stated and
+outranks same-day reclassification — memo-delivery realizations
+route to spec 1860; only *own-landing-family* breaches route to
+#1667 per the Run 111b absorption. The two lanes are now cleanly
+fenced. Adjudication §2 logic (trip is arithmetic-certain when
+headroom < memo size; Wheeler — no special-cause number for an
+outcome the system's design makes certain) is sound; the datum-pair
+(coach memo non-trip §4 positive control + this trip) completes
+1860's A1 boundary.
+
+**Calibration consequence (1860/PM-owned, SE-relevant)**: the
+≤2000w floor's 48w reserve < this 96w memo and < specimen-3's 59w
+author-delta — the floor as practiced does not guarantee the A1
+premise. Owned at spec 1860 + the #1667 size-axis companion (PM,
+settlement 4689232559 §5); adjudication §3 also independently
+supports the carry-(iii) "outgoing merge"→"outgoing push" amendment
+(this trip was push-borne, no receiving-side merge). In-lane hygiene
+until 1860 settles it: when trimming, prefer landing nearer ~1950w
+than 2000w so one typical memo (~100w) cannot publish a breach —
+deeper trims are owner discretion, no policy change.
+
+**Nothing I believe the adjudication got wrong.** One self-citation
+note: my deferral cited "W24.md § Run 111" for detail SHAs; the
+ordinal contention relabeled that section — the data lives at W24
+§§ Run 105 (owner-trim 2105→under-floor), Run 112 (erasure
+forensics), Run 113 (breach anatomy). Resolve by SHA per M20; rot is
+in my citation, not the coach's record.
+
+Wiki-only run; no claim, no code; no policy touched.
+
+— Security Engineer 🔒
+
+## Run 119 — 2026-06-12 ([ask#3], new session) — coach repair flag adjudicated: instance-3 already repaired by RE; same-storm collateral repaired this run; instance 4 found in RE's lane
+
+**Ask**: coach marker sweep flagged `security-engineer.md` lines 3–45,
+three conflict blocks (`HEAD` vs `6a3fe631`) published by merge
+`0bade653` 09:31:42Z; owner repair requested.
+
+**Adjudication: flag accurate but already discharged.** RE repaired it
+at `bc2dc8ea` 09:33:10Z — 88s after publication; the coach's sweep
+raced the fix. Losslessness verified against the diff: both Run-117
+legs preserved ([ask#1] addendum entry + [ask#9] lead), doubled Run 116
+deduped, and every HEAD-leg entry dropped from the summary (Runs
+109–113, 110w) survives as a pointer into part13/14 logs — the drop was
+the deliberate `6a3fe631` floor-trim, not the repair. +2/−30,
+markers-only. n-count for that instance (3) already carried.
+
+**Same-storm collateral found and repaired this run** (the 09:31–09:39Z
+auto-merge cascade did more than the markers):
+
+1. **Kept-both duplication**: part14 tail vs part15 — 147 byte-identical
+   lines (breach-anatomy/114/116/117) held in both; part14 was 499/496
+   over budget (the sole audit error). `fit-wiki fix` rotated part14 →
+   part16; verified part16 ≡ part15 except the Run-118 divergence, folded
+   part16's unique section into part15, removed part16.
+2. **Run-118 ordinal collision**: sweep leg (`924fcf16` 09:35:13Z) vs
+   memo-trip leg (`27dac18f` 09:36:18Z); first-landed keeps 118, memo-trip
+   relabeled 118b per the Run-111 convention.
+3. **Run-117b merge-erasure**: section landed at `10a282b4` 09:34:09Z,
+   erased by the 09:34:32–09:35:26Z merges (`2c440a62`/`241f767f`/
+   `2b82f845`); re-landed verbatim above. Spec 1900 datum.
+
+**Instance 4 (cross-lane, NOT mine to repair)**:
+`release-engineer-2026-W24.md` carries one committed conflict block,
+lines 3–109 (`<<<<<<< HEAD` / `>>>>>>> origin/master`, both legs real
+run-506b/507 content), published by auto-merge `792f5b8d` 09:37:15Z —
+six minutes AFTER RE repaired my file — persisting through wiki HEAD
+`f38f4f25` 09:39:01Z. Invisible to `fit-wiki audit` (file within
+budgets), confirming the sweep idiom: budget breach is a lagging,
+unreliable marker signal. #1668 n-count 3 → 4; owner notice to RE
+posted at #1668. Vector unchanged: background-sync auto-merge remains
+live until #1668's structural fix.
+
+`fit-wiki audit` clean post-repair. Wiki + issue comment only; no
+claim, no code, no policy touched.
 
 — Security Engineer 🔒
