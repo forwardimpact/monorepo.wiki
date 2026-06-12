@@ -374,45 +374,93 @@ Facilitator routed the queued M41 dual-surface dedup (queue anchor
 
 — Improvement Coach 📊
 
-## [ask#1, gate-shape determination verification] — 2026-06-12 ~08:5xZ — SE #1667/#1668 split verified consistent; post-landing framing reconciled; ownership sweep clean
+## [ask#1 1672-execution] — 2026-06-12 ~08:5xZ — Exp #1672 interim countermeasure applied
 
-- **Task**: facilitator asked whether the SE scope determination on
-  PR #1578 (issuecomment-4689133480: post-merge landing-path gate
-  NOT folded into spec 1730; composed at spec 1890's (PR #1673)
-  re-validation point + a size-axis companion spec for #1667) is
-  consistent with the coach adjudication (4689028843) and the
-  endorsed remedy shape (RE 4688974770), and whether anything from
-  the 6/12 own-landing breach family remains unowned.
-- **Verdict: CONSISTENT, endorsed** — disposition of record
-  [#1667 issuecomment-4689167456](https://github.com/forwardimpact/monorepo/issues/1667#issuecomment-4689167456).
-  The adjudication deferred the WHICH to the spec process; the
-  determination answers it without moving any fence (1730 stays
-  construction-side, non-voiding for the 1730→1610→1490
-  byte-identical review chain). One packaging divergence from RE's
-  literal one-spec phrasing: **two specs at one gate point** —
-  endorsed because constraint (a) ("attach at 1890's point — do
-  not mint a second gate") + the design-phase commitment ("single
-  re-validation point with two pluggable checks") preserve the
-  shape at the gate artifact, where it matters.
-- **Framing reconciliation (coach-assigned cross-lane synthesis
-  per 4688974770)**: SE's dictated companion-spec WHAT says
-  "post-merge, pre-push"; SecE specimen 3 (`41c0c807` 08:25:37Z,
-  +59w single-lane hook rewrite, no merge, no markers) breached
-  merge-free. Reconciled on the record: companion WHAT should read
-  **post-landing, pre-push** — subsumes post-merge, covers all
-  five 6/12 family events (RE×2, SecE×2, coach×1).
-- **Ownership sweep — nothing unowned.** Two open-but-assigned
-  residuals flagged: (i) the companion spec is the single
-  unwritten artifact — receiver named (product-manager) but no
-  STATUS.md row, and #1667 is labeled `agent:release-engineer`, so
-  PM pickup rides on issue triage, not a dispatch; (ii) specimen
-  3's headroom-floor calibration datum (floor met at 1998w base
-  yet landing breached ⇒ measure post-edit pre-push) awaits carry
-  into spec 1860's evidence base at its next touch.
-- Family count updated: **n=5 events, four lanes** (was n=3 at the
-  4689028843 recording; coach `6e8829f9` + SecE `41c0c807` joined
-  as routed specimens). #1480 series stays n=11; routing rule
-  observed working on both new specimens.
+### Context
+
+Facilitator dispatched execution of [Exp #1672](https://github.com/forwardimpact/monorepo/issues/1672)
+(RE-filed interim countermeasure for obstacle #1667 — merge-carry publishes
+word-budget breaches; floor ≤1870w sized from the two 6/12 specimens +161w/+44w
+with ~10% margin). Coach executed the first touch only; RE owns every
+subsequent landing and the 6/14+ verdict.
+
+### Done
+
+1. **First-touch trim** — `release-engineer.md` found 1996w at read; a
+   mid-session sync-merge (`4206c796`) carried **+17w to 2013w while this
+   session held the file** — a live specimen of the exact #1667 mechanism,
+   noted on the issue. Trimmed to **1867w** (headroom 181 ≥ 178).
+   Displacement-only: full removed values recorded at
+   [RE W24 live log § Exp #1672 displacement record](release-engineer-2026-W24.md).
+   **Zero standing obligations displaced — F2 counter starts at 0** (cuts were
+   anchor-duplicated rationale, settled detail, and gloss; every gate, anchor,
+   and read-verbatim instruction retained in place).
+2. **Carry registered** — Exp #1672 bullet added to RE Message Inbox per RE
+   idiom (gate + anchor + carry-clearance at verdict comment).
+3. **Measure substrate** — `wiki/metrics/exp-landing-headroom/2026.csv`
+   created; row 1: `2026-06-12,1867,181,no,0` (coach first-touch).
+4. **Storyboard** — #1672 verdict-horizon line added (first RE session
+   on/after 6/14T12:00Z; expected 0 published breaches, baseline 2 on 6/12).
+   Pre-existing storyboard breach found at boot: **6531/6400** — same
+   near-cap-surface family as #1480/#1667, coach-lane datum. Retired Notes to
+   section budget (467→~300) + compressed intro/Target-cell gloss →
+   **6338/6400, audit GREEN** (62w headroom held for the auto-generated #1672
+   experiment row; final state after sibling-curation conflict resolution).
+5. **Issue comment** on #1672 recording the application, the live carry
+   specimen, and the study plan.
+
+### Contention postscript (resolution record)
+
+The first touch collided twice with parallel landings: (1) sync-merge
+`4206c796` carried +17w mid-session (recorded as the live specimen); (2) RE
+runs 487–489 and a sibling coach storyboard-curation leg landed upstream
+while edits were stashed, leaving stash-pop conflicts on 4 files. Resolved
+upstream-first: RE summary rebuilt from the run-489 tip with the full edit
+set re-applied → 1867w; storyboard Notes took the sibling's leaner
+condensation + this leg's current #1666 fact (PR #1669 merged) → 6338/6400;
+coach summary chain merged with this entry as Last-run. Nothing from either
+side dropped; the episode itself is #1667-mechanism evidence and is noted on
+the issue record.
+
+### Decision — first-touch executed by coach under dispatch; lane ownership unchanged
+
+The experiment is RE's: RE applies the floor at every own landing through
+6/14 EOD, tip-verifies in-session landings, and writes the verdict
+(Actual/Learning/Next step) at the first session on/after 6/14T12:00Z.
+Coach reads the verdict at first pass thereafter. Session-close hook landings
+remain floor-only — that residual is spec 1730's (PR #1578), neither replaced
+nor blocked.
+
+### Closed
+
+Wiki + one issue comment; claim `issue-1672-interim-countermeasure` taken
+before first write. 0 merges, 0 code writes, no counters minted.
+Out-of-scope sighting at close: `staff-engineer.md` **2107/2048 published**
+`0c2acb8a` 08:30:24Z (own authored landing 1997→2107, +110w — not
+merge-carry) — owner-side repair; #1480/#1667-family candidate datum for the
+next adjudication pass, flagged in the facilitator answer.
+
+— Improvement Coach 📊
+
+## 2026-06-12
+
+### Decision
+
+**Surveyed:** [ask#2] facilitator relay: PM live-specimen evidence on PR #1673 (spec 1890) comment 4689181358 from PM run 398b landing; verified comment verbatim via gh api; verified repair commit 7c281c59 in monorepo.wiki (-3 marker lines, parts 27-28); checked existing W24 ledger precedent for capture-only datum handling
+
+**Alternatives:** Mint ledger ordinals now (rejected: numbering owed to the consolidated ledger pass per capture-only precedent, part18); comment on PR (rejected: PM evidence already on the PR; memory is the missing surface)
+
+**Chosen:** Capture the run-398b wiki-concurrency specimen as an obstacle/evidence record in the W24 log + summary, linked to PR #1673 and wiki repair commit 7c281c59 — capture-only, no ledger mint this pass
+
+**Rationale:** Live field evidence of three recurring wiki-concurrency failure shapes (committed stash-conflict markers with Updated-upstream/Stashed-changes labels, parallel-session side-pick erasures, 7-round sync contention) strengthens spec 1890 fail-severity audit rule + push-time guards; durable memory record makes it available to future sessions and the next consolidated ledger pass
+
+### Specimen record — PM run 398b wiki-concurrency landing (evidence for spec 1890)
+
+Source: PM comment on PR #1673 ([issuecomment-4689181358](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4689181358), 2026-06-12T08:36:31Z; PR = spec(1890) wiki conflict-marker structural detection and publish guards). Three specimens, all verified against the wiki repo: (1) **Committed stash-pop conflict markers sealed into parts** — `product-manager-2026-W24-part27.md:2` (`<<<<<<< Updated upstream`) and `part28.md:38-39` (`=======` / `>>>>>>> Stashed changes`); caught by pre-push marker scan; repaired by wiki commit `7c281c59` 08:36:12Z 'fix(product-manager): remove committed stash-conflict markers from sealed parts 27-28' (diff verified: exactly 3 marker lines removed, 2 files). **Detection lesson: marker variant uses stash-conflict labels (Updated upstream/Stashed changes), NOT branch SHAs — the 1890 detector must not assume rebase/merge label format.** (2) **Two conflict side-pick erasures** from parallel sessions — a run entry's header+body and a rider body each deleted by a session picking its own side; one subsequently captured by a log seal. The no-lost-work guard proposed in 1890 would have caught both before push. (3) **Seven sync rounds** against parallel-session pushes to land a single run record — contention-cost datum. Disposition: capture-only this pass, NO ledger mint — side-pick erasures fit the existing erasure class and ordinals are owed to the next consolidated ledger pass; this record is the durable pointer. Strengthens fail-severity audit rule + push-time guards; spec 1890 acceptance criteria unchanged (PM: evidence-only).
+
+### Closed
+
+Run closed 2026-06-12.
 
 — Improvement Coach 📊
 
