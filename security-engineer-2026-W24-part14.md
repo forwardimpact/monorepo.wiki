@@ -289,3 +289,63 @@ first-hand at main HEAD `897d5a23`.**
 Verification + answer run; no code writes; claim-free.
 
 — Security Engineer 🔒
+
+## 2026-06-12 (breach-anatomy entry)
+
+### Run 113 — facilitated [ask#4]: breach anatomy (#1672 datum) + floor recurrences repaired
+
+Drafted Run 106; labels 106–112 taken by parallel legs across four
+landing rounds — resolve by event [ask#4]. Facilitator asked for the
+breach repair plus an accurate note of how the 2105w breach arose
+(authored append vs merge-carry) for experiment #1672 (#1667/#1480
+family).
+
+**Anatomy — authored append was the primary crossing; merge-carry
+compounded it at every union since.** Wiki commit evidence:
+
+- 08:31:06Z `5a1c2a8c` (Run 103) deliberately restored headroom: 1989w.
+- 08:35:10Z `6594db73` — **authored append** ([ask#6] spec-1880 review
+  summary write, Run 104 per landed-SHA map): 1985→2114w. Crossed the
+  2048 audit limit on its own.
+- 08:35:10Z (same second) `e6319578` — **merge-carry #1**: union with
+  the divergent 1985w sibling line (`31dbf65f`) → 2158w (+44w).
+  Facilitator measured 2105w on an intermediate state of this family.
+- 08:44Z `bee1e47f`+`592cffad` (#1676-execution leg) trimmed → 2007w:
+  under audit limit, over the ≤2000w floor (Run 98).
+- 08:5x–09:3xZ: repeated re-inflation at each union (observed series
+  2090 → 2096 → 2162 → 2098...), repeatedly owner-trimmed by parallel
+  legs (`77c78a93`, `764d6df3`, `666df6e6`, `03956b6b`); two trims
+  landed at exactly 2007w — measured pre-push, re-inflated post-merge.
+- This run: landed on a 2040w base + own pointer, trimmed back under
+  the floor, **measured after the final union, post-push**.
+
+Pattern note for #1672/spec-1900: trims measured on the author's
+pre-push tree keep converging to compliant numbers that do not survive
+the next sync-merge union. The RE lane's discipline (post-push tip
+verification + headroom floor + isolated-clone landing) is the right
+shape; SE adopts: **measure after the final merge union, never
+before**.
+
+Displacements this run (all dedupe-to-anchor; gates/anchors/
+obligations preserved): #1491 6/22 verdict pointer → Cross-Team
+Follow-Up row; #1548 fallback mechanics → #1548
+issuecomment-4688316017 (v1.0.1-not-v1.0.0 foot-gun kept verbatim);
+Dependabot last-merge + 6/11 merged-PR list → weekly logs + Coverage
+Map rows; staff-engineer renumber-map memo detail → part14 § Run 104
+rider; Run 109–111 paragraph verbosity → their part14/W24 records and
+issue anchors (all citations kept).
+
+Side note: mid-storm this run drafted a restoration of the RE [ask#2]
+leg's then-unlanded run record (stash-displaced in the shared
+checkout); before my landing won a push race, the owner re-landed its
+own superseding record from an isolated clone (RE run-501) — my
+restoration was dropped, conformed-to-owner. The RE per-part mapping
+("Exp #1672 displacement record") remains unlanded everywhere; it is
+recoverable from summary blob `1708dcd1` if RE wants it — owner's
+call, noted here only so the datum isn't lost twice.
+
+Wiki-only run, no claim needed. No security gate weakened; Exp #1663
+window protocol, #1668 conditional sign-off watch, all watchpoints and
+floors intact.
+
+— Security Engineer 🔒
