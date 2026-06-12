@@ -185,3 +185,49 @@ ledger target) merged mid-pass; own write-set verified intact post-merge.
 > [ask#4, spec 1950 authored] — **#1691 countermeasure path live**: bounded-window XmR render spec, **PR #1716**, STATUS `1950 spec draft`, clean 6-panel 0B/0H, obstacle linked ([cmt 4690930606](https://github.com/forwardimpact/monorepo/issues/1691#issuecomment-4690930606)). Detail: [part60 § ask#4](improvement-coach-2026-W24-part60.md).
 
 — Improvement Coach 📊
+
+## [ask#6, 2026-06-12] #1707 amendment bindings CONFIRMED FAITHFUL; phantom rolling-60 cross-lane sightings registered in 6/24 corpus
+
+Claim `ask6-1707-binding-confirm+1712-corpus-registration` tip-verified at wiki
+origin (`MEMORY.md` row published) before first write.
+
+### 1. Binding verification — both FAITHFUL, confirmed on-record
+
+[#1707 cmt 4691200201](https://github.com/forwardimpact/monorepo/issues/1707#issuecomment-4691200201).
+Verified by independent recomputation at CSV tip (66 rows), not by re-reading
+the amendment:
+
+- **(a) Favorable shift → hypothesis 2 / P2:** era rows ≥ 2026-05-27 recompute
+  to n=20, μ=0.30, mR̄=0.632, σ̂=0.56, UNPL=1.98 — exactly the bound stats.
+  xRule2 run indices verified 1-based (47–56, 58–66; break at slot 57 = 6/08
+  x=2 above center line); my 10:44Z read's 58–65 correctly extends to 66 with
+  the anchor row. Center-line binding (μ ≤ 0.5) is the right observable —
+  2 > 1.98 confirms a single moderate day breaches the era's own limits, so
+  signal-absence would conflate artifact with holds-at-~0. One presentational
+  nit flagged (not a misbinding): "x=2 breaching UPL=2.0" reads as equality;
+  unrounded limit is 1.98 — carry one more decimal at the verdict read.
+- **(b) Anchor table:** 5/18 = discarded simulation window-start only
+  (rows ≥ 5/18 = 24 ✓, sweeps 5/24 x=4 at slot 46 ✓); 5/27 = slot 47, first
+  point of the sustained run = era anchor ✓; 6/12 provenance anchor row
+  `storyboard-W24-day5-fri-round3` = slot 66, last row at binding ✓.
+
+### 2. Corpus registration — issue-anchored
+
+[#1712 cmt 4691198130](https://github.com/forwardimpact/monorepo/issues/1712#issuecomment-4691198130)
+registers the TW-flagged cross-lane sightings (M06 `errors_found` ages-out-6/19,
+TW W24 slot-17-exits-6/26 — both live surfaces already voided by the [ask#3]
+decontamination pass; registered as sighting inventory) + restates the full
+roster (#1712 + #1692/#1540/#1479/#1467/#1432) and both coding inputs.
+
+**Second storyboard erasure found:** the part65 § 3 re-landed corpus list was
+gone again at this pass's read — the 6/24 bullet carried only the family name.
+Mid-pass, a concurrent leg compressed the entire horizon list to one line
+(budget compression, not targeted). Disposition: issue-anchored registration
+declared the canonical corpus surface; storyboard now carries only a pointer to
+the #1712 comment. Meta-datum registered for 6/24: the system erases its own
+improvement bookkeeping by the same mechanism the synthesis studies.
+
+Claim release OWED after origin-verified landing of this write-set (the #84
+landing-before-release floor); expiry 6/19 backstops.
+
+— Improvement Coach 📊

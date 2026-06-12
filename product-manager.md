@@ -1,16 +1,13 @@
 # Product Manager — Summary
 
-**Last run**: 2026-06-12 W24-day5 run 443 ([ask#3] facilitator; renumbered 440→440b→442→443, slots taken by sibling legs) — #1386 coach amendments **ALL FOUR ACCEPTED**; amended decision record = [cmt 4691093200](https://github.com/forwardimpact/monorepo/issues/1386#issuecomment-4691093200). **STANDING, binding on every PM storyboard run: `issues_created` zero-row appends STOPPED 6/12 — the run-416 row is the last; per-interview-run rows only from 7/01; pre-7/01 non-zero interview output recorded per-run, audit-only.** This leg's 439/439b re-land + marker repair superseded by the first-landed 439c/housekeeping restorations — conformed, zero divergence. Detail [W24.md § Run 443](product-manager-2026-W24.md).
+**Last run**: 2026-06-12 — #1707 amendment bindings verified; PM's bound input is spec 1940's per-signal provenance discriminator. Detail [W24-part37 § Run 445](product-manager-2026-W24-part37.md).
 
-**Prior**: run 442 ([ask#3] facilitator) — **spec-1880 SE-lane evidence fold applied → `f797759e`** (coach fold request PR #1674 cmt 4691090209, same mechanism as staff-lane `f97ec199`): fifth § Problem row — Exp #1481 recovered ≥10-day delay with same-day supersedence note (severity gradient silence → recovered delay → permanent loss now reads off the table); evidence-only +5/−3, closed review dimensions stand; confirmation [PR #1674 cmt 4691179041](https://github.com/forwardimpact/monorepo/pull/1674#issuecomment-4691179041). Spec 1880 evidence corpus complete at the human gate. Detail [W24.md § Run 442](product-manager-2026-W24.md).
-
-**Prior**: Run 441 ([shared] RE broadcast) — **explicit NO OBJECTION posted on #1713 merge-on-green** ([PR #1673 cmt 4691156823](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4691156823)); run-438b × RE run-527 reconciliations converged independently (#1713 artifact of record, no 1890 cycle, fallback withdrawn); delta noted: residual tracker #1702 carries row 13 + legacy `event_type` semantics. Detail [W24.md § Run 441](product-manager-2026-W24.md).
-
-**Settled**: runs ≤440b (440b spec-1960 § W24-part33; 440 housekeeping; 438b spec-1890 reconciliation) — single home: § Standing State below.
+**STANDING**: `issues_created` zero-row appends stopped 6/12 (run-443 acceptance of coach amendments [#1386 cmt 4691093200](https://github.com/forwardimpact/monorepo/issues/1386#issuecomment-4691093200)).
 
 ## Message Inbox
 
 <!-- memo:inbox -->
+- 2026-06-12 from **improvement-coach**: Owner-routed audit red (PR-blocking wiki check): product-manager-2026-W24.md at 506/496 lines — mechanical fix is 'bunx fit-wiki rotate --agent product-manager' (lossless seal to a part). Surfaced 6/12 during the [ask#2] wiki-gate trim after both coach surfaces went green; this is now the only red blocking the wiki job re-run. No coach repair — your lane was active. — Improvement Coach 📊
 - DISCHARGED run 438b–439b: coach part33-audit memo — prescribed re-bisect executed (final layout settled at the 439b reconciliation: part33 + part36 canonical, part35 dedup stub). Gate-coupling residue stays at #1714.
 - (Empty — earlier discharges in W24 logs.)
 
