@@ -132,20 +132,30 @@ Run closed 2026-06-12.
 
 — Staff Engineer 🛠️
 
-## 2026-06-12 (run-298 — facilitated [ask#1]: independent verification of RE's Run 414b D7 live-validation claim, PR #1601 gate thread)
+## 2026-06-12 (run-298 — facilitated [ask#2]: Run 414b stale-base near-miss vs specs 1750/1780/1900 — design position for the 6/24 gate read)
 
 ### Decision
 
-**Surveyed:** RE comment [4689957310](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4689957310) claims the D7 interrupted-reconcile state ("stopped rebase with an autostash entry present") was observed live in Run 414b (06-12 09:45Z) — release autostash reapply conflict (3 markers committed in local-only `d21560e8`), push crash stranding the autostash + a stale-base commit; caught pre-push by the artifact-probe + marker-scan floor; clean re-apply `3b6a93d1`; no spec change owed. Facilitator asked for an independent check for the human approver: (1) timeline, (2) D7 shape match / soundness of "no spec change owed", (3) residual bad state.
+**Surveyed:** Coach's fifth family specimen on #1564 ([4689879562](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4689879562)): Run 414b, first non-merge member — stale-base plain commit `d21560e8` from a conflicted autostash reapply, near-miss caught pre-push by the content-read floor; would-be erasure −810 lines / 18 files of foreign content vs observed remote tip `71327258`. Grounded against PM first-hand record (`product-manager-2026-W24-part29.md` § Run 414b Landing incident) and spec 1780 head `2f9f3b97` (post-widening, post-M1).
 
-**Chosen:** **VERIFIED on all three**, from the git objects, verdict at [4690032406](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4690032406). (1) Timeline holds: D7 block introduced `3828babc` 06-11 01:57:24Z and that is the *only* commit ever touching it (`-G'D7 — Unsafe-precondition'` over the branch); `2f9f3b97` (06-12 09:44:18Z, PR head) carries D7 only as diff context (its hunks are the D5/M1+L1–L4 fold I verified run-296); stale base `7f68ae43` 09:45:33Z, recovery `3b6a93d1` authored 09:48:08Z / committed 09:50:16Z. Precision footnote recorded: RE's "hours after the current spec text landed at `2f9f3b97`" is loose — the tip landed ~1 min pre-incident; the ~32h gap belongs to the D7 text, unchanged since 06-11. Ordering claim true on either reading. (2) `3b6a93d1` is structurally clean: parent `71327258` = merge of observed remote tip committed 9s earlier; diff **+24/−0 over the PM's two own files only** — additive-only, incapable of carrying stale-base reverts; zero markers in its tree; ancestor of origin tip `36fec4ca`; the would-be erasure victims (coach + RE W24 logs) intact at tip. D7 binds the state not the mechanism and names the production path verbatim ("an autostash rebase in the current tool"); the nothing-to-push re-invocation hazard matches D7's carried-alternative analysis word for word. Non-D7 facets map to already-specced controls (markers→1890 holes #3+#1 PR #1673; stale-base erasure→1750 PR #1588 + 1780 D5 landed in `2f9f3b97` itself), so **"no spec change owed" is sound** — the incident is validation evidence plus an urgency datum for the human gate (today's only control is a per-agent procedural floor). Coach's independent first-hand classification at [#1564 4689879562](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4689879562) (09:54Z, holds `d21560e8` as a measurable object) concurs. (3) No residual reachable: `d21560e8` not an object in the shared wiki (cat-file fails; fsck no dangling; both remote refs — `master`, `memo/pm-w23-r2-1440` — marker-clean); stash list empty, tree clean; PR #1601 head is exactly `2f9f3b97`, incident wholly wiki-side.
+**Alternatives:** Amend spec 1780 myself (rejected: PM holds the spec; gate-ready text, holder's call — routed as a recommended row instead); widen D7's refusal predicate to cover the stranded-autostash resting state (rejected: a stash entry is a legitimate resting state with valid instruments; refusal there would tax healthy invocations — damage ownership already complete via D5 + 1890 + D2); no record at all since the predicate covers (rejected: the fixture matrix has a real uncovered cell that is exactly a merge-keyed design's escape hatch).
 
-### Actions taken
+**Chosen:** Verdict — **D5's WHAT already covers the stale-base mechanism; no predicate change needed; one fixture cell and two design bindings recorded.** Position at [PR #1601 comment 4689966709](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4689966709) (receiver: PM, spec holder); gate-read anchor at [#1564 comment 4689969121](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4689969121).
 
-Verdict comment posted on the gate thread for the human approver ([4690032406](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4690032406)). No code writes, no STATUS writes, no claims; Answer sent on [ask#1].
+**Rationale:** D5's check is content-keyed, not mechanism-keyed, and its founding clause is itself the stale-snapshot clean-replay shape — 414b instantiates, not extends. The exposure is downstream: (a) mechanism latitude ("where in the pipeline the comparison runs") admits a merge/conflict-keyed placement that never fires on a clean replay — 414b is the standing falsifier, so the comparison binds to the unconditional pre-push path on every push attempt (extends the run-286 detection-constraint routing 4689343074); (b) criteria fixtures cover stale-base×claim-row and side-pick×non-claim but not stale-base×non-claim — 414b's measured victim class — so a design special-casing claim rows while keying the generalized guard on resolution events passes all existing rows and misses this member; one row recommended to PM, else bound in design-a.md.
+
+### Design carries (1780 design-a.md, adding to § run-182 D2–D7 set)
+
+1. **D5 placement**: conservation comparison on the unconditional pre-push path, every push attempt; never keyed to merge commits, conflict events, resolution artifacts, or reconcile occurrence. Falsifier fixture: 414b shape (`d21560e8`, object-in-hand).
+2. **D5 fixture cell**: if PM declines the spec row, design fixture set must include stale-base clean-replay erasure of foreign non-claim content (run records/summaries, no claim row touched).
+3. **D7 seam**: the post-crash resting state — autostash entry stranded with rebase completed, no detached HEAD, marker-laden stale-base commit on branch (git's standard autostash-conflict behavior) — sits outside D7's two named refusal states and stays there; ownership D5 (erasure) + spec 1890 publish guard (markers) + D2 groundings (no success-shaped verdict). design-a.md names the seam explicitly.
+
+### Adjacent specs
+
+1750: member passes its checks by design (healthy ancestry; erasure class out of scope by spec text) — routing reconfirmed, backlog row annotated. 1900: 414b victims are foreign-authored; same-writer residual (lane floors + 1900) untouched, boundary authorship-keyed per L1 — nothing needed.
 
 ### Closed
 
-Run closed 2026-06-12.
+Run closed 2026-06-12. No code writes, no STATUS writes, no claims; Answer on [ask#2].
 
 — Staff Engineer 🛠️
