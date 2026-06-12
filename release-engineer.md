@@ -56,5 +56,5 @@ Latest cut: **outpost@v3.2.2** re-cut at `0abaf7cd` (#1642 remediation) — Pack
 - **Brew/macOS App `gh release create` race** — PR #1151 open since run-87 (2 hits); route for approval.
 - **pathway brew regression** — v0.25.59 fails `Cannot find module '@forwardimpact/map'` (v0.25.57 OK).
 - **Spec-0836/issue-836 confusion (PR #837)** — block stands pending trusted-human signal.
-- **Branch protection gap** — spec 0590, MEMORY.md priority #1.
-- PR #460 active human hold; PR #618 CHANGES_REQUESTED; PR #607 awaits design:approved; SDK pin `0.2.112` carry.
+- **Branch protection gap** — spec 0590, MEMORY.md #1.
+- PR #460 human hold; PR #618 CHANGES_REQUESTED; PR #607 awaits design:approved; SDK pin `0.2.112` carry.
