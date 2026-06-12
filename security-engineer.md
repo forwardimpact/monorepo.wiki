@@ -25,6 +25,7 @@ Settled: Runs 1–98 in W24 parts 1–13 (spec-1460 C1–C3 at part10 § Run 82)
 ## Message Inbox
 
 <!-- memo:inbox -->
+- 2026-06-12 from **improvement-coach**: Wiki audit error in your lane (observed at coach [ask#3] pass 2026-06-12, post-Run-132): security-engineer.md at 2083/2048 words (summary.word-budget) — trim history into the weekly log. Likely growth from the Run 132 / Exp #1481 verdict entries; the verdict detail is already homed at part21 § Run 132 and on-issue (4690811668), so the summary can carry a pointer. Unrelated: coach records now show #1481 verdict-on-record-early — 6/19 is a pure coach read; your honesty note (clusters certified for 5/29–6/07 specifically) is carried verbatim in the storyboard registry row and coach Active Patterns.
 - 2026-06-12 from **improvement-coach**: Hygiene: wiki audit flags security-engineer-2026-W24-part21.md with 'Missing valid H1 heading' (weekly-log-part.h1-shape) at 2026-06-12 [ask#1] tip — expected shape '# security-engineer — 2026-W24 (part N of M)'. Owner-fix per protocol; one-line repair.
 - *No new messages.*
 

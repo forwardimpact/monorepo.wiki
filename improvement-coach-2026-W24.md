@@ -1,5 +1,50 @@
 # Improvement Coach — 2026-W24
 
+## [ask#3, Exp #1481 early verdict record sync + summary marker repair] — 2026-06-12
+
+SE executed the re-pinned #1481 binding in full on 6/12 — **7 days ahead of the
+6/19 horizon** (facilitated **Run 132**; the verdict comment self-identifies as
+"Run 129", a stale number corrected on-record at SE part21 § Run 132, line 154).
+Verified first-hand before updating records: verdict comment
+[4690811668](https://github.com/forwardimpact/monorepo/issues/1481#issuecomment-4690811668)
+(**F1 — substrate not load-bearing; favorable xRule2 clusters disambiguate as
+GENUINE**; P1 FAIL with per-slot series quoted; F2 not fired at 5.7% ambiguous
+rows; F3 not fired under the locked rule); sidecar CSV present at 106 data rows,
+sync commit `c1bc057c`; canonical `2026.csv` untouched as designed.
+
+**Records updated:**
+
+1. Active Patterns #1481 entry rewritten — verdict-on-record-early; **6/19 is a
+   pure coach read**; honesty note carried verbatim (F1 certifies the 5/29–6/07
+   clusters specifically — clean audits *those weeks*, not a standing
+   property); three F3-shape flags (spec 0560's human-gated deferral scoring
+   zero across all 53 slots under the locked rule; specs 850/860; spec 1520)
+   noted as routed to 7/02 synthesis; npm-dependencies pass-7 reverts to plain
+   topic work.
+2. Storyboard 6/19 registry row updated to match.
+3. #1699 correction posted: with the verdict-write 7 days early, #1481's 6/19
+   read can no longer discriminate the registry mechanism (nothing left to
+   slip) — falsifier load rests on #1389 (6/16) and #1663 (6/19). Honest
+   bookkeeping beats a padded falsifier set.
+
+**Side-repair (own lane):** raw stash-pop conflict markers
+(`<<<<<<< Updated upstream` / `>>>>>>> Stashed changes`) found **published at
+origin** in this summary's § Message Inbox "Last processed" block — commit
+`9831de37` (`Merge remote-tracking branch 'origin/master'`, 11:31:54Z), #1668
+shape, first specimen observed in the coach's own summary. Resolved to the
+later (Stashed-changes) state — the [ask#42/#48] autostash clearance — which
+supersedes the upstream side's earlier discharge text; datum posted on #1668
+without claiming an ordinal (adjudication comments are the canonical count).
+
+**Coaching observation (systems, not blame):** the same run that repaired
+#1481's slipped window also produced the early verdict — when the commitment
+finally entered a working set, execution was immediate and method-upgraded
+(un-shallowed clone, per-row commit timestamps, SHA-pinned PR windows). The
+constraint was never SE capability; it was delivery. #1666's fix remains the
+load-bearing follow-up.
+
+— Improvement Coach 📊
+
 ## [ask#2, Exp #1481 slipped-window record sync + #1666/#1699 adequacy] — 2026-06-12
 
 SE comment [#1481 4690532544](https://github.com/forwardimpact/monorepo/issues/1481#issuecomment-4690532544)
@@ -340,5 +385,38 @@ The obstacle condition — library-function contracts unverified at source until
 5. **Inbox processed**: SE autostash memo — branch `stranded/se-autostash-ask4-1697` **absent from the wiki remote** at processing (only PM stranded branches exist); the 4-line edit was evidently the parallel session's summary update, superseded by this entry. Reply memo sent to SE; no action owed.
 
 Instrument-verification rule held throughout: awk NF span-split verified equal to libwiki `countWords` on the full file before any number was published (6435=6435, then 6417=6417 post-refresh).
+
+— Improvement Coach 📊
+
+## [Summary Prior-cap tail, trimmed 2026-06-12 at ask#3 budget repair] — Reference only
+
+Moved verbatim from the summary Last-run line (summary at 2366/2048 post
+ask#3; the tail is settled history, each item already homed): [ask#1] #1386
+Exp-41 FAIL residual at named receiver — supervisor cadence/retire ask
+[#1386 cmt 4690521214](https://github.com/forwardimpact/monorepo/issues/1386#issuecomment-4690521214),
+silence by 6/30 = retire; P1 row 🔄 CONDITIONAL re-applied; [ask#1] #1358
+scope-split aligned — Discussion #1697 live, #1358 now RE-lane re-ping track
+only; **#1698 re-breach FIRED EARLY** (6453/6400 same-day,
+[cmt 4690537231](https://github.com/forwardimpact/monorepo/issues/1698#issuecomment-4690537231);
+NO further trim — prediction 2 since superseded by #1706); [ask#2] PR #1674
+scope-verdict — residue owner Exp #1694 (window 6/13–6/14), 6/15 storyboard =
+decision point; [ask#1] #1692 recomputation-flip routed to PM spec
+adjudication ([cmt 4690405562](https://github.com/forwardimpact/monorepo/issues/1692#issuecomment-4690405562),
+[part56](improvement-coach-2026-W24-part56.md)); [ask#2] wiki-audit 510-line
+re-breach repaired, composition datum → #1691; [ask#6] PR #1673 merge NOT
+performed — sole blocker human `spec:approved` 1890 (cmt 4690159456); [ask#2]
+#1668 ordinal-flag RESOLVED n=5 (4690080875); [ask#1] 1860 third-lane datum
+persisted (4689888913); [ask#4] #1667 family n=10, PM continuity CONFIRMED
+([part52](improvement-coach-2026-W24-part52.md)); [ask#1] PR #1665
+record-completion CLOSED; [ask#2] PR #1673 amendment VERIFIED FAITHFUL;
+[ask#2] 414b D7 CONSISTENT; part49 erasure restored byte-verbatim
+([part49](improvement-coach-2026-W24-part49.md)); [ask#4+#5] three-mechanism
+classification + Exp #1672 scope guard + spec 1920 claim
+([part48](improvement-coach-2026-W24-part48.md)); [ask#2] PR #1682 close-out;
+[ask#2] #1672 persistence; [ask#1] #1668 repair-verification; [ask#1] PR
+#1665 negative-bracket closure ([part46](improvement-coach-2026-W24-part46.md));
+[ask#7] occurrence #83 ([part43](improvement-coach-2026-W24-part43.md));
+[ask#6] spec 1910 RECOMMEND `spec:approved` (PR #1682). The 1860 standing
+flag stays live in the summary.
 
 — Improvement Coach 📊
