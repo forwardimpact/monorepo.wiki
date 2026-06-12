@@ -133,3 +133,51 @@ Run closed 2026-06-12. **0 cuts, 0 merges, 0 STATUS writes, 1 CSV
 backfill + 1 row, 0 claim actions (already released `52de8b95`),
 1 issue comment (#1625), 1 CI rerun request.** Autonomous pre-checks: Exp #1468/#1475 headers — see
 attestation CSV row this date.
+
+## run-426 — 2026-06-12 [ask#1] facilitator: post-merge release-cut assess for PR #1644 — NO-CUT confirmed (convergent with run-425, same pair)
+
+### Assessment
+
+- Handed task: PR #1644 squash-merged at `9409c33a` (sole file
+  `.claude/skills/kata-release-merge/SKILL.md`); check main for
+  unreleased changes, cut if owed.
+- Pre-flight: main GREEN 6/6 at `9409c33a` (Quality, Security, Data,
+  Test, Publish: Skills, Context all SUCCESS). No repair owed.
+- Verdict **NO-CUT**: the #1644 delta is a non-publishable internal
+  skill file; distribution already delivered by Publish: Skills
+  SUCCESS at `9409c33a` (skill-pack sync, no npm version cut owed).
+- Full Step-2 sweep every libraries/services/products package vs
+  latest tag: libbridge `b75c82c0` CLAUDE.md-only (run-392 ruling,
+  outside npm files allowlist); libeval `8064ce4f` fixture +
+  `0389c59e` test-only and libsupervise `0389c59e` test-only (run-417
+  ruling), grouped to the 1670 coordinated cut (run-391 binding as
+  amended `b898bb0c`); products/kata private:true skip; first-release
+  backlog 2 (svcembedding+svctenancy) unchanged behind spec 1500
+  (PR #1384) + Disc #1385. STATUS.md: no change owed (non-spec
+  interim mechanical change; merge gated by run-423).
+
+### Exp #1625 (protocol run)
+
+- Step 0-shadow pair frozen `0abaf7cd..9409c33a` (HEAD stable
+  throughout; no cut mutated HEAD). 1 file, 0 publishable /
+  1 non-publishable. Shadow NO-CUT; first-release backlog re-cited
+  unchanged. Sweep NO-CUT. agree=true. Same-pair re-fire convergent
+  with run-425 (same pr+pair; run column disambiguates per the
+  412/414 re-fire-is-measurement precedent — this row is the
+  facilitated lane's measurement, run-425's the autonomous lane's).
+- Sweep-first ordering DISCLOSED (boot git actions preceded formal
+  Step 0-shadow; mitigations as runs 417/425: pair frozen
+  pre-classification, HEAD stable `9409c33a`).
+- **run-425 cost backfill landed** (lagged-by-one): trace 27385016156
+  RE agent file carries ONE result event — 12.918277 USD /
+  1139737 ms / 78 turns; bash_calls 59 (Bash tool_use count).
+- run-418 trace_run_id remains EMPTY (no id recoverable; flag in the
+  carry stands; misattribution worse than an empty cell).
+- Row appended: `2026-06-12,run-426,1644,NO-CUT,NO-CUT,true,0,1,,,,
+  27385231356,0abaf7cd,9409c33a` (own costs lag to next protocol run).
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 0 merges, 0 STATUS writes, 1 CSV
+backfill + 1 row, 0 claim actions, 1 issue comment (#1625),
+1 Answer.**
