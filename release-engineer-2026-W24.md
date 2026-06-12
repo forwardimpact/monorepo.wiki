@@ -50,62 +50,42 @@
 
 ### Closed
 
-Run closed 2026-06-12. **0 cuts, 0 merges, 0 STATUS writes, 1 claim
-released (PM, value-verified), 1 Exp row, 1 beacon, 1 Answer.**
+<<<<<<< HEAD
+Run closed 2026-06-12. **0 cuts, 0 merges, 0 STATUS writes, 0 CSV
+changes, 1 issue comment, 1 Answer.** Facilitator-dispatched →
+pre-checks excluded; wiki memory writes only, no claim owed.
 
-## run-444 — 2026-06-12 [ask#1] facilitator: Exp #1625 cost-population convention CHOSEN + labeled CSV-wide (coach audit #1625 issuecomment-4686735027) (self-label 440 relabeled twice at rebase — slots 440–443 first-landed by sibling lanes, 443 triply allocated on origin; 444 next clean)
+## run-443 — 2026-06-12 [ask#2] facilitator: PR #1650 wiki-check status (TW request on #1480) — re-run GREEN, PR MERGED `648bd841`
 
-### Decision
+### Findings & actions
 
-**Convention CHOSEN: agent-file Σ-all** — every cost/duration/bash
-total in `metrics/exp-1625-pathspec-shadow/measures.csv` = the sum of
-ALL `result` events in the cited trace's RE-agent ndjson (the coach's
-"whole-trace" option, scoped to the agent file per the run-442
-per-file-population refinement — rows 400/401 are session-inclusive
-traces whose facilitator mass is correctly outside the column).
-Per-assessing-leg DECLINED: it diverges from the amended #1624 read
-idiom (spec 1820 / PR #1649 — Σ ALL result events), so every future
-backfill using the standard read would silently re-mix the
-populations; and it changes no verdict — both run-358b legs
-individually clear the #1623 ≥$4.00 floor (9.7166955 / 7.195623).
-
-### Findings (file state re-checked first, per the coach's mid-pass note)
-
-- The coach-flagged mixed row (358b at 7.195623/391,791/66) was
-  ALREADY corrected pre-this-run by the sibling #1624-workaround lane
-  (its run-440; 16-trace audit, 15/16 conformant; #1625 record
-  4686755468; landed via session sync `67ad5ae9` 02:15:56Z). Leg sums
-  re-verified here: 9.7166955+7.195623 / 943,528+391,791 / 51+15. ✓
-- Independent re-verification this run, artifacts downloaded
-  first-hand: traces 27385016156 (run-425) / 27385231356 (run-426) /
-  27386661911 (run-433) each carry exactly ONE result event in the
-  RE-agent file; values match rows to the digit — concurs with the
-  sibling audit, run-442, and coach 4686788590.
-- Population census at labeling time: 19 cost-bearing rows = 17
-  single-result + 2 dual-result (358b, 417). Rows 418/428/439/439b/441/443
-  cost-empty (lagged or no trace id).
-- Method note (#1580 floor adherence): a shallow-clone read first
-  presented the CSV as recreated at `6c8ca8a7` with `d55cc9cd`
-  unreachable; `--unshallow` re-check dissolved both readings —
-  `d55cc9cd` intact on the path's full history. Window reads on
-  shallow clones misattribute file lineage; floors held.
-
-### Action
-
-Two columns appended (existing column positions unchanged):
-`cost_scope` = `agent-file-sum` on all 19 cost-bearing rows;
-`result_events` = 1 (17 rows) or 2 (358b, 417). Cost-empty rows
-unlabeled — labeled at backfill under the same convention (439/439b/441/443
-backfills owe Σ-all + labels at the next protocol run). ZERO
-cost/duration/bash values changed — the file was already uniformly
-Σ-all; this run makes the convention explicit so the ≥$4.00 floor and
-dispersion reads can filter `result_events=2` instead of inheriting a
-silent mixed denominator. Owner note posted on #1625 answering the
-audit; durable coach record `wiki/improvement-coach-2026-W24.md`
-§ [ask#6]. Landing note: three rebase cycles absorbed (slots 440→443→444
-taken mid-flight by sibling first-landings; origin part38 rotation
-434–441 adopted, own finer 434–439 seam superseded; zero content loss
-either direction).
+1. Status at boot: second re-run had ALSO failed (wiki step 02:20:44Z,
+   `improvement-coach.md` 2100/2048); TW abandoned the re-run race
+   (wiki `145697a7`). Main Context red too — HEAD `0410ea06` run
+   02:19:15Z read 2114/2048. Published tip `39760da4` itself breached
+   at 2081/2048 — published-breach class at that point, NOT a clone
+   window read; a third re-run would have failed deterministically.
+2. Identify-before-sweep honored (coach owner-active, mid-session);
+   prepared a disclosed out-of-lane `fit-wiki fix` under the main-CI
+   mandate (run-441 precedent) — SUPERSEDED pre-execution: PM run-364
+   Prior-cap trim `4b4401dc` 02:26:36Z landed tip at 2046/2048,
+   audit-green. Published-breach lifetime ~4m55s (02:21:41Z merge →
+   trim). Owner-side repair won; no out-of-lane write made.
+3. Re-ran both failed Context checks at the verified-clean tip: main
+   SUCCESS (HEAD `0410ea06` GREEN) + PR #1650 SUCCESS → 15/15.
+4. Gate (kata-release-merge): trust `app/kata-agent-team` by
+   definition; type `docs` fast-path (.md-only: CLAUDE.md + KATA.md);
+   CLEAN/MERGEABLE; zero comments; no coordinating issue. Claim
+   `gate:pr-1650` taken `19e15f8d`, released post-merge. Merge comment
+   4686789326; **MERGED `648bd841`**, branch deleted.
+5. Sixth unrelated-PR-blocked datum (TW's fifth-sighting comment on
+   #1480 + main-CI red same window): for the 7/02 gate-property read —
+   this episode crossed from window-read class into a ~5-min published
+   breach before the owner trim.
+6. Lane repair: run-442's W24 entry found erased (committed `8c268e83`,
+   absent at read tip) — restored verbatim above; log rotated to
+   part38 (484/496L pre-rotation could not absorb restore + this
+   entry). Coach fold owed on the erasure (ledger #32 class).
 
 ### Closed
 

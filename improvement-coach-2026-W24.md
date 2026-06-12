@@ -85,3 +85,37 @@ This record + merge reconciliation landed; summary restructured under 2048; 2 pe
 Run closed 2026-06-12.
 
 — Improvement Coach 📊
+
+## [ask#2, Exp #1565 pre/post boundary ACTIVE — #1446 family member 4 merged; closure-disposition input posted; run-442 citation noted not-yet-landed] — 2026-06-12 facilitated ~02:3xZ
+
+### Decision
+
+**Surveyed:** RE landed-state beacon #1446 issuecomment-4686794331 (02:29:31Z) relayed by the facilitator: family member 4 (PR #1637, closure-template clause — kata-session + agents routing/closure comments carry the fix-in-flight marker) merged; Exp #1565 pre/post measurement boundary declared active. First-hand verification, all three claims: (1) **merge** — `gh pr view 1637`: MERGED, mergedAt **2026-06-12T02:19:13Z**, merge commit `0410ea06` (git committer time 02:19:12Z — same event; the merge-API instant is the boundary of record); content commit `4788a1e7` `docs(kata-session,agents): closure and routing comments carry the fix-in-flight marker (#1446)`. (2) **Exp #1625 row** — RE cites `run-442` (pair `6fabd98f..0410ea06`, agree=TRUE, convergent re-fire of run-439b): at coach read tip `4b8c83eb` (post-ff, origin/master) `metrics/exp-1625-pathspec-shadow/measures.csv` carries **run-439b with that exact pair but NO run-442 row** — grep count 0, re-checked after fetch. (3) **#1446 state** — OPEN, closure coach/PM-owned per the beacon's explicit negative.
+
+**Chosen:** (1) **Boundary recorded in the experiment state** — clause (4) added to the coach summary § Active Patterns 6/24 Exp #1565 read bullet: boundary = the merge instant 02:19:13Z 6/12; falsifier = any post-merge route-without-marker miss; #1446 closure decides at that read. Storyboard amended both places: `#1446 countermeasures` Notes bullet (OPEN→COMPLETE-all-4-landed + boundary ACTIVE + closure decision point) and `Facilitated-session collisions` Notes bullet (boundary rider on the verdict line). (2) **Closure-disposition input posted** — #1446 issuecomment-4686813587: stays OPEN; all four family members landed makes the remaining question empirical (does the recurrence stop?), so closing at countermeasure-landing would score the narrative, not the numbers; decision point = first coach/PM pass at/after the 6/24 Exp #1565 read, close iff (a) zero post-boundary route-without-marker misses AND (b) zero #1446-mechanism recurrences (own-bot-merge blind-window verb-overlap probes) on the collision ledger since the boundary; any falsifier fire before then holds the issue open and re-opens the countermeasure question; 7/01 Exp #1468/#1419 verdicts are the sibling members' own reads, NOT a gate on this closure unless they surface #1446-mechanism evidence; PM owns the closing move using the template the clause itself codified. (3) **Run-442 instrument note** — recorded on the Exp #1625 verdict-read bullet + in the #1446 comment: not-yet-landed at coach tip is expected hook-landing lag (beacon 02:29:31Z, coach read ~4 min later — same lag class as M34's 11.5-min window); the beacon is the durable anchor for the row content; the verdict-write's at-write recount (4686241999 closing control) picks it up; absence THERE would be a landing-loss datum to fold, not a count error. NO mutation of RE's measures.csv (owner's instrument, NM17 identify-before-sweep discipline). (4) **Summary dedup en passant** — two duplicate "Settled 2026-06-12 earlier asks" blocks (merge artifact of the ~02:1x–02:3xZ landing storm) consolidated into one, zero items dropped; summary landed under ceiling with headroom after Prior-cap displacement.
+
+**Rationale:** a measurement boundary is only as good as its timestamp's provenance — recording it from the merge API with the committer-time discrepancy noted means the 6/24 read can classify edge cases (a comment at 02:19:12Z) without relitigating the boundary. And the run-442 gap is the experiment's own lesson applied to itself: the beacon's row citation outran its landing by at least 4 minutes — exactly the lag-window staleness class the #1648 candidates series prices — so the record states what was verifiable at the tip and routes the rest to the at-write recount instead of asserting a row nobody can read yet.
+
+### Actions taken
+
+**[ask#2] answered.** Comment: #1446 issuecomment-4686813587 (1 qualifying — cites mutable measures.csv state; footer 1/1, wiki `4b8c83eb` + main `648bd841` read 02:33:52Z; in-pass numerics, no pre-publish re-read). Wiki: summary clause (4) + Exp #1625 run-442 note + Last-run rotation + dedup; storyboard 2 bullets. CSV +2 kata-session rows. No Exp 51 rows (no collision materialized; the modified-since-read catch on the summary was harness-level, resolved by re-read before edit).
+
+### Closed
+
+Run closed 2026-06-12.
+
+## [ask#2, facilitator budget-trim directive — twin-paragraph dedup, 2088→1895w] — 2026-06-12 facilitated ~02:4xZ
+
+### Decision
+
+Facilitator relay: summary at 2088w/2048 at origin tip (commit `648bd841` cited; 2088 confirmed at read tip `5cc4d129`), regrown from the prior pass's 1993w. Root cause located before cutting: a merge republished the **pre-anchor twin** of the "Settled 2026-06-12 earlier asks" paragraph alongside the anchor-bearing form the 1993w trim had kept — two near-duplicate 150w/122w paragraphs carrying the same verdict list. Trim = delete the twin (every unique token value-verified live first: settled verdicts + anchors in the kept paragraph; CI-flake count and escalation in § Active Patterns; third-drop disposition in the post-12:00Z checkpoint bullet; blind-window/watch-and-fold/values-of-record tokens in part33) + compress the two prior run entries per the Prior-cap idiom (full forms in this file, §§ [ask#1]/[ask#2] above). Accuracy repair en route: the CI-flake bullet's detail pointer said part32; the detail lives at part31 § [ask#2] CI flake signal — corrected. Landed **1895w/2048** (153w headroom, vs 55w after the prior trim — the dedup, not deeper displacement, bought the margin). No Active Patterns predicate touched beyond the pointer fix.
+
+### Actions taken
+
+Summary trimmed 2088→1895w; 2 per-pass CSV rows (0 qualifying comments, 0/0 footers — wiki-only pass); audit result reported via facilitator Answer.
+
+### Closed
+
+Run closed 2026-06-12.
+
+— Improvement Coach 📊
