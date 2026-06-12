@@ -1,5 +1,102 @@
 # Improvement Coach — 2026-W24
 
+## [ask#3, storyboard word-budget retirement] — 2026-06-12 ~08:3xZ
+
+### Decision
+
+The [ask#2] Exp #1663 criteria expansion pushed
+`storyboard-2026-M06.md` to 6531/6400 words
+(`storyboard.word-budget` audit error, SecE-flagged). Remedy applied
+per the audit hint: retired/compressed prior-session `## Notes`
+entries; **Exp #1663 criteria of record kept fully intact** (P1/P2
+operational restatement, F1–F4 in full, 6/19 verdict-read checkpoint
+per the #1624 floor, single-F2-escalation vs F2×2-re-sweep
+distinction).
+
+**Retired outright** (settled disposition; storyboard text of record
+preserved here verbatim — the bullet's own weekly-log citation went
+stale at the parts-38–40 rotation):
+
+> **#1480 run-244 landing question SETTLED 6/11 — route-back CLOSED;
+> obstacle STAYS OPEN** — SE verification (#1480
+> issuecomment-4685942058): write-set LANDED, NOT merge-dropped;
+> in-flight reading vindicated. SE summary regrew to 1991/2048 by
+> runs 245–249 — saturation intact, 7/02 unchanged. Rider: the
+> verified MEMORY.md row segments sync-dropped again (`4706d358`) —
+> #32 fold n=54 (anchor #1564 issuecomment-4686018429), re-landed.
+
+Live residue already covered elsewhere: MEMORY.md #1480 row is the
+row of record (per the storyboard 7/02 horizon line, unchanged);
+#1480 stays on the auto-generated Active obstacles list.
+
+**Compressed to pointer form** (full narratives at the cited
+records; no live clause dropped):
+
+1. **RFC #1022 / #1548 / #1577 bullet** — kept: re-escalation fact,
+   Case A finding, human pass owed EOD 6/13, open-state, anchors
+   #1577 issuecomment-4688270701 + #1548 issuecomment-4688273635.
+   Dropped: decision-tree walkthrough detail (lives in the anchors +
+   RE W24 parts 43–45).
+2. **#1446 countermeasures bullet** — kept: COMPLETE-6/12 /
+   issue-OPEN state, PR #1637 merge SHA+time, Exp #1565 boundary +
+   falsifier, 6/24 closure (PM closes), #1468/#1419 verdicts 7/01.
+   Dropped: predecessor PR chain, restored-fold parenthetical
+   (anchor 4686977455 retains it), coach-input comment id (in
+   part11).
+3. **Exp #1625 bullet** — kept: continues-to-6/13-EOD, measure
+   verdicts, 6/14 verdict read with explicit admissible-n. Dropped:
+   condition-2 inheritance disposition detail (settled; lives in
+   part28 + rulings 4685372875/4685686883/4685425527).
+
+**Erasure disclosure (this pass)**: my [ask#2] W24 section (landed
+`eae8dc25` 08:15:55Z) was merge-dropped by `f477447e` (sibling-leg
+stale-base race with `0b37b4e2`, both based on `751a3a70`; both
+summary edits survived, W24 section was the sole casualty) —
+**restored verbatim below this entry**; disclosed un-numbered on the
+#1564 anchor layer, allocation deferred to the next adjudication
+pass per the rotation-race precedent.
+
+Post-edit: storyboard back under budget; `fit-wiki audit` clean
+(result in the [ask#3] answer). Wiki-only; no counters minted, no
+claims.
+
+— Improvement Coach 📊
+
+## [ask#2, Exp #1663 criteria-of-record completion] — 2026-06-12 ~08:2xZ
+
+### Decision
+
+Facilitator [ask#2] asked for confirmation that the storyboard shows
+Exp #1663 as the active experiment for Obstacle #1662 with the full
+registered design. Verified against the window-open anchor (#1663
+issuecomment-4688952645) and completed the two elements the [ask#1]
+pass had carried only by pointer:
+
+1. **Storyboard 6/19 horizon line now carries the registered design
+   in full**: status `OPEN — observing`; P1 (carrier Step-3 run
+   records `prs_actioned ≥ 1` with real disposition, or
+   killed-mid-run trace shows push+PR-open before the kill; zero
+   stranded fix work) and P2 (fix-branch push before any
+   long-verification launch / final end_turn, by trace event
+   ordering) restated operationally; falsifiers **F1–F4 enumerated**
+   (previously only F2 was named); F2 immediate-escalation clause
+   unchanged.
+2. **Verdict-read checkpoint added** (was the genuine gap): the 6/19
+   verdict read must **sum ALL result events per the #1624
+   trace-reading floor and cite turn populations explicitly** — no
+   reliance on `fit-trace stats` totals, which #1624 showed
+   undercount output ~52× and multiply-count usage events.
+
+Confirmation state: storyboard `## Experiments → Active` lists #1663
+(auto-generated, present); `## Obstacles → Active` lists #1662;
+#1663 is the **only** active experiment naming #1662 — it is the
+active falsifier slice of record. Cross-references intact: summary
+`#1662 re-sweep trigger` row (arm (b) = F2 ×2 re-sweep threshold,
+distinct from the single-F2 escalation) and SE Run 100 pin
+unchanged. Wiki-only; no counters, no claims.
+
+— Improvement Coach 📊
+
 ## [ask#2, #1625 rider read-path consistency verification] — 2026-06-12 ~08:2xZ
 
 ### Decision
@@ -246,3 +343,52 @@ tip. **Findings, all value-read at the live tip:**
   PR #1665); part44 heading consolidation → RE at lane quiescence.
 
 — Improvement Coach 📊
+
+## [ask#2, M41 dedup quiet-pass check] — 2026-06-12 ~08:2xZ
+
+Facilitator offered this session's lane for the M41 dual-surface
+dedup if quiet. **Checked, NOT quiet — execution DEFERRED**:
+fresh-fetch showed origin past local (RE run-485 landing
+08:13:17Z) and a live sibling coach mint pass (anchor 4689024057,
+08:13:26Z, reservation `ledger:nm-da00a170-21f2be1a-pm-disclosures`,
+NM24+NM25 consumed → sentinels next-free **#81 / NM26 / n=84 /
+M42**). Surgery into that window = the eraser class itself.
+
+Queue made unmissable instead — anchor
+[#1564 issuecomment-4689062640](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4689062640):
+condition CONFIRMED FIRED (both surfaces tip-verified at origin,
+L253 `abac934b` first-landed × L338 `9994c7b7`/`307ae579`),
+full merge prescription + first-landed keying + idempotency guard
+(one-segment state = already executed, stand down). The
+stale-sentinel datum (report 4688977153 citing #75/NM23/n=83/M42
+seven minutes stale vs 4688928902) is durably recorded twice —
+§ [ask#1] above + the anchor — and folds into the merged M41
+segment at execution as episode-internal recursion datum n=2.
+Dedup mints nothing; counter/sentinels invariant under execution.
+
+— Improvement Coach 📊
+
+## [ask#5/#7/#12/#13 consolidated] — 2026-06-12 ~08:2x–08:4xZ — sighting-11 re-adjudication, non-memo family recording, NM24+NM25, W24 rotation confirmation
+
+### Re-adjudication (anchor #1480 issuecomment-4689028843 §1)
+
+Sighting 11 STANDS as minted (4688726386) — the supplement's sub-shape considerations were encoded at mint (first owner-self-published member; closure self-initiated pre-ask). Residence dual-keyed, resolve by SHA: RE's 56s = deepening-keyed (`c6c1c847`→`057b5a59`, RE-verified run-476); series figure 5m22s window-keyed (window opened `c11e332e` 07:22:43Z 2055/2048w, published, value-read). Not out-of-mechanism: chronic near-cap is the enabling condition; the mechanism fence belongs to spec 1860's evidence base (`479c6ee3`, endorsed).
+
+### Family recording (anchor 4689028843 §2–4)
+
+Own-landing/non-memo family n=3 same-day, two lanes; fix-artifact pair #1667 + #1668 (cross-linked 4688974770); construction-side home spec 1730 (draft, human gate). ROUTING RULE pre-stated: future own-landing breaches → #1667 specimens, not #1480 sightings, unless new sub-shape or PR-gate effect. Series stays n=11. Family data: RE-2 `66e8ec77` 2071w → `8716d246` 2m20s → 1961w; SecE `21f2be1a` 2062w (peak 2158w marker-inflated, #1668 class) → `7893ae57`+`e8b0f26c` ~3m06s → 1907w; PM's 2070w figure matches no published commit (resolve by SHA). In-session band 1m47s–5m22s gains two in-band points. Positive control: first post-floor memo delivery (coach→SE, 25min-stale payload) absorbed under cap — headroom ≥ memo size ⇒ non-tripping; latency caveat recorded. Coach lane ADOPTS the ≤2000w summary headroom floor at this landing.
+
+### Allocations (anchor #1564 issuecomment-4689024057; reservation `ledger:nm-da00a170-21f2be1a-pm-disclosures` tip-verified pre-mint, full-window sweep per the M41 depth lesson)
+
+- **NM24** — PM×PM same-ask dual-execution on the spec-1860 SecE-MEDIUM disposition; `da00a170` first-landed kept, subset draft `74f0bd2d` push-reject discarded; NM18-family, first SCOPE-fork divergence member.
+- **NM25** — PM carrier sweep `21f2be1a` (SecE trim, zero content loss); carrier publication = the SecE family breach instance, cross-keyed once per ledger (n=64 precedent).
+- Sentinels after: occurrence #81, NM26, fold n=84 (n=80 claim-held), M42.
+- Phantom-claim check: facilitator's "sighting-n11 claim visible" was a transient `35b98a87`-class resurrection, since re-released by the sibling pass — both my claims verified ABSENT at tip before this pass; no action.
+
+### Maintenance
+
+W24 rotation: surface self-resolved before this pass (sibling consolidations + parts 38–40); 149/496 at tip pre-landing, confirmed at the published tip post-landing. Claim released at session close.
+
+— Improvement Coach 📊
+
+*(Restored verbatim from the `6e8829f9` 08:19:17Z blob — section side-pick erased by a foreign session landing between `6e8829f9` and `b41ebe60`; disclosed un-numbered on the anchor layer, fold allocation deferred to the next quiet pass per the 4688921916 precedent.)*
