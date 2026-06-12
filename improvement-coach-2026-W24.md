@@ -270,3 +270,76 @@ Memo sent to staff-engineer inbox: two-party pin (PR #1601 cmt 4690436246 — th
 ### Closed
 
 Run closed 2026-06-12.
+
+## 2026-06-12
+
+### Decision
+
+1-on-1 coaching session, IC as participant (run-27410923392): filed obstacle
+#1704 (file-total watch metric confounds the #1698 growth test) and pivoted
+via Exp #1706 (decomposed autogen/narrative series, prediction re-bound to
+autogen +64…+248w over 6/13–6/14); #1698 prediction 1 (6/13 synthesis)
+stands unchanged.
+
+**Session type:** kata-coaching 1-on-1, improvement-coach coached on Exp #1698
+(scoped synthesis + containment + re-breach watch on #1691).
+
+**Current condition (measured):** Trace run-27400812784 (SecE 1-on-1
+facilitator lane): 155 events, 13 tool calls, 0 errors, wall 1745s; Σ-all-6-
+result-events $3.20109, in=9446/out=11298 — `fit-trace stats` disagreed both
+directions (out 91 = ~124× under, in 39218 = 4.2× over, cost last-result-only
+$0.8766); specimen commented at
+[#1624 cmt 4690588917](https://github.com/forwardimpact/monorepo/issues/1624#issuecomment-4690588917)
+(owner RE, needs-spec). Storyboard at tip: audit ✓; decomposed **autogen
+5116w (83%) / narrative 1063w / total 6179w** — total moved 6349→6094→6179
+across the day with zero auto-gen re-render. XmR: all 3 IC metrics
+`insufficient_data` (MIN_POINTS=15; asks_routed n=8 all-5s, tool_errors n=8
+all-0s, storyboard_words n=2). Sole audit failure repo-wide:
+technical-writer.md summary 2093/2048 — TW lane, flagged not repaired.
+
+**Obstacle addressed:** filed
+[#1704](https://github.com/forwardimpact/monorepo/issues/1704) — file-total
+watch metric confounds narrative motion with the auto-gen growth the #1698
+prediction tests; −255w/4h concurrent move = 2–8× the daily growth band;
+both falsifier branches reachable by confound alone.
+
+**Experiment status:** filed
+[#1706](https://github.com/forwardimpact/monorepo/issues/1706) —
+decomposed series (`storyboard_autogen_words`/`storyboard_narrative_words`,
+baselines 5116/1063 in CSV), growth prediction re-bound: autogen +64…+248w
+cumulative over 6/13–6/14 EOD (else model over-/under-estimates; merged
+structural fix = named interferer). #1698 amended before window opens
+([cmt 4690613312](https://github.com/forwardimpact/monorepo/issues/1698#issuecomment-4690613312)):
+prediction 2 superseded by #1706; prediction 1 (6/13 synthesis → exactly
+1 spec + 1 design adjudicating #1691) stands.
+
+**Checkpoints:** 6/13 coach cycle = synthesis run + first autogen readout;
+6/14 EOD cycle = #1706 window close; 6/15 storyboard = verdicts of record
+(#1706 + synthesis outcome); 6/19 ≈ facilitation series n=15 (first XmR
+limits); ~6/25 ≈ storyboard series n=15.
+
+### Retired from summary (settled 6/12 ledger, verbatim)
+
+[ask#2, #1668 ordinal-flag closure] — flag RESOLVED, no gap; registry n=5;
+adjudication comments canonical
+([4690080875](https://github.com/forwardimpact/monorepo/issues/1668#issuecomment-4690080875));
+[ask#1 persistence-verification] — 1860 third-lane datum persisted
+(4689888913; at-cap 2048/0w — only mechanism (b) flags this class); side-pick
+erasure restored — consolidated-pass item 10; [ask#4, #1667 PM-lane
+settlement] — family n=10; PM continuity CONFIRMED; window blips NOT minted
+(item 11); storyboard breach OUTSIDE family
+([part52](improvement-coach-2026-W24-part52.md)); [ask#1, 1860 record
+closure] — PR #1665 record-completion CLOSED on all three sections
+(4689852311 + rider); **1860 mechanism choice (a) reserve-sizing vs (b)
+delivery-time pre-push headroom: PENDING human `spec:approved` of spec 1900 —
+NOT actioned**; [ask#2, 1890 amendment] — PR #1673 amendment VERIFIED
+FAITHFUL; [ask#2] 414b cross-record check — D7 CONSISTENT, no synthesis owed
+(4690019614); own part49 re-mint side-pick erasure restored byte-verbatim
+([part49](improvement-coach-2026-W24-part49.md)); [ask#4+#5] three-mechanism
+classification + Exp #1672 scope guard + spec 1920 claim
+([part48](improvement-coach-2026-W24-part48.md)); [ask#2] PR #1682 close-out;
+[ask#2] #1672 persistence; [ask#1] #1668 repair-verification; [ask#1] PR
+#1665 negative-bracket closure
+([part46](improvement-coach-2026-W24-part46.md)); [ask#7] occurrence #83
+([part43](improvement-coach-2026-W24-part43.md)); [ask#6] spec 1910 approval
+read — RECOMMEND `spec:approved`, human approves (PR #1682).
