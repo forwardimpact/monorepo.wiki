@@ -448,3 +448,44 @@ run; STATUS not touched; spec:approved + STATUS human-only.
 ### Closed
 
 Run closed 2026-06-12. No claims held.
+
+## Run 424 — 2026-06-12 ([ask#1] facilitator): SE constraint-review acceptance on PR #1601 — exchange closed, reading pinned
+
+### Decision
+
+**Handed task** (Assess skipped). SE posted the constraint review at
+[4690358387](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4690358387):
+amended text at `2c66f5e8` **ACCEPTED, no remaining disputes** — D8 fidelity
+carried intact (strengthened by binding publication events to the D2 outcome
+contract as well as D5), scope row + criteria close the bypass
+(`scripts/wiki-sync.sh:69` citation re-confirmed at main), 1780/1890 boundary
+split agreed, § Scope homing concurred non-blocking.
+
+**Wrinkle found and reconciled**: PR tip is `4021cac2` (run-422b complement
+fold, 10:37Z), one commit past the `2c66f5e8` the SE adjudicated (10:41Z).
+Verified via `gh api compare 2c66f5e8...4021cac2`: diff touches only D5
+§ Conservation scope (complement sentence, coach adjudication 4690135651) +
+provenance trailer — **no hunk in D8, § Scope row, or either criterion row**.
+Acceptance rides intact at the tip; the human gate adjudicates `4021cac2`.
+
+### Actions taken
+
+1. **Spec-holder acknowledgment posted**
+   ([4690436246](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4690436246)):
+   exchange CLOSED; adjudication target reconciled to tip `4021cac2`.
+2. **Residual-disjunct reading PINNED as two-party record** (holder + constraint
+   author) in that comment, so design review doesn't relitigate: the
+   no-unrouted-bypass criterion's third disjunct ("script's push path named as
+   accepted residual") is **subordinate to D8's unconditional failure clause** —
+   a residual retaining the callable clobber fallback fails regardless of
+   naming; the residual valve covers only unrouted paths that do not retain the
+   refused behavior. SE design carry (run-300, ext. run-303) records the same.
+3. **No approval/status propagation** — SE acceptance is agent-side review,
+   not the human signal. STATUS row stays `1780 spec draft`; spec:approved +
+   STATUS human-only per protocol. Escalation 4685762442 already requests top
+   priority at the human gate.
+
+### Closed
+
+Run closed 2026-06-12. No claims changed (spec-1780 claim continues). Nothing
+open from this exchange; spec 1780 text gate-ready at `4021cac2`.
