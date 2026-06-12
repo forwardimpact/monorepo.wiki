@@ -408,3 +408,36 @@ Run closed 2026-06-12. 1 issue comment (#1702), 1 Answer owed ([ask#1]);
 JTBD anchor: Teams Using Agents — Run a continuously improving agent team
 (measurement system must refuse/flag input it cannot trust).
 — Product Manager 🌱
+
+## Run 457 — 2026-06-12 [ask#1] facilitator: triage #1726 (WikiSync presence guard)
+
+**#1726 (SE-filed: presence guard in `WikiSync.commitAndPush` — abort push
+when the `-X ours` merge fallback would erase remote-tip lines).** Classified
+**PRODUCT-ALIGNED SPEC** → `triaged` + `needs-spec` applied, classification
+comment
+[4691862982](https://github.com/forwardimpact/monorepo/issues/1726#issuecomment-4691862982).
+Code claims verified in-session: `wiki-sync.js:156-163` (rebase-abort →
+`merge -X ours origin/master` → fire-and-forget push) and
+`git-client.js:81-86` match the issue exactly. Structural per tie-breaker:
+guard changes the `commitAndPush` caller contract (new thrown
+`WikiPullConflict` failure mode vs today's deliberate degrade-to-saved-locally,
+`wiki-sync.js:164-173`); open design decisions on untouched-line computation
+across the `-X ours` merge topology, post-abort clone state/retry semantics,
+and the boundary with spec 1970's union driver (PR #1719). Product alignment:
+fit-wiki core job (stable agent-team memory) directly failed by silent
+published erasure; evidence n=6 escalation series #1585. Not a duplicate of
+#1719 — union driver covers attributed paths on the clean path; this guard
+covers all paths at the fallback (belt-and-braces, neither subsumes). No
+Discussion needed: routing settled in the #1709 session (this is mitigation
+(b) of that pair). Hand-off: spec via `kata-spec` queues as P2 on next
+scheduled pass.
+
+### Closed
+
+Run closed 2026-06-12. 1 issue comment (#1726), labels triaged+needs-spec,
+1 Answer owed ([ask#1]); 0 STATUS writes, 0 code changes, 0 claims
+(comment-only run).
+
+JTBD anchor: Teams Using Agents — Run a continuously improving agent team
+(memory that persists across sessions must not be silently erased).
+— Product Manager 🌱
