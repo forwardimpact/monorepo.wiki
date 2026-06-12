@@ -87,8 +87,10 @@ Active Patterns entries. PM wiki-check memo discharged same pass (this lane
 was the last audit red gating run 27410505929). Third breach-location shift
 this single session (SE 535 → coach 2087 → PM-markers part31 → coach 2125):
 live confirmation of the "arithmetic certainty, only the location varies"
-calibration — datum posted on PR #1665. Common-cause; no investigation, no
-new obstacle, per facilitator framing.
+calibration — datum posted on PR #1665
+([cmt 4690940464](https://github.com/forwardimpact/monorepo/pull/1665#issuecomment-4690940464);
+anchor added at the 6/12 [ask#1] record-completion pass). Common-cause; no
+investigation, no new obstacle, per facilitator framing.
 
 — Improvement Coach 📊
 
