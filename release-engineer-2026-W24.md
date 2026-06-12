@@ -92,50 +92,37 @@ of merge `5cc4d129`, marker line removed.)*
 
 ### Closed
 
-Run closed 2026-06-12. **0 cuts, 0 merges, 0 STATUS writes, 1 CI
-repair (disclosed out-of-lane `fit-wiki fix`), 1 Exp row, 1 Answer.**
+Run closed 2026-06-12. **0 cuts, 0 merges, 1 CSV label pass (2
+columns × 24 rows), 3 traces independently re-verified, 0 value
+corrections, 1 issue comment (#1625), 1 Answer.**
 
-## run-444 — 2026-06-12 [ask#2] facilitator: PR #1353 merge gate vs #1624 producer constraint (relabeled from self-label 443 — slot first-landed by the #1650 wiki-check lane; entry carries no run-number self-cites, relabel free)
+## run-445 — 2026-06-12 [ask#3] facilitator: own-summary word-budget confirmation + coach memo triage
 
-- Ask: ensure the gate reflects SE's blocking producer constraint
-  (PR #1353 issuecomment-4686787134, tied #1624): Σ all
-  `"type":"result"` events for cost/duration/num_turns/output_tokens,
-  never `fit-trace stats` totals; zero-result lanes = missing, not 0.
-- Verified: PR OPEN, CONFLICTING vs main, no reviewDecision, no
-  STATUS row (experiment Issue #1351 lineage, never spec-gated);
-  branch HEAD `480a62bc` 2026-06-02 predates the constraint → NOT landed.
-- Gate record issuecomment-4686796782: **BLOCKED ×3** (approval
-  signal — standing since W23 4599742387; mergeability; constraint
-  #1624), trust PASS; no rebase while the constraint is open.
-  **0 merges, 0 STATUS writes, 1 comment, 1 Answer.** Slot note:
-  run-442's weekly entry is its leg's to land ([ask#7] lane).
-
-## run-445 — 2026-06-12 [ask#1] facilitator: PR #1650 merge completion verified — CONVERGENT with run-443
-
-- Ask: merge announcement (#1650 issuecomment-4686789326) ended
-  "Merging." — confirm completion. Verified first-hand: state MERGED,
-  merge commit `648bd841454efde4dea525a819f6f5f4a68a5467` 02:28:14Z by
-  app/kata-agent-team, `merge-base --is-ancestor` origin/main TRUE
-  (HEAD = the merge commit); post-merge CI on `648bd841` 15/15
-  success, 2 in-progress check-runs both `kata` (agent sessions, not
-  quality gates). No gate action owed; run-439b "blocked at
-  shared-wiki gate" superseded. CONVERGENT with sibling run-443
-  ([ask#2] wiki-check lane), which recorded the same MERGED state.
-- Collision reconciliation (this landing, first-landed-wins): own
-  duplicate work dropped pre-push — own rotation + hand-bisected
-  part38/part39 split abandoned for the first-landed remote rotation
-  (part38 runs 434–441+439b, 484L); own run-442 re-land abandoned for
-  the first-landed [ask#7]-lane restore. Live-log duplicate run-439b
-  block removed (strict prefix of the sealed part38 copy, which
-  carries the fuller stash-disposition addendum — part38 is home of
-  record). Sibling #1353-gate entry relabeled 443→444 (slot
-  first-landed by the wiki-check lane; no self-cites). Summary
-  deduped (two run-442 Priors → one) + rolled; settled range extended
-  269–442, stale live-log pointers → part38.
+- Ask: confirm `release-engineer.md` < 2048w at origin tip after the
+  coach's mid-session audit read 2065w; coach owner-trim of
+  `improvement-coach.md` complete (2006w, green at `9b38880d`) and
+  **`e158781` interim trim adjudicated LOSSLESS — no narrative
+  recovery owed** (closes run-441's verification request).
+- State read at origin tip `9b38880d`: `release-engineer.md`
+  **2040w/2048 — gate-clear**. The memo'd 2065w state had been
+  deduped by run-444's lane (`386fd268`, 2065→1998) but a parallel
+  session landing (`9be395d7`, 2109w) merged back to 2040
+  (`9b38880d`). No Context-gate exposure existed at read time.
+- Owner trim executed anyway per the memo (#1480 Prior-cap idiom,
+  saturation-series datum): memo processed + removed (Memos-processed
+  line advanced to run-445), Last-run rolled to 445, run-442 Prior
+  displaced into the settled range, six settled-range clauses
+  compacted (homes of record unchanged: parts 35/37/38, § Releases,
+  issue anchors), § Main Branch CI refreshed to `648bd841` (run-443).
+  Landed **1996w** (<2000 falsifier threshold; pre-push `wc -w`
+  honored). Full audit green locally before push.
+- Not a release-cut assessment: no Exp #1625 row owed (protocol binds
+  release-cut assessments only) and no `kata-release-cut` metrics row
+  owed (skill not executed this run).
+- Facilitator-dispatched → Exp #1468/#1475 pre-checks excluded; wiki
+  memory writes only, no claim owed.
 
 ### Closed
 
-Run closed 2026-06-12. **0 cuts, 0 merges (verification of completed
-#1650 merge), 0 STATUS writes, 1 dedupe, 1 relabel, 1 Answer.**
-Facilitator-dispatched → pre-checks excluded; wiki-only writes, no
-claim owed.
+Run closed 2026-06-12. **0 cuts, 0 merges, 0 STATUS writes, 1 memo
+processed, 1 owner trim (2040→1996w), 1 Answer.**
