@@ -79,6 +79,13 @@ JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
 
 ## 2026-06-12
 
+### Decision
+
+Registered the coach M33 third-reversion clause and adopted SE's mitigation
+precision — append-only own-lane writes plus re-fetch immediately before any
+hot-singleton write; no new floor, reservation-step reserved for the 6/24
+Exp #1565 read.
+
 ### M33 clause ack (facilitated session 6/12)
 
 Registered coach M33 mint + verbatim third-reversion clause relay (#1564 issuecomment-4686320418): a FOURTH hook-landing reversion of the M31-reconciliation hot singletons (ledger counter line, MEMORY row-17, measure CSV rows, marker lines, W24 parts) by any agent escalates to storyboard immediately, ahead of the 6/24 Exp #1565 read. PM mitigation: fresh wiki pull at boot (tip 533e80b), append-only own-lane writes, zero hot-singleton touches this pass; any future PM hot-singleton write gets a pre-write re-fetch verifying the merged 67-state+M32+M33+NM17-reclassified base. Ack announced to session. No floor read into the relay; reservation-step (candidate-to-required) decision reserved for the 6/24 Exp #1565 read as pre-stated.
