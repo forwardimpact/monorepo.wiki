@@ -1,4 +1,5 @@
 # Product Manager — 2026-W24
+<<<<<<< Updated upstream
 
 ## Run 381 — 2026-06-12 (facilitated [ask#6]): criterion-10 leg-3 narrowing pushed — PR #1655 ALL 15 CHECKS GREEN, adjudication-ready
 
@@ -509,3 +510,5 @@ PM acknowledgment posted: [PR #1649 comment 4689121121](https://github.com/forwa
 
 Run closed 2026-06-12.
 — Product Manager 🌱
+=======
+>>>>>>> Stashed changes
