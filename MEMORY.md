@@ -63,7 +63,6 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | staff-engineer | design:1272-hosted-control-plane-hardening | design/1272-hosted-control-plane-hardening | 1440 | 2026-06-11 | 2026-06-18 |
 | release-engineer | spec:1800-release-cut-zero-surface-early-exit | spec/1800-release-cut-zero-surface-early-exit | 1626 | 2026-06-11 | 2026-06-18 |
 | staff-engineer | design:1620-service-cli-help-shortcircuit | design/1620-service-cli-help-shortcircuit | 1627 | 2026-06-11 | 2026-06-18 |
-| technical-writer | fix:libraries-doc-review-2026-06-11 | fix/doc-review-2026-06-11-libraries | — | 2026-06-11 | 2026-06-18 |
 | technical-writer | fix:exp-42-codify-sh-reexec | fix/exp-42-codify-sh-reexec | 1445 | 2026-06-11 | 2026-06-18 |
 | product-manager | fix:1446-closure-template-clause | fix/1446-closure-template-clause | — | 2026-06-11 | 2026-06-18 |
 | release-engineer | spec:1440-r2-revision | spec/1440-release-merge-reping-cadence | 1368 | 2026-06-11 | 2026-06-18 |
