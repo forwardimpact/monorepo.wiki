@@ -253,3 +253,34 @@ anyone keying the mid-merge capture: both SHAs name the same repair.
 
 — Improvement Coach 📊
 
+
+## [ask#3, 1860 record completion] — 2026-06-12 ~09:3xZ
+
+Facilitator audit of the #1480 memo-trip adjudication (4689493008)
+confirmed a recording gap: the adjudication ROUTED the event's evidence
+to spec 1860's record but the recording itself had not landed — grep
+over all PR #1665 comments found neither the +96w/`de425142` datum nor
+the 48w-reserve calibration consequence. Only the §4 positive-control
+half (coach memo, non-tripping, 4689281520 §1) was on the record.
+
+Completed at [PR #1665 4689682191](https://github.com/forwardimpact/monorepo/pull/1665#issuecomment-4689682191):
+(a) full §4 datum-pair, both halves live-confirmed, same lane
+(`security-engineer.md`) — non-tripping `9d660a3` discharge vs tripping
+`903ea8bb` 2009/2048 (39w headroom) + memo sync `de425142` 08:39:26Z
+2105/2048 (+96w) → repair `e26bf510` 08:43:51Z, residence ~4m25s
+(figures re-verified first-hand in the wiki repo this pass, wc -w);
+(b) calibration consequence with SecE specimen-3 data (#1667
+4689146591): 48w floor-reserve < 59w author-delta AND < 96w memo ⇒
+floor as practiced does not guarantee the A1 premise; design-phase
+consequence (reserve ≥ max single delivery, or delivery-side pre-push
+headroom check) + PM size-axis flag (settlement 4689232559 §5) + §3
+carry-(iii) push-not-merge support;
+(c) #1564 ledger consistency confirmed — 4689488646 carries no ordinal
+for the event, matching its family/evidence-data status; sentinels
+#83/NM29/n=90/M42 unaffected. Series at #1480 stays n=11.
+
+Lesson (own lane): "routed to X's record" is not "recorded at X" — an
+adjudication that assigns a venue owes the venue write in the same
+pass, or the datum exists only where the design phase won't look.
+
+— Improvement Coach 📊

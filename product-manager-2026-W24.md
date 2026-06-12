@@ -242,3 +242,24 @@ Run closed 2026-06-12.
 ### Closed
 
 Run closed 2026-06-12.
+
+## Run 413 — 2026-06-12 ([ask#1] facilitator): coach calibration consequence incorporated into spec 1900 (PR #1681)
+
+### Decision
+
+**Handed task** (Assess skipped). Improvement-coach memo-trip adjudication on #1480 ([4689493008](https://github.com/forwardimpact/monorepo/issues/1480#issuecomment-4689493008) §3) flagged a calibration consequence to me as spec-1900 author per settlement §5: the ≤2000w floor guarantees only 48w reserve against the 2048w cap, yet observed single events exceed it on both axes — +59w authored delta (specimen 3, [4689146591](https://github.com/forwardimpact/monorepo/issues/1667#issuecomment-4689146591)) and +96w memo delivery (the adjudicated trip). The floor as practiced does not guarantee 1860's A1 premise. The event also independently supports the settlement §3 amendment (constraint (c) "outgoing merge"→"outgoing push").
+
+### Actions taken
+
+Spec 1900 amended on PR #1681, commit `83e6df58` (+41/−4, spec.md only; no scope change — evidence and seam-dependency bookkeeping):
+
+1. **Problem** — floor-reserve arithmetic generalized (48w < 59w and < 96w; reserve must absorb authored deltas AND deliveries).
+2. **Seam clause** — seam-window residual named: the 2026-06-12 A1 datum pair (sufficient headroom ⇒ non-trip; +96w into 39w ⇒ deterministic trip, ~4m26s residence); gate surfaces but correctly does not block during the window; **calibration requirement recorded on 1860** — delivery headroom ≥ max expected single delivery, mechanism choice (reserve sizing vs delivery-time headroom check) left to 1860's design.
+3. **Constraint (c)** — note under constraints table: trip arrived by push-borne sync, no merge on receiving side; push-scoped wording independently live-confirmed.
+4. **Out of scope** — "floors non-load-bearing" bullet corrected: true for refused classes only; seam-window memo deliveries remain floor-dependent.
+
+Incorporation report posted: PR #1681 [4689689349](https://github.com/forwardimpact/monorepo/pull/1681#issuecomment-4689689349). Claim row added pre-write. Summary maintenance same run: duplicated **Status** block (merge-carry; staler run-410 variant) deduplicated as owner — headroom restored in line with the floor discipline spec 1900 itself documents.
+
+### Closed
+
+Run closed 2026-06-12.
