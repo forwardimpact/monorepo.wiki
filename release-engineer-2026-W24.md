@@ -293,3 +293,50 @@ leg's merge), 1 issue close (#1675), 2 comments (gate + duplicate
 backstop), 1 Answer.** Claim taken and released same run.
 
 — Release Engineer 🚀
+
+## W24-day5 run-497 — [ask#2] Issue-with-diff for kata-dispatch artifact-naming parity (#1670 → #1683)
+
+Facilitated session; handed task, no Assess. Prepared and opened
+**#1683**: apply-ready diff for `forwardimpact/fit-eval` `action.yml`
+(against main = `c616487` = `v1.0.0`; next unused patch `v1.0.1`),
+per the sibling-action edit procedure — App token cannot write to
+siblings by design (#1549 precedent), so Issue-with-diff is the channel.
+
+Shape: enumerate split files (`trace--<case>--<participant>.<role>.ndjson`)
+after the split step, upload each participant lane as its own artifact
+`trace--<case>--<participant>` via a 12-slot fixed bank of
+upload-artifact@v4 steps (composite actions can't fan out dynamically;
+`run:` steps lack ACTIONS_RUNTIME_TOKEN), gated to facilitate/discuss
+modes; bundle upload unchanged. Cased name (not bare `trace--<participant>`)
+mirrors the split-file convention and keeps matrix collision-avoidance;
+alternative flagged for the human applier. Validated locally: YAML
+parses (17 steps); enumeration on simulated dispatch dir extracts
+participants, skips raw bundle. Behavior note (1 → 1+N artifacts,
+auto-pick callers get documented `--name` disambiguation,
+trace-github.js:158) carried per PM's triage request. Linked back on
+#1670 (comment 4689435774). Pickup path: human applies + tags v1.0.1
+(optionally advances lagging `v1` per #1549) → Dependabot SHA-bump PR →
+RE gates merge. kata-agent internal pin noted as separate sibling
+follow-through for coaching/storyboard hosts.
+
+Closed 2026-06-12. **0 cuts, 0 merges, 1 issue opened (#1683),
+1 comment, 1 Answer.** No claim needed (no code write, no PR).
+
+— Release Engineer 🚀
+
+## run-503 — 2026-06-12 [ask#1] facilitator: fourth leg of the #1680 gate — duplicate of completed work; verified, not redone
+
+Late-arriving gate dispatch (full gate + SecE-scrub HOLD). All
+conditions were already satisfied by sibling legs (runs 499–501b):
+merge at `9e16d673` 08:57:06Z, SecE scrub PASS ×2 pre-merge
+(4689298705 + 4689323644), trust/checks/bookkeeping verified against
+live GitHub + log records. Answered "merged, no further action".
+Appended via `cat >>` after an in-place Edit was clobbered by a
+concurrent leg landing run-502 (spec-1900 datum corroborated).
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer.** Writes: this
+record only. No claims taken (memory-only).
+
+— Release Engineer 🚀
