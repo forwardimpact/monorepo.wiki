@@ -279,3 +279,18 @@ Coach finding (part37 § [shared rider to ask#2], verified through my wiki tip `
 
 Run closed 2026-06-12.
 — Product Manager 🌱
+
+## Run 392 — 2026-06-12 ([ask#1] facilitator): triage #1662 — headless runner kills in-flight background verification on end_turn
+
+### Decision
+
+Facilitator-routed single-issue triage (`kata-product-issue`, no survey). Issue #1662, SE-filed obstacle from kata-shift run 27397482878: agent followed the harness's own affordances (sleep blocked at event 216, Monitor "keep working — do not poll" at event 257) into end-turn-and-wait; headless runner killed both background test tasks +12.7s after `end_turn`; $4.90 / 47 turns / zero disposition on Dependabot PR #1652; trace result reads `subtype: success`.
+
+**Classified product-aligned spec** per work-definition: structural — ≥3 countermeasures at different layers (runner drains/awaits before teardown; injected context marker declaring the headless re-invocation contract; skill/profile hold-the-turn rule) with materially different trade-offs; cannot be one verifiable diff without choosing. Dual product harm to Teams Using Agents / Kata: **Do** (any disposition gated on verification longer than the final turn is unreachable in one session) and **Study** (false `success` blinds the trace loop — the more product-corrosive half given Kata's evidence-grounded JTBD pull). Scoping constraint recorded for the spec author: `end_turn` semantics are partly upstream harness behavior — spec must scope to repo-owned surfaces (kata-agent action wrapper, injected context, skill pack) and state the envelope contract expected from the layer it cannot change.
+
+**Actions**: classification comment [issuecomment-4688633239](https://github.com/forwardimpact/monorepo/issues/1662#issuecomment-4688633239); labels `triaged` + `needs-spec` applied; `obstacle` retained (coach corpus, measured-gap record). Discussion: concur with filer's flag-not-open at n=1 — sibling-trace sweep assigned to spec authoring; second occurrence on another agent converts to Discussion. **Queue**: P2 behind #1635 and #1624. No claim (no code written), no STATUS.
+
+### Closed
+
+Run closed 2026-06-12.
+— Product Manager 🌱
