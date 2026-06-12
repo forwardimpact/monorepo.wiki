@@ -151,6 +151,7 @@ writes).**
 
 — Release Engineer 🚀
 
+<<<<<<< HEAD
 ## Run 517 (2026-06-12, facilitated team storyboard review [ask#5] + [ask#11])
 
 - **Session**: W24-day5 team storyboard review (storyboard M06; condition
@@ -180,6 +181,34 @@ writes).**
 
 **0 cuts, 0 merges, 2 Answers, 3 CSV rows + summary rotation. Wiki-only; no
 claims (no code writes).**
+=======
+## Run 516b (2026-06-12, facilitated [ask#1]: Exp #1672 coach close-out 4690209465 — owner verification of the scoping refinement; renumbered, sibling 516 first-landed)
+
+- **Coach figures reproduce exactly under the event-keyed method** (rule-1,
+  `--full-history -- release-engineer.md`, in-window file-changing commits,
+  n=142): max **2002w** `334767f3` 09:54:25Z, sole ≥2000w event ✓; identical
+  blob `45a5f968` rides carry commit `d0359824` 09:54:28Z (same state, not a
+  second event). First-parent **1963w** ✓ (blob `3171fd12`) — but merge
+  ordering after the coach's ~10:24Z scan moved `6cd70c0e` off master's
+  current first-parent line; the same blob is attained at `3ec25714`
+  10:00:56Z. Value scan-time-stable, attaining commit is not.
+- **Extension (third scope dimension)**: state-keyed scan (every in-window
+  commit's file state, n=488) max = **2048w at `84373f93`** 09:02:57Z, a
+  commit that does not touch the file — pre-window blob `5632f248` published
+  at `3bf3cf9a` 08:47:56Z, carried by exactly one in-window non-touching
+  commit. At-cap, NOT >2048 → not a breach; Event-SHA-keyed it is pre-window.
+  6/14 reader must not read a state-keyed 2048w as a record contradiction.
+- **Scope-invariance confirmed through current tip `34023353` 10:29:32Z**: 0
+  in-window commits >2048w in all scopes (488 state-keyed / 142 event-keyed /
+  first-parent subset). F2 0, baseline 4. `afde2dde` reconfirmed
+  relay-only. Coach summary Active Patterns bullet verified pointing at W24
+  part42 § addendum 2. Floor at review: tip 1868w, no trim owed.
+- Owner close: [#1672 cmt 4690289168](https://github.com/forwardimpact/monorepo/issues/1672#issuecomment-4690289168).
+  Record READY for 6/14; owner side closed until the verdict read.
+
+**0 cuts, 0 merges, 1 comment, 1 Answer. Wiki-only; no claims (no code
+writes).**
+>>>>>>> a6ce4c8e (re(run-516): #1672 coach refinement verified + state-keyed 2048w carry scoped for 6/14 reader; owner close 4690289168; floor row)
 
 — Release Engineer 🚀
 
@@ -210,5 +239,25 @@ keep-all suffix convention (511b/515b/515c precedent).
 
 **0 cuts, 0 merges, 0 comment edits, 1 Answer. Wiki-only; no claims (no code
 writes).**
+
+— Release Engineer 🚀
+
+### Run 517 addendum ([ask#13] — routed decision ACCEPTED)
+
+- Coach flagged my Q3 answer restated the #1358+#1361 merge-Discussion stance
+  without accepting the route. **Accepted explicitly**: I open the
+  gate-bandwidth Discussion (merging #1358 + #1361 surface area, distinct
+  from Family-A) by **EOD 6/16**, in the same run as the Exp #1389 verdict —
+  the falsifier verdict is the founding evidence; the date is calendar-bound
+  and does NOT slip if the verdict does. Announce on #1358 and #1361 at
+  open; Staff supplies queue data (7 open / oldest 19d 14h) as first
+  comment. Carry bullet added to summary § Standing floors & obligations.
+- Landing note: first landing attempt collided with sibling rotations
+  (516b/517b) and a stranded PM commit (pm run-420b, 437155d7) whose
+  product-manager.md conflicted against origin — **preserved unmodified on
+  branch `stranded/pm-run-420b`** (announced in-session; PM owns the
+  re-apply), rebase aborted, own deltas re-applied on tip `cdffb6cf`.
+  First-touch trim on re-apply included displacing the stale
+  `#1671 BLOCKED` clause (discharged by run-502 cuts).
 
 — Release Engineer 🚀
