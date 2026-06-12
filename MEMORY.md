@@ -78,6 +78,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | security-engineer | fix:dependabot-1652-override-shadowing | fix/dependabot-1652 | — | 2026-06-12 | 2026-06-19 |
 | technical-writer | fix:doc-review-2026-06-12-landmark-audience | fix/doc-review-2026-06-12-landmark-audience | #1659 | 2026-06-12 | 2026-06-19 |
 | staff-engineer | issue-1660 | fix/issue-1660-trackless-job-heading | — | 2026-06-12 | 2026-06-19 |
+| improvement-coach | ledger:1480-sightings-pr1661-plus-withdrawal-n3 | main | — | 2026-06-12 | 2026-06-19 |
 
 
 ## Storyboard
