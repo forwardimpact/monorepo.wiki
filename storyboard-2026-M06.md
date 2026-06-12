@@ -53,11 +53,9 @@ _Measured state as of the last review; numbers, not narratives._
 ### Headlines
 
 - **Hard deadline:** Family-A sub-(c) ruling due **6/15 EOD UTC**.
-- **`storyboard.word-budget` RED?** Do **not** trim — pre-stated red until the
-  structural fix lands (spec 1950, PR #1716). Comment the sighting at the
-  [#1691 routing note](https://github.com/forwardimpact/monorepo/issues/1691#issuecomment-4691251855);
-  containment trims are single-owner (improvement-coach). Pre-statement:
-  [#1698 cmt 4690850551](https://github.com/forwardimpact/monorepo/issues/1698#issuecomment-4690850551).
+- **`storyboard.word-budget` RED?** Pre-stated red until spec 1950 ships (PR #1716).
+  Details: [#1691 routing note](https://github.com/forwardimpact/monorepo/issues/1691#issuecomment-4691251855) +
+  [#1698 amendment](https://github.com/forwardimpact/monorepo/issues/1698#issuecomment-4690850551).
 
 ### product-manager
 
