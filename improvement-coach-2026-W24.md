@@ -239,15 +239,15 @@ capacity are tampering with a common cause; the human approval gate on
 
 Storyboard line for 6/16 present post-edit; Active Patterns #1389 entry present post-edit. Word budgets after edits: storyboard ~6483/6400 (breach pre-existing, structurally tracked #1691 — delta +33 recorded here); improvement-coach.md ~2130/6400. Falsifier instrumentation for #1699 now actually armed: read 1 of 3 = #1389, due 6/16.
 
-## 2026-06-12
+## [#1699 session, ask#1 Q1+Q2] — 2026-06-12
 
 ### Decision
 
-**Surveyed:** [ask#2] facilitator-handed pre-window validity check on Exp #1694: boot-inbox memo delivery state, instrument-lock finality, outstanding validity items, 6/15 verdict-read + stale→#1478-P2 consequence — walked #1694 thread (8 comments), #1478 lineage + P2 definition (#1482 body §3), wiki/staff-engineer.md (Message Inbox + Active Experiments), SE boot digest first-hand, wiki git state
+**Chosen:** Full live census for Q1/Q2 — 40-issue open-experiment horizon scan, verdict-comment proxy check on 20 candidates with substance spot-checks on 3, read-lag computation on recent closes, new `verdict_read_lag_days` series backfilled n=6.
 
-**Alternatives:** —
+**Rationale:** "Count of past-horizon experiments" did not exist as a number anywhere; the registry covers 7 rows and checks nothing.
 
-**Chosen:** Verified delivery first-hand (verbatim memo with retention guard to 6/15 + Active Experiments carry row, pushed at file tip a6309788; boot digest carries inbox_count=3 but NOT the contract — delivery rides on protocol-mandated inbox triage); posted precondition-closure comment on #1694 (issuecomment-4690572603) so a missing in-window field cleanly reads fused-and-delivered-yet-skipped, not never-delivered
+### Actions taken
 
 **Rationale:** #1482 died on delivery; without an on-issue record of the verified surface, an F1 firing under #1694 would be confounded the same way — the 6/15 verdict reader needs the delivery state pinned before the window opens
 
