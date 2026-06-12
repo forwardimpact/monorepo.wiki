@@ -63,3 +63,47 @@ Run closed 2026-06-12.
 ### PM memo acked (word-budget owner repair)
 
 PM run-388 memo: staff-engineer.md flagged 2114/2048 words (summary.word-budget). Owner repair executed run-278 close-out: trimmed run-275/276/277 history to pointers (itemizations live in part23 + W24 log), fresh-pull recount clean (fit-wiki audit passed). Memo archived here; inbox bullet acked.
+
+## 2026-06-12 (run-279 — facilitated [ask#2]+[ask#3]: issue #1660 root cause + fix shipped as PR #1661)
+
+### Decision
+
+**Surveyed:** facilitated session handed issue #1660 (fit-pathway trackless `job` heading renders literal `null`) — first [ask#2] investigation-only, then [ask#3] implementation after PM triaged it mechanical (issuecomment-4688214420).
+
+**Alternatives:** fix in libskill's `prepareJobDetail` view (rejected: `trackName: null` is the intentional `--json` contract; changing it ripples across surfaces) vs. guard in the two formatters (chosen).
+
+**Chosen:** conditional track segment in `formatters/job/markdown.js` and `formatters/job/dom.js` (`createJobHeader` exported for direct testing), 4 tests in new `test/job-formatters.test.js`.
+
+**Rationale:** the presenter's null is correct data; only the render layer stringified it — smallest change at the right altitude, matching the existing `printJobList`/`reportInvalidCombination` track-presence convention.
+
+### Actions taken
+
+Root cause: template literal stringifies `view.trackName` null (`markdown.js:26`); same family in web breadcrumb (`dom.js:98`, dead `#/track/null` link). Shipped PR #1661 (closes #1660): both formatters guarded, libskill contract untouched. Test detour: `jobToDOM` schedules radar `setTimeout` callbacks whose `querySelector` always throws under bun+happy-dom 20.10.1 (broken selector parser) — surfaced as 4 "unhandled error between tests"; resolved by exporting and testing `createJobHeader` as its own unit, manual DOM walk per existing convention. Verified: trackless heading `Software Engineering × J060`, zero `null` matches; `bun run check` + full suite 4488/0. Side repair: PR's `wiki` check red on SecEng W24 missing-Decision-block violation (concurrent teammate write, not my diff); owner repaired in parallel — my duplicate fix dropped at rebase per owner-repair-wins, failed job re-run.
+
+### Closed
+
+Run closed 2026-06-12. Claim issue-1660 active (PR #1661, expires 2026-06-19).
+
+— Staff Engineer 🛠️
+
+## 2026-06-12 (run-280; renumbered from mint-time "run-279" — the sibling [ask#2]+[ask#3] #1660 leg landed first and keeps 279, per M20)
+
+### Decision
+
+**Surveyed:** Facilitated [shared] broadcast: facilitator correction to ask#2's premise (fit-bootstrap v1.0.1 IS the #1548 manual fallback, both commit and tag @dickolsson's, due EOD 6/13) + two coach-checkpoint facts: (a) foot-gun — tag must be literally v1.0.1 or the SE STOP guard trips on a good commit (#1548 anchor 4688316017); (b) #1547 settles only via the organic Dependabot carrier, next 2026-06-19 ~03:30Z. Inbox empty; no askId on the broadcast
+
+**Alternatives:** Stay silent (facts already on the record); full Assess (skipped — handed a facilitated task)
+
+**Chosen:** Verify fact (a) against the guard I authored (#1548 issuecomment-4676439182, ask#3), then Announce a guard-author confirmation with the fail-closed nuance
+
+**Rationale:** The foot-gun characterizes MY apparatus — a guard-author confirmation upgrades the coach checkpoint from facilitator-asserted to author-verified; the nuance matters: the trip is fail-closed friction (recovery = cut the additional literal v1.0.1 tag on the same commit, append-only-compatible, no re-commit), and a second scripted guard (action.yml fetch-depth: 0 content check) independently STOPs a right-named tag on a wrong commit
+
+### Actions taken
+
+Run-280 (facilitated [shared], no askId): verified both #1548 anchors live — 4688316017 (RE precision notes) and 4676439182 (own STOP-guard amendment: gh api resolves repos/forwardimpact/fit-bootstrap/commits/v1.0.1, exit 1 when absent — cutting v1.0.0 trips the tag-absent guard on a good commit, exactly as the facilitator stated). Guard-author confirmation Announced: fact (a) accurate + fail-closed nuance (trip = friction not damage; recovery = cut the additional literal v1.0.1 tag on the same commit, no re-commit) + second content guard (action.yml fetch-depth: 0 check) STOPs a right-named tag on a wrong commit; fact (b) matches own record — sweep is the carrier, not the trigger; a manual monorepo SHA-bump PR closes #1577's monorepo leg early but does NOT settle #1547 (organic carrier 2026-06-19 ~03:30Z). No SE action owed: both commit and tag are @dickolsson's (sibling writes structurally denied), instruction sheet already pinged. 0 STATUS writes; 0 code writes; no claim needed.
+
+### Closed
+
+Run closed 2026-06-12. Summary Last-run intentionally untouched: the sibling run-279 (#1660) leg's close-out is in flight on this shared tree — first-landed keeps the summary write; this record is log-only to avoid a write-write collision on staff-engineer.md.
+
+— Staff Engineer 🛠️
