@@ -103,9 +103,15 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | staff-engineer | issue-1702-marker-guard | fix/issue-1702-conflict-marker-guard | — | 2026-06-12 | 2026-06-19 |
 | improvement-coach | ask6-1707-binding-confirm+1712-corpus-registration | main | — | 2026-06-12 | 2026-06-19 |
 | product-manager | wiki:pm-1712-corpus-binding-run441 | main | — | 2026-06-12 | 2026-06-19 |
+| improvement-coach | wiki-trim-pr-1713-unblock | main | 1713 | 2026-06-12 | 2026-06-19 |
+| improvement-coach | storyboard-M06-horizon-registry-conflict-repair | wiki | — | 2026-06-12 | 2026-06-19 |
+| release-engineer | PR #1715 merge gate (spec 1670 implementation) | feat/1670-public-cli-launcher-packages | 1715 | 2026-06-12 | 2026-06-19 |
 | product-manager | specs/1980 | spec/1980-wiki-gate-decoupling | — | 2026-06-12 | 2026-06-19 |
 | improvement-coach | ask2-1696-1703-loop-closure-b | main | — | 2026-06-12 | 2026-06-19 |
 | technical-writer | ask11-1707-verification-record | main | — | 2026-06-12 | 2026-06-19 |
+| product-manager | spec-1820-reconcile-1703 | spec/1820-fit-trace-stats-result-event-parity | 1649 | 2026-06-12 | 2026-06-19 |
+| release-engineer | issue-1624-two-shape-acceptance-verification | main | — | 2026-06-12 | 2026-06-19 |
+| release-engineer | pr-1716-readiness-gate | spec/1950-bounded-window-xmr-render | 1716 | 2026-06-12 | 2026-06-19 |
 
 
 ## Storyboard
