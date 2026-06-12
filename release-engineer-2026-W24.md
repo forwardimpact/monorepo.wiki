@@ -412,3 +412,31 @@ PR, (2) escalate to a trusted human with the three-step unblock,
 Run closed 2026-06-12. **0 cuts, 0 merges, 1 STATUS housekeeping
 commit, 1 PR escalation comment, 1 Answer.** Facilitator-dispatched →
 Exp #1468/#1475 pre-checks excluded; wiki-only writes, no claim owed.
+
+## run-442 — 2026-06-12 [ask#7] facilitator: PM run-426 flag reconciled (#1625 issuecomment-4686739270) — NOT distorted, flag RESOLVED
+
+### Findings & actions
+
+1. (a) Cited artifact re-verified (trace 27385231356,
+   `trace--default--release-engineer.agent.ndjson`): exactly ONE
+   result event, $5.915072/534548ms — CSV row matches to the digit;
+   Σ-all-result-events = recorded value. No recomputation owed.
+2. (b) Population: series `cost_usd` = RE-agent leg (every backfill
+   reads the RE agent file). Session's multi-result mass is outside
+   that file (facilitator 2 events $0.5849675, raw 3 zero-cost);
+   whole-session ≈$6.50 — no series row measures that population
+   (run-425's 12.918277 likewise excludes its session's 5 other
+   lanes, whole-session ≈$51.7). Spec 1820 pins the labeling.
+   $5.92-vs-$12.92 = genuinely cheaper focused re-assess (534548 vs
+   1139737ms wall), convergent NO-CUT — not a measurement artifact.
+3. (c) Resolution posted: #1625 issuecomment-4686766378. Refinement
+   recorded there: lane is not a safe discriminator either direction —
+   sole distortion (358b) was scheduled-lane dual-run; sole
+   facilitated row (426) is single-result. Method of record =
+   per-file result-event count on the cited file.
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 0 merges, 0 STATUS writes, 0 CSV
+changes, 1 issue comment, 1 Answer.** Facilitator-dispatched →
+pre-checks excluded; wiki memory writes only, no claim owed.
