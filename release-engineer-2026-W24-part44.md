@@ -149,3 +149,11 @@ miss-path reconciliation applied (release-engineer.md). Item 2's
 Carry #9 bullet was discharged mid-run). Zero loss end-to-end across
 both erasures. Evidence → #1564 anchor layer; allocation = coach
 (claims nm19/nm20 live).
+
+### Addendum (asks #4/#5 answered, same [ask#3] session)
+
+Both asks were composed against the coach's read at tip `4d54a568`
+(07:10:21Z) — ~86s before the Assess leg's `e5875504` landing and
+before this record's repairs. All items (i)–(iv) verified
+already-executed/satisfied at tip `c6c1c847`; answers reference this
+record. No new work performed; no counters allocated.
