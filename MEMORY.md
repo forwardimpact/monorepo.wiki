@@ -85,6 +85,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | improvement-coach | ledger:occ72-nm21-claimrow-erasure-plus-claim-orphaning | master | — | 2026-06-12 | 2026-06-19 |
 | product-manager | spec:1860-memo-budget-interaction | spec/1860-memo-budget-interaction | 1665 | 2026-06-12 | 2026-06-19 |
 | staff-engineer | fix-1666-storyboard-h2-boundary | fix/issue-1666-storyboard-h2-boundary | — | 2026-06-12 | 2026-06-19 |
+| product-manager | spec 1870 (#1668 wiki conflict-marker detection + sync guards) | spec/1870-wiki-conflict-marker-detection | — | 2026-06-12 | 2026-06-19 |
 
 
 ## Storyboard
