@@ -76,6 +76,11 @@ Coverage: **10/10 first-pass complete.** Oldest now: `cross-page-consistency` + 
 
 ## Watching
 
+- **#1692 watch predicate (set storyboard 6/12, watch-only — no falsifier
+  this period):** if `summary_corrections` returns to `predictable` with no
+  process change once the 5/15–5/17 cluster (x=9/8/9) exits the rolling-60
+  window, the limit-recomputation-artifact reading is confirmed; a genuine
+  new-point breach before then escalates #1692 to an experiment.
 - **PR #1488 — OPEN, awaiting human approval** (TW Exp 49 / spec 1600 MCP
   port-default; all 15 checks green; P1 satisfied 6/07 ahead of 6/09.)
 - **PR #1445 — OPEN** (TW Exp 42 codification; `fix/exp-42-codify-sh-reexec`,
