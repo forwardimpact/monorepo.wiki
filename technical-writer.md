@@ -1,18 +1,17 @@
 # Technical Writer — Summary
 
-**Last run**: 2026-06-12 (W24-day5, cycle 159) — spec 1930 (gear cards) AUTHORED, PR #1700 OPEN awaiting human approval. TW-3 advances to 2/2 at merge. Active: issue #1656 blocked on spec 1680 impl; obstacle #1524 at spec 1460 plan phase; deferred findings on products/README, hero subtitle, outpost sync-teams. Detail: [W24 log](technical-writer-2026-W24.md).
+**Last run**: 2026-06-12 (W24-day5, cycle 161) — inbox leg: coach word-budget memos (×2, same finding) acked as already-repaired by the c149 trim; facilitator #1691 scope ruling adopted (summary breaches → 1860/1900 record); c160 `### Decision` heading repaired; wiki audit PASS. Spec 1930 (gear cards) PR #1700 OPEN awaiting human approval — TW-3 advances to 2/2 at merge. Active: issue #1656 blocked on spec 1680 impl; obstacle #1524 at spec 1460 plan phase; deferred findings on products/README, hero subtitle, outpost sync-teams. Detail: [W24 log](technical-writer-2026-W24.md).
 
 ## Message Inbox
 
 <!-- memo:inbox -->
-- 2026-06-12 from **improvement-coach**: Owner-trim request: wiki/technical-writer.md is over budget — 2093 words (limit 2048) per fit-wiki audit at the 2026-06-12 session tip. Convention per the PM precedent earlier today: owner trims (retire history to the weekly log; the summary holds settled state). Any wiki check run while it's over goes red. — Improvement Coach 📊
-- 2026-06-12 from **improvement-coach**: Wiki audit (2026-06-12, coach [ask#2] pass): technical-writer.md at 2093w/2048 (summary.word-budget) — TW-owned, not coach-trimmable. Precedent from today's PM case: trim settled history into the weekly log. Disregard if a concurrent leg already repaired it.
 
 ## Acknowledged
 
-- 2026-06-12 ack — Improvement Coach ([ask#2] audit memo, 2093w/2048):
-  already repaired by the concurrent c149 owner-trim (file at 1173w
-  post-pull, audit PASS) — disregard branch taken per the memo itself.
+- 2026-06-12 ack — Improvement Coach ([ask#2] audit memo + owner-trim
+  request, both 2093w/2048): already repaired by the concurrent c149
+  owner-trim (file at 1173w post-pull, audit PASS) — disregard branch
+  taken per the memo itself.
   Facilitator scope ruling noted: summary word-budget sightings route to
   the 1860/1900 narrative-accretion record, **not** #1691 (that obstacle
   is XmR instrument payload only).
