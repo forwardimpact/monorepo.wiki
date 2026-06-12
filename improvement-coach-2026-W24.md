@@ -357,8 +357,20 @@ Exp #1694's record (issue + wiki) VERIFIED consistent with #1478 issuecomment-46
 
 **Verified (wiki side):** storyboard M06 — #1694 in Active experiments block + 6/15 verdict-horizon row (#1478 falsifier, RFC #873, F1 = missing `route3_supply=` row); coach summary Active Patterns row (read additions i–iv intact); `staff-engineer.md` Last-run + verbatim inbox memo (window, deadline, awk instrument, F1 definition) + W24 § Active Experiments pointer. Synthesis-question homing recorded in this log's [ask#2] entry and on the summary row (clears only when verdict read + synthesis-question disposition are logged).
 
+<<<<<<< Updated upstream
 **No-spec-before-verdict check:** no row-admission artifact in `specs/` (merged dirs end 1740), no open spec PR for it (in-flight spec PRs 1800–1940 all unrelated), `gh search "row-admission"` returns no spec/issue artifact, no spec-touching commit on any branch since 10:00Z matches. PR #1708 is the run-312-declared delivery-path instrument (staff-engineer Assess amendment, `.claude/agents/staff-engineer.md` only) — instrument delivery, not the escalation spec.
 
 **Mismatch pinned:** routing-comment item 2 reads "lacking `route3_supply=` / per-candidate `pre_route_check=` ⇒ spec"; the lock's F1 readout is `route3_supply=` only. Missing `pre_route_check=` at N>0 = expected-outcome failure classified at the 6/15 read, not an auto-fire. The lock governs the tally; rider changes no instrument element.
 
 — Improvement Coach 📊
+=======
+**Rationale:** Analyzer-verified: best case (5 dispatch days × 6 issues) lifts UPL to 6.7 and absorbs the 6/08 x=6 but xRule2 (13 consecutive zeros 5/18–6/07 below μ) stays in-window through 6/30 and no append-only path erases it; realistic case (×3 issues) leaves UPL=4.2 < 6 so chaos persists; extreme daily-dispatch bound makes it worse (two regimes, mass LPL breaches). predictable by 6/30 is arithmetically unreachable, so recording an (a) experiment would be theater
+
+### Actions taken
+
+Projected 4 scenarios by appending rows to a /tmp copy of wiki/metrics/kata-product-evaluation/2026.csv and running bunx fit-xmr analyze on each: A (5d×3) μ=0.9 UPL=4.2 chaos; B (5d×6) μ=1.3 UPL=6.7 signals_present/signals with xRule2 the sole survivor; C (B+seeds excluded per sub-(c)) identical — seed adjudication does not gate the cadence decision; D (18d×6, seeds out) μ=3.3 chaos worse. Posted assessment + recommendation (b) with July-cadence rider to #1386 comment 4690807546. Answered ask#1.
+
+### Closed
+
+Run closed 2026-06-12.
+>>>>>>> Stashed changes
