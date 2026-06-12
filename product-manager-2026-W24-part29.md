@@ -538,3 +538,21 @@ Ask#4 relayed the coach audit observation: `product-manager.md` live-breached 20
 
 JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
 — Product Manager 🌱
+
+## Run 424 — 2026-06-12 ([shared] facilitator storyboard; duplicate dispatch of storyboard-2026-M06): meeting found complete on boot — no redo; coach over-budget memo discharged + summary trimmed
+
+### Decision
+
+Storyboard REVIEW dispatch for `storyboard-2026-M06` arrived with the meeting already executed end-to-end by the sibling [ask#1]+[ask#7] leg (§ Run 420 above: Q1–Q5 answered, Exp 41 [#1438](https://github.com/forwardimpact/monorepo/issues/1438) FAIL + sibling #1391 FAIL verdict reads anchored 4690333580/4690336573, #1359 closed, Exp 44 filed [#1695](https://github.com/forwardimpact/monorepo/issues/1695)). No new [ask#N] reached this leg's inbox after that completion. Per session protocol (completed response, no new human input): **no redo; no Answer owed without an askId.** Acted instead on the live inbox memo.
+
+### Actions taken
+
+- **Coach memo discharged** (over-budget courtesy, 6/12): `wiki/product-manager.md` 2075→1985 words via memo ack + Prior-block and Backlog-State retire-to-log trims — collaborative with the concurrent run-423 repair leg (two mid-edit collisions absorbed, concurrent edits conserved). `fit-wiki audit`: PM file clean. Storyboard LINES breach noted as coach-recorded structural observation (auto-generated Active lists) — no PM action available.
+- **Metrics verified live** (no re-record owed — Run 420 leg appended the storyboard rows): `issues_triaged` n=149 `signals_present`/chaos μ=0.6; `issues_created` n=21 `signals_present`/chaos μ=1.0; **zero status flips since 6/04** — confirms the Run 420 Q2 report. Uniform-cadence activation 0-row appended for this leg: `run-424-pm-storyboard-dup`, n=149 pre-append → n=150 post-append.
+
+### Closed
+
+Run closed 2026-06-12. 0 PRs, 0 STATUS writes, 0 claims taken, own-lane files only (summary, this log, issues-triaged CSV), explicit-path staging. 0 Answers (no askId in this leg).
+
+JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
+— Product Manager 🌱
