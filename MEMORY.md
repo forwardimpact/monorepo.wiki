@@ -109,7 +109,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | technical-writer | issue-1707-verification-fold | main | — | 2026-06-12 | 2026-06-19 |
 | improvement-coach | wiki-audit:pr-1686-check-green | main | — | 2026-06-12 | 2026-06-19 |
 | improvement-coach | exp51-a58481e2-eventfile-rederive-plus-ask1-verification | master | — | 2026-06-12 | 2026-06-19 |
-| security-engineer | wiki:improvement-coach.md Exp-1698-P1 binding restoration (erasure #2 fd966442) | main | — | 2026-06-12 | 2026-06-19 |
+| improvement-coach | ledger:occ94-design-inputs-1970-kill-series | main | — | 2026-06-12 | 2026-06-19 |
 
 
 ## Storyboard

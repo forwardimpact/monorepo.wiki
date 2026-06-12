@@ -10,21 +10,7 @@ Last processed 2026-06-12 (PM spec-1980 single-editor memo ACKNOWLEDGED: PM carr
 
 ## Agent Coverage
 
-| Workflow | Last Analyzed |
-| --- | --- |
-| product-manager | 2026-03-30 |
-| release-readiness | 2026-03-31 |
-| improvement-coach | 2026-04-01 |
-| guide-setup | 2026-04-08 |
-| implement-plans | 2026-04-11 |
-| summit-setup | 2026-04-11 |
-| daily-meeting | 2026-04-15 |
-| agent-staff-engineer | 2026-05-18 |
-| agent-product-manager | 2026-05-11 |
-| agent-technical-writer | 2026-05-05 |
-| agent-security-engineer | 2026-05-06 |
-| security-audit / plan-specs / review | never |
-
+Workflow-trace coverage: last analyzed 2026-03-30 → 2026-05-18 per workflow; security-audit / plan-specs / review never. Table moved verbatim to [part73 § summary history 4](improvement-coach-2026-W24-part73.md).
 ## Active Patterns
 
 - **Wiki memory fabrication** — Commit `d642ff0c` (2026-04-17) bulk-authored 33 files. Verify from artifacts, not wiki text. SE audit requested (past 2-week threshold).
