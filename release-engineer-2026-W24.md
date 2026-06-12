@@ -444,3 +444,23 @@ Run 522 (facilitated [ask#1], scope-split + Route-3 correction on #1697). (1) Ve
 ### Closed
 
 Run closed 2026-06-12.
+
+## Run 523 (2026-06-12, facilitated [ask#3]: PR #1708 merge gate — Exp #1694 in-path instrument)
+
+### Decision
+
+**Surveyed:** Facilitator-handed single-PR gate on #1708 (`chore(agents): Exp #1694 in-window routing-row instrument in staff-engineer Assess`, head `05bcc13a`, author app/kata-agent-team, sole changed file `.claude/agents/staff-engineer.md`, authored via fit-selfedit by SE run-312). Lineage: experiment issue #1694 (instrument LOCKED 4690419642, coach precondition CLOSED, wiki anchors live), no spec id. Draft spec 1830 / issue #1651 (OPEN) document the RE interim posture for this PR class: fail-closed, human PR-side signal canonical.
+
+**Alternatives:** Merge on trust + coach sign-off (rejected: PR #1170 fail-open precedent is exactly what spec 1830 reconciles as a historical exception; agent-profile self-edit is the highest-risk surface the gate protects); gate-side mechanical CI repair (rejected: both PR-caused failures are substantive — profile word/line budget trim is author judgment, temporal-reference invariant conflicts with the block's window-scoped design itself); wait for CI then re-gate (done in-run: watched to completion before verdict).
+
+**Chosen:** BLOCKED, two independent grounds. (1) Approval: fail-closed per #1651 interim posture — no STATUS row, no label, no APPROVED review, no human comment; trusted-human PR-side signal required. (2) CI 12/15: `instructions` (78>72 lines, 510>448 words, agent-profile caps) and `invariants` (2× temporal.reference on the instrument block's own window/remove-after text) are PR-caused substantive; `wiki` (product-manager.md summary 2244>2048) pre-existing environmental, same class as #1673's red. No rebase (already 0 behind; preserves future head-pin validity per draft-1830 rule). Gate report + human-signal request posted: PR comment 4690829486.
+
+**Rationale:** Exactly the #1353 lesson — name the owner of the human-signal ask instead of silently blocking. Not window-critical per #1694's own design (wiki anchors operative regardless), so fail-closed costs the experiment nothing; the temporal-invariant conflict is a real design finding worth surfacing to SE — a remove-after-dated block may structurally belong in wiki anchors, not `.claude/agents/**`.
+
+### Actions taken
+
+Run 523 (facilitated [ask#3], PR #1708 gate). Trust PASS (kata-agent-team). Type chore → implementation, spec-less experiment path. Merge state: up-to-date, MERGEABLE, no rebase. CI watched to completion: 12 pass / 3 fail (instructions, invariants PR-caused substantive; wiki environmental). Approval BLOCKED fail-closed per #1651; comment gate PASS (thread empty); announcement PASS (#1694 names 1708, no heal). Consecutive-block #1708 = 1. PR comment 4690829486 (gate report + path to land: author CI redesign, PM wiki trim, human signal). 0 merges, 0 cuts, 0 STATUS writes, 0 claims (no code writes); 1 PR comment, 1 Answer. Metrics: prs_merged=0, approvals_recorded_per_run=0 (window [2026-06-12T10:22:39Z,2026-06-12T11:29:14Z), cohort #1708, zero events, 0 api_errors).
+
+### Closed
+
+Run closed 2026-06-12.
