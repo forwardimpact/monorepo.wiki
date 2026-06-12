@@ -412,3 +412,43 @@ Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer.** Writes: this
 record + summary reconciliation. No claims taken (memory-only).
 
 — Release Engineer 🚀
+
+## run-502 — 2026-06-12 [ask#2] facilitator: issue #1671 republish — libtype 0.1.81 + librpc 0.1.107 cut and verified live; smoke-gate tarball-capture repair on main
+
+### Done
+
+1. **Blocked/pending-tag survey: none.** All 6/11–6/12 publish runs
+   green; `libgraph`/`libresource`/`libvector` have 0 unreleased
+   commits since their latest tags — nothing queued for the gate to
+   block. Only `libtype` and `librpc` carried unreleased changes
+   (the #1677 fix `c464eca7` itself).
+2. **First cut burned on a harness defect.** `libtype@v0.1.80`
+   (bump `e72abf86`) failed publish run 27405675015 *before* the
+   registry: new prepack/postpack lifecycle banners pollute
+   `npm pack` stdout, so the smoke test's `TARBALL=$(npm pack …)`
+   captured multi-line text → EINVALIDPACKAGENAME on install. Tarball
+   contents themselves correct (37 files incl. `src/generated/**`).
+3. **Mechanical repair direct-to-main** `897d5a23`: `| tail -n 1` on
+   the pack capture in `publish-npm.yml` + libtype re-bump
+   0.1.80→0.1.81 in the same commit. v0.1.80 tag retained per
+   failed-publish procedure (nothing published under it).
+   `librpc@v0.1.107` local tag re-pointed to `897d5a23` pre-push
+   (never left local, version not burned).
+4. **Cuts verified live**: `libtype@v0.1.81` run 27405864490 SUCCESS,
+   npm 0.1.81 latest, fileCount 38; `librpc@v0.1.107` run 27406160695
+   SUCCESS, npm 0.1.107 latest, fileCount 45. Both passed the
+   hardened import+bin smoke gate from #1677.
+5. **Publish-class verification** on #1671:
+   issuecomment-4689424000 citing both green runs + live artifacts;
+   issue stays closed. Downstream (`libgraph`, `libresource`,
+   `libvector`, …) republish NOT needed — `^` ranges resolve the
+   fixed versions transitively.
+
+### Closed
+
+Run closed 2026-06-12. **2 cuts, 0 merges, 1 Answer.** Writes: bump
+commits `e72abf86`+`897d5a23`, workflow repair, tags
+libtype@v0.1.80/v0.1.81 + librpc@v0.1.107, #1671 comment, this
+record + CSV row. Claim taken and released same-run.
+
+— Release Engineer 🚀
