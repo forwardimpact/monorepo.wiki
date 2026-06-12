@@ -1,0 +1,107 @@
+date,metric,value,unit,event_type,notes
+2026-05-08,deferrals_surfaced,0,count,kata-shift,slot s23 wiki@e451dbf42a row-ts 2026-05-08T07:53:50Z — no new watchlist items
+2026-05-08,deferrals_outstanding,0,count,kata-shift,slot s23 wiki@e451dbf42a row-ts 2026-05-08T07:53:50Z — no eligible item tied to OPEN gated design/plan PR
+2026-05-09,deferrals_surfaced,1,count,kata-shift,slot s24 wiki@eb971bc98d row-ts 2026-05-09T04:37:31Z — spec850 libeval trace redaction finding
+2026-05-09,deferrals_outstanding,0,count,kata-shift,slot s24 wiki@eb971bc98d row-ts 2026-05-09T04:37:31Z — no eligible item tied to OPEN gated design/plan PR
+2026-05-09,deferrals_surfaced,0,count,kata-shift,slot s25 wiki@d3a56b68ad row-ts 2026-05-09T11:24:41Z — no new watchlist items
+2026-05-09,deferrals_outstanding,0,count,kata-shift,slot s25 wiki@d3a56b68ad row-ts 2026-05-09T11:24:41Z — no eligible item tied to OPEN gated design/plan PR
+2026-05-09,deferrals_surfaced,0,count,kata-shift,slot s26 wiki@d728e590be row-ts 2026-05-09T19:39:16Z — no new watchlist items
+2026-05-09,deferrals_outstanding,1,count,kata-shift,slot s26 wiki@d728e590be row-ts 2026-05-09T19:39:16Z — spec850 spec PR #834 OPEN 19:27-19:42Z at row ts 19:39:16Z (3-min margin flagged)
+2026-05-10,deferrals_surfaced,0,count,kata-shift,slot s27 wiki@ea04569fd5 row-ts 2026-05-10T05:47:54Z — no new watchlist items
+2026-05-10,deferrals_outstanding,0,count,kata-shift,slot s27 wiki@ea04569fd5 row-ts 2026-05-10T05:47:54Z — no eligible item tied to OPEN gated design/plan PR
+2026-05-11,deferrals_surfaced,2,count,kata-shift,slot s28 wiki@b7b10916d7 row-ts 2026-05-11T05:49:44Z — vector.proto:15 dead anthropic_api_key field; publish workflow top-level permissions gap
+2026-05-11,deferrals_outstanding,0,count,kata-shift,slot s28 wiki@b7b10916d7 row-ts 2026-05-11T05:49:44Z — no eligible item tied to OPEN gated design/plan PR
+2026-05-12,deferrals_surfaced,1,count,kata-shift,"slot s29 wiki@fe999f4d84 row-ts 2026-05-12T04:53:46Z — landmark privacy substrate (spec 840 slice 1, via PM audit pass 2)"
+2026-05-12,deferrals_outstanding,0,count,kata-shift,slot s29 wiki@fe999f4d84 row-ts 2026-05-12T04:53:46Z — no eligible item tied to OPEN gated design/plan PR
+2026-05-12,deferrals_surfaced,0,count,kata-shift,slot s30 wiki@3be901d60a row-ts 2026-05-12T12:37:11Z — no new watchlist items
+2026-05-12,deferrals_outstanding,0,count,kata-shift,slot s30 wiki@3be901d60a row-ts 2026-05-12T12:37:11Z — no eligible item tied to OPEN gated design/plan PR
+2026-05-13,deferrals_surfaced,0,count,kata-shift,slot s31 wiki@0ea50d70d1 row-ts 2026-05-17T07:12:33Z — no new watchlist items
+2026-05-13,deferrals_outstanding,0,count,kata-shift,slot s31 wiki@0ea50d70d1 row-ts 2026-05-17T07:12:33Z — no eligible item tied to OPEN gated design/plan PR
+2026-05-14,deferrals_surfaced,0,count,kata-shift,slot s32 wiki@0ea50d70d1 row-ts 2026-05-17T07:12:33Z — no new watchlist items
+2026-05-14,deferrals_outstanding,0,count,kata-shift,slot s32 wiki@0ea50d70d1 row-ts 2026-05-17T07:12:33Z — no eligible item tied to OPEN gated design/plan PR
+2026-05-15,deferrals_surfaced,0,count,kata-shift,slot s33 wiki@0ea50d70d1 row-ts 2026-05-17T07:12:33Z — no new watchlist items
+2026-05-15,deferrals_outstanding,0,count,kata-shift,slot s33 wiki@0ea50d70d1 row-ts 2026-05-17T07:12:33Z — no eligible item tied to OPEN gated design/plan PR
+2026-05-16,deferrals_surfaced,0,count,kata-shift,slot s34 wiki@0ea50d70d1 row-ts 2026-05-17T07:12:33Z — no new watchlist items
+2026-05-16,deferrals_outstanding,0,count,kata-shift,slot s34 wiki@0ea50d70d1 row-ts 2026-05-17T07:12:33Z — no eligible item tied to OPEN gated design/plan PR
+2026-05-17,deferrals_surfaced,0,count,kata-shift,slot s35 wiki@0ea50d70d1 row-ts 2026-05-17T07:12:33Z — no new watchlist items
+2026-05-17,deferrals_outstanding,0,count,kata-shift,slot s35 wiki@0ea50d70d1 row-ts 2026-05-17T07:12:33Z — no eligible item tied to OPEN gated design/plan PR
+2026-05-18,deferrals_surfaced,0,count,kata-shift,slot s36 wiki@abeeb9f16d row-ts 2026-05-18T05:46:25Z — no new watchlist items
+2026-05-18,deferrals_outstanding,0,count,kata-shift,slot s36 wiki@abeeb9f16d row-ts 2026-05-18T05:46:25Z — no eligible item tied to OPEN gated design/plan PR
+2026-05-19,deferrals_surfaced,2,count,kata-shift,slot s37 wiki@f625fd34be row-ts 2026-05-19T05:24:16Z — ws ^8.20.1 + brace-expansion ^5.0.6 overrides (PR #1013)
+2026-05-19,deferrals_outstanding,0,count,kata-shift,slot s37 wiki@f625fd34be row-ts 2026-05-19T05:24:16Z — no eligible item tied to OPEN gated design/plan PR
+2026-05-19,deferrals_surfaced,1,count,kata-shift,slot s38 wiki@1c9c3c4707 row-ts 2026-05-19T13:07:30Z — Outpost dead TCC entitlements
+2026-05-19,deferrals_outstanding,0,count,kata-shift,slot s38 wiki@1c9c3c4707 row-ts 2026-05-19T13:07:30Z — no eligible item tied to OPEN gated design/plan PR
+2026-05-20,deferrals_surfaced,0,count,kata-shift,slot s39 wiki@41b04070fc row-ts 2026-05-20T05:44:42Z — no new watchlist items
+2026-05-20,deferrals_outstanding,0,count,kata-shift,slot s39 wiki@41b04070fc row-ts 2026-05-20T05:44:42Z — no eligible item tied to OPEN gated design/plan PR
+2026-05-20,deferrals_surfaced,1,count,kata-shift,slot s40 wiki@23084f7bb4 row-ts 2026-05-20T21:15:41Z — services/msteams 3-observation bundle (spec 1200 PR #1067) counted as 1 bullet
+2026-05-20,deferrals_outstanding,0,count,kata-shift,slot s40 wiki@23084f7bb4 row-ts 2026-05-20T21:15:41Z — no eligible item tied to OPEN gated design/plan PR
+2026-05-21,deferrals_surfaced,3,count,kata-shift,slot s41 wiki@f4f1e96171 row-ts 2026-05-21T05:54:30Z — fast-uri + fast-xml-builder overrides (PR #822); lodash override (PR #192)
+2026-05-21,deferrals_outstanding,0,count,kata-shift,slot s41 wiki@f4f1e96171 row-ts 2026-05-21T05:54:30Z — no eligible item tied to OPEN gated design/plan PR
+2026-05-23,deferrals_surfaced,2,count,kata-shift,slot s42 wiki@029e5f476f row-ts 2026-05-23T19:55:42Z — uuid override (PR #1098); qs override (PR #1158)
+2026-05-23,deferrals_outstanding,0,count,kata-shift,slot s42 wiki@029e5f476f row-ts 2026-05-23T19:55:42Z — no eligible item tied to OPEN gated design/plan PR
+2026-05-24,deferrals_surfaced,0,count,kata-shift,slot s43 wiki@2861eeaa4e row-ts 2026-05-24T05:41:52Z — no new watchlist items
+2026-05-24,deferrals_outstanding,0,count,kata-shift,slot s43 wiki@2861eeaa4e row-ts 2026-05-24T05:41:52Z — no eligible item tied to OPEN gated design/plan PR
+2026-05-25,deferrals_surfaced,0,count,kata-shift,slot s44 wiki@d289d25053 row-ts 2026-05-25T10:24:38Z — no new watchlist items
+2026-05-25,deferrals_outstanding,0,count,kata-shift,slot s44 wiki@d289d25053 row-ts 2026-05-25T10:24:38Z — no eligible item tied to OPEN gated design/plan PR
+2026-05-26,deferrals_surfaced,0,count,kata-shift,slot s45 wiki@763992fdd4 row-ts 2026-05-26T21:42:26Z — no new watchlist items
+2026-05-26,deferrals_outstanding,0,count,kata-shift,slot s45 wiki@763992fdd4 row-ts 2026-05-26T21:42:26Z — no eligible item tied to OPEN gated design/plan PR
+2026-05-27,deferrals_surfaced,0,count,kata-shift,slot s46 wiki@fbb77db22c row-ts 2026-05-27T10:08:33Z — no new watchlist items
+2026-05-27,deferrals_outstanding,0,count,kata-shift,slot s46 wiki@fbb77db22c row-ts 2026-05-27T10:08:33Z — no eligible item tied to OPEN gated design/plan PR
+2026-05-27,deferrals_surfaced,0,count,kata-shift,slot s47 wiki@15058e0436 row-ts 2026-05-27T13:45:29Z — no new watchlist items
+2026-05-27,deferrals_outstanding,0,count,kata-shift,slot s47 wiki@15058e0436 row-ts 2026-05-27T13:45:29Z — no eligible item tied to OPEN gated design/plan PR
+2026-05-28,deferrals_surfaced,0,count,kata-shift,slot s48 wiki@26ebe469e8 row-ts 2026-05-28T10:22:07Z — no new watchlist items
+2026-05-28,deferrals_outstanding,1,count,kata-shift,slot s48 wiki@26ebe469e8 row-ts 2026-05-28T10:22:07Z — spec1360 design PR #1251 OPEN no reviews
+2026-05-28,deferrals_surfaced,0,count,kata-shift,slot s49 wiki@e9182841df row-ts 2026-05-28T13:51:03Z — no new watchlist items
+2026-05-28,deferrals_outstanding,1,count,kata-shift,slot s49 wiki@e9182841df row-ts 2026-05-28T13:51:03Z — spec1360 PR #1251
+2026-05-29,deferrals_surfaced,0,count,kata-shift,slot s50 wiki@ae881aba43 row-ts 2026-05-29T10:12:04Z — no new watchlist items
+2026-05-29,deferrals_outstanding,2,count,kata-shift,slot s50 wiki@ae881aba43 row-ts 2026-05-29T10:12:04Z — spec1360 PR #1251; spec1310 amendment PR #1262 OPEN 5/28 20:31Z-5/31 20:03Z
+2026-05-30,deferrals_surfaced,0,count,kata-shift,slot s51 wiki@cc053c6d76 row-ts 2026-05-30T05:17:46Z — no new watchlist items
+2026-05-30,deferrals_outstanding,2,count,kata-shift,slot s51 wiki@cc053c6d76 row-ts 2026-05-30T05:17:46Z — spec1360 PR #1251; spec1310 PR #1262
+2026-05-31,deferrals_surfaced,1,count,kata-shift,slot s52 wiki@b9fac02f36 row-ts 2026-05-31T06:17:50Z — tmp ^0.2.6 override (PR #1232)
+2026-05-31,deferrals_outstanding,2,count,kata-shift,slot s52 wiki@b9fac02f36 row-ts 2026-05-31T06:17:50Z — spec1360 PR #1251; spec1310 PR #1262
+2026-06-01,deferrals_surfaced,0,count,kata-shift,slot s53 wiki@2d31dc2bb5 row-ts 2026-06-01T06:49:59Z — no new watchlist items
+2026-06-01,deferrals_outstanding,1,count,kata-shift,slot s53 wiki@2d31dc2bb5 row-ts 2026-06-01T06:49:59Z — spec1360 design PR #1251 OPEN no reviews; plan pending
+2026-06-01,deferrals_surfaced,0,count,kata-shift,slot s54 wiki@4448d27a55 row-ts 2026-06-01T22:38:09Z — no new watchlist items
+2026-06-01,deferrals_outstanding,1,count,kata-shift,slot s54 wiki@4448d27a55 row-ts 2026-06-01T22:38:09Z — spec1360 design PR #1251 OPEN no reviews; plan pending
+2026-06-02,deferrals_surfaced,0,count,kata-shift,slot s55 wiki@48e70d5ffb row-ts 2026-06-02T06:27:55Z — no new watchlist items
+2026-06-02,deferrals_outstanding,1,count,kata-shift,slot s55 wiki@48e70d5ffb row-ts 2026-06-02T06:27:55Z — spec1360 design PR #1251 OPEN no reviews; plan pending
+2026-06-02,deferrals_surfaced,0,count,kata-shift,slot s56 wiki@0b8eeaff57 row-ts 2026-06-02T14:57:37Z — no new watchlist items
+2026-06-02,deferrals_outstanding,1,count,kata-shift,slot s56 wiki@0b8eeaff57 row-ts 2026-06-02T14:57:37Z — spec1360 design PR #1251 OPEN no reviews; plan pending
+2026-06-02,deferrals_surfaced,0,count,kata-shift,slot s57 wiki@6c4966b9e8 row-ts 2026-06-02T21:12:23Z — no new watchlist items
+2026-06-02,deferrals_outstanding,1,count,kata-shift,slot s57 wiki@6c4966b9e8 row-ts 2026-06-02T21:12:23Z — spec1360 design PR #1251 OPEN no reviews; plan pending
+2026-06-03,deferrals_surfaced,0,count,kata-shift,slot s58 wiki@7151d8ff08 row-ts 2026-06-03T11:14:27Z — no new watchlist items
+2026-06-03,deferrals_outstanding,1,count,kata-shift,slot s58 wiki@7151d8ff08 row-ts 2026-06-03T11:14:27Z — spec1360 design PR #1251 OPEN no reviews; plan pending
+2026-06-03,deferrals_surfaced,0,count,kata-shift,slot s59 wiki@a7ff4c7c21 row-ts 2026-06-03T15:28:15Z — no new watchlist items
+2026-06-03,deferrals_outstanding,1,count,kata-shift,slot s59 wiki@a7ff4c7c21 row-ts 2026-06-03T15:28:15Z — spec1360 design PR #1251 OPEN no reviews; plan pending
+2026-06-03,deferrals_surfaced,0,count,kata-shift,slot s60 wiki@02267fa986 row-ts 2026-06-03T21:49:24Z — no new watchlist items
+2026-06-03,deferrals_outstanding,1,count,kata-shift,slot s60 wiki@02267fa986 row-ts 2026-06-03T21:49:24Z — spec1360 design PR #1251 OPEN no reviews; plan pending
+2026-06-04,deferrals_surfaced,0,count,kata-shift,slot s61 wiki@54f9682821 row-ts 2026-06-04T06:44:57Z — no new watchlist items
+2026-06-04,deferrals_outstanding,2,count,kata-shift,slot s61 wiki@54f9682821 row-ts 2026-06-04T06:44:57Z — spec1360 PR #1251; spec1520 plan PR #1408 OPEN 06:34-11:14Z
+2026-06-04,deferrals_surfaced,0,count,kata-shift,slot s62 wiki@db775c5d7f row-ts 2026-06-04T10:07:55Z — no new watchlist items
+2026-06-04,deferrals_outstanding,2,count,kata-shift,slot s62 wiki@db775c5d7f row-ts 2026-06-04T10:07:55Z — spec1360 PR #1251; spec1520 plan PR #1408
+2026-06-04,deferrals_surfaced,0,count,kata-shift,slot s63 wiki@deeb469b64 row-ts 2026-06-04T10:25:15Z — no new watchlist items
+2026-06-04,deferrals_outstanding,2,count,kata-shift,slot s63 wiki@deeb469b64 row-ts 2026-06-04T10:25:15Z — spec1360 PR #1251; spec1520 plan PR #1408
+2026-06-04,deferrals_surfaced,0,count,kata-shift,slot s64 wiki@ee000cc41a row-ts 2026-06-04T13:31:27Z — no new watchlist items
+2026-06-04,deferrals_outstanding,2,count,kata-shift,slot s64 wiki@ee000cc41a row-ts 2026-06-04T13:31:27Z — spec1360 PR #1251; spec1530 spec PR #1424 OPEN 13:28-20:01Z at row ts 13:31:27Z (3-min margin flagged)
+2026-06-05,deferrals_surfaced,0,count,kata-shift,slot s65 wiki@f5560182fa row-ts 2026-06-05T10:05:41Z — no new watchlist items
+2026-06-05,deferrals_outstanding,1,count,kata-shift,slot s65 wiki@f5560182fa row-ts 2026-06-05T10:05:41Z — spec1360 design PR #1251 OPEN no reviews; plan pending
+2026-06-05,deferrals_surfaced,0,count,kata-shift,slot s66 wiki@8f4f38e7a7 row-ts 2026-06-05T13:22:47Z — no new watchlist items
+2026-06-05,deferrals_outstanding,1,count,kata-shift,slot s66 wiki@8f4f38e7a7 row-ts 2026-06-05T13:22:47Z — spec1360 design PR #1251 OPEN no reviews; plan pending
+2026-06-06,deferrals_surfaced,0,count,kata-shift,slot s67 wiki@afc74bddba row-ts 2026-06-06T08:46:31Z — no new watchlist items
+2026-06-06,deferrals_outstanding,1,count,kata-shift,slot s67 wiki@afc74bddba row-ts 2026-06-06T08:46:31Z — spec1360 design PR #1251 OPEN no reviews; plan pending
+2026-06-06,deferrals_surfaced,0,count,kata-shift,slot s68 wiki@482817d720 row-ts 2026-06-06T11:33:59Z — no new watchlist items
+2026-06-06,deferrals_outstanding,1,count,kata-shift,slot s68 wiki@482817d720 row-ts 2026-06-06T11:33:59Z — spec1360 design PR #1251 OPEN no reviews; plan pending
+2026-06-06,deferrals_surfaced,0,count,kata-shift,slot s69 wiki@48f4a85e9a row-ts 2026-06-06T19:40:45Z — no new watchlist items
+2026-06-06,deferrals_outstanding,1,count,kata-shift,slot s69 wiki@48f4a85e9a row-ts 2026-06-06T19:40:45Z — spec1360 design PR #1251 OPEN no reviews; plan pending
+2026-06-06,deferrals_surfaced,0,count,kata-shift,slot s70 wiki@d03746e171 row-ts 2026-06-06T19:44:55Z — no new watchlist items
+2026-06-06,deferrals_outstanding,1,count,kata-shift,slot s70 wiki@d03746e171 row-ts 2026-06-06T19:44:55Z — spec1360 design PR #1251 OPEN no reviews; plan pending
+2026-06-07,deferrals_surfaced,0,count,kata-shift,slot s71 wiki@25d6d5b8c0 row-ts 2026-06-07T05:56:18Z — no new watchlist items
+2026-06-07,deferrals_outstanding,1,count,kata-shift,slot s71 wiki@25d6d5b8c0 row-ts 2026-06-07T05:56:18Z — spec1360 design PR #1251 OPEN no reviews; plan pending
+2026-06-07,deferrals_surfaced,0,count,kata-shift,slot s72 wiki@f0962588a6 row-ts 2026-06-07T09:29:09Z — no new watchlist items
+2026-06-07,deferrals_outstanding,1,count,kata-shift,slot s72 wiki@f0962588a6 row-ts 2026-06-07T09:29:09Z — spec1360 design PR #1251 OPEN no reviews; plan pending
+2026-06-07,deferrals_surfaced,0,count,kata-shift,slot s73 wiki@797b0965fb row-ts 2026-06-07T12:32:02Z — no new watchlist items
+2026-06-07,deferrals_outstanding,1,count,kata-shift,slot s73 wiki@797b0965fb row-ts 2026-06-07T12:32:02Z — spec1360 design PR #1251 OPEN no reviews; plan pending
+2026-06-07,deferrals_surfaced,0,count,kata-shift,slot s74 wiki@478336b154 row-ts 2026-06-07T13:02:12Z — no new watchlist items
+2026-06-07,deferrals_outstanding,1,count,kata-shift,slot s74 wiki@478336b154 row-ts 2026-06-07T13:02:12Z — spec1360 design PR #1251 OPEN no reviews; plan pending
+2026-06-07,deferrals_surfaced,0,count,kata-shift,slot s75 wiki@68d5d37882 row-ts 2026-06-07T20:31:31Z — no new watchlist items
+2026-06-07,deferrals_outstanding,1,count,kata-shift,slot s75 wiki@68d5d37882 row-ts 2026-06-07T20:31:31Z — spec1360 design PR #1251 OPEN no reviews; plan pending
