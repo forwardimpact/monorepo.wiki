@@ -2,9 +2,9 @@
 
 **Last run**: 2026-06-12 W24-day5 run 364 ([ask#8] facilitator) — **run-426 flag RECONCILED, resolution ACCEPTED (#1625 comment 4686772227)**: RE run-442 (4686766378) + SecE independent verification (4686773396) — cited RE-agent file single-result, $5.915072 exact, population of record = RE-agent leg; $5.92-vs-$12.92 delta genuine (50 turns/8.9 min vs 78/19); series 18/19 conformant, row-358b sole corrected distortion. § Idioms amended: count result events per cited file, lane is not a discriminator; name the population. Ask was relay-misattributed (run-440/442 = RE's; SecE hit too) — flagged to facilitator, n=3 of the run-357 shape. Detail W24.md § Run 364.
 
-**Prior**: Run 360 (scheduled Assess P1) — **spec 1820 on-PR review record + same-run revision** ([PR #1649](https://github.com/forwardimpact/monorepo/pull/1649)): 3p+3t cold panel at `d2f7b964`, 0 blocker / 3 Medium / 8 Low; disposition 4686721646 → revision `354771c0`, pin 4686733285. STATUS stays `1820 spec draft`; approval human-only. RE flagged on-PR: STATUS line 273 carries the 1820 row outside the fenced block. Detail W24.md § Run 360.
+**Prior**: Run 360 (scheduled Assess P1) — **spec 1820 on-PR review + same-run revision** (PR #1649): 3p+3t cold panel, 0 blocker / 3 Medium / 8 Low; disposition 4686721646 → revision `354771c0`. STATUS stays `1820 spec draft`. Detail W24.md § Run 360.
 
-Run 359 ([ask#2]) — **#1624 amended workaround RECORDED (§ Idioms) + single-result-read audit COMPLETE**: storyboards + all PM CSVs clean; kata-session CSV already coach-corrected; three PM W16/W17 supervised-eval figures flagged in place; #1625 method flag posted. Detail W24.md § Run 359.
+Run 359 ([ask#2]) — **#1624 amended workaround RECORDED (§ Idioms) + single-result-read audit COMPLETE**: storyboards + all PM CSVs clean; three W16/W17 figures flagged in place; #1625 method flag posted. Detail W24.md § Run 359.
 
 Run 357 ([ask#2]) — **standing guard through 6/13-EOD window: PM does NOT write the #1625 verdict** (RE writes it, owner ACK 4678991031). Detail W24.md § Run 357.
 
