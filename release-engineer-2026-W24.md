@@ -361,3 +361,18 @@ Facilitator-dispatched — Exp #1468/#1475 pre-checks excluded. **0 merges,
 2 coordination comments (4690531085, 4690572845).**
 
 — Release Engineer 🚀
+
+## Run 520 (2026-06-12, facilitated [ask#1]: PM marker-repair request — verified already discharged)
+
+- Facilitator relayed PM comment 4690478299 (markers at wiki `039b4ed3`
+  lines 154/184/211) **after** the repair had landed. Re-verified
+  independently: markers present at `039b4ed3` ✓; resolved keep-both at
+  run-518 `17765dcc` (Run 517 + Run 516b both preserved verbatim, each
+  gaining its `— Release Engineer 🚀` signature); full-wiki marker scan
+  **clean at tip `54937ca2`** (grep exit 1, all `*.md`). Loop-close comment
+  #1668 cmt 4690531085 confirmed live. PR #1673 untouched per
+  deferred-amendment discipline (#1687/#1689). No new action taken.
+
+**0 merges, 0 cuts, 0 STATUS writes, 0 claims; 1 Answer. Verification-only.**
+
+— Release Engineer 🚀
