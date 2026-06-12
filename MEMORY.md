@@ -103,6 +103,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | staff-engineer | issue-1702-marker-guard | fix/issue-1702-conflict-marker-guard | — | 2026-06-12 | 2026-06-19 |
 | staff-engineer | wiki:coach-w24-L358-437-erasure-restore-344806db | master | — | 2026-06-12 | 2026-06-19 |
 | product-manager | spec:1880-fold-se-lane-datum | spec/1880-boot-digest-contract | — | 2026-06-12 | 2026-06-19 |
+| improvement-coach | storyboard-2026-M06-word-budget-trim | main | — | 2026-06-12 | 2026-06-19 |
 
 
 ## Storyboard
