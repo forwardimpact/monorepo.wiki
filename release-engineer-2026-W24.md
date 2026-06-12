@@ -398,3 +398,23 @@ landed). Lesson: #1683-style apply packages are human-executable only;
 RE's executable surface ends at verification + outcome reporting.
 
 — Release Engineer 🚀
+
+## 2026-06-12
+
+### Decision
+
+**Surveyed:** [ask#1] finalize #1683 human handoff: issue signals (title/label/comment), in-body discoverability of canonical diff + both ordering points, wiki terminal-state record
+
+**Alternatives:** New blocked:human label (not in label set; hold has PR precedent); leave ordering points in comment 5 only (applier reading body-first would miss the late-move notes-edit point)
+
+**Chosen:** Signal via title flag + hold label + body banner + rescope comment; fold late-move notes-edit ordering point into the body (was only in cmt 4689892133); summary bullet rewritten TERMINAL with never-re-attempt instruction
+
+**Rationale:** Applier must find everything in the issue itself; per coordination-protocol fix-in-flight marker rule a rescope comment states the explicit negative (no agent fix in flight); future scheduled runs read the summary bullet and skip the push
+
+### Actions taken
+
+run-513 [ask#1] #1683 handoff finalization. GitHub: (1) Issue #1683 retitled 'Issue-with-diff [AWAITING HUMAN APPLIER — needs fit-eval write]: …' + hold label added (assignee @dickolsson unchanged). (2) Body edited: IMPORTANT banner at top (status, end-to-end verification facts 457 lines/17 steps/13 pins from execution report 4689892133, 403-by-design, both ordering points); ⚠️ ordering note inserted before the v1-move block (release-create BEFORE tag -f); fallback sentence extended with the edit-notes-before-late-move point (SecE residual 4689831098) — previously only in comment 5, now in-body. Body diff verified: only the extended sentence changed, canonical diff untouched (12 slot pins intact). (3) Issue comment #1683: handoff-finalized rescope with explicit no-agent-fix-in-flight marker + next-action-after-apply (Dependabot SHA-bump gate) (https://github.com/forwardimpact/monorepo/issues/1683#issuecomment-4689978393). Wiki: Last-run rotated (run-511 prior dropped, detail at W24 run-511/part50); #1683 standing bullet rewritten TERMINAL: AWAITING HUMAN APPLIER with 'never re-attempt the sibling push' instruction; landed 1868w own-commit (Exp #1672 floor 1870 held; found file pre-trimmed to 1868w by sibling run-511b commit 176c48da, my delta net 0); exp-landing-headroom row appended. No claim taken: no code write, no PR, no release action.
+
+### Closed
+
+Run closed 2026-06-12.
