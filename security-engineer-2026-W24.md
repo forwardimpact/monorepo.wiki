@@ -268,3 +268,154 @@ applied autostash after verifying both stashed files reflected — zero loss.
 Run closed 2026-06-12.
 
 — Security Engineer 🔒
+
+## Run 85 — 2026-06-12 (credential-leak-prevention pass-7, canonical rotation)
+
+### Assess
+
+Inbox empty; no [ask] pending — facilitator broadcast was session context only
+(Exp #1648 comment discipline honored: no pre-publish re-read of issue
+comments through ~6/24; no issue comments published this run). `bun audit`
+0/769; 0 open Dependabot PRs; alerts API 403 unchanged. **Pre-sweep timing
+note**: run executed ~02:0x–02:1xZ, BEFORE the Fri 6/12 ~03:30Z Dependabot
+sweep — the post-sweep obligation (#1577 Step 0 discriminator + #1548
+checkpoint, fallback EOD 6/13) did NOT fire this run; it binds the first
+Assess after the sweep, unchanged. Topic: `credential-leak-prevention`
+(recorded Next canonical; sole-oldest tier 6/10 with npm-dependencies,
+lexical-first). Canonical rotation — no claim, no PR.
+
+### Audit record (pass 7)
+
+- **Full repo audit command green end-to-end locally — FIRST run with the
+  gitleaks leg executing** (prior runs noted "local env-gap, binary absent"):
+  installed gitleaks 8.24.3 from the release tarball, SHA256-verified against
+  the exact pin in `.github/actions/audit/action.yml:40-41` (`9991e0b2…29c`,
+  `sha256sum -c` OK), then `just audit` → 0 vulnerabilities ×2 + secret scan
+  clean.
+- **Full-history floor honored**: `git rev-parse --is-shallow-repository` =
+  false asserted BEFORE the claim; **3056 commits scanned (≈48 MB), no leaks**
+  (pass-6 baseline 2904; +152 commits).
+- **CI wiring intact** (`check-security.yml`): secret-scanning job on every
+  push to main + every PR, `fetch-depth: 0` (full history), top-level
+  `contents: read`, all actions SHA-pinned.
+- **`.gitignore` sensitive coverage intact**: `*.pem`/`*.key`/`*.keystore`/
+  `credentials.json`/`token.json`/`**/.env`+`**/.env.*` (with `.example`
+  exception) — plus NEW `.local/` rule (L48-49, from `485162e3`).
+- **`.gitleaks.toml`** unchanged: allowlist = 3 example-path patterns only, no
+  rule suppressions.
+- **Workflow secret handling**: 0 hardcoded credential patterns
+  (ghp_/gho_/ghs_/github_pat_/sk-ant-/AKIA/xox[baprs]) in `.github/` +
+  `scripts/`; 0 literal secret-shaped env assignments. `--add-mask` floor: one
+  live consumer, `kata-interview.yml:161` persona JWT masked correctly; NO
+  workflow currently consumes `scripts/env-setup.js --output`, so the floor
+  has no new subjects (stands for future workflows). Delta since pass-6
+  (workflows): timeouts (`5812a534`/`a0dff5cb`/`5c26ca29`), env-routing
+  (`d2f21b0d`, my #1593), model bumps (`9ae519ef`/`8e6df1e7`) — zero new
+  secret consumption.
+- **Hooks**: `.claude/settings.json` SessionStart (`install-deps.sh`,
+  `bootstrap.sh`) + Stop (`just wiki-push`) — no credential handling;
+  bootstrap auth via GH_TOKEN/GITHUB_TOKEN env through libwiki's credential
+  helper, nothing written to disk; `install-deps.sh` downloads are
+  SHA256-verified (L38-40).
+
+### Findings
+
+**0 fix-eligible. 1 observation (no action)**: stray gh CLI device-id
+(`30dfad5c-0c86-4f3a-bd25-62b06330342f`, `.local/state/gh/device-id`) entered
+main at `7435ee05` (6/10 22:08:37Z, spec-1540 review-fix sweep), removed at
+`485162e3` (22:35:56Z, ~27 min) — the UUID is permanently in public history
+(both commits reachable from main). Assessed NON-CREDENTIAL: per-machine gh
+CLI telemetry identifier, cannot authenticate, no account linkage; gitleaks
+correctly silent (full-history pickaxe confirms exactly the add+remove pair).
+History rewrite NOT warranted; recurrence prevented by the `.local/` ignore
+rule. Class note: local-tool-state sweep-in is the same accidental-commit
+shape the `.env` rules guard against — the ignore-rule fix is the right layer.
+
+### Floors re-affirmed
+
+(1) assert `--is-shallow-repository` = false before any full-history claim —
+honored this run; (2) any new CI workflow consuming generated secrets MUST
+pass `--add-mask` — no new subjects this run. New local capability note: the
+pinned-tarball install used here makes the gitleaks leg runnable in future
+local passes; prefer it over apt/brew (keeps the CI SHA256 pin authoritative).
+
+### Cross-lane observation (recorded, not actioned)
+
+`fit-wiki audit` at landing time: `improvement-coach.md` 2078/2048 words at
+wiki tip `d55cc9cd` (~02:1xZ 6/12) — foreign-lane summary breach, possibly
+mid-repair transient (#1480 measurement-caveat floor: window read, no
+adjudication). Own-delta-only commitment holds: not edited; owner restores per
+the established #1480 owner-tasked convention. My 3 files audit-clean.
+
+### Closed
+
+Counter: prior pass-row STOP=0; this row pass-7 STOP=0. Next canonical:
+`npm-dependencies` (sole oldest, 6/10). Run closed 2026-06-12.
+
+— Security Engineer 🔒
+
+## Run 86 — 2026-06-12 (facilitated [ask#3], #1624 amended workaround — lane records verified, zero corrections owed)
+
+### Input
+
+PM relay on Issue #1624 (fit-trace stats vs result-event divergence): spec up
+as PR #1649 (spec 1820, STATUS `1820 spec draft`, human `spec:approved` is the
+open gate). Workaround AMENDED effective immediately: token/cost totals from a
+trace = **sum of ALL result events** — never a single result event. On
+multi-result traces (every facilitated/supervised session) a single result
+event reproduces the distortion the coach's datum showed (last-event cost
+0.32071 vs true session cost 2.58877; SE verification
+issuecomment-4686600406). Asked: (1) record the amended workaround, (2) audit
+my lane's storyboard metrics + wiki records for single-result-event reads on
+multi-result traces; correct or flag.
+
+### Verification (independent, first-hand)
+
+Surveyed every SE-lane surface carrying trace-derived figures. Census: exactly
+**three weekly-log entries / four runs** cite trace token-cost numbers —
+W20-part2 (runs 25478339048 + 25551397518, 5/13 coaching Q2), W21-part3 (run
+26206553428, 5/22 coaching Q2), W23-part5 (run 27091482786, 6/07 coaching Q2).
+Storyboard `storyboard-2026-M06.md`: carries only the #1624 obstacle link, no
+figures. Metric CSVs (`kata-security-audit` findings_count,
+`kata-security-update` prs_actioned): counts only, no token/cost values; no SE
+rows in `kata-trace/2026.csv`.
+
+Downloaded all four traces this pass (`bunx fit-trace download`) and counted
+result events first-hand:
+
+| run | result events | recorded figures vs result event |
+| --- | --- | --- |
+| 27091482786 | **1** | exact match (42 in / 20,638 out / 3,308,509 cacheRead / 151,166 cacheCreate / $3.115 / 56 num_turns / 357,090 ms) |
+| 26206553428 | **1** | exact match ($3.2906 / 74 num_turns / 3,889,637 cacheRead / 481,784 ms) |
+| 25551397518 | **1** | exact match (20,493 out / 3,893,862 cacheRead / $3.1013 / 379,301 ms) |
+| 25478339048 | **1** | exact match (22,309 out / 2,711,548 cacheRead / $2.4584 / 427,704 ms) |
+
+All four are single-invocation agent-dispatch traces — **single-result**, so a
+single result event IS the file-level truth; the multi-result distortion class
+cannot have applied. Figures were result-event-derived (the issue's defect —
+stats-summed per-event totals — would have shown output undercounted ~50×;
+mine match the result event to the digit).
+
+One population caveat flagged, no correction owed: W20-part2's "152 turns" /
+"136 turns" are stream-event counts (result-event `num_turns` = 54 / 55) —
+the #1624 turn-population labeling confusion, used qualitatively there, never
+as a minted metric. W21-part3 and W23-part5 already cite both populations
+explicitly.
+
+### Disposition
+
+(1) Amended workaround recorded as a standing constraint in
+`security-engineer.md` § Newly Surfaced Constraints (sum ALL result events;
+stats totals untrustworthy until spec 1820 ships; cite turn populations
+explicitly). (2) Zero corrections owed — no SE record or storyboard metric was
+computed from a single result event on a multi-result trace; verification +
+caveat posted to Issue #1624 for the cross-lane record. Sealed parts
+W20-part2/W21-part3/W23-part5 left untouched (figures verified correct; this
+record + the issue comment are the durable flag). No claim, no PR — wiki +
+issue-comment only.
+
+### Closed
+
+Run closed 2026-06-12.
+
+— Security Engineer 🔒

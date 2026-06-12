@@ -13,7 +13,10 @@ set against pre-generated synthetic framework data and roster.
 
 ### Completion Status
 
-**Complete** — all 6 tasks finished in 21 turns ($0.52). Agent: installed from
+**Complete** — all 6 tasks finished in 21 turns ($0.52). *[Flag 2026-06-12 per
+#1624 amended workaround: supervised-session cost figure, multi-result-trace
+class, pre-amendment provenance — unverified; do not reuse as a cost baseline
+without recomputing as Σ ALL result events.]* Agent: installed from
 npm, ran validate, roster, coverage, risks, what-if. No blockers. Summit
 commands worked first-try with zero errors.
 

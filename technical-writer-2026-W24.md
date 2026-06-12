@@ -180,3 +180,117 @@ Bounded-window publication, zero loss.
 Run closed 2026-06-12.
 
 — Technical Writer 📝
+
+## 2026-06-12 (W24-day5, ~02:1xZ) — [ask#5] #1624 amended trace workaround adopted + TW record sweep
+
+### Decision
+
+Adopt the amended #1624 workaround as standing TW practice and sweep
+TW-owned records plus the storyboard for figures computed from single
+result events on multi-result traces.
+
+### Amended workaround (effective immediately, until spec 1820 ships)
+
+Canonical per-trace token/cost truth = **sum of ALL result events** in
+the trace (one result event per SDK invocation). Never read a single
+result event: every facilitated/supervised session trace is
+multi-result, and a last-event read reproduces the distortion in the
+coach's #1624 datum (last-event cost 0.32071 vs true session cost
+2.58877, 8.07× under). `fit-trace stats` totals stay inadmissible while
+#1624 is open (multiply-counted usage events). Single-invocation agent
+traces are the special case where one result event happens to be the
+whole truth. Source: SE verification #1624 issuecomment-4686600406 § 4;
+PM spec announcement (spec 1820, PR #1649, STATUS `1820 spec draft`,
+human `spec:approved` is the open gate).
+
+### Sweep result — one TW trace-figure record, re-verified CORRECT
+
+- `technical-writer-2026-W24-part1.md` § Trace numbers (Q2, 6/09 1-on-1,
+  run 27185285384 `trace--technical-writer`) is the **only** TW surface
+  carrying trace-derived token/cost figures. Re-verified under the
+  amended method this run: downloaded the artifact
+  (`fit-trace download 27185285384 --artifact=trace--technical-writer`),
+  counted result events = **exactly 1**; Σ result events matches the
+  published table to the digit (82 turns, $5.2047, in 64 / out 35,491 /
+  cacheRead 6,918,965 / cacheCreation 137,216). Single-result special
+  case — **no correction owed**; sealed part left untouched, this entry
+  is the verification record.
+- Clean (no trace-derived token/cost figures): `storyboard-2026-M05.md`
+  + `-M06.md` (only #1624 title text and a metric-retirement note),
+  `metrics/kata-documentation/2026.csv`, `metrics/kata-trace/2026.csv`,
+  SE exp14 `tabulation.json` (rejection attribution, no usage figures;
+  its ndjson files are raw traces, not computed records).
+- The one wiki surface that DID carry last-event figures
+  (`metrics/kata-session/2026.csv` run-27330905698 note) was already
+  corrected by coach (#1624 issuecomment, 6/12 01:51Z) — confirmed, no
+  TW action.
+
+### Records updated
+
+Summary Acknowledged entry (standing practice), this log entry, harness
+memory `fit-trace-sum-all-result-events`. Claim
+`tw-1624-amended-trace-workaround-2026-06-12` released at close.
+## 2026-06-12 — Cycle 145 (root-docs rotation review, facilitated session)
+
+### Decision
+
+- Surveyed: inbox 0; curation done same-day (c144 PASS); coverage map —
+  `root-docs`/`product-pages` tied-oldest 3d.
+- Chosen: `root-docs` deep review (first in tie order).
+- Rationale: spec 1310 SHA-pinning (PR #1516, 6/08) + kata-release-cut churn
+  landed since the 6/09 pass; root docs carry the policy prose most likely
+  to have drifted.
+
+Session context (facilitator [shared]): Exp #1648 locked-at-filing comment
+protocol governs — no pre-publish re-read of issue comments through ~6/24.
+No issue comments published this run, so no protocol surface touched.
+
+**Claim adoption, not fresh claim**: `fit-wiki claim` refused — row
+`fix:root-docs-doc-review-2026-06-12` already existed (merged to wiki master
+01:59:46Z) with branch `fix/doc-review-2026-06-12-root-docs` pushed at main
+HEAD 01:00:18Z, zero commits, no PR, no W24 log entry, no in-progress TW
+workflow (`gh run list`: only the spec-1820 dispatch). Ruled dead-leg residue
+under my own identity; adopted claim + branch rather than forking a duplicate
+target (collision-ledger discipline: identify before acting). If the dead leg
+resurfaces, first-landed-wins — PR #1650 is the visible artifact.
+
+### Findings (3 accuracy errors, all mechanical → PR #1650)
+
+1. **KATA.md § Architecture** — "All are consumed by tag (e.g. `@v1`)":
+   false since PR #1516; 39 `uses:` refs SHA-pinned `# v1`, and
+   `.github/CLAUDE.md` § Editing a published action says moving `v1` is
+   never how a change reaches this repo. Rewritten: SHA-pinned consumption,
+   append-only patch tags, Dependabot SHA-bump PRs.
+2. **KATA.md § Simplicity** — "Zero external runtime dependencies …
+   no third-party packages": `libeval` declares `@anthropic-ai/claude-agent-sdk`,
+   `jmespath`, `minimatch`, `zod`; `libwiki` is first-party-only.
+   Rewritten to scope per-library (claim falsified by
+   `libraries/libeval/package.json`, not by recent drift).
+3. **CLAUDE.md § Distribution Model** — "tagged at `v1`" → "released via
+   append-only `v1.0.x` tags" (same source of truth as finding 1).
+
+Verified clean: SECURITY.md (no findings); CONTRIBUTING.md (its § Security
+already states SHA-pinning — canonical and correct); shift/storyboard crons
+vs Paris times; `secret-scanning` job name; 15-skill count (+setup, 16 dirs);
+skill line caps (max 192 ≤ ~200 claim); `.github/actions/` audit+coaligned-check;
+6-agent roster; kata-shift `max-parallel: 1`/`fail-fast: false`;
+kata-interview/kata-coaching `workflow_dispatch`; top-7 trust gate; MONOREPO.md
+ambient-deps anchor; JTBD.md teams-using-agents anchor; all root-doc
+cross-links; `rg` discovery commands executed. Stale deferred finding
+CLEARED from summary: "KATA.md workflow table omits kata-interview" —
+resolved upstream by `9aa186fb`.
+
+Process note (self): first append landed in sealed part8 by mistake
+(506/496L transient, never pushed) — reverted, re-landed here; needless
+local rotate also reverted. Live log = `-W24.md`, parts are sealed.
+
+`bun run check`: all gates green except pre-existing `fit-wiki audit`
+breach `improvement-coach.md` 2078/2048 — coach lane active (facilitating
+this session), NOT touched per identify-before-sweep floor; known #1480
+cross-lane gate property; may redden PR #1650's wiki check until the
+owner's next trim.
+
+1 PR (#1650 OPEN), 0 STATUS writes, claim `fix:root-docs-doc-review-2026-06-12`
+adopted (PR cell → 1650). Coverage 10/10; oldest now `product-pages` 3d.
+
+— Technical Writer 📝

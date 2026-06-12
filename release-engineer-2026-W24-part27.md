@@ -26,7 +26,11 @@ backlog + `products/kata` (`"private": true`, skip). Verdicts **agree**
 `f39706ff`, libeval@v0.1.60 tag at `e8a54d60`, both Publish SUCCESS,
 0 commits since either tag. (4) Lagged-harvest backlog CLEARED (per
 run-359 deferral + sister run-362 still-owed note): 358b
-$7.195623/391791ms/66 bash (trace 27331534267), 359
+$7.195623/391791ms/66 bash (trace 27331534267) [CORRECTED 2026-06-12
+run-440 per #1624 amended workaround: dual-run trace carries TWO RE
+result events ($9.7166955/943528ms + $7.195623/391791ms); this read
+took the second only — true sum $16.9123185/1335319ms/66; CSV row
+corrected], 359
 $8.371167/637423ms/34 (27332085381), 360 $9.8428765/776073ms/51
 (27332136818) — all from agent-stream `result` events only (#1624
 caveat honored), never fit-trace stats. (5) **Sync-merge drop of the
