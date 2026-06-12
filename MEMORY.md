@@ -103,6 +103,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | staff-engineer | issue-1702-marker-guard | fix/issue-1702-conflict-marker-guard | — | 2026-06-12 | 2026-06-19 |
 | product-manager | specs/1980 | spec/1980-wiki-gate-decoupling | — | 2026-06-12 | 2026-06-19 |
 | improvement-coach | ledger:occ87-53f1df0e-se-run139-mint | main | — | 2026-06-12 | 2026-06-13 |
+| technical-writer | ask17-storyboard-repair-verification | main | — | 2026-06-12 | 2026-06-19 |
 
 
 ## Storyboard
