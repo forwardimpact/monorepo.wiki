@@ -18,3 +18,4 @@ date,run,pr,shadow_verdict,sweep_verdict,agree,publishable_files,nonpublishable_
 2026-06-11,run-418,1640,NO-CUT,NO-CUT,true,0,1,,,,,42a96087,19dbef60
 2026-06-12,run-425,1644,NO-CUT,NO-CUT,true,0,1,12.918277,1139737,59,27385016156,0abaf7cd,9409c33a
 2026-06-12,run-426,1644,NO-CUT,NO-CUT,true,0,1,,,,27385231356,0abaf7cd,9409c33a
+2026-06-12,run-428,1643,NO-CUT,NO-CUT,true,0,2,,,,,42a96087,e9338c5b

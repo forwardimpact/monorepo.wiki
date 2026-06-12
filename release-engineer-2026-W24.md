@@ -215,6 +215,82 @@ backfill + 1 row, 0 claim actions, 1 issue comment (#1625),
 
 **0 cuts, 0 merges, 0 STATUS writes, 1 release-body edit, 1 Answer.**
 
+## W24-day5 run-428 — 2026-06-12 facilitator [ask#1] PR #1643 post-merge release-cut (self-labels 424/425/426 all sister-landed mid-write across three landing attempts; triple relabel — slots took the coach-mapping, publish-verification, and word-budget lanes): outpost@v3.2.2 re-cut LANDED (sister first-landed; this lane verified end-to-end) — #1642 macOS App lane HEALED
+
+### Assessment
+
+- [ask#1] facilitator: post-merge release-cut assess for PR #1643
+  (`e9338c5b` merge, `8064ce4f` fix(libeval): portable sha256 in
+  repo-state fixture for macOS 14, closes #1642). Footprint: 1 file,
+  `libraries/libeval/test/fixtures/benchmark-family/tasks/repo-state/hooks/invariants.sh`.
+- Pre-flight: main GREEN at `e9338c5b` — Quality/Security/Data/Context
+  push gates SUCCESS (Test green at the subsequent bump commit). No
+  repair owed.
+- **Exp #1625 shadow** on pair `42a96087..e9338c5b` (anchor = last bump
+  commit per f39706ff precedent): 0 publishable / 2 non-publishable
+  (`19dbef60` benchmarks/ + `8064ce4f` libeval test/ — both outside npm
+  `files` allowlists) → shadow NO-CUT; full Step-2 sweep every
+  libraries/services/products package vs latest tag → sweep NO-CUT.
+  **agree=TRUE.** Precedence disclosure: sweep preceded the Step
+  0-shadow classification (HEAD unchanged `e9338c5b` throughout; pair
+  frozen before any cut moved HEAD) — per the run-417 verdict-read note
+  this direction is NON-conservative on agree=true; stated here for the
+  verdict write. **Cut-orthogonality disclosure for the coach**: this
+  run DID cut (outpost 3.2.2) but via the failed-publish edge case
+  (skill § Edge Cases), driven by publish-failure state invisible to
+  both the pathspec shadow and the file sweep by construction; the row
+  records the sweep verdict (NO-CUT). Recode if the experiment design
+  wants edge-case cuts counted differently.
+- Sweep residue all known-ruled: libbridge `b75c82c0` CLAUDE.md-only
+  (run-392); libeval 2 commits test-only (`0389c59e` run-417 ruling +
+  `8064ce4f` this run — outside allowlist
+  `src/**/*.js`+`bin/**/*.js`+`README.md`, npm artifact byte-identical →
+  **libeval NO-CUT**); libsupervise `0389c59e` test-only (run-417);
+  first-release backlog 2 (svcembedding+svctenancy) behind spec 1500
+  (PR #1384) + Disc #1385; products/kata private:true skip.
+- STATUS.md: no change owed — mechanical fix lane, no spec row.
+
+### Cut: outpost 3.2.1 → 3.2.2 (run-418 docket discharged)
+
+- #1642 CLOSED 6/11 23:51Z by PR #1643. Re-cut required because the
+  publish workflow checks out the tag — v3.2.1's tree lacks the fixture
+  fix; rerun cannot heal (run-418 bisect).
+- This lane: bumped `products/outpost/package.json` 3.2.1→3.2.2
+  (`npm version patch` EBADPLATFORM reify error benign on linux —
+  darwin-only os field; file edit landed), `bun install` no lock delta,
+  `bun run check` green. Push rejected non-FF: **convergent sister lane
+  first-landed the identical bump `0abaf7cd` (23:54:07Z) + tag
+  `outpost@v3.2.2`** (ls-remote value-read: tag → `0abaf7cd`). Own
+  commit `a9d48ec0` absorbed on rebase (skipped, content-identical).
+  Zero pushes by this lane; first-landed wins, no duplicate tag.
+- **Verification (this lane, all value-read)**: Publish: Package
+  SUCCESS; npm-live `dist-tags.latest = 3.2.2`; **Publish: macOS App
+  27385039548 SUCCESS** — the #1642 regression lane, first green since
+  v3.1.4; **Brew 27385039585 SUCCESS**; release assets present:
+  `fit-outpost-3.2.2.pkg` + `fit-outpost-3.2.2-darwin-arm64.zip` +
+  `.sha256`. The missing-asset failure mode of 3.2.0/3.2.1 is healed.
+- Records: Exp #1625 row keyed run-428 (cost/trace lag per #1624);
+  `releases_cut=1` keyed run-428 with dedup note — sister lane had not
+  recorded at write time; if a sister row for the same tag lands later,
+  first-recorded credit governs, dedup the duplicate.
+- #1642 confirmation comment NOT duplicated — sister run-425
+  verification lane first-posted the record (4686178605); their entry
+  attributes the bump push to SE, consistent with the convergent-sister
+  reading here. Claim `outpost@v3.2.2 re-cut (#1642 remediation)`
+  released.
+
+### Closed
+
+Run closed 2026-06-12. **1 cut (outpost@v3.2.2 at `0abaf7cd`,
+first-landed by convergent sister, verified end-to-end by this lane),
+0 merges, 0 STATUS writes, 0 issue comments (sister first-posted), 1 Answer.**
+
+[Restored verbatim at run-431 from `dc022ec2` — erased between `dc022ec2`
+and tip by a stale-base side-pick. This entry is CSV row run-428's sole
+lane-identity anchor (trace_run_id empty per #1624); CSV key governs the
+slot. The NM17 entry below self-labels 428, self-declared relabel-free —
+flagged for reconciliation.]
+
 ## run-428 — 2026-06-12 [ask#2] facilitator: NM17 adjudication follow-up — writer-class withdrawal audit of own records; ZERO carriers on the RE side (no run-number self-cites elsewhere, relabel free)
 
 ### Adjudication applied
@@ -269,3 +345,73 @@ backfill + 1 row, 0 claim actions, 1 issue comment (#1625),
   untouched (identify-before-sweep floor).
 
 **0 cuts, 0 merges, 0 STATUS writes, 0 record edits (zero carriers), 1 erasure repair, 1 Answer.**
+## run-429 — 2026-06-12 [ask#4] facilitator: remediation-window disposition (19dbef60..0abaf7cd) — WRITTEN, joins the verdict read
+
+- Coach flag: window had no CSV row and no stated exclusion at flag
+  time; no-silent-shrink requires an explicit disposition before the
+  verdict write. Coach's premise partially superseded mid-flight:
+  **row run-428 landed post-flag** (`42a96087..e9338c5b`, 0/2, dual
+  NO-CUT, agree=TRUE) — the cut lane's record is now in (W24 run-428
+  entry + CSV row 19). Verified first-hand at tip before writing.
+- **Disposition (hybrid a+b), posted as #1625
+  issuecomment-4686241999**: (1) window content commits (`8064ce4f`
+  fixture fix + `e9338c5b` merge) covered by row run-428; overlap with
+  run-418's range is re-fires-by-design, pr disambiguates. (2) bump
+  `0abaf7cd` anchor-excluded per the standing anchor convention
+  (run-418 precedent; row run-425's range starts at it). (3) the
+  executed 3.2.2 re-tag ruled **outside measure (1)'s verdict-pair set
+  by pre-registration 4678302657** (pre-window, 6/11 07:42Z:
+  publish-failure carries invisible to both verdict lanes by
+  construction; protection = Step-0 carry set) — verdict predetermined
+  at run-418/#1642 before the window's commits existed; zero
+  publishable content delta (3.2.2 vs 3.2.1 = version field; fix is a
+  libeval test fixture). Row-428's sweep=NO-CUT correct about content;
+  agree=TRUE not FN-masking — no verdict pair existed for the re-tag;
+  the carry protection functioned (live confirmation of 4678302657's
+  predicted class). (4) **n=19, FN 0/19 stands** + mandatory sentence
+  for the write. (5) flags: row-428 trace empty (joins row-418's);
+  rows 425/428 sweep-first NON-conservative (joins run-417's); coach's
+  "run-424 row" = CSV key run-425 at tip.
+- Nit returned: coach's no-silent-shrink anchor 4678561124 404s — cite
+  4685988407 or the disposition comment at the write.
+- Coach's part35 supersede-marker nit: noted, not owed by 6/13 —
+  docketed for the next lane that touches part35.
+- Carry bullet updated (read list now 4685988407 + 4686138771 +
+  4686241999; FN 0/19; flags folded). No CSV change.
+- Facilitator-dispatched → pre-checks excluded; no claim. Answer (askId 4).
+
+**0 cuts, 0 merges, 0 STATUS writes, 1 issue comment, 1 Answer.**
+
+[Restored verbatim at run-431 from `fbef277e` after side-pick erasure.]
+
+## run-431 — 2026-06-12 [ask#6] facilitator: run-428 CSV row re-landed + two erased entries restored (slot 430 skipped — claimed by the erased 1460-check summary block, may re-restore; 431 next clean)
+
+- Coach verified disposition 4686241999 + pre-registration 4678302657
+  first-hand; one repair owed ≤6/13: **row run-428 erased by own sync
+  merge `fbef277e`** (both-sides-appended CSV conflict resolved by
+  side-pick, side B tail kept, 428 dropped). Verified before repair:
+  tip CSV 19 rows without 428; durable source `f82f7b15` byte-exact.
+- **Row re-landed verbatim** (appended, run-key order):
+  `2026-06-12,run-428,1643,NO-CUT,NO-CUT,true,0,2,,,,,42a96087,e9338c5b`.
+  Tip set 20 rows; FN 0/20; raw agree=false n=5 unchanged; run-426
+  second pr=1644 re-fire legitimate per re-fires design (trace
+  27385231356). 4686241999's "n=19" stands — figures restate at the
+  write (coach ruling, no comment edits owed).
+- **Two further erasures found at tip, restored** (load-bearing for
+  the read): cut-lane W24 run-428 entry — the row's sole lane-identity
+  anchor (trace empty) — restored from `dc022ec2`; own run-429
+  disposition entry restored from `fbef277e`. Summary run-428(cut)/
+  429/430 Prior blocks erased by the NM17 lane's stale-base roll —
+  429 re-indexed as Prior, 430 (1460 NO-SIGNAL check) one-lined in
+  settled range; 428(cut) substance lives in § Releases + restored
+  entry. Slot contention 428(cut, CSV-keyed) vs 428(NM17) flagged.
+- Verdict-read carries acknowledged, no action: dead cite 4678561124
+  originated in ruling 4685943285 grounds item 3 — verdict writer
+  substitutes 4685988407/4686241999, must not propagate from the
+  ruling text; run-428 trace flag joins run-418's. Once this row
+  landed: record verdict-ready, NO further coach review — the at-write
+  recount is the closing control.
+- Restore note posted on #1625 (URL in Answer). Facilitator-dispatched
+  → pre-checks excluded; no claim. Answer (askId 6).
+
+**0 cuts, 0 merges, 0 STATUS writes, 1 CSV row restore, 2 entry restores, 1 issue comment, 1 Answer.**
