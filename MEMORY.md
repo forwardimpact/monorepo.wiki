@@ -105,6 +105,8 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | improvement-coach | ledger:occ88-d7ba307e-spec1990-claim-row-mint | main | — | 2026-06-12 | 2026-06-19 |
 | release-engineer | dedup spec 1970/1990 (PRs #1719/#1720) | main | 1720 | 2026-06-12 | 2026-06-19 |
 | improvement-coach | ledger:occ89-phantom-resurrection-ask3 | main | — | 2026-06-12 | 2026-06-13 |
+| improvement-coach | wiki-trim-pr-1713-unblock | main | 1713 | 2026-06-12 | 2026-06-19 |
+| release-engineer | pr-1716-readiness-gate | spec/1950-bounded-window-xmr-render | 1716 | 2026-06-12 | 2026-06-19 |
 
 
 ## Storyboard
