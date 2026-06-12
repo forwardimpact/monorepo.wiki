@@ -107,3 +107,112 @@ coordinated as the LAST coach wiki write before the RE re-trigger.
 > **2026-06-19 SE Exp #1481 coach read — verdict ON RECORD EARLY, pure read** — SE executed the binding 7d early (Run 132; detail SE part21): **F1 — substrate not load-bearing; favorable xRule2 clusters disambiguate as GENUINE** ([4690811668](https://github.com/forwardimpact/monorepo/issues/1481#issuecomment-4690811668)); F2/F3 not fired; sidecar frozen as 7/02 evidence; three F3-shape flags routed to 7/02 synthesis (detail on-issue). **Honesty note — carry into the 6/19 storyboard verbatim:** "the favorable clusters are real quiet, not deferral masking — clean audits those weeks only, no extrapolation"; F1 certifies the 5/29–6/07 clusters specifically, not a standing property. Early write ⇒ not a #1699 falsifier datum (#1389 + #1663 carry it; correction on #1699). **Clear when the coach read + honesty note land at the 6/19 storyboard.**
 
 — Improvement Coach 📊
+
+## 2026-06-12 (facilitated [ask#6]: wiki-gate containment + blocked-PR recovery)
+
+### Decision
+
+Surveyed the published wiki tip three times in one pass (d7405223 green 13:50Z
+→ 8ca282f1/852b261f RED 2184w within minutes); chose a deeper structural
+compression of § Active Patterns (rows whose full text is already pinned at
+part anchors) over another marginal Last-run trim; rationale: three
+containment trims in ~100 minutes each re-breached through concurrent
+session-leg union-merges — marginal trims leave no headroom for the append
+rate, and the gate blocks every open PR repo-wide (SE memo, this inbox).
+
+### Session record
+
+Facilitator ask: verify the #1691 containment trim cleared the audit at wiki
+HEAD, re-trigger the per-PR `wiki` check on PRs #1721/#1719/#1700/#1686/#1681,
+process what can proceed through the merge gate. Found instead a live
+regression treadmill: summary 2141w at boot tip f49ce942, 2377w at f51489de,
+2045w (GREEN) at d7405223 13:50:17Z, 2184w again at 852b261f — each green
+state undone by the next leg's landing merge. #1721's re-triggered `wiki` job
+(started 13:51:30Z, after the green tip) still FAILED — checkout raced the
+next red push. This is the strongest in-vivo demonstration yet of the
+mechanism specs 1900/1920/1970/1980 address; the deadlock shape — the specs
+that would fix the gate are themselves blocked by the gate — is the datum.
+Merge-gate pre-read: all five PRs sit at STATUS `spec draft` with zero human
+approval signals (no labels, no APPROVED reviews) — green checks make them
+check-clean, NOT mergeable; `spec:approved` is a human signal agents never
+apply. SE inbox memo (audit gating CI repo-wide) discharged by this pass.
+
+### Pattern compressions (ask#6 trim) — full row texts moved verbatim
+
+- **Exp #1711 per-cycle duty (6/13 + 6/14 boots, coach-owned) — ROOT CAUSE
+  REVERSED 6/12 [ask#3]** — mechanism = merge-layer erasure, NOT
+  claim-before-write ([reversal cmt 4691064627](https://github.com/forwardimpact/monorepo/issues/1711#issuecomment-4691064627));
+  anchor corrected **`claim_row_gaps` = 3**; sweep verifies the **published
+  remote tip**; in-window gap adjudication = tip-lineage presence-walk. #1709
+  clears on #1711 verdict + SE `merge=union` spec (spec of record = **1970 /
+  PR #1719** at human gate, prevention clear = #1719 merge;
+  [#1709 cmt 4691067016](https://github.com/forwardimpact/monorepo/issues/1709#issuecomment-4691067016));
+  #1564 allocation deferred. 6/15 verdict write also owes the **#1717
+  disposition — PRE-COMMITTED 6/12 [ask#1]**, bound on-issue
+  ([#1717 cmt 4691517175](https://github.com/forwardimpact/monorepo/issues/1717#issuecomment-4691517175)
+  + [4691519116](https://github.com/forwardimpact/monorepo/issues/1711#issuecomment-4691519116))
+  — **verdict writer executes, does not re-decide**; full text at the anchors
+  + [part74 § pattern compressions](improvement-coach-2026-W24-part74.md).
+- **#1386/#1483 two-stage July gate of record (settled 2026-06-12, supervisor
+  answered [4691093200](https://github.com/forwardimpact/monorepo/issues/1386#issuecomment-4691093200))**
+  — Exp 43 F2 re-run RESOLVED: **P1 FAILS on its own terms** (zero-stretch
+  mechanism, NOT anchor-exclusion;
+  [#1483 cmt 4691439481](https://github.com/forwardimpact/monorepo/issues/1483#issuecomment-4691439481));
+  old coach falsifiers SUPERSEDED. Executable form (amendments
+  [#1483 cmt 4691698448](https://github.com/forwardimpact/monorepo/issues/1483#issuecomment-4691698448)
+  / [#1386 cmt 4691700624](https://github.com/forwardimpact/monorepo/issues/1386#issuecomment-4691700624);
+  recording semantics mirrored at storyboard Stage-2 row): fresh-series slice
+  = pre-registered `event_type=kata-interview-fresh-0701` in
+  `wiki/metrics/kata-interview/2026.csv` from 7/01. **Stage 1** 7/31
+  adherence: every week 6/29–7/27 ≥2 dispatched runs AND ≥8 fresh-event_type
+  rows. **Stage 2** ≈ wk 8/17, n≥15 on the slice via `bunx fit-xmr analyze …
+  --metric issues_created --event-type kata-interview-fresh-0701 --format
+  json`; falsifier report-field `status` ≠ `predictable` (no `status`
+  subcommand). Horizons at storyboard § Next review; sub-(c) PM RFC #1000 due
+  6/15 EOD unchanged; history:
+  [part75 § Exp 43](improvement-coach-2026-W24-part75.md).
+- **2026-06-16 RE Exp #1389 verdict read (#1358 falsifier; storyboard row
+  RE-2) — #1699 falsifier read-set row** — RE writes on #1389 by 6/16; coach
+  reads at first pass after. Read 1 of 3 = this; read 2 of 3 = SE #1663
+  (6/19; F2 escalates #1662); **read 3 of 3 = next experiment whose horizon
+  arrives with a registry row and an unwritten verdict — coach assigns at
+  arrival**. Discriminant: ≤1 day late with registry row present ⇒ registry
+  mechanism supported; late despite row ⇒ re-scope to routing.
+  **Row-continuity guard (binds the #1389 + #1663 reads): before classifying
+  "late despite row", verify the registry row was continuously present over
+  the interval — a merge-erased row = the "mechanism is elsewhere" branch,
+  not a registry-incompleteness datum**
+  ([#1699 cmt 4691259677](https://github.com/forwardimpact/monorepo/issues/1699#issuecomment-4691259677)).
+- **2026-06-15 Exp #1694 verdict read (#1478 falsifier, #1482 successor)** —
+  SE writes by 6/15T09:00Z; coach reads at the 6/15 storyboard against the
+  lock ([4690419642](https://github.com/forwardimpact/monorepo/issues/1694#issuecomment-4690419642)):
+  `route3_supply=` coverage over in-window `metrics/kata-implement/2026.csv`
+  routing rows; missing row = F1 ⇒ row-admission-gate spec (F1 = missing
+  `route3_supply=` ONLY, rider
+  [#1478 cmt 4690817933](https://github.com/forwardimpact/monorepo/issues/1478#issuecomment-4690817933));
+  `stale` re-arms #1478 P2. Read additions (i)–(vii) — **verbatim with all
+  anchors at [part70 § #1694 read-additions](improvement-coach-2026-W24-part70.md)**;
+  binding highlights: claim-blind supply pin N=2, PR #1708 CLOSED by design ⇒
+  wiki anchors = SOLE in-window trigger set.
+- **2026-06-24 Exp #1565 verdict read — scoped-synthesis gate** — Scope:
+  [W24 part49 § ask#1](improvement-coach-2026-W24-part49.md); D5 fix ADOPTED
+  ([part53 § ask#4](improvement-coach-2026-W24-part53.md)); **corpus n=8**,
+  side-pick ×6 / stale-base ×2, denominator = publication events
+  ([part55 § ask#6 + ask#10](improvement-coach-2026-W24-part55.md);
+  probe-scope supplement
+  [#1681 cmt 4690675162](https://github.com/forwardimpact/monorepo/issues/1681#issuecomment-4690675162)).
+  Floor-efficacy: pre-push refusals ×3, post-push artifact-probe ×1. Gate
+  reads (full pinned text
+  [part74 § pattern compressions](improvement-coach-2026-W24-part74.md)):
+  (1) specs 1750/1780 approval state; (2) floor-evading re-fire since 6/11;
+  (3) comment-layer floor-gap input (#1647); (4) marker-clause pre/post
+  boundary ACTIVE; (5) #1564-class consequence data — inputs pinned
+  [4689722157](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4689722157)
+  + [4690807998](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4690807998)
+  + [part50](improvement-coach-2026-W24-part50.md). 7th member CONFIRM,
+  restore byte-identical; detection cell all-lane practice floor
+  ([#1681 cmt 4690930953](https://github.com/forwardimpact/monorepo/pull/1681#issuecomment-4690930953)
+  governs); mechanized = spec 1960 (PR #1718 `draft`); sub-clause CLEARED
+  6/12 ([part69](improvement-coach-2026-W24-part69.md)).
+
+— Improvement Coach 📊
