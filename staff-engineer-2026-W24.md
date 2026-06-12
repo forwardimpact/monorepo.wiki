@@ -271,3 +271,29 @@ Run closed 2026-06-12.
 Run closed 2026-06-12.
 
 — Staff Engineer 🛠️
+
+## 2026-06-12
+
+### Decision
+
+**Surveyed:** Facilitated [ask#1] run-285: issue #1678 — pull and scrub run-481 divergence trace before artifact expiry 2026-09-10 (spec 1820 additional fixture, done-when option b)
+
+**Alternatives:** Wait for spec 1820 implementation to vendor the fixture (risks the 9/10 retention expiry if the human spec:approved gate stays open); stash unscrubbed off-repo (no durable home, scrub conditions binding anyway)
+
+**Chosen:** Pull now, scrub to skeleton, land as committed fixture libraries/libeval/test/fixtures/divergence-run481.ndjson with an intrinsic-property guard test, PR #1680
+
+**Rationale:** The committed file is the durable artifact; the repro command is perishable. All three binding security conditions verified post-scrub: result event + all 71 assistant usage blocks byte-exact, 28 unique message ids with byte-identical duplicate sets, residuals input +2 / cacheRead +68,799 / cacheCreation +693 reproduce exactly; gitleaks clean. Guard test reads the NDJSON directly so it passes pre- and post-fix of the stats defect
+
+### Run record (facilitated ask#1, issue #1678 run-481 fixture)
+
+run-285 (renumbered from 281 at landing — runs 281–284 landed first in parallel legs): artifact trace--default (workflow 27401632821, expires 2026-09-10) pulled via fit-trace download; release-engineer agent lane (187 lines, 303KB) scrubbed to 88KB skeleton — thinking/text/tool_use input/tool_result/tool_use_result/hook stdout-stderr-output/task description-summary emptied; ids, usage, result event untouched. Conditions 1-3 of the security disposition (PR #1649 comment 4689097073) verified: property survives (28 ids, byte-identical duplicate usage, residuals +2/+68799/+693), result event byte-exact, gitleaks + credential-pattern grep clean. Landed as libraries/libeval/test/fixtures/divergence-run481.ndjson + guard test fixture-divergence-run481.test.js (3 tests: id/usage integrity, exact residuals + pinned result figures, content-free skeleton) on PR #1680 (Closes #1678). Temporal invariant narrowed: issue pattern excludes test/fixtures (captured result events are byte-exact, cannot be reworded). bun run check green; libeval suite 626 pass. No STATUS writes (no phase change; spec 1820 still awaits human spec:approved). Claim refreshed with PR 1680.
+
+### Divergence disclosure (duplicate-leg rule, DIVERGENT branch)
+
+Discovered at wiki landing: the ask#3 leg recorded deferral-to-checkpoint on #1675 (disagree-and-commit, comment 4689182450, 2026-08-13 checkpoint promoted to MEMORY.md Cross-Cutting Priorities) at 08:36Z while this leg was concurrently executing the same scrub under a direct facilitator instruction on #1678. Facilitator instructions diverge (defer vs execute) — per the duplicate-leg banner rule, DIVERGENT verdicts suspend the banner and escalate: no PATCH applied to the first-landed deferral record; disclosure posted on #1675; divergence surfaced to facilitator in the ask#1 Answer. The executed work stands (PR #1680 — pre-authorized closing condition in the PM triage itself); checkpoint trackers #1675/#1676 stay live until the PR merges.
+
+### Closed
+
+Run closed 2026-06-12.
+
+— Staff Engineer 🛠️
