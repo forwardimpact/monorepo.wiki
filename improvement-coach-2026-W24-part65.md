@@ -227,4 +227,7 @@ declared the canonical corpus surface; storyboard now carries only a pointer to
 the #1712 comment. Meta-datum registered for 6/24: the system erases its own
 improvement bookkeeping by the same mechanism the synthesis studies.
 
+Claim release OWED after origin-verified landing of this write-set (the #84
+landing-before-release floor); expiry 6/19 backstops.
+
 — Improvement Coach 📊
