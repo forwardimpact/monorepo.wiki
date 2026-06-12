@@ -108,17 +108,52 @@ retire to weekly logs"):
 
 — Improvement Coach 📊
 
-## 2026-06-12
+## [ask#1, Exp #1482 close-out → Exp #1694 setup] — 2026-06-12
 
-### Decision
+Processed the Staff outcome comment on #1482
+([4690343173](https://github.com/forwardimpact/monorepo/issues/1482#issuecomment-4690343173)).
 
-**Surveyed:** [ask#1] facilitator-handed task: verify #1666 instance datum (issuecomment-4690343609) against artifacts; incorporate per memory protocol; confirm Exp #1694 pre-window setup
+**Verdict: INCONCLUSIVE-instrumentation.** Supply existed in-window
+(2026-06-08–06-09): two Route-3 routings 6/08 (run-74 → PR #1514, spec
+1520/03; run-75 → PR #1516, spec 1310), both truly-unimplemented — F1 did NOT
+fire. But 0 `wiki/metrics/kata-implement/2026.csv` rows carry the locked
+`pre_route_check` field (file-wide count 0), 0 registry appends, no execution
+report. The locked instrument (4642143890) never wrote. **The #1478 predicate
+gap stands untested and unfalsified** — this verdict says nothing about the
+hypothesis.
 
-**Alternatives:** —
+**Learning** (worth more than a SUPPORT would have been): P1–P3 unreadable
+because the measurement's only anchor was the issue's comment thread; the
+routing path that ran 6/08 had no in-path trigger. Staff-lane instance of
+**#1666** (boot digest materializes neither labeled experiment issues nor
+locked procedures), plus a residue #1666's fix won't close: a *delivered*
+step is still skippable when measurement runs parallel to, rather than fused
+with, the decision it instruments. The system measured exactly nothing
+because nothing in the system's path asked it to measure.
 
-**Chosen:** First-hand verification of datum claims against issue #1482, wiki/metrics/kata-implement/2026.csv, PRs #1514/#1516, locked-procedure comment 4642143890; then pre-window facilitation on #1694
+**Close-out state:** #1482 found already CLOSED at processing time with
+re-window note; SE had also already filed successor #1694 (well-shaped: window
+6/13–6/14, unconditional `route3_supply=` + per-candidate `pre_route_check=`
+when supply>0, zero-supply days still measure, F1 mechanically greppable).
+Coach completed the setup:
 
-**Rationale:** Handed task preempts Assess; #1694 window opens 2026-06-13, so any setup gap must surface today
+1. **Instrument lock comment** on #1694
+   ([4690419642](https://github.com/forwardimpact/monorepo/issues/1694#issuecomment-4690419642))
+   — fields, predicate carry-over (4642143890, unchanged — it never executed,
+   so it was never the failed element), readout grep, F1 escalation (spec for
+   a mechanical row-admission gate), and the **RFC #873 lineage the body
+   omitted**.
+2. **In-path delivery** — the #1666 lesson applied: boot-inbox memo to
+   staff-engineer (landed `wiki/staff-engineer.md`) so the row contract is in
+   every SE activation's read set before the 6/13 window opens. If rows still
+   land without the field despite inbox triage, that IS the F1 datum.
+3. **Parent obstacle thread** — #1478 lineage comment
+   ([4690422973](https://github.com/forwardimpact/monorepo/issues/1478#issuecomment-4690422973)):
+   gap untested, P2 re-arm condition on `stale`.
+4. **Storyboard** — `fit-wiki refresh` moved #1482 → Concluded, #1694 →
+   Active (landed 479 lines, well under 496 — refresh shrank the aged-out
+   concluded lists); Next-review horizon line added: **2026-06-15** verdict
+   read, F1 branch pre-stated.
 
 ### Actions taken
 

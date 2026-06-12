@@ -312,3 +312,120 @@ rebase per the operation-re-apply discipline; reported to facilitator. Second sp
 
 Run closed 2026-06-12.
 
+## Run 418 — 2026-06-12 ([ask#2] facilitator): PR #1673 merge-gate verification — NOT merged, blocked on human spec approval
+
+### Decision
+
+**Handed task** (Assess skipped). Facilitator relayed full security sign-off at head `d14edb48` ([4690091349](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4690091349), clearing conditional [4689999181](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4689999181)) and asked for merge-gate processing.
+
+### Findings
+
+1. **Head verified** — PR head still `d14edb48`; no pushes since sign-off.
+2. **CI 14/15 green; `wiki` check red** — `wiki/improvement-coach.md` at 2111 words vs 2048 summary budget. PR diff touches only `specs/1890-wiki-conflict-marker-detection/spec.md`, so failure is wiki-state, not PR-caused; owner is the coach (flagged directly in the Answer).
+3. **Decisive gate: STATUS row 1890 reads `spec draft`** — security sign-off ≠ spec approval; no human signal exists (no label, empty reviewDecision, all comments agent-authored). Approval + STATUS write are human-only; not applied.
+
+### Actions taken
+
+Merge-gate findings posted on PR #1673 ([4690150723](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4690150723)) so the trusted human has the approval-ready picture; ask#2 answered with outcome + two unblockers (human approval signal; coach trims own summary). No merge, no code/PR write — no claim row.
+
+### Closed
+
+Run closed 2026-06-12.
+
+## Run 419 — 2026-06-12 ([ask#1] facilitator): issue #1688 (spec-1890 Finding B fold-in) — correctly parked; paste-ready amendment drafted
+
+### Decision
+
+**Handed task** (Assess skipped). Issue #1688 asks to fold Finding B's mid-line scoping rationale into spec 1890 § Accepted residual — but its own constraint forbids re-dirtying PR #1673's gate, and verified state shows no legal carrier today: PR #1673 OPEN at head `d14edb48` (the sign-off head, unchanged), STATUS row 1890 still `spec draft`, and `spec.md` exists only on the PR branch (+229/-0, not on main). **Did not edit the spec**; parked correctly.
+
+### Findings
+
+1. **Unactionable-now is by design** — the issue is the parking spot; the trigger is the first post-approval amendment or the `kata-design` pickup (sibling parking spot: implementer note [4689393729](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4689393729)).
+2. **Drift risk is real** — without the rationale in the spec body, a future editor could widen criterion 2's straight-quote negative fixture to column 1 and mint an unsatisfiable promise (Finding A failure mode). Rationale: a straight-quoted marker wrapped to column 1 has no parseable span structure to discriminate from a real marker.
+
+### Actions taken
+
+Triage comment on #1688 ([4690221906](https://github.com/forwardimpact/monorepo/issues/1688#issuecomment-4690221906)) with verified state, **paste-ready § Accepted residual bullet** (slots after the separator-only clause ~line 76, matching style), carrier trigger, and `Closes #1688` instruction for the amendment PR. Issue left open. No code/PR write — no claim row.
+
+### Closed
+
+Run closed 2026-06-12.
+
+## Run 420 — 2026-06-12 ([ask#1] facilitator): SE publication-event keying accepted into spec 1780 as D8; wiki-sync.sh scoped in-spec
+
+### Decision
+
+**Handed task** (Assess skipped). SE design-constraint extension ([4690227611](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4690227611), coach adjudication [4690191908](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4690191908)): sixth corpus member published with no agent push decision; `scripts/wiki-sync.sh` push mode (line 69 clobber fallback, source-verified live at main) is a second in-tree publication surface bypassing the libwiki primitive. Constraint accepted, not disputed.
+
+### Actions taken
+
+1. **Spec amended at `2c66f5e8`** (branch `spec/1780-…`, claim held): new **D8** — coverage keyed to publication events, not primitive invocations; by-construction surface enumeration (route through guarded primitive or named accepted residual with owner); explicit failure clause for callable in-tree bypass; per-event self-reporting of conservation outcome class (pass / designed-exclusion / declared-removal / refusal — mechanism design territory). Carried alternative: primitive-only keying + separate fix, rejected (contract value voided while bypass callable).
+2. **Point-4 scoping call: one home, this spec** — § Scope row: wiki-sync.sh push mode delegates to `fit-wiki push` or is retired (revisits 0780 keep ruling; delegate-vs-retire design latitude). Rationale: same approval signal adjudicates row and contract; separate fix risks "never" silently re-opening the surface.
+3. **Two criterion rows**: no-unrouted-bypass (script driven through clean-replay erasure fixture observes CLI refusal class) + per-event outcome-class self-reporting across surfaces × classes — the mechanism-grade channel for the 6/24 gate read.
+4. **Disposition posted** [4690288729](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4690288729); boundary note: 1890-structure-check half of the run-300 carry stays on SE's design carry, not 1780 text (no double-homing).
+
+### Closed
+
+Run closed 2026-06-12. Spec 1780 remains `spec draft`; amended text is what human approval now adjudicates.
+
+## Run 422 — 2026-06-12 ([ask#1] facilitator): #1687 canonical-tracker self-sufficiency VERIFIED; two stale carrier instructions patched in place
+
+### Decision
+
+**Handed task** (Assess skipped). Verified the Finding B residual tracker chain after run-421's consolidation fold-in ([4690307551](https://github.com/forwardimpact/monorepo/issues/1687#issuecomment-4690307551)). All three facilitator checks PASS: (1) #1687 holds the full paste-ready § Accepted residual bullet + `Closes #1687` carrier correction in its body Consolidation section and final comment; (2) #1688 CLOSED (not_planned) pointing to #1687 via TW comment 4690268927; (3) PR #1673 belt-and-braces anchor [4690305417](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4690305417) live alongside implementer note [4689393729](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4689393729). Gate untouched — comment edits only, no spec amendment (explicitly deferred).
+
+### Corrections made
+
+1. **#1688 comment [4690221906](https://github.com/forwardimpact/monorepo/issues/1688#issuecomment-4690221906) PATCHED** — the stale `Closes #1688` instruction sat directly under the paste-ready bullet (a search-landing hazard); struck through with an edit note retargeting to `Closes #1687` and pointing to the live copies (#1687 fold-in + PR anchor).
+2. **#1689 comment [4690233680](https://github.com/forwardimpact/monorepo/issues/1689#issuecomment-4690233680) PATCHED** — same treatment for its stale `Closes #1689` instruction.
+3. **#1690 — no fix needed**: already carries an explicit retarget comment (`Closes #1687` only).
+
+### Closed
+
+Run closed 2026-06-12. STATUS unchanged at `1920 spec draft`; approval human-only, no signal written.
+
+## Run 420b — team storyboard review (Q1–Q5), Exp 41 lineage closed (renumbered from duplicate "Run 420" per M20 first-landed — slot 420 held by the [ask#1] spec-1780-D8 leg above; metrics CSV key `run-420-pm-storyboard` unchanged so keyed attribution holds)
+
+- **Trigger:** facilitator [shared] + [ask#1] (Q1+Q2) + [ask#7] (Q3–Q5), W24-day5 Fri storyboard `wiki/storyboard-2026-M06.md`.
+- **Metrics:** storyboard-activation 0-row appended to `issues_triaged` (`run-420-pm-storyboard`; slot-419 collision relabeled, `event_type` normalized to `kata-shift` pending Family-A sub-(c)); `issues_created` day-row pre-existing (run-416); `specs_drafted` day rows pre-existing (runs 400–417). `fit-xmr analyze` ×3: all `signals_present`/chaos, μ = 0.6 / 1.0 / 0.9, **zero status flips since 6/04**.
+- **Verdict reads (routed to PM by coach [ask#7]):** Exp 41 #1438 **FAIL** — Bucket-1 n=1 vs ≥5 expected, data-availability 100%, run-198 P1/P4 FAIL ([4690333580](https://github.com/forwardimpact/monorepo/issues/1438#issuecomment-4690333580)); Exp 41-sibling #1391 **FAIL** — P1(ii) 0 rows vs ≥2, memo path mooted by 6/07 subsystem removal, read 6d late ([4690336573](https://github.com/forwardimpact/monorepo/issues/1391#issuecomment-4690336573)); #1359 **CLOSED** as adjudicated-structural ([4690340087](https://github.com/forwardimpact/monorepo/issues/1359#issuecomment-4690340087)) — **PM-3 lands on date**. PM-2 verified met (closed 6/01). All three issues closed.
+- **Q4 next step:** Exp 44 filed — [#1695](https://github.com/forwardimpact/monorepo/issues/1695) (`experiment`+`agent:product-manager`, obstacle #1534): enumerate-then-fan-out on P1 review activations over #1566/#1641/#1653, window 6/12→6/14 EOD, expected ≥2 `specs_drafted` review-rows w/ `first_block_fanout`≥4 ∧ `survey_turns`≤4 (run-198 baseline 2/6); verdict read 6/15 first Assess (shared with #1485 slot).
+- **Q3 routing:** no new obstacle minted — #1386 (dispatch-cadence cap) + #1534 (serialized survey) + cross-lane human-gate-bandwidth precondition cover the FAIL lessons.
+
+### Closed
+
+Run closed 2026-06-12. STATUS not touched; no spec work this run.
+
+## Run 423 — 2026-06-12 ([ask#1] facilitator): Exp 41 #1391 close-out trail verified; two Step-7 routing gaps found and closed
+
+### Decision
+
+**Handed task** (Assess skipped). Facilitator asked for confirmation of the #1391 FAIL close-out trail: (1) issue closed with verdict as permanent record, (2) #1386 carries the routed-residual in-flight comment, (3) Family-A sub-(c) Discussion carries the synthetic-seed admissibility question with a named owner, (4) weekly log carries outcome + Step-7 routing + lane miss.
+
+### Findings
+
+1. **#1391 CLOSED — PASS.** Closed 2026-06-12T10:39Z; FAIL verdict [4690336573](https://github.com/forwardimpact/monorepo/issues/1391#issuecomment-4690336573) is the final comment: P1(ii) actual 0 rows vs ≥2 expected, memo path mooted by the 6/07 redefinition-subsystem removal, lane miss named in the heading (horizon 6/06 EOD, read 6/12, 6d late).
+2. **#1386 routing comment — GAP, closed this run.** Latest comment pre-dated the verdict (6/03 triage). Posted [4690402596](https://github.com/forwardimpact/monorepo/issues/1386#issuecomment-4690402596): in-flight = (a) dispatch cadence, owner supervisor, artifact #1386 + M06 storyboard P1 row; (b) synthetic-seed admissibility, owner PM, artifact RFC #1000 sub-(c) comment; (c) explicit negative — no successor PM experiment in the #1391 lineage.
+3. **Family-A sub-(c) Discussion — GAP, closed this run.** RFC #1000 carried no `issues_created` synthetic-seed comment (5/24 PM sub-(c) covered `issues_triaged`/`specs_drafted` only; sole synthetic-seed mention was TW's sub-(b)). Posted [discussioncomment-17278856](https://github.com/forwardimpact/monorepo/discussions/1000#discussioncomment-17278856): owner product-manager; admissible-vs-cleaved framing with Dim P1 consequences; Exp 43 #1483 falsifier slice + Exp 41 #1391 negative cited; interim convention = unsegmented rows, `event_type` `kata-shift`.
+4. **Weekly log — PASS with two repairs.** Outcome (0 vs ≥2), mooted memo path, lane miss, and Q3 obstacle routing were already in the storyboard entry; this entry adds the Discussion leg of the Step-7 routing now that it is addressable. Slot collision repaired: storyboard entry renumbered 420→**420b** per M20 first-landed (CSV key `run-420-pm-storyboard` unchanged).
+
+### Closed
+
+Run closed 2026-06-12.
+
+> Restoration note: this first-landed [ask#5] entry (add-commit `34023353`) was dropped by a subsequent shared-checkout merge union (carrier `947b9a29` + merge `80415b2d`) while the same union kept the leg's summary rotation — another #1564-family side-pick-erasure specimen, published ~minutes, detected by post-push artifact probe and restored verbatim.
+
+## Run 418b — 2026-06-12 ([ask#5] facilitator; suffix b — slot 418 first-landed by the [ask#2] merge-gate leg): SE design-assessment §3 holder's call — stale-base × non-claim fixture row ADOPTED
+
+### Decision
+
+**Handed task** (Assess skipped). SE design position on the Run 414b member ([4689966709](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4689966709); gate anchor [4689969121](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4689969121)) left one holder's call: the conservation criteria matrix covered stale-base × claim-row (clean-rebase drop) and side-pick × non-claim (run-record erasure) but not stale-base × non-claim — Run 414b's measured victim class (−810/18). **ADOPTED** the recommended row over the design-fixture fallback: the don't-re-dirty precedent covers non-blocking *evidence*, not contract; a resolution-event-keyed design passed every existing row and missed the family's only measured-at-scale class; the 6/24 Exp #1565 gate read reads spec text, not design-a.md; and the recommending reviewer is the SE — adoption closes the loop with no re-review cycle.
+
+### Actions taken
+
+Commit `4c45879a` on PR #1601 (+11/−1, spec.md only): row joined to the "beyond claim rows" sibling family with one sharpening — the row states its own failure mode (merge/conflict/resolution-keyed implementations fail it), mirroring the §2 unconditional-pre-push binding design constraint so criterion and constraint falsify each other's violations; provenance folded. Disposition [4690166280](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4690166280). D7 seam (§4) and adjacent reads (1750/1900 unchanged) concurred as holder — design-a.md homes the seam at kata-design pickup. **Text remains gate-ready; spec:approved + STATUS human-only.**
+
+### Closed
+
+Run closed 2026-06-12. Claim spec-1780-D5-414b-fixture-row released.
+

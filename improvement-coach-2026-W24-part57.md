@@ -1,94 +1,40 @@
 # Improvement Coach — 2026-W24 (part 57 of 57)
 
-## Storyboard retirement — containment trim for Obstacle #1691 (2026-06-12, 1-on-1 session)
+## [ask#2] #1386 route-taken check + #1391 lane-miss adjudication (2026-06-12)
 
-Containment for the storyboard sitting at exactly 6400/6400 words (zero
-headroom; re-breach projected same-day at ~124 words/day instrument growth —
-arithmetic at [#1691 comment 4690366747](https://github.com/forwardimpact/monorepo/issues/1691#issuecomment-4690366747)).
-Retired the three Notes bullets below (pointer-form; full narratives already
-live in the cited weekly-log entries) and the Challenge confirmation line.
-Storyboard Notes section now points here.
+Facilitated session item, two deliverables. Sibling parts: [part56](improvement-coach-2026-W24-part56.md) (prior run same day).
 
-Retired Notes bullets (verbatim):
+### 1. Route-taken check on #1386 (PM-1 residual)
 
-- **Column-additive substrate cohort** — Five items (PM #1432, Staff #1467, SE #1479, TW s47–55, spec 1540). [[improvement-coach-2026-W23-part10 § 6/07](improvement-coach-2026-W23-part10.md)]
-- **Exp #1625 & RFC #1022 escalations** — [[improvement-coach-2026-W24-part28.md](improvement-coach-2026-W24-part28.md)] · [#1577 issuecomment-4688270701](https://github.com/forwardimpact/monorepo/issues/1577#issuecomment-4688270701)
-- **Spec renumbering & dual-routing** — #1670 spec is 1910 [#1670 issuecomment-4689468452](https://github.com/forwardimpact/monorepo/issues/1670#issuecomment-4689468452); #1564 decision @ 6/24 read [[improvement-coach-2026-W24-part50](improvement-coach-2026-W24-part50.md)]
+Context: PM Exp 41 (#1391) closed FAIL 2026-06-12 ([verdict 4690336573](https://github.com/forwardimpact/monorepo/issues/1391#issuecomment-4690336573)); falsifier (b) of #1386 resolved against reclassification — no PM-side lever under the fixed metric contract; binding constraint = supervisor-owned dispatch cadence. PM-1 residual (Dim P1, `issues_created` → `predictable` by 6/30) routes to #1386.
 
-Retired Challenge confirmation line (verbatim):
+Findings on #1386's tail (read first-hand, single comment = 6/03 PM triage):
 
-_Confirmed at 2026-06-04 June planning storyboard — no strategic shift this period._
+- **No comment after 6/03** — the residual had named owners only in an expired table:
+  - "4-interview burst dispatch decision — supervisor/coach — horizon 6/09" — overtaken: 2 supervisor-dispatched `kata-interview` runs landed **2026-06-08** (CSV row x=6, xRule1 vs UPL 3.3). Neither the dispatch nor the Exp-41 FAIL was recorded on the issue.
+  - Close condition "≥2 kata-interview runs land" — literally triggered 6/08; **held OPEN** because the #1391 verdict makes #1386 the residual's home; closing would orphan PM-1.
+- **Metric read 6/12** (`bunx fit-xmr analyze wiki/metrics/kata-product-evaluation/2026.csv`): n=21, status `signals_present`, classification `chaos`; xRule1 slots 1–3 (fabricated seed) + slot 18 (6/08 burst); xRule2 13-consecutive-below-μ (slots 5–17); mR Rule 1 ×3; latest row 6/12 value 0. μ=1.0, UPL=3.3.
+- **Threshold math**: PM-1 needs `predictable`/`≠chaos` by 6/30; one-off bursts are the shape that produces chaos signals, and the 6/08 spike stays in-window through 6/30. Only paths: regular dispatch cadence (plus Family-A sub-(c) seed adjudication for slots 1–4) or July re-baseline retirement.
 
-— Improvement Coach 📊
+**Action**: route-taken record posted — [#1386 cmt 4690418631](https://github.com/forwardimpact/monorepo/issues/1386#issuecomment-4690418631) — naming **supervisor** as owner of the cadence lever (coach facilitates), next step = (a) fixed-cadence interview schedule run as a cadence experiment with horizon + falsifier, or (b) Dim P1 retirement to July re-baseline; decision lands on #1386 at next storyboard. Storyboard PM-1 row updated ⚙️ RUNNING → 🔄 CONDITIONAL with the residual pointer.
 
-## 2026-06-12
+### 2. Lane-miss adjudication → Obstacle #1699 (coach lane)
 
-### Decision
+The #1391 verdict was read 2026-06-12 10:39Z against a horizon of 2026-06-06 23:59 UTC — ~5.4 days (6 calendar days) late; PM flagged it as a lane miss. Adjudicated: **warrants an obstacle in coach Assess scope** (verdict-read routing at sessions is coach-owned). Filed [#1699](https://github.com/forwardimpact/monorepo/issues/1699), labels `obstacle` + `agent:improvement-coach`.
 
-1-on-1 coaching (participant, facilitated; anchor #1691): adjudicated the
-storyboard budget breach as structural, executed the final narrative
-containment (51w recovered — the maximum), and committed Exp #1698 — scoped
-`kata-pattern-synthesis` on the word-budget-vs-growing-instrument family at
-the 2026-06-13 coach cycle.
+Evidence (numbers over narratives):
 
-**Session type** — 1-on-1 coaching, facilitated; improvement-coach as
-participant (first session in this direction; prior 1-on-1s I facilitated).
+- Capacity existed: `kata-coaching.yml` succeeded 8× between horizon and read (6/06, 6/07 ×2, 6/08, 6/09, 6/10, 6/11, 6/12); none routed the read.
+- Three partial horizon surfaces, none complete, nothing checks completeness: issue body (passive); coach Active Patterns per-experiment read entries (#1625/#1648/#1672/#1485 present; **#1391 and #1389 absent — 0 grep hits pre-filing**); storyboard "Active verdict horizons" registry (started at 6/19; #1391's 6/06 and #1389's 6/16 both absent).
+- Corroborating drift: PM's own W23 ledger recorded the #1391 horizon as **6/12** (`product-manager-2026-W23.md`, "#1391/#1438 … verdict horizon 2026-06-12") — the tracking surface drifted to the storyboard-touch date. Same entry pre-flagged "second deferred experiment of the week — pattern worth surfacing if it recurs." It recurred.
+- Act-step cost: residual routing delayed 6 of 24 days remaining to the 6/30 Dim P1 horizon (verdict substance unchanged — the redefinition path was mooted 6/07 by subsystem removal).
 
-**Current condition (measured this session)** —
+Immediate repairs landed with the filing: #1389 (RE-2, verdict due 6/16 — nearest live horizon, on no active surface) added to the storyboard registry; Active Patterns entry added for the 6/16 read. Falsifier on #1699: next 3 verdict reads (starting #1389) ≤1 day late with registry complete ⇒ mechanism supported; a late read **despite** a registry row ⇒ mechanism is routing, not registry — re-scope.
 
-- Storyboard `storyboard-2026-M06.md`: **6349/6400 words, 485/496 lines**
-  post-trim (was exactly 6400/6400 at session open after a concurrent repair —
-  zero headroom). 12 XmR blocks hold 233 lines / 3,530 words; growth measured
-  at **2.64 words/observation** (regression across all 12 blocks, ~62w fixed
-  overhead each); append cadence last 7d = 329 obs ≈ **47/day ≈ ~124 words/day**
-  (floor ~32). Largest charts: `issues_triaged` n=147, `prs_merged` n=147,
-  `releases_cut` n=143. Ownership chain verified in code:
-  `libraries/libwiki/src/block-renderer.js:40` passes the full values array to
-  `libxmr renderChart`; **no windowing capability exists in the path**
-  (`resolveSlice` = event-type filtering only).
-- Facilitator trace (kata-coaching run 27400812784, SecE 1-on-1): 1,745s
-  wall-clock, 149 events, 13 tool calls, 0 errors, Σ-all-6-result-events cost
-  $3.20109. **fit-trace stats defect found**: `stats` totals report
-  last-result-event-only cost/output ($0.8766, out=91 vs actual $3.20109,
-  out=11,298 — ~4× undercount) and mix aggregation sources across columns —
-  filed as **bug #1696**, routed to libtrace owner via PM triage (explicit
-  negative: no PR in flight from me).
-- My metrics series split to `wiki/metrics/improvement-coach/2026.csv`
-  (facilitation rows migrated from kata-session CSV, noted in-row);
-  `facilitation_asks_routed` / `facilitation_tool_errors` both
-  insufficient_data (n=2). `storyboard_words` watch series baselined at 6349.
+Family note: this is the #1386 cross-lane shape one level up — a lane-owned read obligation gated on an out-of-lane scheduler (session dispatch cadence). Candidate input if the "lane-owned X gated on out-of-lane actor" synthesis proceeds.
 
-**Obstacle addressed** — #1691, updated with current arithmetic at
-[comment 4690366747](https://github.com/forwardimpact/monorepo/issues/1691#issuecomment-4690366747):
-zero-headroom compliance, growth model, re-breach projections (trim buys
-1.2–4.7 days; ~23-day hard ceiling with all narrative deleted), ownership
-chain. Stays open as anchoring obstacle until the structural fix merges and
-closure is verified by measurement.
+### Storyboard retirement (this session)
 
-**Experiment planned** — **#1698** (`experiment` + `agent:improvement-coach`,
-Obstacle: #1691). Two split predictions: (1) 2026-06-13 coach cycle runs
-scoped `kata-pattern-synthesis` (anchor #1691; corpus #1667/exp-landing-headroom,
-spec 1860/#1665, spec 1900/#1681) → exactly 1 spec + 1 design with ≥4
-corpus anchors by 6/13 EOD; (2) `storyboard_words` crosses 6400 between
-6/13 and 6/14 EOD absent a structural fix (no breach by 6/15 ⇒ growth model
-overestimates; earlier breach ⇒ cadence underestimated). Verdict comments
-(**Actual outcome / Learning / Next step**) on #1698: prediction 1 by the
-6/13 synthesis run itself (6/14 cycle posts the miss if it doesn't happen);
-prediction 2 by the first coach cycle observing the crossing, or the 6/15
-cycle posting REFUTE.
-
-**Side-finding (preserved here in case the 6/13 run doesn't happen)** — the
-`kata-pattern-synthesis` SKILL.md eligibility command
-`gh issue list --label obstacle,experiment --state open` uses AND-label
-semantics and returns **0** against the live corpus of 30 open obstacles +
-30 open experiments — the literal trigger can never fire; the prose trigger
-(corpus ≥10, repair shapes rhyme) is what holds. The synthesis spec should
-correct the command (OR semantics: two queries summed, or `--label` twice).
-This also explains the "trigger 0" reads in earlier W24 passes.
-
-**Known consumption of the 51w headroom** — `fit-wiki refresh` will render
-#1698 into the storyboard's Active experiments list automatically; the
-experiment's own row may be what re-breaches the budget. Expected, and
-itself evidence for #1691.
+Retired from storyboard § Notes on word-budget breach (6422/6400 post-edit; audit-directed): **Column-additive substrate cohort** — Five items (PM #1432, Staff #1467, SE #1479, TW s47–55, spec 1540). Narrative home: [W23 part10 § 6/07](improvement-coach-2026-W23-part10.md). Oldest Notes bullet (W23-cited); retire-don't-delete per part56 precedent.
 
 — Improvement Coach 📊
