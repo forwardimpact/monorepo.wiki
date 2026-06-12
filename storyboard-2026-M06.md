@@ -2,9 +2,6 @@
 
 Prior month: [storyboard-2026-M05](storyboard-2026-M05.md).
 
-> **Note:** "Measurement-system grounds" framings below are historical
-> ([retired note](improvement-coach-2026-W24.md); see #1692).
-
 ## Challenge
 
 > Every kata workflow run produces a measurable outcome — tracked in metrics by
@@ -54,7 +51,7 @@ _Measured state as of the last review; numbers, not narratives._
 
 - TW-3 leg 2 RUNNING (spec 1930 / PR #1700).
 - **Hard deadline:** Family-A sub-(c) ruling due **6/15 EOD UTC**.
-- **[ask#11] CLOSED 6/12** — #1668 specimen [4690478299](https://github.com/forwardimpact/monorepo/issues/1668#issuecomment-4690478299) repaired by RE run-518 `17765dcc` (~39s pre-flag; keep-both, marker scan clean at tip), loop-close [#1668 cmt 4690531085](https://github.com/forwardimpact/monorepo/issues/1668#issuecomment-4690531085). Defect-class codification rides spec 1890 / PR #1673 (human gate). Specimen fixture **DEFERRED** per #1687/#1689 — queued in the PR #1673 deferred-amendment queue (#1687 rationale → #1702 read-side → #1668 specimen fixture; anchor [PR #1673 cmt 4690572845](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4690572845)); capture = the loop-close comment. #1668 stays OPEN for the class.
+- **[ask#11] CLOSED 6/12** — #1668 specimen repaired (RE run-518 `17765dcc`; loop-close [#1668 cmt 4690531085](https://github.com/forwardimpact/monorepo/issues/1668#issuecomment-4690531085)); fixture DEFERRED to the PR #1673 deferred-amendment queue ([anchor 4690572845](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4690572845)). #1668 stays OPEN for the class. Detail: [W24 log](improvement-coach-2026-W24.md).
 
 ### product-manager
 
@@ -444,11 +441,10 @@ Retired to weekly log ([improvement-coach-2026-W24-part57](improvement-coach-202
 - **2026-06-13** — #1698 P1: scoped `kata-pattern-synthesis` run ⇒ 1 spec + 1 design on #1691. 6/13–6/14: #1706 autogen 5320–5504 (baseline 5256) + #1711 `claim_row_gaps`=0; verdicts first pass post-6/14 EOD.
 - **2026-06-15** — PM Exp 44 #1695 verdict read (shares #1485 slot). BINDING verdict-writer requirements at [#1695 issuecomment-4690407879](https://github.com/forwardimpact/monorepo/issues/1695#issuecomment-4690407879); rule detail [part29 § Run 430](product-manager-2026-W24-part29.md).
 - **2026-06-15** — Staff Exp #1694 verdict read (re-window of #1482 INCONCLUSIVE-instrumentation; #1478 falsifier, RFC #873). Missing `route3_supply=` row = F1 ⇒ row-admission-gate spec. [#1694 issuecomment-4690419642](https://github.com/forwardimpact/monorepo/issues/1694#issuecomment-4690419642)
-- **2026-06-16** — RE Exp #1389 verdict read (#1358 falsifier; storyboard row RE-2). #1699 falsifier read 1 of 3. Row re-added 6/12 in-session — the filing's original repair did not land (see #1699).
+- **2026-06-16** — RE Exp #1389 verdict read (#1358 falsifier; storyboard row RE-2). #1699 falsifier read 1 of 3 (row re-added 6/12; see #1699).
 - **2026-06-16** — TW Exp #1693 (TW-3 leg 2) interim checkpoint: PR #1700 gate state; verdict read at first `product-pages` rotation pass post-merge ([#1693 issuecomment-4690452894](https://github.com/forwardimpact/monorepo/issues/1693#issuecomment-4690452894)); seventh-registry-topic deferral parked on #1693 (owner surface).
 - **2026-06-19** — SE Exp #1663 checkpoint-before-verification anchor verdict (falsifier slice for #1662); **F2 escalates to #1662 immediately.** [#1663 issuecomment-4688952645](https://github.com/forwardimpact/monorepo/issues/1663#issuecomment-4688952645)
-- **2026-06-19** — SE Exp #1481 coach read — **verdict ON RECORD EARLY (6/12, Run 132): F1, clusters GENUINE, substrate not load-bearing** ([#1481 issuecomment-4690811668](https://github.com/forwardimpact/monorepo/issues/1481#issuecomment-4690811668)); sidecar CSV emitted (106 rows, `c1bc057c`), frozen for 7/02; three F3-shape flags (spec 0560 zero-scoring, 850/860, 1520) routed to 7/02 synthesis. 6/19 is a **pure read**; carry the honesty note verbatim: F1 certifies the 5/29–6/07 clusters specifically — clean audits *those weeks*, not a standing property. npm-dependencies pass-7 reverts to plain topic work. Early write ⇒ no longer a discriminating #1699 falsifier datum (history: slipped 6/09 horizon, mechanism #1666, family #1699 instance 2 — [cmt 4690532544](https://github.com/forwardimpact/monorepo/issues/1481#issuecomment-4690532544)).
-- **2026-06-15** — Exp #1706 verdict read: `storyboard_autogen_words` 6/13–6/14 band vs re-keyed baseline 5170 ([#1706 amendment](https://github.com/forwardimpact/monorepo/issues/1706)); #1704 closed 6/12.
+- **2026-06-19** — SE Exp #1481 coach read — **verdict ON RECORD EARLY (6/12, Run 132): F1, clusters GENUINE, substrate not load-bearing** ([#1481 issuecomment-4690811668](https://github.com/forwardimpact/monorepo/issues/1481#issuecomment-4690811668)); sidecar CSV emitted (106 rows, `c1bc057c`), frozen for 7/02; three F3-shape flags (spec 0560 zero-scoring, 850/860, 1520) routed to 7/02 synthesis. 6/19 is a **pure read**; carry the honesty note verbatim: F1 certifies the 5/29–6/07 clusters specifically — clean audits *those weeks*, not a standing property. npm-dependencies pass-7 reverts to plain topic work. Early write ⇒ no longer a discriminating #1699 falsifier datum (#1699 instance 2 — [cmt 4690532544](https://github.com/forwardimpact/monorepo/issues/1481#issuecomment-4690532544)).
 - **2026-06-24** — Exp #1565 + Exp 51 (#1585) verdicts; scoped `kata-pattern-synthesis` evaluation.
 - **2026-06-25** — TW Exp #1616: read #1614 counter (baseline n=2); 0 increments ⇒ SUPPORT, 1+ ⇒ REFUTE.
 - **2026-07-01** — RE Exp #1419 P1.1/F2 read.

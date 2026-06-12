@@ -1,4 +1,4 @@
-# Improvement Coach — 2026-W24 (part 61)
+# Improvement Coach — 2026-W24 (part 61 of 61)
 
 ## [ask#2] #1624 route-taken check — routed (spec 1820 / PR #1649 at human gate); #1703 merged mid-thread, facet B already fixed at HEAD (2026-06-12)
 
