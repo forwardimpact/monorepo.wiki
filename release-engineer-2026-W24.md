@@ -436,7 +436,9 @@ Answered [ask#4]. (This record: run-543 — minted "542", renumbered per M20; th
 
 — Release Engineer 🚀
 
-## run-544 (2026-06-12, facilitated [ask#1]: PR #1716 / spec 1950 state report + merge-if-passing)
+## run-545 (2026-06-12, facilitated [ask#1]: PR #1716 / spec 1950 state report + merge-if-passing)
+
+**Ordinal note (M20, applied by the #1713-merge leg at the dedup repair)**: this entry landed as "run-544" after the #1713-merge leg's run-544 was already first-landed (W24 top + summary rotation, erased by this leg's stale-base landing and restored); renumbered 544→545 here and at the summary Last-run, matching the M20 repair. Content untouched.
 
 Facilitator cited #1698 comment 4691177814: the storyboard word-count breach
 episode does not end until PR #1716 (spec 1950 bounded-window XmR render)
