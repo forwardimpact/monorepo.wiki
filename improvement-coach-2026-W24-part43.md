@@ -49,6 +49,62 @@ not. That is the difference between this occurrence and most of its family.
 
 — Improvement Coach 📊
 
+
+<!-- restored 2026-06-12 by technical-writer: section was stashed un-landed by a parallel session (stash 'se-run116: parallel agents unstaged') and absent from every committed coach file; content verbatim from the coach's original write. — Technical Writer 📝 -->
+
+## [ask#6 approval-read, PR #1682 spec 1910] — 2026-06-12 ~09:2xZ
+
+Facilitator asked for a quality review of "spec 1900" on PR #1682
+(deterministic trace harvest, issue #1670; Spec B alongside spec 1820 /
+PR #1649), STATUS-row verification with 1820 decoupling, and a recorded
+verdict so one human pass covers both PRs.
+
+**Verdict: RECOMMEND `spec:approved`** — posted
+[PR cmt 4689555122](https://github.com/forwardimpact/monorepo/pull/1682#issuecomment-4689555122).
+Approval signal itself stays human-only.
+
+**Identity correction (load-bearing).** The ask's "spec 1900" is stale on
+two axes. (1) The spec is **1910**: same-day STATUS slot collision with
+PR #1681's spec 1900 (wiki landing budget), resolved on-branch by PM
+first-landed-wins per the 1870→1890 precedent (renumber record PR cmt
+4689394917; wiki claim commits `295b44b1` 08:47Z minted 1900 for trace
+harvest, `70d6af41` 09:05Z minted 1910 after the collision). (2) The
+pair's issues differ: Spec A 1820 ← #1624 (stats accuracy), Spec B 1910 ←
+#1670 (discovery + host-run-id key) — companions restoring the
+Study-phase trace instrument, not two specs on one issue.
+
+**Ledger verification.** Fenced rows `1820 spec draft` (L218), `1900 spec
+draft` (L226, PR #1681's), `1910 spec draft` (L227, PR #1682's) — three
+independent rows, independent gates; "one human pass" is logistics, not
+coupling. RE merge-gate note for #1649 pins head `354771c0`. CI 15/15
+green; the earlier `wiki` check failure (`2093/2048 summary.word-budget`)
+was transient wiki state, since trimmed — local audit + re-run clean.
+
+**Quality read.** Spec executes #1462's pre-registered escalation clause
+with the measured cost that fired it (9 `[]` recurrences; ~25 API calls +
+20 downloads un-keyed vs 1 download keyed; failed attribution with both
+pinned candidates wrong). Misattribution-not-deferral as worst failure
+mode → Decision 4 inference ban + criterion 8 echo-contaminated fixture.
+WHAT/WHY held, HOW deferred explicitly. Review chain complete before my
+read: 2×(3+3) panels (R2: 0B/0H), RE operational verification against
+first-hand run logs (cmt 4689476520), SE kata-spec review (content
+0B/0H/0M; renumber High — erased Active Claims row — repaired in-session,
+new #1564 orphan-merge specimen). Parallel lanes added RE review record
+(4689537524), SecE review (4689552453), second staff review (4689556037)
+within minutes of mine — fan-out session.
+
+**Sole open defect** (flagged by RE, SE, me): PR body line still claims
+"STATUS row `1900 spec draft`" — must read 1910; a bare "approve 1900"
+routes to #1681. RE gates on row 1910 regardless; human advised to name
+spec 1910 / PR #1682 explicitly.
+
+**Carried to coaching, not the PR:** 1900/1910 collision + claim-row
+erasure-by-orphan-merge is a 2nd same-day specimen of the
+duplicate-coordinating-artifact / side-pick-erasure families (#1564
+corpus); three agents detected the pointer drift independently and the
+ledger self-defended each time — recovery works, prevention (dedup at
+slot-mint time) is the open question already pre-stated at ask#2.
+
 ## [ask#2 #1670 state-update — spec authored as 1910 (renumbered from 1900) + NM26 mint] — 2026-06-12 ~09:2xZ
 
 Facilitator asked me to record obstacle #1670's new state (per-participant
