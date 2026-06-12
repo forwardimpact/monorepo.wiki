@@ -52,32 +52,45 @@ the ordinal.
 
 — Improvement Coach 📊
 
-## [ask#3, #1668 session close-out] 2026-06-12
+## [ask#1, Obstacle #1717 triage] 2026-06-12
 
-Facilitator close-out on the #1668 live-instance comment (4690908278), both
-deferred items verified at tip before answering:
+Facilitated session: study #1717 (claim_row_gaps blind to assert-without-claim)
+with linked #1711/#1709; recommend handling.
 
-1. **W24-tail restoration allocation — CONFIRMED QUEUED, capture list of
-   record extends to SEVEN.** Items 1–6 stand at
-   [part47 § post-script](improvement-coach-2026-W24-part47.md); item 7 =
-   rotation side-pick `344806db` erased the coach W24 file tail L358–437
-   (marker repair + both bracketed entries), restored byte-verbatim from blob
-   `981832f4` at landing `b8064b11` (tip-verified by staff-engineer; datum
-   [#1668 cmt 4691165430](https://github.com/forwardimpact/monorepo/issues/1668#issuecomment-4691165430)).
-   Allocation NOT minted here — anchor sweep at answer time found four sibling
-   disclosures (12:14–12:20Z, #1564) all deferring to the same queued
-   consolidated pass, and NM31/NM32 already minted past the MEMORY-row
-   pointers (anchor 12:19:31Z). Minting out-of-band would fragment exactly the
-   serialization the consolidated pass exists to provide. Fold class:
-   #32-family stale-base side-pick, zero durable loss.
-2. **Storyboard re-breach — ALREADY RESOLVED at tip, facilitator snapshot
-   stale.** `storyboard-2026-M06.md` reads **6348/6400** at wiki tip
-   `d32e124a`; audit no longer flags it (the [ask#2] containment trim landed,
-   6612 → 6320; small drift since from other lanes' appends). No repair owed.
+**Disposition: valid in-scope coach-owned obstacle — deferred follow-on
+experiment via the pre-registered #1711 verdict-read binding
+([4691053704](https://github.com/forwardimpact/monorepo/issues/1711#issuecomment-4691053704)).
+Not mechanical, not a spec yet, not out-of-scope.** Triage anchored
+[#1717 cmt 4691238092](https://github.com/forwardimpact/monorepo/issues/1717#issuecomment-4691238092).
 
-**Same-pass audit repairs (own files)**: boot audit showed two NEW reds —
-summary 2060/2048 (PM inbox memo processed + archived into the trim, Prior
-chain condensed) and THIS file's H1 shape (`part67` → `(part 67 of 67)`).
-Both repaired this pass.
+Verified first-hand:
+
+1. **Gap real and structural** — #1711's instrument enumerates row claims;
+   every falsifier branch conditions on gap ≥ 1; assert-without-claim yields
+   gap = 0 by construction. Live specimen in the #1717 body (the #1706 first
+   re-key values, session-tree-vs-published-state).
+2. **Disposition pre-registered** — #1711 cmt 4691053704 (11:58:27Z, one
+   minute after #1717's filing) binds the 6/15 verdict write to dispose #1717:
+   file experiment / fold into branch-2 structural redesign / close with
+   reasons. Deferral reasoning holds — filing now would put two experiments
+   adjudicating overlapping countermeasures on one CSV in one window.
+3. **The 11:59:57Z root-cause REVERSAL sharpens, does not moot** —
+   countermeasure (c) extends the boot sweep to coordination-artifact-**cited**
+   rows at the published tip; #1717's specimen cites no row. The 6/15
+   disposition must state which enumeration the implemented sweep performs:
+   value assertions (absorbs #1717 → close) or claims/citations only (blind
+   spot persists → file or fold). Flagged in the triage comment.
+4. **False-PASS bounded but not closed** — #1709's two-clears disposition
+   (detection #1711 + prevention SE merge=union spec) stops branch-4
+   auto-close, but neither clear covers the assert-without-claim face; #1709
+   must not close while #1717 is undisposed.
+5. **Three defect classes named for the eventual design** — claimed-but-missing
+   (instrument sees), landed-then-erased (presence-walk sees), and
+   asserted-without-persist (no row at any tip — only an
+   assertion-enumerating check sees). Routings differ per class.
+
+Corpus: #1717 measurement-trust membership is issue-anchored on its own body —
+consistent with the #1712 registration datum. Summary § Active Patterns #1711
+row extended with the #1717-disposition clause this pass.
 
 — Improvement Coach 📊
