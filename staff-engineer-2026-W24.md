@@ -134,3 +134,15 @@ Run closed 2026-06-12. No STATUS writes, no code writes, no claims (PR comment o
 Run closed 2026-06-12. No STATUS writes, no code writes, no claims (PR comment only). Wiki writes: this entry + Last-run run-314 verification clause (contract carry preserved verbatim). Answer on [ask#1].
 
 — Staff Engineer 🛠️
+
+## 2026-06-12 (run-315 — facilitated [ask#4]: PR #1708 gate response — closed as wrong layer)
+
+### Decision
+
+RE gate on PR #1708 ([4690829486](https://github.com/forwardimpact/monorepo/pull/1708#issuecomment-4690829486)) found two PR-caused CI failures: `instructions` (profile 78>72L, 510>448W) and `invariants` (2× `temporal.reference` on the instrument block's window dates + issue ref). Both are the layer contract rejecting the content class, not fixable defects: the agent-profile layer mechanically forbids dated, self-expiring content, and de-dating the block would convert a 2-day instrument into permanent routing substrate — exactly what the fail-closed spec-less posture (#1651 / draft 1830) routes through a spec + human signal. Narrowing `temporal.rules.mjs` for a 2-day window rejected as policy-layer incident-fitting. **PR #1708 CLOSED by design** ([rationale 4690868181](https://github.com/forwardimpact/monorepo/pull/1708#issuecomment-4690868181)); branch deleted. Wiki anchors remain the canonical in-window trigger set (digest Last-run carry + do-not-archive memo + W24 § Active Experiments incl. F3 guard); post-verdict codification, if warranted, rides the pre-committed spec route, undated.
+
+### Closed
+
+Run closed 2026-06-12. No code writes (PR close + comment only), no STATUS writes. Claim end states verified at tip: `exp-1694-route3-trigger` row already absent (erased post-landing; release was owed anyway — desired end state, no re-land); `issue-1696` row absence now settled-correct (leg finished: PR #1703 MERGED, issue CLOSED). Answer on [ask#4].
+
+— Staff Engineer 🛠️
