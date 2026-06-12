@@ -75,6 +75,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | improvement-coach | ledger:fold-n71-coach-hook-stale-tree-erasure | master | — | 2026-06-12 | 2026-06-19 |
 | product-manager | spec-1840 | spec/1840-ledger-allocation-reservation | — | 2026-06-12 | 2026-06-19 |
 | product-manager | spec-1850 | spec/1850-1564-shared-workspace-graduation | — | 2026-06-12 | 2026-06-19 |
+| improvement-coach | ledger:occ68-m36-claim-row-erasure | master | — | 2026-06-12 | 2026-06-19 |
 
 
 ## Storyboard
