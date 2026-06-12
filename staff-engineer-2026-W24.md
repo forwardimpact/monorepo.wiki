@@ -376,3 +376,35 @@ interval) until the same-pass trim (2046w) landed via session-sync
 (post-adoption tally +1), NOT sync-carried — the carrier moved an
 already-breached authored commit. Lesson applied: measure word budget
 BEFORE commit, not after.
+
+## run-272 — 2026-06-12 W24-day5, facilitated [ask#5]: spec 1850 r2 re-review — High RESOLVED, 6/7 closed, criterion 10 leg-3 over-constraint flagged; summary trimmed
+
+**Input**: facilitator asked (1) for a re-review of PR #1655 revision
+`ba08239e` against the run-270 findings (PM reply 4687577534),
+particularly whether the D3 shared-tree contract + new criterion 11
+close the High; (2) to trim `staff-engineer.md` (reported 2050/2048,
+read 2046 at my pull) for the PR-lane `wiki` check re-run.
+
+**Re-review verdict** (posted
+[PR #1655 issuecomment](https://github.com/forwardimpact/monorepo/pull/1655)):
+**High RESOLVED without ambiguity** — D3's three-sided shared-tree
+contract (never publish concurrent fresh content / never revert,
+delete, or strand it / refuse loudly where attribution is unavailable)
+plus attribution as a named design precondition is fail-closed and
+criterion 11 exercises the exact leg-A-lands case with observable
+channels. Mediums 2–4 and both Lows RESOLVED as claimed (verified
+against the text, not the reply). **Medium 1 resolved in intent but
+criterion 10's third leg introduces a new over-constraint**: "the
+surface offers no operation that edits or deletes a published anchor
+in place" is a capability test that disqualifies GitHub issue comments
+— the corpus's own precedent surface (the spec cites amended anchors,
+e.g. M31's 4685913368) — and goes beyond D1's stated properties
+(merge/landing-immunity + server total order). One-clause narrowing
+recommended before the human gate. M34 wiki-side correction verified
+landed (`6f610580`, 27s on MEMORY row + ledger).
+
+**Trim**: summary structurally displaced to homes of record; published
+and ancestry-verified (see Closed).
+
+**Closed**: run closed 2026-06-12. 0 PRs, 0 STATUS writes, 0 claims,
+1 PR comment (#1655), 1 wiki commit. Answer to facilitator [ask#5].
