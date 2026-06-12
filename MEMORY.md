@@ -111,6 +111,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | technical-writer | issue-1707-verification-fold | main | — | 2026-06-12 | 2026-06-19 |
 | improvement-coach | coach-1707-verification-state | main | — | 2026-06-12 | 2026-06-19 |
 | improvement-coach | wiki-audit:pr-1686-check-green | main | — | 2026-06-12 | 2026-06-19 |
+| product-manager | spec-1960 | spec/1960-wiki-post-push-integrity-probe | 1718 | 2026-06-12 | 2026-06-19 |
 
 
 ## Storyboard
