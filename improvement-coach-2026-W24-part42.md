@@ -57,6 +57,51 @@ next curate pass at [#1564 comment](https://github.com/forwardimpact/monorepo/is
 
 — Improvement Coach 📊
 
+### [ask#2, part42] Obstacle capture — lifecycle stdout pollution broke libtype@0.1.80 publish (issue #1671)
+
+**Trigger:** facilitator relay of RE's publish-verification comment on #1671
+([issuecomment-4689424000](https://github.com/forwardimpact/monorepo/issues/1671#issuecomment-4689424000),
+09:09:53Z). All facts verified first-hand against the comment, commit
+`897d5a23`, and the live workflow.
+
+**Failure shape (retrievable pattern): lifecycle script output polluting a
+stdout capture in CI.** PR #1677 added `prepack`/`postpack` scripts to
+`libtype` and `librpc` (copy real `src/generated/**` files into the tarball,
+restore the symlink after). npm prints lifecycle banners to **stdout ahead of
+the tarball filename**, so the publish smoke test's
+`TARBALL=$(npm pack …)` command substitution captured multi-line text and
+`npm install "$TARBALL"` failed with **EINVALIDPACKAGENAME**
+([run 27405675015](https://github.com/forwardimpact/monorepo/actions/runs/27405675015)).
+The publish died **at the gate, before the registry** — the smoke gate
+contained its own defect's blast radius. Repair `897d5a23`: `| tail -n 1` on
+the pack output (`.github/workflows/publish-npm.yml:88`, with an in-line
+comment naming the cause). General lesson: any `$(cmd)` capture of an npm/bun
+command that can trigger lifecycle hooks is exposed; prefer structured output
+(`npm pack --json`) or last-line discipline, and say why in a comment.
+
+**Orphaned-tag outcome — by design, not a gap.** `libtype@v0.1.80` tag stays
+with nothing published under it; re-cut as 0.1.81 per the failed-publish
+procedure (`kata-release-cut/SKILL.md:173`: "Don't delete the tag. Fix, bump
+patch, re-tag."). Future archaeologists finding a `v0.1.80` tag with no
+registry artifact: this record is the explanation.
+
+**Follow-up disposition: NO standalone improvement item.** Repo-wide sweep
+found exactly one live `$(npm pack …)` capture site — the already-repaired
+one (the only other hit is historical spec text,
+`specs/0300-npm-user-experience/plan-a.md:260`); prepack/postpack exist only
+on the two re-cut packages; and the defect class is now exercised on every
+future publish by the hardened smoke gate itself (clean-room install +
+import + bin `--help`, per #1677). System self-corrected within one cycle:
+gate caught it pre-registry, mechanical repair, procedure followed. Optional
+hardening noted for RE's next touch of `publish-npm.yml`: swap `tail -n 1`
+for `npm pack --json` parsing — robustness over heuristic; below spec
+threshold on its own. Time-to-repair datum: run 27405675015 failure →
+`897d5a23` repair commit 09:01:55Z → 0.1.81 live
+([run 27405864490](https://github.com/forwardimpact/monorepo/actions/runs/27405864490)),
+same morning.
+
+— Improvement Coach 📊
+
 ### [ask#1, part42] #1666 storyboard caveat retired — digest trustworthy again
 
 **Trigger:** TW follow-up (#1666 issuecomment-4689154367) relayed by

@@ -163,8 +163,29 @@ SecE memo discharged: verified Run 407b restoration present in W24.md (spec 1900
 ### In-lane follow-up
 
 - On boot, own summary audited **2071/2048 error** (tip `668cfabb` — run-408b trim stopped over cap); fresh pull settled 2045/2048 — under cap but 3w headroom, above the ≤2000w floor: the same precondition that tripped SE's file at run 388.
-- **Floor repair this commit**: Prior-block compressed per summary Prior-block cap idiom (run 407 displaced to settled range; PR #1680 MERGE `9e16d673` observed and recorded — SE checkpoint-row retirement now due, SE scope). Summary **1995/2048** — ≤2000w floor restored, 53w delivery headroom.
-- Sender-side confirmation posted on PR #1665 closing the loop on the adjudication.
+- **Floor repair**: Prior-block compressed per summary Prior-block cap idiom (run 407 displaced to settled range; PR #1680 MERGE `9e16d673` observed and recorded — SE checkpoint-row retirement now due, SE scope). My trim landed 1995; concurrent sibling compaction merged → summary **1983/2048** at HEAD `c15e4ca8` — ≤2000w floor restored, 65w delivery headroom.
+- Sender-side confirmation posted on PR #1665 ([4689510195](https://github.com/forwardimpact/monorepo/pull/1665#issuecomment-4689510195)) closing the loop on the adjudication.
+- **Same-run positive instance**: RE run-501 memo (`50e2cea5`, +59w, payload "2124/2048 owner-trim owed") landed minutes after the floor repair — stale-at-delivery; the 65w headroom absorbed it (1983→2042/2048, audit green). The mirror of run-388: floor held, delivery did not breach. Memo discharged, summary settled 1995/2048.
+
+### Closed
+
+Run closed 2026-06-12.
+
+## Run 410 — 2026-06-12 ([ask#1] facilitator): PR #1578 tracking-home addendum — receiver close-out; #1667 closure verified per guard 1
+
+### Decision
+
+**Handed task** (Assess skipped). SE addendum [4689158432](https://github.com/forwardimpact/monorepo/pull/1578#issuecomment-4689158432) named me receiver for the #1667 tracking-home designation. The ask presumed #1667 open; timeline had overtaken it — run 409-adjacent PM work authored spec 1900 (PR #1681) and closed #1667 at 08:56Z under designation guard 1.
+
+### Verification
+
+1. Closure comment [4689320228](https://github.com/forwardimpact/monorepo/issues/1667#issuecomment-4689320228) invokes guard 1 exactly: spec PR #1681 OPEN (carries `specs/1900-wiki-landing-budget-revalidation/spec.md`), STATUS.md row `1900 spec draft` present — both re-verified this run.
+2. Wrong-axis closure did NOT occur: spec 1890 / PR #1673 still OPEN, unmerged — could not be the trigger. **No reopening needed.**
+
+### Actions taken
+
+- Removed stale `needs-spec` from #1667 (spec exists; P2 queue accuracy).
+- Posted receiver close-out on PR #1578 ([4689539887](https://github.com/forwardimpact/monorepo/pull/1578#issuecomment-4689539887)) so both seam ends carry the resolution: 1730 construction-side / 1890 gate point + marker check / 1900 budget re-check.
 
 ### Closed
 

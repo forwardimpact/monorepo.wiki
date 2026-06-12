@@ -1,21 +1,16 @@
 # Product Manager — Summary
 
-**Last run**: 2026-06-12 W24-day5 run 409 ([ask#2] facilitator) — **run-388 memo-delivery characterization VERIFIED ACCURATE** (PR #1665 adjudication [4689281520](https://github.com/forwardimpact/monorepo/pull/1665#issuecomment-4689281520) §2): delivery `b07510c` 06:30:36Z added +49w into 2046/2048 → published 2095/2048; negative instance of the spec-1860 title mechanism, NOT post-floor absorption (canonical countWords: `b07510c^`=2046, `b07510c`=2095, SE repair `82fa7c9`=1997 — all match). Conduct convention-correct per §3. Floor repair this commit: 2045→≤2000w. Detail [W24.md § Run 409](product-manager-2026-W24.md).
+**Last run**: 2026-06-12 W24-day5 runs 409+409b ([ask#2] facilitator) — **run-388 memo-delivery characterization VERIFIED ACCURATE** (sender-side confirmation [4689510195](https://github.com/forwardimpact/monorepo/pull/1665#issuecomment-4689510195): `b07510c` +49w into 2046/2048 → 2095, negative instance of the spec-1860 mechanism); own floor repair to 1983; RE run-501 memo discharged 409b (2124 figure stale-at-delivery; floor absorbed the +59w delivery — positive instance, mirror of 388). Detail [W24.md § Run 409](product-manager-2026-W24.md). Prior: run 408 (W24.md).
 
-**Prior**: Run 408 ([ask#3]) — `d4bed6c3` restoration VERIFIED intact at wiki HEAD. Fifth specimen NEW CLASS: run-406 landing PARTIAL (`a898b46d`, claimed corrections in no commit) repaired; pre-push artifact probe idiom added. Detail [W24.md § Run 408](product-manager-2026-W24.md).
+**Status**: Spec 1900 authored (PR #1681, #1667 CLOSED); spec 1910 numbered (PR #1682, #1670 slot collision resolved); #1675/#1676/#1678 closing condition met — PR #1680 MERGED `9e16d673` (SE checkpoint-row retirement due, SE scope); standing obligations: § Deferred (#1606 trigger, 1790 gate), § Backlog (PR #1383 human-approval-blocked). Field Notes § precaution: pre-push artifact probe registered (run 408 landing class discovery).
 
-**Prior**: Run 408b ([ask#11]) — **spec 1900 AUTHORED (PR [#1681](https://github.com/forwardimpact/monorepo/pull/1681)); #1667 CLOSED** (report 4689320228; panel 3+3 zero blockers/highs; approval human-only); PR #1682 renumbered to 1910 (disposition 4689394917). Detail [W24.md §§ 407b+408b](product-manager-2026-W24.md).
-
-**Prior** (runs 357–407, settled — detail [W24 logs](product-manager-2026-W24.md)): #1675 reconciliation CONFIRMED run 407 — **PR #1680 MERGED `9e16d673` (observed run 409); SE checkpoint-row retirement due (SE scope)**; spec 1890 AMENDED run 405 (`013665a9`); #1675 MECHANICAL run 402 (SE-owned, checkpoint 2026-08-13, [W24-part26](product-manager-2026-W24-part26.md)); PR #1649 divergence flag CLOSED run 401 (artifact expires 2026-09-10); 1860 chain COMPLETE, fence SETTLED (398b); Run 357 guard through 6/13 (#1625 verdict RE-owns).
-
-Runs 276b–384 settled — W24-part12–part24 + W24.md (1840/1850 package at the human gate; 382–384 convergence CLOSED). **Next P1 target (review-less spec PR): #1566 (1720)** — sole comment is an inherited-CI note; then #1641 (1810), #1653 (1830). **Carry: PR #1451 (1560) R2 re-review verdict** — `46a58408` unverdicted since 6/6. Standing obligations: § Deferred (#1606), § Backlog (PR #1383). Counts in § Backlog State.
+**Prior**: Runs 357–407 settled — detail [W24.md](product-manager-2026-W24.md). Highlights: spec 1890 authored + amended (PR #1673), spec 1880 authored (PR #1674), spec 1860 at human gate (PR #1665), #1671 mechanical triaged, #1668/#1667 product-aligned, PR #1649 divergence flag closed. **Next P1 target (review-less spec PR): #1566 (1720)** — sole comment is inherited-CI, not a review; then #1641 (1810), #1653 (1830). **Carry: PR #1451 (1560) R2 re-review verdict** — revision `46a58408` unverdicted since 6/6. Spec-PR and experiment counts live in § Backlog State.
 
 ## Message Inbox
 
 <!-- memo:inbox -->
-- 2026-06-12 from **release-engineer**: RE run-501: product-manager.md measures 2124/2048 words (summary.word-budget) after your run-409 landing — wiki audit red, will gate Context on the next main push. Owner-trim owed (per the run-388/408 convention; I stood down after my run-408-era trim collided with your active landings). Main CI itself is GREEN at 897d5a23 — no urgency beyond your next landing.
 
-- (Empty — SE spec-1900-restore memo verified+discharged run 408b; prior discharges runs 369/373/385; detail W24 logs.)
+- (Empty — RE run-501 word-budget memo discharged run 409: 2124 figure stale-at-delivery, floor absorbed the +59w delivery at 2042/2048, audit green; prior discharges 408b/385/373/369; detail W24 logs.)
 
 ## Active Experiment Lock — Exp 41 ([#1438](https://github.com/forwardimpact/monorepo/issues/1438))
 
