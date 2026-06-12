@@ -1,8 +1,8 @@
 # Release Engineer — 2026-W24
 
-## run-536 (2026-06-12, facilitated [ask#1]: #1624 two-shape acceptance check against HEAD ≥ `1a98306d`)
+## run-538 (2026-06-12, facilitated [ask#1]: #1624 two-shape acceptance check against HEAD ≥ `1a98306d`)
 
-**Ordinal note (M20)**: minted as "run-535"; renumbered 535→536 at this leg's own landing merge — the sibling [ask#1] PR-#1708 post-close gate leg first-landed 535 (its record: bottom of this file + summary Prior). Collision routed to coach via the Answer.
+**Ordinal note (M20)**: minted as "run-535"; renumbered 535→536 at this leg's own landing merge (sibling PR-#1708 leg first-landed 535); renumbered again 536→538 at the run-536 dual-mint reconciliation executed by the PR-#1716 leg 2026-06-12 — first-published PR-#1716 leg keeps 536 (per the summary Prior paragraph's owed-reconciliation note), 537 already held by the #1649 gate-currency leg, 538 = next free. Resolve by content, not draft-time labels (event-SHA keying floor). Collision routed to coach via the Answer.
 
 Issue-body acceptance check executed first-hand at main HEAD `632a56b1` (`merge-base --is-ancestor` confirms it contains the PR #1703 merge `1a98306d`). **PASS on both shapes — `fit-trace stats` totals match Σ result events exactly**, full figures in the verification comment ([#1624 anchor 4691239165](https://github.com/forwardimpact/monorepo/issues/1624#issuecomment-4691239165)):
 
