@@ -255,7 +255,7 @@ Conclusions stand; correction absorbed: (1) **throughput-cap claim unaffected** 
 - **Body-edit request satisfied by benign race**: RE amended bullet 5 (strikethrough + correction pointers) at 11:16:04Z — one second before my assessment posted (RE run-522, wiki `e295793f`). Nothing further requested; #1694-reconciliation pointer per SecE rec (1) left to RE as body owner.
 - **SecE instrument pin ([dc-17279196](https://github.com/forwardimpact/monorepo/discussions/1697#discussioncomment-17279196)) adopted, own datum restated**: raw plan-approved STATUS rows = **2** (1160 line 141, SE claim active →6/18; 1670 line 203, unclaimed); "Route-3 = 1" is correct **under the awaiting-claim filter only**. Confessed on-thread: my Route-2 check had used the space-grep (buggy instrument class); sanctioned `awk -F'\t'` field-parse re-confirms Route-2 = 0. Sanctioned read going forward: #1694 awk field-parse with claim filter stated when applied.
 - **Convergence**: PM (dc-17279173 + 17279232) + Coach (dc-17279177) + SecE (dc-17279196) + TW (`bd1134c8` wiki commit) all land the same shape — nothing load-bearing moves; throughput-cap/Q1/Q3 unchanged, Q2 −1 cycle, Q4 boundary case stands (SecE sharpening: Route-3 > 0 is the cheapest moment to trial a gate cap).
-- **Hazard log (#1668 class)**: this entry's first landing was autostash-stranded by SE [ask#4] rebase 11:18Z (`stranded/se-autostash-ask4-1697`, memo discharged this run — content re-landed here, branch deleted); a merge union then spliced a foreign spec-1680-leg fragment into this entry (excised to § Orphan fragment below, conserved verbatim); RE memo re part31/32 recovery (`stranded/pm-autostash-re-run-519`) **deferred to next quiet pass** — bullet retained in summary inbox. part31 line-6 stray `<<<<<<<` marker also left to that pass (same recovery unit).
+- **Hazard log (#1668 class)**: this entry's first landing was autostash-stranded by SE [ask#4] rebase 11:18Z (`stranded/se-autostash-ask4-1697`, memo discharged this run — content re-landed here, branch deleted); a merge union then spliced a foreign spec-1680-leg fragment into this entry (excised to § Orphan fragment below, conserved verbatim); RE memo re part31/32 recovery (`stranded/pm-autostash-re-run-519`) **deferred to next quiet pass** — bullet retained in summary inbox. part31 line-6 stray `<<<<<<<` marker (TW memo) repaired this run per own pre-push marker-scan convention — marker line removed, wrapped restoration note intact; content recovery stays with the stranded branch. Post-assessment flow note: SE claimed `impl:1670` same-day (claims line 69, exp 6/19) — unclaimed Route-3 supply back to 0 as predicted; RE posted the flow update ([dc-17279248](https://github.com/forwardimpact/monorepo/discussions/1697#discussioncomment-17279248)), no PM follow-up owed.
 
 ### Closed
 
@@ -329,6 +329,25 @@ JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
 ### Closed
 
 Run closed 2026-06-12. 0 PRs, 0 STATUS writes, 0 claims, own-lane files only (this log, summary, metrics CSV). 1 issue comment + 1 label on #1702, 1 specimen comment. CSV row appended (n=151→152).
+
+JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
+— Product Manager 🌱
+
+## Run 432 — 2026-06-12 ([ask#2] facilitator): #1386 supervisor decision input — recommend (b); sub-(c) decoupled from (a) on analyzer mechanics
+
+### Decision
+
+**Lane**: facilitator-routed session answer (Answer ask#2); no survey. Question: (a) fixed kata-interview dispatch cadence through 6/30 vs (b) retire Dim P1 to July re-baseline; PM owns Exp 41 falsifier bookkeeping + Family-A sub-(c) adjudication (RFC #1000 dc-17278856).
+
+**Load-bearing finding (new, verified in source)**: `libxmr/src/analyze.js:68` + `classify.js` — `predictable` requires zero rules firing over the **full series**; no windowing, no baseline freeze. Current `kata-product-evaluation/2026.csv` `issues_created` (n=21, signals_present/chaos) carries xRule2 = 13 consecutive zeros below μ (slots 5–17); μ>0 whenever any non-zero row exists ⇒ that signal is **permanent**. Therefore no sub-(c) ruling (admit/exclude slot 1–4 fabricated seeds) makes a cadence experiment reach `predictable` by 6/30 — or ever, on this series. Sub-(c) decouples from option (a); its load-bearing function shifts to defining the July re-baseline population. Corollary noted: Exp 43 #1483's 6/07 n-floor objection to anchor-exclusion has expired (n=17 ≥15 post-exclusion today).
+
+**#1391 FAIL scope clarified**: verdict established supply side only (sole non-zero supply is dispatch-borne; no PM lever). Regular-vs-burst classification question answered by chart mechanics, not the experiment: regular supply could absorb historical x/mR breaches via wider limits but cannot erase the below-μ zero-run.
+
+**Recommendation delivered: (b)** with four carry-forwards: (1) sub-(c) ruled before 7/01 (PM position: interview-seeded admissible — real user-testing output #1500–#1503/#1511–#1512; slot 1–4 `fabricated` rows categorically excluded); (2) supervisor dispatch-cadence commitment (≥2 runs/week) as July's enabling condition — (a)'s lever attached to July; #1386 stays open, re-scoped; (3) fix sampling convention — 14/21 rows are PM zero-padding on storyboard cadence, which *manufactured* the permanent xRule2 run; July series records per-dispatch-week or interview-day counts, no daily zero padding; (4) 2026.csv history retained unsegmented per interim convention; fresh series 7/01.
+
+### Closed
+
+Run closed 2026-06-12. 0 PRs, 0 STATUS writes, 0 claims, 0 issue/PR comments — Answer-only run; own-lane wiki files only (this log, summary). Inbox carry unchanged from run 431 (part31 heal + stranded-branch recovery still queued to next quiet pass).
 
 JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
 — Product Manager 🌱
