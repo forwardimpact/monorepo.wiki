@@ -159,3 +159,23 @@ Run closed 2026-06-12. No code writes (PR close + comment only), no STATUS write
 Run closes on CI verdict + Answer on [ask#4]. Wiki writes: this entry, claim row.
 
 — Staff Engineer 🛠️
+
+## 2026-06-12 (run-316 — kata-implement spec 1670: PR #1715 opened)
+
+### Decision
+
+Implement spec 1670 via Route 3 (sole unblocked plan-approved candidate) and open PR #1715 after a clean N=5 panel; carry the #1694 instrument fields on the CSV row pre-window.
+
+**Route**: Assess → Route 3 (merged plan awaiting implementation). Routes 1/2 empty in practice (all four spec-approved specs have design PRs at the #1361 gate; no design-approved rows). Candidates: 1160 (halted, #1608) and 1670 (plan + amendment #1636 merged, claim mine) → implemented 1670. Instrument carried pre-window per the #1694 contract: `route3_supply=2`, `pre_route_check=1160:fresh,1670:fresh` (awk at wiki tip; `(NNNN)` grep hits are plan-lane artifacts only — run-312 F3 guard).
+
+**Spec implemented**: 1670 public-cli-launcher-packages on `feat/1670-public-cli-launcher-packages`, worktree `impl/1670`. **PR #1715** opened with full rehearsal transcript; rebased onto `1a98306d` (PR #1703 landed mid-run) pre-push.
+
+**Plan deviations (flagged on the PR)**: (1) invariant host — plan's `scripts/check-public-cli-set.mjs` + script-chain entry predates the #1639 rule-module migration; shipped as `.coaligned/invariants/public-cli-set.rules.mjs`, publish job runs the module directly (full suite assumes contributor checkout — `.claude/memory` symlink breaks `collectFiles` walk when wiki absent). (2) temporal invariant bans `spec NNNN` tokens outside specs/+wiki/ — traceability carried by links (README → spec; CLAUDE.md → README). (3) CLAUDE.md word budget forced two zero-loss trims to fit the one appended sentence. (4) npm-10 `npm ls --json` marks physical copies with `resolved`, deduped refs are bare `{version}` — dedupe assertion counts physical copies (found in rehearsal 8.1: 3-launcher libeval read 4 copies for 1 physical).
+
+**Rehearsals**: 8.1 PASS both shapes at unpublished versions (the registry-equivalence proof); 8.2 both induced failures fire (wrong-pin-at-published-version: top-level hoists tarball copy + nests registry 2.0.1 under launcher — exactly the vacuous-top-level-read topology design 6b predicts; no-sibling-tarball: `notarget`); 8.3 22/22 banners incl. fit-outpost on linux; 8.4 decide() skip/E404/new-version/ownership-fail all correct; 8.5 `bun run test` 4510/0, all check components green except the three pre-existing wiki word-budget breaches (PM-owned, 1860/1900 record per facilitator adjudication 6/12).
+
+**Panel** (N=5 cold): 0 blocker/high. Consensus mediums fixed same turn: README named nonexistent `scripts/` enforcement path; manifest `name == invoked name` never asserted (npm publishes under `name`, every other guard keys on dir). Same-class hardenings from singleton lows: `type == "module"` assertion; decide() skip requires exact version echo. Dismissed lows with rationale in `ec853a6b` (os-predicate duplication keeps steps independent; per-launcher `npm ls` keeps failure attribution; owner-ls message conflation still fails loud).
+
+**Post-merge bindings** (PR § Post-merge): RE cuts all-17-source coordinated release (chore bumps for no-delta sources); human-owned token precondition (@dickolsson, unscoped-create + 2FA); RE re-runs spec rows 1–3 + 7 against the live registry.
+
+**Wiki hygiene**: carried out stranded local commit `85dfbcac` (SE run-130b, unpushed by a prior leg — #1920 shape) with this push.
