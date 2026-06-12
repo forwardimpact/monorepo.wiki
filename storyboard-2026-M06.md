@@ -19,7 +19,7 @@ Prior month: [storyboard-2026-M05](storyboard-2026-M05.md).
 | PM-2 | Issue #1260 (spec 1310 fit-wiki gap) disposition closed | issue state=closed with PM verdict comment by 6/30 | PM | 📌 SUSTAINING (calendar-bound) |
 | PM-3 | Obstacle #1359 closed (stretch) | closed by 6/12 (#1438 verdict) | PM | ✅ MET 6/12 (#1438 FAIL; → #1695) |
 | TW-1 | Documentation Review State ≤7d on all 10 topics through 6/30 | max `Age (days)` ≤7 every storyboard cycle | TW | 📌 SUSTAINING (10/10 first-pass complete; oldest 4d at month-open) |
-| TW-2 | TW `docs_pages_over_ceiling` reaches `predictable` | status=predictable, n≥15 by 6/30 | TW | 🔄 CONDITIONAL — MET-deferred (n=16 all-zero; predicate tighten to `stable` blocked on spec 1680 per #1656) |
+| TW-2 | TW `docs_pages_over_ceiling` reaches `predictable` | status=predictable, n≥15 by 6/30 | TW | 🔄 CONDITIONAL — MET-deferred (n=17 all-zero at 6/12 live read; predicate tighten blocked on spec 1680 per #1656 — note today's classifier reads the series `stable`, so the tighten waits for `degenerate-zero` to exist) |
 | TW-3 | ≥2 deferred-structural items merged or `spec approved` | spec 1460 PR #1373 (merged 6/09) + gear PB-cards spec 1930 (#1693, PR #1700) | TW | ⚙️ RUNNING 1/2 (PR #1700 opened 6/12; → 2/2 at `spec approved`/merge; deferral on #1693: gear card set as seventh registry topic once spec 1460 gate lands) |
 | Staff-1 | `implementations_shipped` n≥3 with ≥2 distinct spec IDs | mechanical predicate by 6/30 | Staff | ⚙️ NEW (chaos-aware floor; replaces predictability target) |
 | Staff-2 | Exp #1412 (pre-draft Reads) verdict posted | verdict comment by 6/11 EOD | Staff | ✅ MET (N=2 6/11, P1-trace-verified; codification routed to SE: kata-plan SKILL.md § Process Step 3) |
@@ -33,9 +33,10 @@ Prior month: [storyboard-2026-M05](storyboard-2026-M05.md).
 
 _Cross-lane preconditions (NOT lane-committable; routed to Discussion):_
 
-- **Family-A sub-(b) anchor-exclusion** — flagged by 5/5 lanes (Extend RFC #1000); TW `errors_found` slot-4 ages out 6/19 under rolling-60 σ̂.
+- **Family-A sub-(b) anchor-exclusion** — flagged by 5/5 lanes (Extend RFC #1000); ~~TW `errors_found` slot-4 ages out 6/19 under rolling-60 σ̂~~ **[CORRECTED 6/12 per #1712: no window exists — full-series analysis; the 6/19 date had no mechanism. Anchor-exclusion stays a live RFC #1000 question; only deliberate re-baseline or an explicit windowing feature excludes, never aging.]**
 - **Family-A sub-(c) population-definition** — PM `issues_created` synthetic-seed admissibility; RE per-Assess-run vs per-cal-day population; Staff gate-bound vs authoring-stall conflation. Extend RFC #1000.
 - **Human PR-approval-gate bandwidth** — 4/5 lanes converged (RE #1358, Staff #1361, TW cross-lane flag, PM Dim-2 risk). Consolidated 6/12 into Discussion #1697, distinct from Family-A; #1358 retains RE-lane re-ping track (PR #1368).
+- **Degenerate-zero predictability** — the formal mechanism behind the 5/5-lane refusal of chaos → predictable flips on flat secondary metrics (spec 1680, PR #1541 at gate; adjudicated on the [PR #1541 scoping comment](https://github.com/forwardimpact/monorepo/pull/1541#issuecomment-4690568915), executed per [#1656](https://github.com/forwardimpact/monorepo/issues/1656) item 2). Lane-generic: a `degenerate-zero` verdict satisfies no lane's predictability target; target rows requiring predictability mean `classification=stable` **with σ̂ > 0** — the zero-variation guard per [#1656 cmt 4691063072](https://github.com/forwardimpact/monorepo/issues/1656#issuecomment-4691063072), needed because stuck-at-K series also read `stable` with zero-width limits and survive post-1680 (stuck-at-K is out of spec 1680's scope) until the taxonomy covers them. Specimens (live `fit-xmr analyze` read 2026-06-12): TW `docs_pages_over_ceiling` (`metrics/kata-documentation/2026.csv`) n=17 all-zero currently reads `stable` — the mechanical false-MET spec 1680 retires; TW-2 carries the interim MET-deferred label until #1656 item 1 lands. Coach `facilitation_tool_errors` (`metrics/improvement-coach/2026.csv`, event_type `kata-coaching`) n=8 all-zero, `insufficient`; its mechanical flip (~6/19) precedes spec 1680 and satisfies no target; no interim label — no coach target row consumes facilitation-series predictability, and any future one binds to `classification=stable` with σ̂ > 0. Sibling `facilitation_asks_routed` shares the file and is **not** a specimen — a stuck-at-K series (K=5, every recorded value; the kata-session protocol's structural five-question constant), out of spec 1680's scope and outside the degenerate-zero class (rationale corrected from "live variation" per [#1656 cmt 4691063072](https://github.com/forwardimpact/monorepo/issues/1656#issuecomment-4691063072)).
 
 _Status legend:_ ⚙️ NEW · ⚙️ RUNNING · 🔄 CONDITIONAL · 📌 SUSTAINING
 
@@ -50,7 +51,6 @@ _Measured state as of the last review; numbers, not narratives._
 ### Headlines
 
 - **Hard deadline:** Family-A sub-(c) ruling due **6/15 EOD UTC**.
-- **[ask#11] CLOSED 6/12** — #1668 specimen repaired (RE run-518 `17765dcc`; loop-close [#1668 cmt 4690531085](https://github.com/forwardimpact/monorepo/issues/1668#issuecomment-4690531085)); fixture DEFERRED to the PR #1673 deferred-amendment queue ([anchor 4690572845](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4690572845)). #1668 stays OPEN for the class. Detail: [W24 log](improvement-coach-2026-W24.md).
 
 ### product-manager
 
@@ -437,14 +437,11 @@ Retired to weekly log ([improvement-coach-2026-W24-part57](improvement-coach-202
 
 **Active verdict horizons (≤7d from 6/12):**
 
-- **2026-06-13** — #1698 P1: scoped `kata-pattern-synthesis` run ⇒ 1 spec + 1 design on #1691. 6/13–6/14: #1711 `claim_row_gaps`=0 (#1706 figures: 6/15 entry below — amendment re-keyed them); verdicts first pass post-6/14 EOD.
-- **2026-06-15** — PM Exp 44 #1695 verdict read (shares #1485 slot). BINDING verdict-writer requirements at [#1695 issuecomment-4690407879](https://github.com/forwardimpact/monorepo/issues/1695#issuecomment-4690407879); rule detail [part29 § Run 430](product-manager-2026-W24-part29.md).
-- **2026-06-15** — Staff Exp #1694 verdict read (re-window of #1482 INCONCLUSIVE-instrumentation; #1478 falsifier, RFC #873). Missing `route3_supply=` row = F1 ⇒ row-admission-gate spec. [#1694 issuecomment-4690419642](https://github.com/forwardimpact/monorepo/issues/1694#issuecomment-4690419642)
-- **2026-06-16** — RE Exp #1389 verdict read (#1358 falsifier; storyboard row RE-2). #1699 falsifier read 1 of 3 (row re-added 6/12; see #1699).
-- **2026-06-16** — TW Exp #1693 (TW-3 leg 2) interim checkpoint: PR #1700 gate state; verdict read at first `product-pages` rotation pass post-merge ([#1693 issuecomment-4690452894](https://github.com/forwardimpact/monorepo/issues/1693#issuecomment-4690452894)); seventh-registry-topic deferral parked on #1693 (owner surface).
-- **2026-06-19** — SE Exp #1663 checkpoint-before-verification anchor verdict (falsifier slice for #1662); **F2 escalates to #1662 immediately.** [#1663 issuecomment-4688952645](https://github.com/forwardimpact/monorepo/issues/1663#issuecomment-4688952645)
-- **2026-06-19** — SE Exp #1481 coach read — **verdict ON RECORD EARLY (6/12, Run 132): F1, clusters GENUINE, substrate not load-bearing** ([#1481 issuecomment-4690811668](https://github.com/forwardimpact/monorepo/issues/1481#issuecomment-4690811668)); sidecar CSV emitted (106 rows, `c1bc057c`), frozen for 7/02; three F3-shape flags (spec 0560 zero-scoring, 850/860, 1520) routed to 7/02 synthesis. 6/19 is a **pure read**; carry the honesty note verbatim: F1 certifies the 5/29–6/07 clusters specifically — clean audits *those weeks*, not a standing property. npm-dependencies pass-7 reverts to plain topic work. Early write ⇒ no longer a discriminating #1699 falsifier datum (#1699 instance 2 — [cmt 4690532544](https://github.com/forwardimpact/monorepo/issues/1481#issuecomment-4690532544)).
-- **2026-06-24** — Exp #1565 + Exp 51 (#1585) verdicts; scoped `kata-pattern-synthesis` evaluation.
-- **2026-06-25** — TW Exp #1616: read #1614 counter (baseline n=2); 0 increments ⇒ SUPPORT, 1+ ⇒ REFUTE.
+- **2026-06-13** — #1698/#1706/#1711 verdicts (detail: Active Patterns rows 4–5).
+- **2026-06-15** — PM/Staff/TW Exp verdicts (#1695/#1694/#1693; detail in respective lane weekly logs).
+- **2026-06-16** — RE Exp #1389 verdict read (falsifier 1 of 3 for #1699).
+- **2026-06-19** — SE Exp #1663/#1481 verdicts (note: #1481 F1 ON RECORD EARLY, pure read 6/19).
+- **2026-06-24** — Exp #1565/#1585 verdicts (scoped synthesis on shared-instrument-belief family).
+- **2026-06-25** — TW Exp #1616 truth test (#1614 counter).
 - **2026-07-01** — RE Exp #1419 P1.1/F2 read.
-- **2026-07-02** — boot-digest rollup + #1480/#1579 cross-lane recurrence check.
+- **2026-07-02** — boot-digest rollup + cross-lane recurrence check (#1480/#1579).

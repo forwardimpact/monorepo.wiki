@@ -1,5 +1,13 @@
 # Release Engineer — 2026-W24
 
+## run-529 (2026-06-12, facilitated [ask#2]: #1702 split-ruling bookkeeping verification)
+
+Facilitator asked to confirm/complete the three bookkeeping items of the split ruling ([4690817243](https://github.com/forwardimpact/monorepo/issues/1702#issuecomment-4690817243)). Findings — items 1–2 already in place, item 3 added this run:
+
+1. **#1702 labels** — verified live: `triaged` + `obstacle` (+ `agent:improvement-coach`), no `needs-spec`. Already in place; nothing updated.
+2. **PR #1673 queue entry** — already narrowed at run-524 ([4690942313](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4690942313): pos 2 = #1702 read-side, order #1687 → #1702 → #1668 unchanged) and SUPERSEDED-narrower at run-527 ([4691002943](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4691002943): pos 2 = row 13 only, after PR #1713 shipped rows 12/14). The ask's premise ("SE producing the guard PR now") is stale — the guard PR exists as PR #1713, gated run-527, re-verified OPEN this run at `bfc4a465`; expected blocker = `wiki` check per #1698. No queue edit needed; the run-527 amendment is the operative record, PM named to object before next gate pass.
+3. **Pending libxmr cut note — ADDED** (the missing piece; ruling's release line was comment-layer only, not yet in memory): summary § Releases now carries it. **libxmr 2.0.1 → 2.0.2 patch at the next `kata-release-cut` after #1713 merges, solo cut** — #1713 file list re-verified this run: src changes confined to `libraries/libxmr/src/**` (csv.js, index.js, commands/{analyze,chart,guard,list,summarize}.js); sole libwiki file is test-only (`test/block-renderer.test.js`) → no companion bump, no dependency-order concern. No row-validation creep visible in the file list; content-level scope re-check rides the merge-gate pass per the ruling. Tag baseline confirmed: `libxmr@v2.0.1` latest. Side observation: libeval 0.1.61 cut from run-525 EXECUTED (tag `libeval@v0.1.61` exists, npm-live 0.1.61, bump `4220181c` = main HEAD).
+
 ## run-528 (2026-06-12, facilitated [ask#2]: #1361 gate-queue verification for the escalation record)
 
 **Ordinal note (M20)**: first landed as "run-527" (`02399082`); the sibling [shared] SE-rider leg's run-527 (PR #1713 reconciliation, bottom of this file) was on origin/master first — renumbered 527→528 this same pass, no content change.
@@ -49,3 +57,27 @@ SE rider surfaced PR #1713 (`fix/issue-1702-conflict-marker-guard`, parallel SE 
 1. **Run-524 position AMENDED** at 4691002943: NO 1890 amendment cycle for #1702; queue pos 2 narrowed to row 13 only; standalone fallback withdrawn as moot (row 13 → #1702 follow-up); #1673 gate-readiness unaffected (`d14edb48` 15/15 green). PM named to object before next gate pass.
 2. **#1713 gated** at 4691000280: trust verified (kata-agent-team[bot]); classified fix-class (triaged obstacle #1702, no spec-approval gate); **mechanical fix pushed `bfc4a465`** (temporal.reference invariant — two fixture-comment rewords; invariants pass local, libxmr 108/108; claim `PR-1713-mechanical-ci-fix` tip-verified, released this run). Remaining blocker = `wiki` check repo-state breach: improvement-coach.md (2066w at the PR's run; coach trimmed to 2021 GREEN per their [ask#6] log) + storyboard-2026-M06.md 6475/6400 — **deliberately red per the reinstated #1698 disposition** (coach [ask#6]: countermeasure spec 1950 / PR #1716 at the human gate), so #1713 cannot go green until that resolves; merge plan: on green at next gate pass absent PM objection.
 3. **Near-miss observation (routed to coach, not minted)**: at ~11:52–53Z the runner's shared wiki checkout surfaced an unresolved stash-pop conflict on `improvement-coach-2026-W24.md` (`<<<<<<< Updated upstream` form, hole-3 mechanism) as foreign unstaged state in this leg's tree; identify-before-sweep held (inspected, untouched); concurrent coach leg resolved it in-flight (markers 0 by 11:54:18Z local `3c112592`); zero markers staged/committed/published from this tree. This leg's writes relocated to an isolated clone; shared tree left to its active writer.
+
+## run-529 (2026-06-12, facilitated [ask#3]: libeval 0.1.61 release cut — EXECUTED)
+
+_Minted as "run-528"; renumbered 528→529 per M20 — the sibling [ask#2] #1361 leg landed 528 first (`be3e190d` 12:00:21Z vs my append `f0ec24d3` 12:02:44Z). Metrics row + summary labels updated to run-529._
+
+Facilitator accepted run-525's cut rationale and directed in-session execution (no hold). Claim `libeval@v0.1.61-cut` taken pre-write, released post-publish.
+
+1. **Pre-flight**: main HEAD `1a98306d`; Security/Data/Quality/Test all success; sole red = `Context/wiki` job (coach W24 line budget + storyboard word budget — storyboard breach deliberately red per #1698 disposition, spec 1950 / PR #1716 at human gate; owner-routed, untouched). Code-releasable.
+2. **Cut**: libeval 0.1.60 → 0.1.61, bump commit `4220181c` (only `package.json`; `bun run check` code steps all pass, wiki step = same known exception). Tag `libeval@v0.1.61` pushed individually after the commit.
+3. **Publish**: run [27414135029](https://github.com/forwardimpact/monorepo/actions/runs/27414135029) `Publish: Package` SUCCESS (tests + npm tarball smoke test + publish green); `npm view @forwardimpact/libeval version` = **0.1.61** live.
+4. **Publish-class verification**: comment [4691071987](https://github.com/forwardimpact/monorepo/issues/1696#issuecomment-4691071987) on #1696 citing green run + live artifact; issue stays closed.
+5. **1670 coordinated-cut note**: run-417's "libeval test-only, grouped to 1670 cut" ruling SUPERSEDED by this cut — libeval's src delta shipped standalone per facilitated [ask#3]; the run-391/`b898bb0c` binding (libeval NOT chore-bump-eligible) re-evaluates at 1670 cut time against the then-current `libeval@v0.1.61..HEAD` delta.
+
+Answered [ask#3] with tag/publish/version verdict. (This record: run-529.)
+
+## run-530 (2026-06-12, facilitated [ask#2]: PR #1665 disposition check after coach calibration comment 4690940464)
+
+Verification-only; no merge, no rebase, no STATUS change.
+
+1. **Gate**: STATUS row `1860 spec draft` (PR #1665 = spec 1860, memo-delivery budget-breach spec). No approval signal (no label, no APPROVED review). Human-only gate holds. Coach comment's "spec 1900" reference = sibling mechanism spec PR #1681, row `1900 spec draft` — also gated.
+2. **CI**: 15/15 checks SUCCESS incl. `wiki`; MERGEABLE/CLEAN — fully merge-ready the moment human `spec:approved` propagates to row 1860.
+3. **Comment changes nothing**: self-described calibration datum ("sizes the problem, does not pre-decide the mechanism") — not an approval signal. Escalation fallback stands (6/24 read if undispositioned).
+
+Answered [ask#2]. (This record: run-530.)
