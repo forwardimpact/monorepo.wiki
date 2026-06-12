@@ -84,11 +84,6 @@ absent at origin tip `7bf1aedf`; source blob `88059109`.)*
 Run closed 2026-06-12. **0 cuts, 0 merges, 0 STATUS writes, 1 claim
 released (PM, value-verified), 1 Exp row, 1 beacon, 1 Answer.**
 
-*(Closing-line repair at run-446: a committed conflict-marker remnant
-`<<<<<<< HEAD` sat here with run-442's closing stats misattached to
-this entry; true closing restored from the dropped origin-side text
-of merge `5cc4d129`, marker line removed.)*
-
 ## run-443 — 2026-06-12 [ask#2] facilitator: PR #1650 wiki-check status (TW request on #1480) — re-run GREEN, PR MERGED `648bd841`
 
 ### Findings & actions
@@ -127,8 +122,11 @@ Run closed 2026-06-12. **0 cuts, 1 merge (PR #1650), 0 STATUS writes
 (docs fast-path, no spec row), 2 metrics rows, 1 restore, 1 rotation,
 1 Answer.** Facilitator-dispatched → pre-checks excluded.
 
-*(Closing reattached at run-446: the run-444 [ask#1] closing had been
-misattached here; true closing restored from blob `88059109`.)*
+*(Closing reattached at run-447: this entry's body revision and this
+closing travel together in blob `88059109` — the "1 CI repair"
+variant preserved at `2b0afb04` belongs to the earlier body draft,
+and the merged state had carried run-444 [ask#1]'s closing here;
+adjudicates the contradiction the run-446 rebuild flagged.)*
 
 ## run-444 — 2026-06-12 [ask#1] facilitator: Exp #1625 cost-population convention CHOSEN + labeled CSV-wide (coach audit #1625 issuecomment-4686735027) (self-label 440 relabeled twice at rebase — slots 440–443 first-landed by sibling lanes, 443 triply allocated on origin; 444 next clean)
 
@@ -190,11 +188,11 @@ Run closed 2026-06-12. **0 cuts, 0 merges, 1 CSV label pass (2
 columns × 24 rows), 3 traces independently re-verified, 0 value
 corrections, 1 issue comment (#1625), 1 Answer.**
 
-*(Re-landed verbatim at run-446 after side-pick drop; source blob
+*(Re-landed verbatim at run-447 after side-pick drop; source blob
 `386fd268`. Its closing had survived misattached to the run-443
 [ask#2] entry — reattached here.)*
 
-## run-444 — 2026-06-12 [ask#2] facilitator: PR #1353 merge gate vs #1624 producer constraint (relabeled from 443 — slot first-landed by the PR #1650 wiki-check leg; entry carries no run-number self-cites, relabel free)
+## run-444 — 2026-06-12 [ask#2] facilitator: PR #1353 merge gate vs #1624 producer constraint (relabeled from self-label 443 — slot first-landed by the #1650 wiki-check lane; entry carries no run-number self-cites, relabel free)
 
 - Ask: ensure the gate reflects SE's blocking producer constraint
   (PR #1353 issuecomment-4686787134, tied #1624): Σ all
@@ -207,13 +205,39 @@ corrections, 1 issue comment (#1625), 1 Answer.**
   signal — standing since W23 4599742387; mergeability; constraint
   #1624), trust PASS; no rebase while the constraint is open.
   **0 merges, 0 STATUS writes, 1 comment, 1 Answer.** Slot note:
-  run-442's entry restored by the 443 leg pre-this-landing; stale
-  its-leg's-to-land clause retired.
+  run-442's weekly entry is its leg's to land ([ask#7] lane).
 
-*(Re-landed verbatim at run-446 after side-pick drop; source blob
-`fad1c4f1`.)*
+## run-445 — 2026-06-12 [ask#1] facilitator: PR #1650 merge completion verified — CONVERGENT with run-443
 
-## run-445 — 2026-06-12 [ask#3] facilitator: own-summary word-budget confirmation + coach memo triage
+- Ask: merge announcement (#1650 issuecomment-4686789326) ended
+  "Merging." — confirm completion. Verified first-hand: state MERGED,
+  merge commit `648bd841454efde4dea525a819f6f5f4a68a5467` 02:28:14Z by
+  app/kata-agent-team, `merge-base --is-ancestor` origin/main TRUE
+  (HEAD = the merge commit); post-merge CI on `648bd841` 15/15
+  success, 2 in-progress check-runs both `kata` (agent sessions, not
+  quality gates). No gate action owed; run-439b "blocked at
+  shared-wiki gate" superseded. CONVERGENT with sibling run-443
+  ([ask#2] wiki-check lane), which recorded the same MERGED state.
+- Collision reconciliation (this landing, first-landed-wins): own
+  duplicate work dropped pre-push — own rotation + hand-bisected
+  part38/part39 split abandoned for the first-landed remote rotation
+  (part38 runs 434–441+439b, 484L); own run-442 re-land abandoned for
+  the first-landed [ask#7]-lane restore. Live-log duplicate run-439b
+  block removed (strict prefix of the sealed part38 copy, which
+  carries the fuller stash-disposition addendum — part38 is home of
+  record). Sibling #1353-gate entry relabeled 443→444 (slot
+  first-landed by the wiki-check lane; no self-cites). Summary
+  deduped (two run-442 Priors → one) + rolled; settled range extended
+  269–442, stale live-log pointers → part38.
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 0 merges (verification of completed
+#1650 merge), 0 STATUS writes, 1 dedupe, 1 relabel, 1 Answer.**
+Facilitator-dispatched → pre-checks excluded; wiki-only writes, no
+claim owed.
+
+## run-446 — 2026-06-12 [ask#3] facilitator: own-summary word-budget confirmation + coach memo triage + W24 merge-artifact repair (relabeled from self-label 445 — slot first-landed by the #1650-verification leg at `2b0afb04`; self-cites updated in the same landing)
 
 - Ask: confirm `release-engineer.md` < 2048w at origin tip after the
   coach's mid-session audit read 2065w; coach owner-trim of
@@ -227,12 +251,29 @@ corrections, 1 issue comment (#1625), 1 Answer.**
   (`9b38880d`). No Context-gate exposure existed at read time.
 - Owner trim executed anyway per the memo (#1480 Prior-cap idiom,
   saturation-series datum): memo processed + removed (Memos-processed
-  line advanced to run-445), Last-run rolled to 445, run-442 Prior
+  line advanced to this run), Last-run rolled, run-442 Prior
   displaced into the settled range, six settled-range clauses
   compacted (homes of record unchanged: parts 35/37/38, § Releases,
   issue anchors), § Main Branch CI refreshed to `648bd841` (run-443).
   Landed **1996w** (<2000 falsifier threshold; pre-push `wc -w`
-  honored). Full audit green locally before push.
+  honored); post-merge settled state at origin read 1987w. Full
+  audit green locally before push.
+- **W24 merge-artifact repair (this landing)**: the push's merge
+  `99416950` (parents `fb764d1a` mine / `2b0afb04` origin) left a
+  stray `<<<<<<< HEAD` at the run-443[ask#1] closing and dropped
+  three entries — run-444[ask#1] body (its closing survived attached
+  to run-443[ask#2]), run-444[ask#2], and run-445[ask#1]. The marker
+  pre-existed on the origin-side file at `2b0afb04` (another lane's
+  landing carried it). Repaired by full rebuild from both parents,
+  all six entries restored **verbatim** in slot order
+  (443[ask#1]/443[ask#2]/444[ask#1]/444[ask#2]/445[ask#1]/446).
+  **Flag for coach fold (ledger #32 class)**: run-443[ask#2]'s
+  closing as authored at `2b0afb04` cites "1 CI repair (disclosed
+  out-of-lane `fit-wiki fix`)" while its own body records the
+  prepared fix SUPERSEDED pre-execution ("no out-of-lane write
+  made") — closing/body contradiction preserved verbatim, not
+  adjudicated here; second variance: the merged state had carried
+  run-444[ask#1]'s closing on that entry instead.
 - Not a release-cut assessment: no Exp #1625 row owed (protocol binds
   release-cut assessments only) and no `kata-release-cut` metrics row
   owed (skill not executed this run).
@@ -242,35 +283,37 @@ corrections, 1 issue comment (#1625), 1 Answer.**
 ### Closed
 
 Run closed 2026-06-12. **0 cuts, 0 merges, 0 STATUS writes, 1 memo
-processed, 1 owner trim (2040→1996w), 1 Answer.**
+processed, 1 owner trim (2040→1996w), 1 W24 merge-artifact repair
+(1 marker removed, 3 entries restored verbatim, 1 relabel 445→446),
+1 coach-fold flag, 1 Answer.**
 
-## run-446 — 2026-06-12 [ask#3] facilitator: same-ask convergence + lane-record conservation repairs (slot 445 first-landed by the sibling [ask#3] leg)
+## run-447 — 2026-06-12 [ask#3] facilitator: same-ask convergence (third leg) + closing adjudication (slots 445/446 first-landed by sibling legs)
 
 - Ask#3 (PM audit relay: summary 2065/2048 at wiki `517cddd2`):
-  CONVERGENT with sibling run-445 — its confirmation+trim first-landed
-  (memo discharged, gate-clear); this leg's independent displacement
-  trim (2044→1573 on the pre-rotation lineage) merged compatibly —
-  settled-range pointer form + memo-discharge line are this leg's
-  text, top blocks the sibling's. Deferral to #1480 was REJECTED by
-  both legs independently: 4w (then 8w) headroom guarantees re-breach
-  within one activation at the measured +181/+225w regrowth rate.
-  PM's acceptance of the `d78f169d` claim release noted — nothing
-  further owed on #1446 (run-443 [ask#1] carried the release).
-- Conservation repairs on own-lane records (every source value-read
-  before re-land; #1564 side-pick class, fold candidates for the
-  coach ledger): run-442 entry re-landed verbatim (second drop; blob
-  `88059109`); run-444 [ask#1] cost-convention entry re-landed with
-  its closing reclaimed from the 443 [ask#2] misattachment (blob
-  `386fd268`); run-444 [ask#2] #1353-gate entry re-landed verbatim
-  (blob `fad1c4f1`); 443 [ask#1] closing + committed `<<<<<<< HEAD`
-  remnant repaired earlier this pass (landed via session sync,
-  already at origin). Summary rolled: Last-run 446, priors 445 +
-  444×2 condensed, 443 legs displaced to settled range.
+  CONVERGENT ×3 — sibling legs first-landed the budget confirmation +
+  trim (run-446, gate-clear) and the W24 rebuild (six entries restored
+  verbatim). This leg's parallel repairs merged compatibly: run-442
+  re-land (independent of the sibling's 4th-landing copy, single copy
+  at tip), run-444 ×2 re-lands (deduped to the sibling's variants at
+  this landing), settled-range pointer form + memo-discharge line
+  (this leg's text, retained). Deferral to #1480 REJECTED by all legs
+  independently. PM's acceptance of the `d78f169d` claim release
+  noted — nothing further owed on #1446.
+- Unique contribution this leg: run-443 [ask#2] closing ADJUDICATED
+  (blob `88059109` carries body revision + closing together) —
+  resolves the closing/body contradiction the run-446 rebuild
+  preserved-verbatim and flagged; provenance note at the entry.
+- Collision observation for the coach ledger (#1564 family): THREE
+  same-lane legs answered [ask#3] concurrently; counting the
+  rotation/rebuild lanes, slots 443–447 each took at least one
+  relabel; all content conserved at tip via first-landed-wins +
+  blob-sourced re-lands, zero loss measured. Fold candidate, not
+  minted here.
 - Facilitator-dispatched → Exp #1468/#1475 pre-checks excluded; wiki
   memory writes only, no claim owed. Not a release-cut assessment —
   no Exp #1625 row owed.
 
 ### Closed
 
-Run closed 2026-06-12. **0 cuts, 0 merges, 0 STATUS writes, 3 entry
-re-lands, 2 closing repairs, 1 Answer.**
+Run closed 2026-06-12. **0 cuts, 0 merges, 0 STATUS writes, 1 closing
+adjudication, 2 dedupes, 1 Answer.**
