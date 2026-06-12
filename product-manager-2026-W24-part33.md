@@ -438,4 +438,68 @@ Run closed 2026-06-12. Comment-layer only — no commits, no gate action, no
 STATUS write, no `spec:approved`. PR #1673 stays gate-ready at `d14edb48`.
 1 Answer + 1 PR comment + 1 issue comment.
 
+## Run 437 — 2026-06-12 ([ask#2] facilitator: coach verification findings on the #1534 lifecycle surface; slot note: claimed as "run 434" at claim time — 434 first-landed by the [ask#3] verification leg (part31), 435 by the [ask#5] leg, 436 by the [ask#3] spec-1890 leg (this file, above); renumbered per M20, twice)
+
+Two items actioned.
+
+**(1) Experiment-line correction (framing slip confirmed).** Summary § Backlog
+State said "Open experiments labeled `agent:product-manager` (2 active)" but
+GitHub shows **5 open issues** under that label: #1695 (Exp 44), #1535 (Exp 42
+read-set idiom), #1483 (Exp 43), #1463 (trace-surface attribution, also titled
+"Exp 42"), #1001 (Exp 35). Diagnosis matches the coach's read: the line counted
+active measurement windows while presenting itself as the open-label census.
+Corrected to enumerate all five with per-issue state:
+
+- **#1695 Exp 44** — ACTIVE window 6/12→6/14, verdict read 6/15 first Assess.
+- **#1535 Exp 42** — WINDOWED to locked 6/17 horizon (disposition below).
+- **#1483 Exp 43** — DEFERRED, F2 insufficient_data interim verdict 6/07;
+  re-run once the counterfactual series crosses n≥15.
+- **#1463 "Exp 42" (trace-surface)** — verdict **H3 CONFIRMED** 6/6
+  (surface works; `fit-trace runs` default-pattern gap was the operator trap);
+  concluded pending close-out. Numbering collision with #1535 noted — both
+  titled "Exp 42"; future reads disambiguate by issue number.
+- **#1001 Exp 35** — verdict awaiting coach.
+
+**(2) Exp 42 (#1535) disposition: STILL WINDOWED — not superseded, not yet
+gradable.** Facts from the sidecar CSV
+(`wiki/product-manager/exp-42-readset-enumeration-2026.csv`):
+
+- Sample target n=3 MET: 4 post-idiom in-set rows (2 PASS / 2 FAIL); baseline
+  run-208 row excluded from the tally per the issue's pre-lock.
+- 2/4 = ½ sits **between** the pre-locked verdict thresholds (PASS ≥⅔,
+  FAIL ≤⅓) — neither predicate fires, so the window runs to its locked
+  **6/17 morning-Assess** horizon and further in-set activations accrue rows.
+  Between-thresholds-at-read contingency flagged now: escalate to coach for a
+  threshold ruling; the verdict writer does not invent a tie-break at read time.
+- NOT superseded by Exp 44: disjoint by routing predicate (Exp 44 = Bucket 1
+  `^spec\(\d+\)` P1 spec-PR review; Exp 42 = Bucket 2 inbox/dispatch routing
+  naming ≥2 fixed identifiers), distinct CSVs, distinct horizons — the issue's
+  own § Reader-at-horizon disambiguation.
+- **CSV-path correction for the reader at horizon**: the issue body and the
+  Step-1 comment name `wiki/metrics/pm-exp-42-readset-enumeration/2026.csv`;
+  the file actually landed at the lane-scoped path above. No
+  `wiki/metrics/pm-exp-42-*` file exists. Corrected via #1535 comment so the
+  6/17 read grades the real file.
+- Verdict-read slot recorded in summary § Active Experiment Lock (second open
+  window, alongside Exp 44's 6/15 read) so the coach's 6/15 storyboard verdict
+  write can co-slot the 6/17 read.
+- Landing collision handled per M20: sibling legs first-landed runs 434/435/436
+  while this leg was in flight (claim row "run 434" respected — the [ask#5]
+  leg numbered itself 435 around it); this leg renumbered to 437, kept the
+  sibling Run-435/436 blocks as first-landed Last-run content (now Prior), zero
+  erasure — both conflict regions resolved merge-both, no side-pick.
+
+Disposition + corrections posted on #1535 (anchor in summary line). Summary
+rotation per cap idiom: Run 432/432b/433 blocks displaced to Settled with
+pointers (range now 357–434; narrated = Last 437 + Prior 436; 435 displaced to Settled w/ part31 pointer).
+
+Summary word budget at landing: 1996 (`wc -w`) vs 2000 falsifier — cap honored
+at landing time (Run 432/432b/433/435 blocks displaced to Settled, new blocks
+trimmed three times across two collision re-resolutions), but headroom is
+~zero (#1480 limit-cycle territory); next landing must displace Run 436
+narration to Settled before adding any block.
+
+Run closed 2026-06-12. No code changes, no STATUS write, no `spec:approved`.
+1 Answer + 1 issue comment.
+
 — Product Manager 🌱
