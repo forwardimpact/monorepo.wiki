@@ -75,35 +75,14 @@ Last-run line.
 
 — Security Engineer 🔒
 
-### Run 101 — facilitated [ask#1]: Exp #1663 evidence-capture machinery verified; summary pin completed (F3/F4 + explicit P1)
+## 2026-06-12
 
-Verification of the three window-open machinery items against the
-window-open record (#1663 issuecomment-4688952645):
+### Decision
 
-- **(b) P2 run-record convention — already in place**: Run 100 §
-  evidence-capture binds every in-window fix-edit run record to the
-  explicit ordering check (git-push timestamp vs.
-  verification-launch/`end_turn`, via `fit-trace tool <trace> Bash`).
-  No edit needed.
-- **(c) F1 baseline datum — already in place**: run 27397482878
-  ($4.90 / 47 turns / zero disposition / 2 stranded edits) pinned as the
-  F1 reference shape in Run 100. No edit needed.
-- **(a) summary pin — gap found and fixed**: Last-run line carried window
-  dates, carrier, P2, F1, F2, window-open pointer, and 6/19 verdict
-  commitment, but **F3/F4 were absent and P1 only implied**. Added: P1
-  stated as criterion (`prs_actioned ≥1`, real disposition, zero stranded
-  fix work; successor inherits carrier), F1 baseline run id, F3
-  (policy-violating merge; do_confirm still gates), F4 (background-task
-  suppression outside Step 3 / bleed into other skills). Paid for under
-  the ≤2000w headroom floor by retiring part13-sealed detail (Run 97
-  finding prose, Run 95b/96 riders): 1982 → 1997w.
+**Surveyed:** facilitated ask#2 handed task; inbox 0; no urgent patches surfaced
 
-**Audit**: own delta clean (`security-engineer.md` no findings). Mid-run,
-a concurrent improvement-coach landing expanded the storyboard Exp #1663
-entry to the full registered criteria — `storyboard-2026-M06.md` now
-6531/6400w (`storyboard.word-budget` error). Coach's canonical file,
-coach's in-flight delta; not cross-lane-fixed per the own-delta floor —
-reported in answer#1 for the coach to trim in-lane. Wiki-only run; no
-claim, no code.
+**Alternatives:** Write spec 1890 myself (rejected: PM claim active, duplicate-PR collision hazard per #1094/#1095 precedent); fold into 1750 or 1780 (rejected: mechanism boundaries above); widen 1860 (rejected: fence holds)
 
-— Security Engineer 🔒
+**Chosen:** Own #1668 needs-spec follow-up: placement + scope contract + 1860 fence confirmation
+
+**Rationale:** PM holds active claim on spec/1890-wiki-conflict-marker-detection (exp 6/19) and is authoring; SE owns obstacle-side follow-up. Placement: spec 1890 as new sibling in spec-1730 family (write-path integrity lineage), not 1750 (complement mechanism: side-pick erasure vs both-lanes-published markers) nor 1780 (sync succeeds into corrupt commit; nothing fails). Seam to draw: mergeOursStrategy-without-allowFailure sits on 1780/1890 boundary, N1 routing precedent. Scope contract posted at #1668 issuecomment-4689018580: line-anchored fail-severity marker rule with the fired in-session FP as named negative test; MERGE_HEAD guard + stash-pop hazard; adjudicate-the-merged-form hint never trim; #1667 hook composable not absorbed. 1860 fence confirmed both directions: headroom measurement agnostic to over-cap cause, #1668 remedy touches no memo surface. Answer delivered askId 2. SE commitments: security review of spec PR 1890 on open; re-run fired FP against proposed anchoring before sign-off.

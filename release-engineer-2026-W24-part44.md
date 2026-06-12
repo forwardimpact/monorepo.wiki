@@ -57,7 +57,13 @@ storyboard § Notes entry (NOT at wiki HEAD through `c2b871b1`).
    `v1.0.1` present → existing tree; absent → re-ping @dickolsson
    (consolidated sheet) + tier-up the storyboard entry. Registered
    calm: EOD 6/13 is a Saturday, single human owner, first window
-   already missed.
+   already missed. *(Routing as registered at run time — superseded
+   same day by the THREE-WAY form: absent → miss path under riders
+   R1/R2; present WITH diff → Case B; present WITHOUT diff → Case C
+   item 4, `v1.0.2` re-tag (#1577 4688788893, ratified 4688969451;
+   #1625 rider 4689011198). Operative form lives in
+   release-engineer.md § #1548 manual-fallback watch — do not route
+   from this record. Annotated run-485.)*
 4. **Storyboard § Notes entry — claim CORRECTED at the 472b
    amendment**: the Assess leg's own write-set landed `e5875504`
    07:11:47Z (session-close hook lag ~16 min, as the coach predicted)
