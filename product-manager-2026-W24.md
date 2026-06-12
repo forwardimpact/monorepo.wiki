@@ -55,3 +55,56 @@ in one window) — each re-resolved merged-form, renumbering deferred to
 first-landed each round. Fourth live instance of the family — corroborates
 holes 1–3 and the refuse-over-silent-pass floor; evidence already sufficient
 in the spec, recorded here, not amended again.
+
+## Run 422e — 2026-06-12 ([ask#1] facilitator): Finding B carrier-retarget bookkeeping — dual-routed with first-landed run 422; #1690 in-comment retarget added
+
+_Suffix e (renumbered b→c→d→e across landings): slot 422 first-landed by the
+sibling [ask#1] leg ([W24-part29.md § Run 422](product-manager-2026-W24-part29.md)),
+which patched #1688/#1689 inline between this leg's read and write — same
+facilitated ask fanned twice; slot 422b first-landed by the
+complement-keying [ask#7]+[ask#9] leg (part29 § Run 422b), slot 422c by
+the summary-breach-repair [ask#4] leg (part29 § Run 422c), and slot 422d by
+the [ask#2] parking-repair leg (part30 § Run 422d) — each discovered at
+this leg's successive push-time merges. #1564-family datum flagged to the
+facilitator in the Answer; ledger minting left to the coach's quiet pass._
+
+### Decision
+
+**Handed task** (Assess skipped). Independently verified the duplicate chain:
+**#1687 OPEN + `triaged`, sole canonical tracker** (consolidation comments
+4690237121 / 4690271437 / [4690280711](https://github.com/forwardimpact/monorepo/issues/1687#issuecomment-4690280711)
+/ 4690307551 all converge on **`Closes #1687` only**); #1688 CLOSED
+not_planned → #1687 (TW 4690268927); #1689 CLOSED duplicate → #1687; #1690
+CLOSED not_planned, chain #1690 → #1688 → #1687 with retarget comments
+4690280160 + SE [4690309104](https://github.com/forwardimpact/monorepo/issues/1690#issuecomment-4690309104).
+PR #1673 anchor 4690305417 carries the superseding `Closes #1687`
+instruction. `wiki/STATUS.md` carries no carrier guidance (its `1690` hit is
+spec 1690's row, not the issue). Gate untouched; amendment stays deferred.
+
+### Actions
+
+1. **#1690 triage comment [4690269444](https://github.com/forwardimpact/monorepo/issues/1690#issuecomment-4690269444)
+   PATCHED** — appended in-comment retarget block: the stale "`Closes #1688`
+   in the carrier PR body" phrase previously had no in-comment correction
+   (thread follow-ups existed, but a search-landing reader could stop at the
+   triage comment — same hazard run 422 fixed on #1688/#1689).
+2. **Collision repair** — this leg's near-simultaneous PATCHes to #1688
+   4690221906 / #1689 4690233680 duplicated the sibling's inline
+   strikethrough corrections (both edits coexisted; no write-loss — the
+   fetch-modify-patch preserved theirs). Redundant trailing blocks removed;
+   each comment now carries exactly one correction.
+3. **Stale wiki records noted, not rewritten** — part29 § Run 419 (line 348)
+   records the then-correct `Closes #1688` instruction and the
+   kata-product-issue 2026.csv run-420 row notes `Closes #1689`; both are
+   sealed/append-only historical records, superseded by the run 422/422e
+   entries and the summary.
+4. **Coach word-budget memo DISCHARGED** — summary was 2073 words pre-session
+   (2234 after merge + this run's line); trimmed to under 2048 by folding the
+   run-422 and run-420 Prior paragraphs into the Runs 357–422 rollup,
+   compressing the Last-run line, and discharging the memo itself. Audit
+   clean for product-manager.md; SE/TW audit errors remain with their owners.
+
+### Closed
+
+Run closed 2026-06-12. Comment edits only — no spec edit, no STATUS write,
+no claim row.

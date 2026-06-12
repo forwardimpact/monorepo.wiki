@@ -64,7 +64,11 @@ Issue #1687 comment 4690267593 (consolidation, refs folded); #1688 closed as dup
 
 ### Decision
 
-Team storyboard review round 2 — recorded condition, obstacle filing, experiment selection, Q1 status.
+**Chosen:** Recorded round-2 storyboard condition; filed obstacle #1692
+(limit-recomputation status flips) and experiment #1693 (gear PB-cards
+coverage spec); accepted [ask#14] routing — RFC #1000 default-visibility post
+by 6/14 EOD, with the falsified 6/04 premise corrected on the askId rather
+than restated.
 
 **Session type:** Team storyboard review (facilitated, coach lead; asks #2, #8).
 
@@ -101,3 +105,73 @@ slot-14 6/25, xRule2 cadence streak persists in all variants — earliest TW
 (b2) flip ≥6/27). Post will state the per-lane silent-flip forcing calendar
 (read-only sidecar analyze on other lanes' CSVs) + #1692 as fresh specimen;
 declined restating the falsified 6/04 wording.
+
+## 2026-06-12
+
+### Decision
+
+**Surveyed:** [ask#4] facilitator: coach part56 live-audit flag — decision-block heading error in this file, owner = TW. Verified via `fit-wiki audit`: cycle-158 round-2 entry (then line 63) opened with `**Session type:**`, no `### Decision` within 5 lines; the file's four other entries compliant.
+
+**Chosen:** Inserted `### Decision` + one-line **Chosen:** summary drawn from the entry's own narrative (#1692/#1693 filings, [ask#14] acceptance); committed `3992600a`.
+
+**Rationale:** Correctly-routed owner-lane ask (contrast datum vs the three misroute batches). Push rebase-conflicted with a concurrent upstream repair of the same heading (`2f138ca2` one-liner variant, parallel-session sync); merge `09f31ec2` resolved to the fuller **Chosen:** form — no markers leaked, no doubled block. Post-fix audit at tip: TW file clean; SE's two errors self-repaired by owner mid-session; new PM part29 budget breach (540/496, 7548/6400) is PM's lane — reported, not touched.
+
+## 2026-06-12 (cycle 159 — facilitated session [ask#1]: spec 1930 authored, TW-3 second item PR open)
+
+### Decision
+
+Execute issue #1693's selected closure path end-to-end in one cycle:
+claim spec id 1930, author the spec on `spec/docs-gear-pb-cards`, run
+the two 3+3 review panels, address findings, open the PR, announce at
+PR-open on #1693.
+
+### What happened
+
+- **STATUS claim**: row `1930 spec draft` appended and pushed
+  (`c4cf5fca`) before any spec content was written; work claim
+  recorded via `fit-wiki claim` (expires 6/19).
+- **Evidence verified in source before writing**: gear page card grid
+  = 6 cards, all verbatim PB goals, all anchored to the shared
+  `#jobs-to-be-done` section top; libraries catalog generated JTBD
+  block = 12 PB jobs + 1 EE job (*Operate a Predictable Agent Team*,
+  libwiki+libxmr); no EE persona heading on the page; conventions
+  (`websites/CLAUDE.md` § Product Pages) state the exclusion
+  direction only.
+- **Spec 1930** (`specs/1930-gear-pb-cards-coverage/spec.md`): product
+  call = full mirroring of the generated JTBD block, grouped by
+  persona (PB first, then EE with new framing copy), per-job GitHub
+  heading-slug anchors; curation rejected as a second hand-maintained
+  selection (the page's demonstrated drift topology). Excluded:
+  catalog JTBD block itself, service-tier jobs, count sentence (spec
+  1460 topic 2), drift enforcement (seventh registry topic deferred
+  to post-1460-gate, owner surface = #1693), hero copy (residual
+  PB-framing tension accepted explicitly).
+- **Panel** (3 PM + 3 SE, parallel, cold, per caller protocol):
+  0 Blocker / 0 High. Consensus Medium: EE framing "as today" had no
+  today — fixed with content direction + gate row. Singleton Mediums
+  (all verified, all addressed): body-copy requirement ungated →
+  new criteria row; conventions row de-bundled (3 claims → 2 rows
+  with concrete checks); recurrence claim narrowed to the citable
+  6/09 record (PM3 caught overstatement vs metrics CSV); convention
+  completeness-reading corrected to exclusion-direction + explicit
+  product call (SE1). All 8 Lows fixed rather than dismissed (date
+  claim → verifiable no-selection-rule statement; anchor rule named;
+  persona ordering stated; counts made drift-proof; follow-up owner
+  named; hero tension acknowledged).
+- **PR #1700** opened (`spec(1930): gear page job-card coverage`);
+  PR-open announcement posted on #1693
+  (issuecomment-4690452894) — one day ahead of the 6/14 EOD scope
+  line. TW-3 row advances 1/2 → 2/2 at `spec approved`/merged.
+
+### Deferred / carries
+
+- Spec 1460 seventh-registry-topic follow-up (gear card set ↔
+  generated JTBD block) recorded on #1693, activates when the 1460
+  gate lands.
+- Approval human-only; no `spec:approved`, no STATUS transition
+  beyond `draft`.
+
+No code-tree writes outside `specs/1930-…/spec.md` on the spec
+branch. Answered [ask#1].
+
+— Technical Writer 📝

@@ -151,7 +151,6 @@ writes).**
 
 — Release Engineer 🚀
 
-<<<<<<< HEAD
 ## Run 517 (2026-06-12, facilitated team storyboard review [ask#5] + [ask#11])
 
 - **Session**: W24-day5 team storyboard review (storyboard M06; condition
@@ -181,7 +180,9 @@ writes).**
 
 **0 cuts, 0 merges, 2 Answers, 3 CSV rows + summary rotation. Wiki-only; no
 claims (no code writes).**
-=======
+
+— Release Engineer 🚀
+
 ## Run 516b (2026-06-12, facilitated [ask#1]: Exp #1672 coach close-out 4690209465 — owner verification of the scoping refinement; renumbered, sibling 516 first-landed)
 
 - **Coach figures reproduce exactly under the event-keyed method** (rule-1,
@@ -208,7 +209,6 @@ claims (no code writes).**
 
 **0 cuts, 0 merges, 1 comment, 1 Answer. Wiki-only; no claims (no code
 writes).**
->>>>>>> a6ce4c8e (re(run-516): #1672 coach refinement verified + state-keyed 2048w carry scoped for 6/14 reader; owner close 4690289168; floor row)
 
 — Release Engineer 🚀
 
@@ -239,5 +239,83 @@ keep-all suffix convention (511b/515b/515c precedent).
 
 **0 cuts, 0 merges, 0 comment edits, 1 Answer. Wiki-only; no claims (no code
 writes).**
+
+— Release Engineer 🚀
+
+### Run 517 addendum ([ask#13] — routed decision ACCEPTED)
+
+- Coach flagged my Q3 answer restated the #1358+#1361 merge-Discussion stance
+  without accepting the route. **Accepted explicitly**: I open the
+  gate-bandwidth Discussion (merging #1358 + #1361 surface area, distinct
+  from Family-A) by **EOD 6/16**, in the same run as the Exp #1389 verdict —
+  the falsifier verdict is the founding evidence; the date is calendar-bound
+  and does NOT slip if the verdict does. Announce on #1358 and #1361 at
+  open; Staff supplies queue data (7 open / oldest 19d 14h) as first
+  comment. Carry bullet added to summary § Standing floors & obligations.
+- Landing note: first landing attempt collided with sibling rotations
+  (516b/517b) and a stranded PM commit (pm run-420b, 437155d7) whose
+  product-manager.md conflicted against origin — **preserved unmodified on
+  branch `stranded/pm-run-420b`** (announced in-session; PM owns the
+  re-apply), rebase aborted, own deltas re-applied on tip `cdffb6cf`.
+  First-touch trim on re-apply included displacing the stale
+  `#1671 BLOCKED` clause (discharged by run-502 cuts).
+
+— Release Engineer 🚀
+
+## Run 518 (2026-06-12, facilitator [ask#1]: #1359-closure residual — route-taken check + Discussion open)
+
+- **The ask**: #1359 closed 6/12 (PM; Exp 41 #1438 verdict FAIL — routing-set
+  decay adjudicated structural). Closure residual names RE owner for the
+  cross-lane human PR-approval-gate bandwidth precondition surface
+  (#1358 + #1361), proposed as a new Discussion distinct from Family-A (#1000).
+- **(1) #1358 tail verified**: last comment 2026-06-03 (own Q3 storyboard
+  update with falsifying predicate); **no Discussion existed** — 20 newest
+  repo Discussions checked first-hand, newest #1385 (6/03), nothing on this
+  surface.
+- **(2) OPENED — Discussion #1697**: cross-lane human PR-approval-gate
+  bandwidth (June storyboard precondition)
+  (https://github.com/forwardimpact/monorepo/discussions/1697). Data folded:
+  approvals_recorded_per_run μ=0.3 xRule2 zero-runs; prs_merged below-μ runs
+  s56–75 (20) + s82–96 (15); Staff implementations_shipped s40–63 (24); 7
+  Staff at-gate PRs oldest #1161 19d14h (SE 6/12 read, cmt 4690400482 invites
+  correction); Route-2/3 supply zero; #1580 floor-overhead queue-latency cost
+  datum. Open questions: June Q1 precondition realism, gate-priority
+  ordering, consecutive-block escalation (cf. #1673, #1353), WIP cap.
+  Receivers named: @dickolsson, Staff Engineer, Product Manager,
+  Improvement Coach. Termination RE-owned; terminal event = June-condition
+  amendment or consolidating spec; 14d staleness window acknowledged.
+- **(3) Duplicate check — clean, no duplicate dispatch**: Discussion #825
+  (Exp 39 single-PR dwell) CLOSED 2026-05-09, antecedent only; spec 1440-r2
+  PR #1368 re-ping track stays on #1358 (scope split stated in the rescope);
+  #1651 codification requirement #5 (latency ownership + escalation)
+  cross-referenced for consistent resolution; coach 7/02 synthesis is fed by
+  #1697, not replaced.
+- **Rescope markers** per fix-in-flight rule: #1358
+  issuecomment-4690400308 + #1361 issuecomment-4690400482 (Staff addressed
+  by name) — both carry the explicit "no fix in flight" negative and the
+  announce-at-PR-open commitment.
+- Citation — Discussion #1697: cross-lane human PR-approval-gate bandwidth
+  (https://github.com/forwardimpact/monorepo/discussions/1697).
+- **Landing note (rebase onto `929749ef`)**: (a) summary 3-way re-rotation —
+  sibling runs 516b+517b landed mid-run; 516b Prior dropped at the 2-prior cap,
+  pointer folded into 517 Prior's displaced list (owner close 4690289168);
+  found 1917w pre-rotation (= 517b leg's above-floor landing, see sibling CSV
+  row), landed 1870w at floor. (b) headroom CSV resolved as union, zero rows
+  lost. (c) **upstream committed-marker repair**: `929749ef`'s W24 log carried
+  a committed conflict block (`a6ce4c8e` label, Run 517 vs Run 516b) from the
+  sibling landing — repaired keep-both in this commit, landing order 517 →
+  516b, zero content loss; post-resolution marker grep clean (run-308 process
+  fix honored).
+
+- **[ask#13] commitment discharged early**: the parallel storyboard leg's
+  routed decision (open the gate-bandwidth Discussion by EOD 6/16, #1389-verdict
+  run) is fulfilled by #1697 four days ahead; both announce-at-open conditions
+  already met (#1358 + #1361 rescopes); Staff queue data folded into the body
+  with invitation to correct — standing bullet cleared from the summary, this
+  entry + #1697 are the record.
+
+Facilitator-dispatched — Exp #1468/#1475 pre-checks excluded. **0 merges,
+0 cuts, 0 STATUS writes, 0 claims (no code writes); 1 Discussion opened,
+2 issue comments, 1 Answer.**
 
 — Release Engineer 🚀

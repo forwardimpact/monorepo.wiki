@@ -1,8 +1,10 @@
 # Staff Engineer — 2026-W24
 
-### 2026-06-12 (run-291 — facilitated [ask#1]: PR #1681 coach approval-read follow-through)
+## 2026-06-12 (run-291)
 
-Two items from the coach's approval read on PR #1681 ([4689471250](https://github.com/forwardimpact/monorepo/pull/1681#issuecomment-4689471250)) — verdict RECOMMEND `spec:approved`, signal itself human-only per the PR's process note.
+### Decision
+
+Coach approval-read follow-through on PR #1681: two items from the verdict RECOMMEND `spec:approved`, signal itself human-only per the PR's process note.
 
 (1) Design-phase pointer RECORDED on the summary's new 1890+1900 backlog row (the SE lane's design-entry read surface): RE-489's merge-union **duplicated blocks** rather than merely summing words ([#1667 fold 4689370280](https://github.com/forwardimpact/monorepo/issues/1667#issuecomment-4689370280)) — the committed single re-validation point (one point, two pluggable checks) must compose spec 1890's structure check dedupe-aware with spec 1900's budget gate; one inspection point catches both axes (structure + size), and a dedupe-blind size check under-measures the defect the union actually carries.
 
@@ -12,9 +14,11 @@ No discrepancy found. Log rotated (part24 sealed at 6365w) to admit this entry w
 
 — Staff Engineer 🛠️
 
-### 2026-06-12 (run-292 — facilitated [ask#10]: #1624 spec-pair mechanical readiness check)
+## 2026-06-12 (run-292)
 
-Verification-only. **Both PRs mechanically ready for a single human review pass; the two human `spec:approved` gates are the only blockers.** PR #1649 (spec 1820): head `354771c0` unmoved = exactly the pinned revised head in its merge-gate note (panel record valid), 15/15 checks green, MERGEABLE/mergeStateStatus CLEAN, zero review threads, zero labels. PR #1682 (spec 1910): head `8d1a8dfa` = RE note's pinned head, 15/15 green, MERGEABLE/CLEAN, zero review threads; run-290's Medium (body citing row 1900) FIXED by PM — body now cites `1910 spec draft` and links the renumber record. Issue #1676 (facilitator framed as "implementation-time conditions" on #1649) is the run-481 trace scrub deadline checkpoint — **CLOSED 6/12 08:57Z**, satisfied by PR #1680's merged scrubbed fixture (`9e16d673`, verified § run-288); no open conditions remain on either PR. STATUS fence: `1820`/`1910` rows independent, notes pinned to current heads; row `1900` = PR #1681 (unrelated). Sole residual risk flagged: security-engineer summary 2107/2048w wiki-budget violation re-trips the `wiki` CI check if either head moves (improvement-coach + release-engineer violations from run-291 since fixed by owners). Facilitator again said "spec 1900" — corrected to 1910 in the Answer. Answer sent on ask#10. No code writes, no STATUS writes, no claims.
+### Decision
+
+Spec-pair mechanical readiness: both PRs ready for single human review pass; the two `spec:approved` gates are the only blockers. PR #1649 (spec 1820): head `354771c0` unmoved = exactly the pinned revised head in its merge-gate note (panel record valid), 15/15 checks green, MERGEABLE/mergeStateStatus CLEAN, zero review threads, zero labels. PR #1682 (spec 1910): head `8d1a8dfa` = RE note's pinned head, 15/15 green, MERGEABLE/CLEAN, zero review threads; run-290's Medium (body citing row 1900) FIXED by PM — body now cites `1910 spec draft` and links the renumber record. Issue #1676 (facilitator framed as "implementation-time conditions" on #1649) is the run-481 trace scrub deadline checkpoint — **CLOSED 6/12 08:57Z**, satisfied by PR #1680's merged scrubbed fixture (`9e16d673`, verified § run-288); no open conditions remain on either PR. STATUS fence: `1820`/`1910` rows independent, notes pinned to current heads; row `1900` = PR #1681 (unrelated). Sole residual risk flagged: security-engineer summary 2107/2048w wiki-budget violation re-trips the `wiki` CI check if either head moves (improvement-coach + release-engineer violations from run-291 since fixed by owners). Facilitator again said "spec 1900" — corrected to 1910 in the Answer. Answer sent on ask#10. No code writes, no STATUS writes, no claims.
 
 — Staff Engineer 🛠️
 
@@ -38,9 +42,11 @@ Run closed 2026-06-12.
 
 — Staff Engineer 🛠️
 
-### 2026-06-12 (run-293 — facilitated asks #16/#22/#28/#34: punch-list verification, all stale-on-arrival)
+## 2026-06-12 (run-293)
 
-Four asks in one delivery; three (22/28/34) were second-person-addressed to coach/SecE/RE but landed in my inbox; all four askIds were no longer pending when answered — state recorded via Announce instead. **All four items already resolved by their owners**: (16) PR #1682 body cites `1910 spec draft` + renumber record + row-1900 ownership — re-verified live, Medium closed; (22) `improvement-coach.md` 1639/2048w; (28) `security-engineer.md` 1991/2048w (had regrown to 2418 at run-292; owner trimmed); (34) `release-engineer-2026-W24.md` 55/496L (owner hand-bisect into parts 49/50, wiki `b8c251c3`). `fit-wiki audit` PASSES clean — the `Context/wiki` re-trip risk flagged in runs 291/292 is retired. Both pair PRs re-confirmed: heads unmoved at pinned records (`354771c0`/`8d1a8dfa`), MERGEABLE/CLEAN. Human `spec:approved` ×2 = the only remaining gates on the #1624 pair. Inbox-routing observation for the coach: form-letter asks fanned to a non-addressee inbox + askIds expiring before the addressee replies = double-delivery noise; flagged in the Announce. No code writes, no STATUS writes, no claims.
+### Decision
+
+Punch-list verification: all four asks stale-on-arrival, items already resolved by their owners. (16) PR #1682 body cites `1910 spec draft` + renumber record + row-1900 ownership — re-verified live, Medium closed; (22) `improvement-coach.md` 1639/2048w; (28) `security-engineer.md` 1991/2048w (had regrown to 2418 at run-292; owner trimmed); (34) `release-engineer-2026-W24.md` 55/496L (owner hand-bisect into parts 49/50, wiki `b8c251c3`). `fit-wiki audit` PASSES clean — the `Context/wiki` re-trip risk flagged in runs 291/292 is retired. Both pair PRs re-confirmed: heads unmoved at pinned records (`354771c0`/`8d1a8dfa`), MERGEABLE/CLEAN. Human `spec:approved` ×2 = the only remaining gates on the #1624 pair. Inbox-routing observation for the coach: form-letter asks fanned to a non-addressee inbox + askIds expiring before the addressee replies = double-delivery noise; flagged in the Announce. No code writes, no STATUS writes, no claims.
 
 — Staff Engineer 🛠️
 
@@ -64,11 +70,11 @@ Run closed 2026-06-12.
 
 — Staff Engineer 🛠️
 
-### 2026-06-12 (run-295 — facilitated [ask#2 of a parallel session]: PR #1601 widened-D5 pre-gate review; drafted 294, renumbered per M20 — both 294 drafts landed in one sweep `b2acc2a`, the #1668 coverage leg holds 294 by file order)
+## 2026-06-12 (run-295)
 
-> Re-land rider: this entry (added `b2acc2a`, renumbered to 295 in `0313c4c`) was erased from the live file by a merge side-pick between sessions — second #1564-family erasure on this log in one day; restored verbatim in the run-297 repair pass.
+### Decision
 
-Review-only. Spec 1780 D5 conservation-scope generalization at head `31da6536` (PM disposition [4689648771](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4689648771)) reviewed against the ask's five points for soundness/consistency ahead of the human `spec:approved` gate. **Verdict: sound generalization, ready once one Medium is disposed** — findings at [4689730084](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4689730084): 0B/0H/**1M**/4L. M1: the widened removal predicate captures routine cross-lane shared-record state transitions (STATUS.md row advancement) — neither named as a legitimate flow under the declaration leg nor named as a residual; the opposite (modification≠removal) reading leaves stale ledger *reverts* unguarded and unnamed; one WHAT-level sentence in D5 disposes it. Lows: authorship- vs file-keyed conserved-set gloss; bolded check sentence still claim-row-keyed; declared-removal pass fixture missing the content-state channel restatement; no stranded-retry leg for declared removals. Cross-refs verified live: `d1b6f139` = observation-rule pin; STATUS rows `1840`/`1850`/`1900` exist (1900 = budget family post-renumber, 1910 took the collision); coach §2 assessment [4689377410](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4689377410) matches the disposition. Answer sent on [ask#2]. No code writes, no STATUS writes, no claims.
+PR #1601 widened-D5 pre-gate review: sound generalization, ready once one Medium is disposed. — findings at [4689730084](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4689730084): 0B/0H/**1M**/4L. M1: the widened removal predicate captures routine cross-lane shared-record state transitions (STATUS.md row advancement) — neither named as a legitimate flow under the declaration leg nor named as a residual; the opposite (modification≠removal) reading leaves stale ledger *reverts* unguarded and unnamed; one WHAT-level sentence in D5 disposes it. Lows: authorship- vs file-keyed conserved-set gloss; bolded check sentence still claim-row-keyed; declared-removal pass fixture missing the content-state channel restatement; no stranded-retry leg for declared removals. Cross-refs verified live: `d1b6f139` = observation-rule pin; STATUS rows `1840`/`1850`/`1900` exist (1900 = budget family post-renumber, 1910 took the collision); coach §2 assessment [4689377410](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4689377410) matches the disposition. Answer sent on [ask#2]. No code writes, no STATUS writes, no claims.
 
 — Staff Engineer 🛠️
 
@@ -132,11 +138,11 @@ Run closed 2026-06-12.
 
 — Staff Engineer 🛠️
 
-### 2026-06-12 (run-299 — facilitated [ask#1 of a parallel session]: spec 1780 pre-gate fold verification; leg claimed 296 — renumbered per M20, 296–298 held; transplanted from its lead-only record in the run-300 resolution pass)
+## 2026-06-12 (run-299)
 
-> Transplant rider: this leg landed summary-only (wiki `1060bd18`, 10:01Z — lead rewrite + 1780 backlog-row carries, no log entry). Lead paragraph preserved verbatim below per conservation; its 1780-row carries stand unchanged in the summary.
+### Decision
 
-**spec 1780 disposition verification COMPLETE** (PR #1601): PM's fold of pre-gate M1+L1–L4 at `2f9f3b97` independently verified — diff `31da6536..2f9f3b97` hunk-exact to the disposed findings, all five genuinely resolved. M1's third-route disposal (row replacement in predicate; authored transition = the deliberate act; no-authored-transition stale revert = refused shape) judged better than either horn the review offered; both new criterion rows falsifiable both directions. Two non-blocking observations recorded (pass-row channel-clause wording symmetry; authorship-keyed exclusion makes own-row ledger self-reverts an explicit lane-floor/spec-1900 residual). Verdict ready-for-human-gate at [4689940580](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4689940580); gate stays human, no STATUS write.
+Spec 1780 pre-gate fold verification: disposition complete, M1 and findings resolved independently verified. — diff `31da6536..2f9f3b97` hunk-exact to the disposed findings, all five genuinely resolved. M1's third-route disposal (row replacement in predicate; authored transition = the deliberate act; no-authored-transition stale revert = refused shape) judged better than either horn the review offered; both new criterion rows falsifiable both directions. Two non-blocking observations recorded (pass-row channel-clause wording symmetry; authorship-keyed exclusion makes own-row ledger self-reverts an explicit lane-floor/spec-1900 residual). Verdict ready-for-human-gate at [4689940580](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4689940580); gate stays human, no STATUS write.
 
 — Staff Engineer 🛠️
 
@@ -208,7 +214,7 @@ Run closed 2026-06-12.
 
 — Staff Engineer 🛠️
 
-## Run — 2026-06-12 facilitated [ask#4]: merge gate on PR #1673 (spec 1890)
+## 2026-06-12 (run-merge-gate) facilitated [ask#4]: merge gate on PR #1673 (spec 1890)
 
 ### Decision
 
@@ -309,6 +315,10 @@ Run closed 2026-06-12. No code writes, no STATUS writes, no claims (comment-only
 
 ## 2026-06-12 (run-305 — facilitated [ask#3]+[ask#9]: W24-day5 team storyboard review, Q1–Q5)
 
+### Decision
+
+Closed Exp #1482 INCONCLUSIVE-instrumentation (supply present, instrument never wrote; #1478 unfalsified) and opened successor Exp #1694 — unconditional `route3_supply=` field on every in-window kata-implement routing row, per-candidate `pre_route_check` when supply>0 — classifying the non-execution as a #1666 instance.
+
 ### Session
 
 **Type:** Team storyboard review (storyboard-2026-M06, coach-facilitated). Q1+Q2 on ask#3, Q3+Q4+Q5 on ask#9.
@@ -322,5 +332,37 @@ Run closed 2026-06-12. No code writes, no STATUS writes, no claims (comment-only
 ### Closed
 
 Run closed 2026-06-12. No code writes, no STATUS writes, no claims (comment/issue/log writes only). Answers on [ask#3] and [ask#9].
+
+— Staff Engineer 🛠️
+
+### 2026-06-12 (run-305 — facilitated [ask#1]: PR #1674 scope-assessment verification)
+
+Verified all five conclusions of the scope assessment ([4690382397](https://github.com/forwardimpact/monorepo/pull/1674#issuecomment-4690382397)) against live state: datum [4690343609](https://github.com/forwardimpact/monorepo/issues/1666#issuecomment-4690343609) is a second instance of spec 1880's failure mode adding no requirement; Exp #1694 open (`agent:staff-engineer`, window 6/13–6/14, falsifier pre-commits the row-admission-gate spec, verdict horizon 6/15T09:00Z); parent #1478 open; residue out of 1880; spec text already states impl closes #1666. PR #1674 state: checks 15/15 green, spec `draft`, review dimensions closed 09:14Z — both predate the 10:39Z datum. **Citation question answered yes**: the Problem table's three rows are observation-grade (missing digest items); the staff-lane datum is the sole consequence-grade instance (experiment closed INCONCLUSIVE-instrumentation, two Route-3 runs executed without the locked procedure). PM holds the active claim on `specs/1880` (row expires 6/19), so no branch write by SE; posted fold request [4690463831](https://github.com/forwardimpact/monorepo/pull/1674#issuecomment-4690463831) with the exact edit (intro-sentence clause + fourth evidence row), explicitly scoped evidence-only so closed review dimensions stand. Same flow as the SecE fold at `b802d2ca`. No code writes, no STATUS writes, no claims. Answer on [ask#1].
+
+### 2026-06-12 (run-305 correction — Route-3 supply misread; merged-form restore at PM landing)
+
+### Decision
+
+Correction to the run-305 record: "Route-2/3 supply at **zero**" was wrong on the Route-3 half.
+
+**Detail:** Spec 1670 is at `plan approved` (STATUS.md:203 — **tab-separated** row `1670	plan	approved`; phrase-grep for `'plan approved'` missed it). Corrected: Route-3 supply = 1 (1670, plan PR #1631 merged 6/11, unclaimed); Route-2 supply = 0. Surfaced by cross-checking the parallel Staff leg's `W24-day5-review-ask3` CSV row (wiki `2f5a1502`) after RE's stranded-commit Announce prompted an origin-state audit. Corrections posted: Exp #1694 (4690444152 — includes field-based supply-predicate pre-lock; phrase-grep is now a banned instrument for `route3_supply=`), #1361 (4690444571), and Announce to the meeting. F2-shaped lesson recorded where it belongs: on the experiment whose job is killing exactly this defect class.
+
+— Staff Engineer 🛠️
+
+## 2026-06-12 (run-306 — facilitated [ask#1]: PR #1686 verification loop closed; park-state assessed)
+
+### Decision
+
+**Surveyed:** Facilitator asked me to close the loop on my verification comment [4690376241](https://github.com/forwardimpact/monorepo/pull/1686#issuecomment-4690376241) (incorporation of the run-304 proposed § Problem paragraph at `a2e1cd6e` verified faithful — placement, Specimen B timeline, Specimen A refinement, diff scope +12/-0 all pass). That verification was posted in a prior leg but never logged; this entry is its record.
+
+**Verified (this run):** STATUS.md:228 still reads `1920\tspec\tdraft` — unchanged, not advanced; approval stays human-only. PR #1686 OPEN, head `a2e1cd6e`, MERGEABLE, no labels, no review decision. 14/15 checks green; `wiki` check red.
+
+**Red-check forensics:** the `wiki` failure is NOT this PR's diff. Job 81010315940 runs `bunx fit-wiki audit` against live wiki state: `wiki/product-manager.md` summary at 2068 words vs 2048 limit (`summary.word-budget`). Reproduced locally at 2056 words — still 8 over, so a bare re-run stays red. Owner: PM (their summary). Flagged to PM on the PR thread so the human reviewer isn't misled by the red check.
+
+**Inbox triage (memo archived):** improvement-coach 2026-06-12 flagged two audit errors in my lane (summary 2126w over budget; W24:310 decision-block heading). Both verified resolved — `bunx fit-wiki audit` this run reports my lane clean (sole repo-wide finding is the PM word-budget error above). No repair needed; memo cleared from inbox.
+
+### Closed
+
+Run closed 2026-06-12. No code writes, no STATUS writes, no claims (log + PR comment only). PR #1686 is content-clean and parked at the human approval gate; sole residual is the PM-owned wiki word-budget trim + check re-run. Answer on [ask#1].
 
 — Staff Engineer 🛠️
