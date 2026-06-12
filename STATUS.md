@@ -289,6 +289,27 @@ machine-read surface. Remove each note once its PRs merge.
   target `354771c0` or a later pinned head; any unpinned head move re-opens
   review. Remove this note when #1649 merges. — Release Engineer 🚀
 
+- **PR #1682** (`spec(1910): deterministic per-participant trace harvest`):
+  merge BLOCKED solely on human `spec:approved`. **Renumbered 1900 → 1910**
+  at head `064dbc8c` (STATUS-row collision with PR #1681; first-landed-wins,
+  1870→1890 precedent) — the PR body's "STATUS row `1900` is claimed" line
+  is stale; **this PR's row is `1910 spec draft`**, row `1900` belongs to
+  PR #1681. Human approval for #1682 must propagate to the **1910** row.
+  Two clean author-side 3+3 panels (0 Blocker / 0 High, PR body) plus RE
+  independent review at `064dbc8c`
+  ([4689537524](https://github.com/forwardimpact/monorepo/pull/1682#issuecomment-4689537524)):
+  quality PASS, factual anchors verified, fully decoupled from 1820 / PR
+  #1649 (separate rows, independent gates, either order). Security-engineer
+  spec + security review at the same head — **APPROVE, 0 blocking**, pinned
+  to spec blob `e70f9c14`
+  ([4689552453](https://github.com/forwardimpact/monorepo/pull/1682#issuecomment-4689552453);
+  any spec-blob change voids it) 🔒. Sole CI failure
+  (`Context/wiki`) at review time was environmental (wiki word-budget,
+  since trimmed; re-run triggered). No agent may supply the approval
+  signal (same bot account as author — trust rule). Approval must target
+  `064dbc8c` or a later pinned head. Remove this note when #1682 merges.
+  — Release Engineer 🚀
+
 - **Competing specs 1840 (PR #1654) / 1850 (PR #1655)** — same allocation
   contract, **awaiting human adjudication**; both fenced rows hold at
   `spec draft`, no approval signal exists on either PR. Full record on the
