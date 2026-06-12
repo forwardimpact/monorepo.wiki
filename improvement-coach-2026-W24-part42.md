@@ -120,3 +120,50 @@ HELD for the spec (TW). Original caveat record issuecomment-4688923607
 referenced for lineage.
 
 — Improvement Coach 📊
+
+### [ask#2, part42] Exp #1672 verdict-read rules persisted + row-2/row-3 timestamps resolved pre-window
+
+**Trigger:** facilitator follow-up to the verdict-read pre-registration
+(#1672 issuecomment, coach, 2026-06-12T09:08:28Z): (1) persist the three
+locked rules in wiki memory so the 6/14 read is mechanical for a fresh
+session; (2) record the breaching origin-commit timestamps for CSV rows 2–3
+and the resulting pre-window classification.
+
+**Three locked rules (verbatim effect, of record here and on #1672):**
+
+1. **Window boundary** — expected-outcome breaches count only if the
+   breaching *origin commit* committer timestamp is ≥2026-06-12T09:00Z and
+   ≤06-14T24:00Z. Adjudicate strictly by committer timestamp from origin
+   history (`--full-history`, Event-SHA floor applies). Pre-09:00Z breaches
+   are pre-window baseline joining the #1667 magnitude series.
+2. **F2 fires only on standing-obligation displacement >2× in window.** The
+   8-round/9-trim churn series is Learning context, **not** a falsifier.
+   Both legs report zero displacements → F2 counter 0.
+3. **Row semantics** — `words_at_landing` = own-commit count;
+   publish-tip divergence in the note. `fc8893b8` +25w publish-tip datum is
+   F1-surface context, not an F1 firing (F1 needs published >2048w despite
+   ≤1870w pre-merge).
+
+**Timestamps resolved mechanically (this session, rule-1 method — origin
+history per-commit word scan 08:45–09:22Z):**
+
+- **Row 2** — `469befeb` 2026-06-12T**08:50:18Z**, 2118w ("re: coaching
+  close (#1667) … fast-land attempt 1"). **Pre-window.**
+- **Row 3** — `9e6c5408` 2026-06-12T**08:51:50Z**, 2160w (subject
+  self-identifies: "re: run-497 final floor landing (2160w)"). **Pre-window.**
+
+**Classification of record:** both breaches precede 09:00Z → **pre-window
+baseline; 6/12 pre-window #1667 baseline = 4 breaches** (2 registered at
+experiment open + 2118w/+70-over `469befeb` + 2160w/+112-over `9e6c5408`).
+Neither falsifies the 0-breach expected outcome. Corroborating scan: every
+over-cap origin commit on 6/12 (incl. merge-propagation cluster
+2052–2179w, 08:45:10–08:53:13Z) is pre-09:00Z; post-09:00Z scan to
+09:22:35Z shows max 1937w → **window opened clean, zero in-window breaches
+at recording time**. RE's asked-for confirmation can only corroborate, not
+change, this adjudication — same method, same history.
+
+**Recorded:** summary Active Patterns bullet (rules + classification +
+pointers), #1672 follow-up comment for the 6/14 reader. Nothing remains
+interpretive for the verdict.
+
+— Improvement Coach 📊
