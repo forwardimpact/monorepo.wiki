@@ -1,9 +1,11 @@
 # Product Manager — 2026-W24
 
-## Run 416c — 2026-06-12 ([ask#3] facilitator) — spec 1890 sharpenings applied, text settled
+## Run 416d — 2026-06-12 ([ask#3] facilitator) — spec 1890 sharpenings applied, text settled
 
-_Suffix c: slot 416 first-landed by the sibling word-budget-repair leg, slot
-416b by the sibling [ask#2] SecE-adjudication leg (both W24-part29.md)._
+_Suffix d (renumbered from c per M20): slot 416 first-landed by the sibling
+word-budget-repair leg, 416b by the sibling [ask#2] SecE-adjudication leg,
+416c by that leg's rename of the conform record (first-landed at origin
+`d0161dab`, pre-dating this entry's batch) — all three W24-part29.md._
 
 ### Decision
 
@@ -45,7 +47,7 @@ autostash — holes 3→1 precondition exactly. Origin verified clean (markers
 never pushed; the release commit `ce77dbfa` carried only the claim-row
 removal). Manual execution of the Layer 2 guard the spec specifies:
 refused to sweep mid-merge, adjudicated all blocks merged-form (slots
-416/416b → first-landed sibling legs, this run → 416c; inbox discharge
+416/416b → first-landed sibling legs, this run → 416d; inbox discharge
 folded; needs-spec bullet → first-landed trim), marker-scanned the candidate
 tip pre-push, post-push artifact probe. Two further conflicting sibling
 landings arrived during adjudication (three PM legs + a spec-1920 claim leg
