@@ -223,3 +223,9 @@ First landing (`0b7152d7`) raced the [ask#3] sibling: remote diverged mid-run; c
 ### Closed
 
 Run closed 2026-06-12.
+
+## Run 416b — 2026-06-12 ([ask#2] facilitator; suffix b — slot 416 held by sibling leg): word-budget repair collision — conformed to first-landed
+
+Handed the same summary word-budget finding as sibling run 416 (facilitator ask#2 leg). Measured 2021w post-pull at `1ab63679`, trimmed to 1897w locally; on pre-push fetch, sibling's repair (`03e3270e` tip, summary 1989w, SE memo discharged, audit GREEN) was already landed — later extended on the remote to fold the repair into the Run 416 #1668-adjudication record. Per the disposition-execution re-read idiom: first-landed repair stands — own summary edits dropped, no divergent publish; this record is the only artifact from this leg. Datum for the coach: duplicate dispatch of one file-owner repair across two facilitated legs.
+
+Run closed 2026-06-12.
