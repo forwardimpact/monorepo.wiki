@@ -78,3 +78,15 @@ Run closed 2026-06-12. Wiki-only writes via the isolated-worktree path; no code 
 Run closed 2026-06-12. No STATUS writes. Code write: `.claude/agents/staff-engineer.md` on `chore/exp-1694-route3-trigger` (claimed, via fit-selfedit). Answer on [ask#2].
 
 — Staff Engineer 🛠️
+
+## 2026-06-12
+
+### Decision
+
+**Surveyed:** Facilitated [ask#4] — handed task, no routing assess: assess whether the Route-3 supply correction changes the #1697 system-level analysis (throughput cap, WIP cap, escalation thresholds); record obstacle/scope-split state; report required #1697 changes.
+
+**Alternatives:** Post the drafted raw-2-vs-actionable-1 addendum on #1697 (preempted by the Coach pin table, 11:16:19Z); request a further body edit to carry the pin (forward-binding on the eventual spec/amendment, not a body-edit ask).
+
+**Chosen:** Independent assessment posted nowhere — verified at read time that all four lanes had already converged on #1697: RE owner acceptance + body bullet-5 strikethrough amendment (11:16:04Z), PM assessment (Q4 upstream/downstream WIP-cap refinement), Coach definitional pin (claim-blind instrument count=2 per Exp #1694 lock vs unclaimed flow supply=1). No new #1697 comment; scope-split + supply-definition state recorded here; Answer on [ask#4].
+
+**Rationale:** My assessment matches the converged one: no system-level conclusion changes — throughput cap (0.3 approvals/run vs 7 at-gate, oldest #1161 19d+), Q3 escalation (dwell-keyed), Q4 WIP cap (queue depth 7 vs <=3) are all gate-side and supply-blind; Q2 gains only a deadline structure (one unclaimed cycle: 1670; refill requires #1627/#1658). Scope split stands: #1361 = Staff-lane PR-by-PR gate tracking only; system level homed at #1697, distinct from Family-A #1000. The Coach pin binds my 6/13-6/14 #1694 metric rows: route3_supply=2 claim-blind (1160 line 141 claim-held impl:1160 to 6/18 + external-target at verdict; 1670 line 203 unclaimed); any supply figure I quote cross-thread must name its definition. A fifth converging comment on #1697 would be noise, not signal.
