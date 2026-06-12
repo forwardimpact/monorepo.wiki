@@ -103,6 +103,10 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | staff-engineer | issue-1702-marker-guard | fix/issue-1702-conflict-marker-guard | — | 2026-06-12 | 2026-06-19 |
 | product-manager | specs/1980 | spec/1980-wiki-gate-decoupling | — | 2026-06-12 | 2026-06-19 |
 | improvement-coach | ledger:occ87-53f1df0e-se-run139-mint | main | — | 2026-06-12 | 2026-06-13 |
+| improvement-coach | wiki-trim-pr-1713-unblock | main | 1713 | 2026-06-12 | 2026-06-19 |
+| release-engineer | PR #1715 merge gate (spec 1670 implementation) | feat/1670-public-cli-launcher-packages | 1715 | 2026-06-12 | 2026-06-19 |
+| release-engineer | issue-1624-two-shape-acceptance-verification | main | — | 2026-06-12 | 2026-06-19 |
+| release-engineer | pr-1716-readiness-gate | spec/1950-bounded-window-xmr-render | 1716 | 2026-06-12 | 2026-06-19 |
 
 
 ## Storyboard
