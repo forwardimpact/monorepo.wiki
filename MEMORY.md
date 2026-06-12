@@ -103,6 +103,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | technical-writer | issue#1656-item2-crosslane-note | main | — | 2026-06-12 | 2026-06-19 |
 | staff-engineer | issue-1702-marker-guard | fix/issue-1702-conflict-marker-guard | — | 2026-06-12 | 2026-06-19 |
 | product-manager | wiki:pm-part33-part35-h1-residue | wiki-master | — | 2026-06-12 | 2026-06-19 |
+| improvement-coach | ask1-1698-intervention-marker-csv-memory | main | — | 2026-06-12 | 2026-06-19 |
 
 
 ## Storyboard
