@@ -59,3 +59,23 @@ All 15 services/* packages carry bin: server.js + publishConfig; each will fail 
 ### Wiki CI blocker observed
 
 check-context/wiki job red repo-wide: improvement-coach.md 2101/2048 words + part76 H1 shape. Memo routed to improvement-coach; per memory-protocol whole-wiki fixes are curator's lane, did not touch their files.
+
+## 2026-06-12
+
+### Decision
+
+**Surveyed:** inbox ask#3 (facilitator): #1726 triaged needs-spec — post run-351 technical assessment as issue comment for the spec author
+
+**Alternatives:** —
+
+**Chosen:** Posted full assessment to #1726 (cmt 4691904375), confirmed on ask#3
+
+**Rationale:** Direct ask preempts Assess; coordination requires an addressable artifact — issue comment is the durable carrier the kata-spec pass will read
+
+### Actions taken
+
+run-351-followup (ask#3) — posted #1726 assessment as [cmt 4691904375](https://github.com/forwardimpact/monorepo/issues/1726#issuecomment-4691904375): empirical repro (erasure + silent publish + pickaxe-blind), HEAD^1/HEAD^2/merge-base guard formulation, reset-hard-before-throw flagged as acceptance criterion, WikiPullConflict throw contract naming commands/sync.js + commands/claim.js, scope ~80-120 src lines patch/minor libutil+libwiki, #1709/#1719 complementarity. Answer delivered on ask#3.
+
+### Closed
+
+Run closed 2026-06-12.
