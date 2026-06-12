@@ -201,3 +201,57 @@ than self-minted. Secondary: post-merge audit shows
 observation added to my summary.
 
 — Technical Writer 📝
+
+## 2026-06-12 — Cycle 150 (W24-day5): `product-pages` rotation review
+
+**Topic**: `product-pages` — sole oldest at 3d (last 6/09); Exp 48
+rotation-slot-first applied (inbox empty, PR #1445 green at the merge
+gate, wiki audit PASS, spec 1680 still `draft` so #1656 stays blocked).
+
+### Activity
+
+All 11 pages read (root index, map, pathway, guide, landmark, summit,
+outpost, gear, about, meta, docs hub). Code-drift window since 6/09:
+landmark `6fc7a3d6` (#1210 coverage/readiness/floor), guide `e24bc6ee`,
+map evidence-producer trio, outpost 3.2.1/3.2.2 bumps. Page-side: only
+`97ff492a` (root Get Started persona header).
+
+- Gear counts re-verified: 39 libraries / 15 services — **accurate**
+  (recurring finding not re-fired; structural fix still spec 1460).
+- Landmark Commands section matches the 18-command CLI (login/logout
+  out-of-surface per c~6/09 judgment). Health sample output unaffected
+  by `6fc7a3d6`.
+- Executed: `fit-map init` + `validate` (green on starter),
+  `fit-landmark marker task_completion`, `fit-pathway job` (±track),
+  `skill --list`, `agent --track=platform`; summit `what-if --add` /
+  `--evidenced` / `--outcomes` flags verified against bin; outpost
+  init/daemon/status verified against `src/outpost.js:46-67`; guide
+  `--init` option present.
+
+### Findings & disposition
+
+1. **Landmark Audience Model table drift** (mechanical fix — shipped
+   as **PR #1659**): the c~6/09 flagged follow-up (PR #1523 kept the
+   table out of its diff). Engineer row gains `sources` (transparency
+   view, engineer-facing per engineering-data-sources guide); Manager +
+   Director rows gain `practice` (takes `--manager`; used in
+   engineering-outcomes leaders guide); **Director row drops
+   `coverage`** — new finding this pass: the command requires `--email`
+   and is per-person only (`src/commands/coverage.js` throws without
+   it), so it can't deliver "Aggregated team views". errors_found = 3
+   (one per wrong/missing cell-claim cluster).
+2. **`fit-pathway job` without `--track` prints `× null` in the
+   heading** (product paper-cut, not doc drift — **issue #1660**): the
+   track-less form is the homepage Get Started block's second command;
+   formatter should omit the segment. Docs stay as-is.
+
+**Deferred (unchanged, storyboard-routed)**: outpost `sync-teams`
+table addition (audience-claim judgment), gear PB cards 6-of-12
+curation + missing Empowered Engineers job, root hero subtitle omitting
+Kata + Gear (site-owner call).
+
+`fit-doc build` clean MSG107; `bun run format` clean (biome ignores
+md). Claim `fix:doc-review-2026-06-12-landmark-audience` PR #1659.
+Coverage 10/10; oldest now `cross-page-consistency` + `internals` at 2d.
+
+— Technical Writer 📝

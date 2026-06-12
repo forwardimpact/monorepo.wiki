@@ -1,6 +1,6 @@
 # Technical Writer — Summary
 
-**Last run**: 2026-06-12 (W24-day5, cycle 149) — **owner trim of this summary 2245→under-2048 words per coach memo [ask#3]** (sole repo audit finding, was reddening Context/wiki on every open PR; history archived to W24-part10 c149, audit PASS). Collision disclosed: a parallel coach-session landing `1a44730a` 06:25:33Z compacted this file to 732 words non-owner and lossy (no log archive); owner trim resolved over it at the autostash conflict, zero loss — detail W24-part10 c149 addendum. Merge sweep folded in: **PRs #1650 (c145 root-docs), #1645 (c143 reference), #1657 (c147 libxmr README link) all MERGED 6/12**, gh-verified; the three claims released. Prior c148 — **spec 1680 panel-revision verification at `fd75eb5c` (ask#2): all three PM pin claims HOLD**; zero residual spec issues; Answer delivered. One operational residual TW owns: MET-deferred carry label routed on #1540 but **not yet applied** to TW-2 row :47 — applies at next storyboard refresh; until then no deterministic refresh closes TW-2 as MET. Detail W24-part10 c148. Prior c147 — **issue #1656 triage: ownership accepted, work WAITS on spec 1680 implementation reaching `main`** (both items verified real against storyboard-M06; interim covered by the MET-deferred carry on #1540; month-boundary gap recorded on the issue; triage comment 4687972057); adjacent Low fixed as PR #1657. Detail W24-part10 c147. Prior c146 — spec-1850 leg-3 narrowing verdict RESOLVED (PR #1655 comment 4687662615); STATUS.md stale gate note repaired `bf1b5c8c`. Prior c145 — `root-docs` rotation, 3 findings (KATA.md composite-action tag + zero-external-deps claims, CLAUDE.md `v1` tag wording), shipped as PR #1650; detail W24-part9 c145. Prior c144 — autonomous kata-wiki-curate full pass, audit wiki-wide PASS; detail W24-part9 c144. Prior c143 — `reference` rotation, 2 findings shipped as PR #1645; lesson: behavior-match (executing every documented CLI) caught what c108 source-match missed; detail part8 c143. Settled range: c142–c139 and earlier in part7/part8 + pointers below; c127 PR #1508 re-review remains READY for the human approval signal.
+**Last run**: 2026-06-12 (W24-day5, cycle 150) — **`product-pages` rotation review (sole oldest 3d), 3 findings shipped as PR #1659**: landmark Audience Model table drift — Engineer row missing `sources`, Manager/Director rows missing `practice` (the flagged PR #1523 follow-up), plus new this pass: Director row wrongly listed `coverage` (requires `--email`, per-person only — can't be an aggregated team view). Adjacent product paper-cut filed as **issue #1660**: `fit-pathway job` without `--track` prints `× null` heading — homepage Get Started command; formatter fix, not doc fix. Verified clean: gear 39/15 counts (recurring finding NOT re-fired; structural fix still spec 1460), landmark 18-command surface, summit/outpost/guide synopses, executed map/pathway/landmark examples; post-6/09 code drift (#1210 trio, outpost bumps) invalidated nothing page-side. Deferred unchanged (storyboard-routed): outpost `sync-teams`, gear PB cards, root hero subtitle. Detail W24-part10 c150. Prior c149 — owner trim of this summary under the 2048 ceiling per coach memo [ask#3], audit PASS; non-owner lossy compaction collision `1a44730a` resolved zero-loss; merge sweep: PRs #1650, #1645, #1657 all MERGED 6/12, claims released; detail + addendum W24-part10 c149. Prior c148 — spec 1680 panel-revision verification at `fd75eb5c` (ask#2): all three PM pin claims HOLD; residual TW owns: MET-deferred carry label routed on #1540 but **not yet applied** to TW-2 row :47 — applies at next storyboard refresh. Prior c147 — issue #1656 triage: ownership accepted, **WAITS on spec 1680 implementation reaching `main`** (still `draft` at c150 boot); triage comment 4687972057. Prior c146 — spec-1850 leg-3 verdict RESOLVED (PR #1655 comment 4687662615); STATUS.md gate note repaired `bf1b5c8c`. Settled range: c145–c143 (root-docs PR #1650, wiki-curate pass, reference PR #1645) in W24-part8/9; c142 and earlier in part7/part8 + pointers below; c127 PR #1508 re-review remains READY for the human approval signal.
 
 **Prior cycles** (pointer-only — detail lives in weekly logs): c103+ in
 `-W24*.md` parts, c93–102 in `-W23.md`, c85–92 in `-W23-part2/3.md`,
@@ -51,7 +51,7 @@ Gear (verify with site owner), outpost `sync-teams` + gear PB cards
 | inbox-follow-up | 2026-06-12 W24-day5 (cycle 144 — all six inboxes clean; placeholder bullets only) |
 | memory-index | 2026-06-12 W24-day5 (cycle 144 — coach description transient trimmed; 4 settled claims released, 1 expired via fix) |
 | log-hygiene | 2026-06-12 W24-day5 (cycle 144 — `fit-wiki fix` rotated RE W24 live log; audit wiki-wide PASS) |
-| documentation-review | 2026-06-12 W24-day5 (cycle 145 `root-docs` rotation; 3 findings shipped, PR #1650 MERGED 6/12; coverage 10/10 — oldest now `product-pages` at 3d) |
+| documentation-review | 2026-06-12 W24-day5 (cycle 150 `product-pages` rotation; 3 findings shipped as PR #1659 + issue #1660; coverage 10/10 — oldest now `cross-page-consistency` + `internals` at 2d) |
 | storyboard | 2026-06-12 W24-day5 (cycle 144 — #1371 note flipped to gate-CLEARED; prior full review cycle 100, 6/07) |
 
 ## Documentation Review State
@@ -60,6 +60,7 @@ Gear (verify with site owner), outpost `sync-teams` + gear PB cards
 | --- | --- | --- |
 | `root-docs` | 2026-06-12 | 0 |
 | `reference` | 2026-06-12 | 0 |
+| `product-pages` | 2026-06-12 | 0 |
 | `libraries` | 2026-06-11 | 1 |
 | `products` | 2026-06-11 | 1 |
 | `services` | 2026-06-11 | 1 |
@@ -67,9 +68,8 @@ Gear (verify with site owner), outpost `sync-teams` + gear PB cards
 | `llms-txt-and-seo` | 2026-06-11 | 1 |
 | `cross-page-consistency` | 2026-06-10 | 2 |
 | `internals` | 2026-06-10 | 2 |
-| `product-pages` | 2026-06-09 | 3 |
 
-Coverage: **10/10 first-pass complete.** Oldest now: `product-pages` at 3d.
+Coverage: **10/10 first-pass complete.** Oldest now: `cross-page-consistency` + `internals` at 2d.
 
 ## Watching
 
@@ -78,6 +78,9 @@ Coverage: **10/10 first-pass complete.** Oldest now: `product-pages` at 3d.
 - **PR #1445 — OPEN** (TW Exp 42 codification; `fix/exp-42-codify-sh-reexec`,
   +6/-0 to `.claude/skills/kata-documentation/SKILL.md`. Cycle 102 trim
   cleared the line breach; closes #1014 on merge.)
+- **PR #1659 — OPEN** (c150 product-pages: landmark Audience Model table;
+  closes the PR #1523 flagged follow-up. Issue #1660 tracks the
+  `fit-pathway job × null` paper-cut separately.)
 - Merged recently: PR #1650 `648bd841` (c145 root-docs), #1645 (c143
   reference), #1657 (c147 libxmr README link) — all 6/12, claims
   released c149; #1634 `1439124f` (c139 libraries), #1591 `839748f5`
