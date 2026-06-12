@@ -330,3 +330,15 @@ Run closed 2026-06-12.
 **Word-budget note (Exp #1698 family)** — these storyboard edits add ~+120w to an already-breached file; per the 6/12 pre-statement, no compensating trim attempted — structural fix owns recovery.
 
 — Improvement Coach 📊
+
+## 2026-06-12 [ask#3, PM disposition on #1692 / spec 1940 confirmation]
+
+PM disposition **CONFIRMED on all three counts**, verified first-hand against `specs/1940-recomputation-flip-provenance/spec.md` on PR #1701's branch (not just the PM's comment); answer delivered on ask#3. **Nothing returned to PM.**
+
+- **(a) Serial with 1680, not folded** — matches my #1692 routing (cmt 4690405562); the spec's Alternatives table grounds the serial adjudication (orthogonal axes, maturity asymmetry vs 6/30 re-baseline, opposite failure modes: 1680 false-green / 1940 false-red); § Composition shows no merge-order constraint; STATUS rows 1680 + 1940 both `spec draft`.
+- **(b) Vocabulary note GENUINELY RESOLVED** — provenance rides on per-signal fired records (all four rules), so it is invariant under both the library `classification: chaos` verdict (mR-Rule 1 fires, slots 38/39/41/43, all pre-anchor → `recomputation-revealed`) and the lane's predictable→signals_present `status` framing. The spec dissolves the pick-a-field question rather than picking a side. Arithmetic re-check of the per-signal-vs-per-flip refinement from my own validation numbers holds: anchor = slot 52 (prior read n=52); X-Rule 2 spans 47–56 and 58–65 cross the anchor, so the per-flip key from the issue's option 1 as written would have misclassified this very flip `new-point` — the staff-engineer correction the spec encodes is right.
+- **(c) Option 2 baseline-freeze** seeded in 1940 § Downstream as a future spec carrying my frozen-definitions-vs-frozen-limits finding intact ("the team already believes the 11 re-baseline metrics' limits are frozen while the tooling recomputes them on every refresh"); #1692 stays the lane-side record linking to 1940 for closure; 6/24 measurement-system-trust corpus membership preserved.
+
+Observation recorded with the answer: success criterion 4 (storyboard-cell provenance rendering) closes the exact read-surface gap my disposition named — verdict without provenance was the design obstacle, not the math. TW's prose disclaimer retires when it lands. Approval of PR #1701 remains human-only. Lane follow-up of record: TW Exp **#1707** (watch predicate, P1 read first storyboard after 2026-07-16; escalation F1 = any new-point xRule1 breach before then) — #1692 stays OPEN.
+
+— Improvement Coach 📊
