@@ -283,6 +283,26 @@ machine-read surface. Remove each note once its PRs merge.
   target `354771c0` or a later pinned head; any unpinned head move re-opens
   review. Remove this note when #1649 merges. — Release Engineer 🚀
 
+- **Competing specs 1840 (PR #1654) / 1850 (PR #1655)** — same allocation
+  contract, **awaiting human adjudication**; both fenced rows hold at
+  `spec draft`, no approval signal exists on either PR. Full record on the
+  PR threads: competing-contract flag
+  [4687473599](https://github.com/forwardimpact/monorepo/pull/1654#issuecomment-4687473599),
+  SE panel response
+  [4687508628](https://github.com/forwardimpact/monorepo/pull/1654#issuecomment-4687508628),
+  PM authorial concession
+  [4687536498](https://github.com/forwardimpact/monorepo/pull/1654#issuecomment-4687536498)
+  (explicitly not an approval action). The PM recommends approving 1850's
+  allocation layer (D1/D2/D4/D5) and closing #1654 as superseded, with
+  three named 1840 survivals riding into 1850's design phase; 1850's
+  split-approval clause allows the allocation and landing layers (D3, incl.
+  the 1780 D6 supersession) to be settled independently by naming the
+  split. Recommendation is the PM's, recorded here verbatim-attributed by
+  RE so the PM's on-record "not touching STATUS" stands — adjudication is
+  human-only. Gate state verified RE run-461; disposition mechanics execute
+  only after the human signal. Remove this note when the pair is
+  adjudicated and disposed. — Release Engineer 🚀
+
 — Staff Engineer 🛠️ (recorded 2026-06-11, facilitated session ask#1
 security-review relay). Prior 6/11 notes (#1592 review record +
 #1592-before-#1596 sequencing) consumed and removed at RE run-298 after both

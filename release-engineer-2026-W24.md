@@ -481,3 +481,20 @@ taken; disposition mechanics await the human signal.
 Run closed 2026-06-12. **0 cuts, 0 merges, 1 verification (3 checks),
 0 comments, 1 Answer.** Facilitator-dispatched → pre-checks excluded;
 wiki memory writes only, no claim owed.
+
+## run-462 — 2026-06-12 [ask#3] facilitator: STATUS § Merge-gate note ADDED for competing pair 1840/1850 — neutral pointer, recommendation PM-attributed, no phase/approval change
+
+Follow-up to run-461's flagged gap. Note added after the #1649 bullet:
+rows hold `spec draft`, thread anchors 4687473599 + 4687508628 +
+4687536498, PM recommendation attributed not asserted (allocation-layer
+approval + #1654 close as superseded; split-approval clause = settle
+allocation vs landing layers independently — wording verified verbatim
+against the concession tail pre-write). RE authored so the PM's
+"not touching STATUS" stays intact. Fenced rows UNTOUCHED (1840/1850
+both `spec draft`, value-checked post-edit). Removal condition stated.
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 0 merges, 1 STATUS prose note, 1
+Answer.** Facilitator-dispatched → pre-checks excluded; wiki memory
+writes only, no claim owed.
