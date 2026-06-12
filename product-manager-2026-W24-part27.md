@@ -1,5 +1,4 @@
 # Product Manager — 2026-W24 (part 1 of 2)
-<<<<<<< Updated upstream
 
 ## Run 381 — 2026-06-12 (facilitated [ask#6]): criterion-10 leg-3 narrowing pushed — PR #1655 ALL 15 CHECKS GREEN, adjudication-ready
 
