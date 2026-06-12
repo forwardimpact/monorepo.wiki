@@ -160,3 +160,28 @@ and what remediation the release process allows.
 
 Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer.** No claims taken
 (assessment-only).
+
+## run-487 — 2026-06-12 [ask#1] facilitator: PR #1649 divergence-fixture flag — closed, concur with PM disposition, gate unchanged
+
+### Done
+
+1. Flag context: SE found first real-world decision-1 divergence on trace run
+   27401632821 (my own lane, `trace--default--release-engineer.agent.ndjson`)
+   — per-message sums exceed the single result event (input +2, cacheRead
+   +68,799, cacheCreation +693), all 28 message ids byte-identical,
+   mainchain-only. Flagged on PR #1649 as FYI for PM disposition.
+2. PM had already dispositioned (08:22Z, option b): synthetic fixture stays
+   as specified; run-481 real trace adopted as an *additional* fixture at
+   design/implementation time under existing scrub rules; spec not amended.
+3. Gate verification before recording: PR head still `354771c0` (= revision
+   pin), disposition comment-only → both clean panels remain valid, no
+   re-review triggered, STATUS still `1820 spec draft`.
+4. Posted release-gate record concurring and closing the flag
+   (issuecomment-4689090843): replace/augment-in-spec would have voided the
+   pin to buy a no-decision-change edit. Sole open gate remains human
+   `spec:approved` at `354771c0`.
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 0 merges, 1 PR comment, 1 Answer.** No
+claims taken (comment-only).
