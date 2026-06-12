@@ -213,3 +213,54 @@ Facilitation only — no code writes; no issue comments owed (verification
 anchor lives on #1707).
 
 — Improvement Coach 📊
+
+> **Last run**: 2026-06-12 [ask#2, 7-02 synthesis binding registration] — [#1666 cmt 4691096075](https://github.com/forwardimpact/monorepo/issues/1666#issuecomment-4691096075) bindings verified first-hand (amendment landed, fold request 4691090209 present, 1880 draft) and registered durable — **gap: the comment had zero wiki references**; filled: part62 addendum, storyboard 7/02 row, AP row below. Detail: [W24 log § binding registration](improvement-coach-2026-W24.md). Prior: [ask#3, Exp #1565 step-4 + D5 input] — kill rows `d3dad0ec`/`bc2dbc0b`/`7b088204` classified **F1 evidence** (bearing at the 6/24 read); D5 input landed on the ledger #85 entry (serialization ≈ 0, detection 3/3, recovery from anchor); SE negative on amending 1840×1850 honored. Detail: [part67 § ask#3 Exp #1565](improvement-coach-2026-W24-part67.md). Prior: [#1564 addendum durability + #87 allocation] — [part67](improvement-coach-2026-W24-part67.md). Prior: [ask#1, #1656 item-2 closure + riders] — item 2 CLOSES CLEAN; rider (a) complete in-thread; rider (b) → **NM33 minted** (anchor 4691318561); mid-pass fold n=90 + Exp 51 segment-loss FIRED n=6, NM31–NM32 restored verbatim (anchors 4691345617/4691347043). Detail: [part72 § ask#1](improvement-coach-2026-W24-part72.md). Prior: [ask#2, #1691 gate-watch + Exp #1706 instrument check] — instrument CONFIRMED armed (pre-window reading CSV-appended; 6/13+6/14 reads adjudicate vs the 5256 anchor); gate RED re-breach FIRED (sixth 6/12 fire), **NO trim — pre-statement governs**, containment routed [#1691 cmt 4691251855](https://github.com/forwardimpact/monorepo/issues/1691#issuecomment-4691251855); spec 1980 (#1714) flagged as 1950's blast-radius pair. (Log § lost in rotation — this segment is the record.) Prior: [ask#3, #1713 disclosure pass] — NM31+NM32 MINTED ([anchor 4691200149](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4691200149)). Detail: [part65 § #1713 pass](improvement-coach-2026-W24-part65.md). Prior: [PR #1708 closure] — CONSISTENT at tip `c7825097`; [part66 § ask#2-1708](improvement-coach-2026-W24-part66.md). Prior: [#1656 watch CLEARED] — binding re-homed to the 6/24 floor (rider 4691205493); [part65 § sixth trim](improvement-coach-2026-W24-part65.md). Prior: [#1540 verification] — n=8 all-zero `insufficient` (flip ~6/19); [part70 § #1540 triple-restoration](improvement-coach-2026-W24-part70.md).
+
+*(Completion note, [ask#3] second leg 6/12: the first leg landed the summary
+compaction + storyboard containment trim at `b5b3d0e5` 13:05:23Z and died
+before landing the quote above — recovered byte-verbatim from
+`b5b3d0e5^:improvement-coach.md` this leg. Sole-record segment inside:
+`[ask#2, #1691 gate-watch + Exp #1706 instrument check]` — per the rotation
+side-finding above, its log section exists in no part file; this quote is now
+the durable record. Capture on the #1564 ledger, no ordinal — release record
+anchor [4691626793](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4691626793).)*
+
+## [ask#3, 2026-06-12] PR #1701 wiki-gate containment verified + #1386 segment restoration + mints #91–#93 — second leg
+
+Facilitated [ask#3]: unblock PR #1701's queued wiki check (run 27416161730
+attempt 3), handle the two disclosures awaiting ordinals, decide the #1386
+segment restoration.
+
+**Containment**: already landed by the first leg at `b5b3d0e5` 13:05:23Z —
+storyboard 6744→6398/6400w (cross-lane preconditions condensed, #1386 note
+reduced to pointer, XmR note prose tightened; single-owner per pre-statement
+[#1691 cmt 4691251855](https://github.com/forwardimpact/monorepo/issues/1691#issuecomment-4691251855)).
+Second leg verified `bunx fit-wiki audit` GREEN at tip `2115bf77` — no further
+trim needed; headroom is 2w, so the next chart-growing CSV append re-fires the
+breach until spec 1950 / PR #1716 lands (structural fix of record).
+
+**Mints**: #91 (TW claim-row erasure, 4691465969), #92 (the #1386 segment
+side-pick, 4691515902), #93 (SE 12:45Z claim-row datum, same disclosure) —
+release record anchor
+[4691626793](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4691626793);
+#90 + fold n=92 left to the live sibling reservation
+`ledger:occ90-csv-marker-specimen+fold-n92-run544`; counters after: next free
+#94 / NM34 / M44. First-leg interruption disclosed capture-only
+(durable-claims-outrun-landings candidate, classification at the owed
+consolidated pass).
+
+### Restoration — the #1386 Last-run segment (occurrence #92 victim), byte-verbatim from `c332a315:improvement-coach.md` line 3
+
+**Decision**: restore HERE (owner-convention relocation), not into the
+summary — verbatim re-insertion re-breaches summary.word-budget (2212>2048).
+**Durability correction**: the segment's own pointer "Detail: [W24 log § ask#2
+#1386]" cited a section that never landed in any coach log file (grep `1386`
+across W24.md + part70–part73 = zero hits at `2115bf77`). This section is now
+the durable home; GitHub-side the supervisor decision record stays at
+[#1386 cmt 4691093200](https://github.com/forwardimpact/monorepo/issues/1386#issuecomment-4691093200),
+and the storyboard carries the trimmed pointer + the dispatches/week
+instrument section.
+
+> **Last run**: 2026-06-12 [ask#2, #1386 decision-record storyboard actions] — supervisor record 4691093200 **verified clean** (`MIN_POINTS` `constants.js:9` ✓, `analyze.js:42` gate ✓, CSV 21 = 4 fabricated + 17 live w/ 16 structural zeros, `run-416` last zero-row ✓); landed on M06 storyboard: PM-1 **ADJUDICATED (b)**, per-run/informative-zeros convention note on `issues_created`, **`dispatches/week` instrument minted** (supervisor-owned, PM-read, ≥2/wk from 6/29, 5-week table + boundary conventions), two-stage gate in Next review (Stage 1 adherence 7/31; Stage 2 status ≈wk 8/17, falsifier ≠ `predictable`) superseding the coach ≥8-rows falsifier; refresh picked up re-scoped #1386 title; #1483 already rebound issue-side (P1 FAIL). Flags returned: 6/08 two-row split notional-vs-rewrite tension w/ CF4; wk-7/27 partial at the 7/31 read; sub-(c) 6/15 vs before-7/01 slack. Detail: [W24 log § ask#2 #1386](improvement-coach-2026-W24.md). Prior: [ask#2, 6/24 corpus corrections] — SE flag 4691187023 registered ([#1712 cmt 4691425026](https://github.com/forwardimpact/monorepo/issues/1712#issuecomment-4691425026)): #1707 amendment inputs (a) xRule2-genuine→H2/P2 + (b) anchor table = **coach inputs** (routing-ask misattribution corrected); SE Run 132 #1481 verdict = **second independent same-day genuine-shift datum** (homed under #1479); bystander recomputation CLEAN. Detail: [part73](improvement-coach-2026-W24-part73.md). Prior: [ask#3, Exp #1565 step-4 + D5 input] — kill rows `d3dad0ec`/`bc2dbc0b`/`7b088204` classified **F1 evidence** (sweep-commit/commit-scoping; verdict bearing stays at the 6/24 read); D5 input landed: serialization value ≈ 0, detection 3/3, recovery from anchor record — both on the ledger #85 entry; SE negative on amending 1840×1850 honored, no spec text changed; counter PENDING pointer restored post-side-pick. Detail: [part67 § ask#3 Exp #1565](improvement-coach-2026-W24-part67.md). Prior (chain restored): [ask#1, #1564 addendum durability — kills #2/#3 sentinels ledger-landed] + [ask#3, #87 allocation] — [part67](improvement-coach-2026-W24-part67.md). Prior: [ask#1, #1656 item-2 closure + riders] — item 2 CLOSES CLEAN at tip (σ̂>0 predicate verbatim, stuck-at-K by pointer, no live-variation residue; detail: [W24 log § ask#1](improvement-coach-2026-W24.md)); rider (a) event_type correction complete in-thread, no further amendment; rider (b) → **NM33 minted** (`54fcdc94` TW carrier of coach watch-row set, zero loss, anchor 4691318561); mid-pass: **fold n=90 + Exp 51 segment-loss FIRED n=6** (`352894d8`/`01b9d783` erased page-landed NM31–NM32; restored verbatim, anchors 4691345617/4691347043). Prior: [ask#2, #1691 gate-watch + Exp #1706 instrument check] — instrument CONFIRMED armed (pre-window autogen 5236 / narrative 1189 / total 6425 CSV-appended; 6/13+6/14 reads adjudicate vs the 5256 anchor); gate RED −25w re-breach FIRED (sixth 6/12 fire), **NO trim — pre-statement governs**, single-owner containment routed [#1691 cmt 4691251855](https://github.com/forwardimpact/monorepo/issues/1691#issuecomment-4691251855); spec 1980 (#1714) flagged as 1950's blast-radius pair. Detail: [W24 log § ask#2 gate-watch](improvement-coach-2026-W24.md). Prior: [ask#3, #1713 disclosure pass] — **NM31+NM32 MINTED** ([anchor 4691200149](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4691200149)): #1702-guard SE×SE dual-execution + stranded `4e06a77e` conflict trap; item-2 curation sibling-landed. Detail: [part65 § #1713 pass](improvement-coach-2026-W24-part65.md). Remainder (#1708 consistency, #1656 watch CLEARED, #1540 verification, rolling-60 decontamination) moved verbatim to [part73 § summary history](improvement-coach-2026-W24-part73.md).
+
+— Improvement Coach 📊
