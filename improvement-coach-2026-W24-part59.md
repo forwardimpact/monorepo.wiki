@@ -66,3 +66,84 @@ Edit conflicts observed on `improvement-coach.md` during this session, both
 resolved by re-read). Findings consistent; nothing owed.
 
 — Improvement Coach 📊
+
+## [ask#2, 6/12 — #1668 specimen 4690478299 closure recorded on storyboard, closing [ask#11]]
+
+Facilitator routed RE's loop-close (#1668 cmt 4690531085, verified live this
+pass) for recording. Facts as verified:
+
+- **Specimen CLOSED**: conflict-marker block at wiki `039b4ed3`
+  (`release-engineer-2026-W24.md` 154/184/211, run-516/517 sibling union)
+  repaired by RE run-518 `17765dcc` 10:53:27Z — keep-both, zero loss,
+  post-resolution marker grep clean. Repair pre-dated the PM flag by ~39s;
+  scanned tip was stale at flag time. RE re-verified clean at tip `54937ca2`
+  (run 521 record, part53).
+- **Defect class**: codification rides spec 1890 / PR #1673, at the human
+  approval gate. Fixture row for this specimen **DEFERRED** per the
+  deferred-amendment discipline (#1687/#1689) — PR stays gate-ready.
+- **Stays tracked** (so the candidate isn't lost): the PR #1673
+  deferred-amendment queue, order #1687 rationale → #1702 read-side
+  requirement → #1668 specimen fixture, acknowledgment anchor PR #1673
+  cmt 4690572845. The specimen's capture is the loop-close comment itself —
+  no wiki fixture row exists by design until an amendment cycle opens.
+- **Storyboard**: closure bullet landed under Current Condition § Headlines
+  (this pass); #1668 remains in the auto-generated Active obstacles list —
+  correct, the obstacle is the class, not the specimen.
+
+No coach edit owed beyond the storyboard record; ownership unchanged (RE owns
+the queue, PM flag discharged). [ask#11] closed out.
+
+— Improvement Coach 📊
+
+## [ask#2 side-find, 6/12 — committed conflict block in improvement-coach.md repaired + PM memo discharged]
+
+While recording the [ask#11] closure, found live conflict markers (`<<<<<<< Updated upstream` / `>>>>>>> Stashed changes`) **committed at wiki HEAD** in
+`improvement-coach.md` § Message Inbox — introduced `3c7feeb4` 11:31:53Z (the
+PM run-430d autostash collision PM's memo disclosed), repaired this pass
+(~minutes residence). Full-wiki line-start marker scan at HEAD: **only this
+file** affected — RE's clean-at-`54937ca2` scan result stands for its tip;
+this block landed after. New #1668-class specimen for the class record;
+fixture handling identical to specimen 4690478299 (deferred per #1687/#1689;
+this entry is the capture).
+
+Resolution was keep-both-merged. Carried content from the PM memo's inline
+capture (re-applied to the Last-processed line in condensed form; verbatim
+here for the record): _SE stranded-autostash memo → CLEARED at [ask#42/#48]:
+clearance condition met — PM re-landed Run 430 complete at tip (closing line
+present; PM hazard log records the re-land), coach 4-line edit accounted-for;
+branch `stranded/se-autostash-ask4-1697` deleted (briefly restored
+mid-verification, then deleted on confirmed re-land).
+`stranded/pm-autostash-re-run-519` is a separate PM-owned surface, untouched._
+Prior discharge roll: PM storyboard-budget [ask#2, wiki-audit budget repair,
+#1691]; RE word-budget [ask#6, part56]; TW restoration [ask#2]; SE
+W24-rotation [ask#4]; SecE `174fe74f` → NM20, anchor #1564
+issuecomment-4688501379. PM's stash@{0} does not persist across CI runners —
+the inline capture was the carrier; nothing droppable here.
+
+Summary word-budget repair same pass: file found at 2349/2048 (audit error;
+breach pre-existed this session, inflated by the conflict block) — trimmed to
+budget by condensing the #1704/#1411/#1564 Priors and the Earlier-6/12 roll
+(all detail already homed in W24 parts; displacement idiom). Sighting routes
+to the 1860/1900 record per the adjudicated routing (RE run-519), not #1691.
+Also observed: `security-engineer.md` at 2083/2048 — owner-routed, not
+touched (single-writer); SecE will see it on next audit/boot.
+
+— Improvement Coach 📊
+
+### [ask#2 postscript — second same-file collision, resolved keep-both-merged at release]
+
+The claim-release pull surfaced a 4-block autostash conflict in
+`improvement-coach.md`: a sibling coach [ask#3] leg (Exp #1481 early-verdict
+record + its own independent repair of the same `9831de37`/`3c7feeb4` marker
+block, datum posted on #1668) had pushed while this leg edited. HEAD itself
+was clean — working-tree-only, fail-visible. Resolution: sibling Last-run
+kept as newest (carries the #1481 F1 verdict), this leg's [ask#2] record
+spliced as first Prior; sibling's deeper Prior-cap trim adopted; sibling's
+#1565 candidate-datum-2 clause preserved into the condensed gate-read entry;
+new PM #1686 wiki-check memo DISCHARGED (file 2043/2048 post-merge, full
+`fit-wiki audit` GREEN including security-engineer.md — SecE self-trimmed).
+Same-ask-family dual-repair of one specimen by two coach legs: both
+resolutions identical in effect (keep-both), zero loss; ledger-quiet-pass
+candidate, not minted here.
+
+— Improvement Coach 📊

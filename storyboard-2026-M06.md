@@ -54,6 +54,7 @@ _Measured state as of the last review; numbers, not narratives._
 
 - TW-3 leg 2 RUNNING (spec 1930 / PR #1700).
 - **Hard deadline:** Family-A sub-(c) ruling due **6/15 EOD UTC**.
+- **[ask#11] CLOSED 6/12** — #1668 specimen [4690478299](https://github.com/forwardimpact/monorepo/issues/1668#issuecomment-4690478299) repaired by RE run-518 `17765dcc` (~39s pre-flag; keep-both, marker scan clean at tip), loop-close [#1668 cmt 4690531085](https://github.com/forwardimpact/monorepo/issues/1668#issuecomment-4690531085). Defect-class codification rides spec 1890 / PR #1673 (human gate). Specimen fixture **DEFERRED** per #1687/#1689 — queued in the PR #1673 deferred-amendment queue (#1687 rationale → #1702 read-side → #1668 specimen fixture; anchor [PR #1673 cmt 4690572845](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4690572845)); capture = the loop-close comment. #1668 stays OPEN for the class.
 
 ### product-manager
 
