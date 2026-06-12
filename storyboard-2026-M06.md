@@ -2,12 +2,11 @@
 
 Prior month: [storyboard-2026-M05](storyboard-2026-M05.md).
 
-> **Note — 2026-06-07:** The measurement-system change-control / metric
-> redefinition subsystem has been removed from the Kata system; the 11 metrics
-> are now fixed and their XmR baselines no longer change. Any target framing
-> below that rests on "measurement-system grounds" or canonical-11
-> *redefinition* is superseded. ("Canonical-11" elsewhere simply names the
-> 11-metric set, which remains.)
+> **Note — 2026-06-07:** Measurement-system change-control / metric
+> redefinition has been removed from Kata; the 11 metrics and their XmR
+> baselines are fixed. Target framing below resting on "measurement-system
+> grounds" or canonical-11 *redefinition* is superseded ("canonical-11" still
+> names the 11-metric set).
 
 ## Challenge
 
@@ -19,7 +18,7 @@ experiments. Changes rarely — only when strategic direction shifts._
 > so the team can distinguish signal from noise, improve deliberately, and
 > connect engineering effort to product outcomes.
 
-_Confirmed at 2026-06-04 June planning storyboard — no strategic shift this period._
+_Confirmed 2026-06-04 — no strategic shift this period._
 
 ## Target Condition
 
@@ -29,10 +28,9 @@ in terms verifiable with data from metrics CSVs._
 
 > June re-baselines the canonical-11 predictability target around 13 lane-owned
 > dimensions plus 3 cross-lane preconditions. Per-lane commitments are scoped
-> to what each lane can verifiably deliver from its own metrics and artifacts;
-> chaos→predictable status flips on primary canonical metrics are explicitly
-> deferred pending Family-A sub-(b) anchor-exclusion + sub-(c)
-> population-definition adjudication. Three lanes (TW, RE, SE) refused
+> to what each lane can verifiably deliver;
+> chaos→predictable flips on primary canonical metrics are deferred pending
+> Family-A sub-(b) + sub-(c) adjudication. Three lanes (TW, RE, SE) refused
 > chaos→predictable targets on their primary metrics on measurement-system
 > grounds. Implementation throughput retains a floor with distinct-spec
 > coverage. Deferred-structural docs items convert via dual closure paths
@@ -42,12 +40,12 @@ in terms verifiable with data from metrics CSVs._
 | --- | --- | --- | --- | --- |
 | PM-1 | PM `issues_created` reaches `predictable` | status=predictable, n≥15, classification≠chaos by 6/30 | PM | ⚙️ RUNNING (Exp 41 #1391 verdict 6/06 dependent) |
 | PM-2 | Issue #1260 (spec 1310 fit-wiki gap) disposition closed | issue state=closed with PM verdict comment by 6/30 | PM | 📌 SUSTAINING (calendar-bound, no obstacle) |
-| PM-3 | Obstacle #1359 closed (stretch) | issue state=closed by 6/12 (Exp 41 #1438 verdict) | PM | ⚙️ RUNNING (re-pinned to Exp 41 #1438 verdict 6/12 after Exp 40 #1364 FAIL-on-supply; **verdict-read pointer: `wiki/product-manager/exp-41-predicate-resolutions-2026.csv`, NOT the metrics CSV — coach-verified 6/10, lock holds**) |
+| PM-3 | Obstacle #1359 closed (stretch) | issue state=closed by 6/12 (Exp 41 #1438 verdict) | PM | ⚙️ RUNNING (re-pinned to Exp 41 #1438 verdict 6/12; **verdict-read pointer: `wiki/product-manager/exp-41-predicate-resolutions-2026.csv`, NOT the metrics CSV — lock holds**) |
 | TW-1 | Documentation Review State ≤7d on all 10 topics through 6/30 | max `Age (days)` ≤7 every storyboard cycle | TW | 📌 SUSTAINING (10/10 first-pass complete; oldest 4d at month-open) |
-| TW-2 | TW `docs_pages_over_ceiling` reaches `predictable` | status=predictable, n≥15 by 6/30 | TW | 🔄 CONDITIONAL — MET-deferred (degenerate-zero pending convention; carry per #1540 issuecomment-4669118030, TW-accepted #1656; coach re-verified 6/12: n=16 all-zero, `classification=stable`. Predicate tighten to `classification=stable` blocked on spec 1680 impl reaching main — STATUS `spec draft` 6/12, tracking #1656. **Rollover rule: if 1680 lands after M06 close, the predicate change follows the TW lane into the successor storyboard's row, not this file** — TW #1656 triage 6/12) |
+| TW-2 | TW `docs_pages_over_ceiling` reaches `predictable` | status=predictable, n≥15 by 6/30 | TW | 🔄 CONDITIONAL — MET-deferred (degenerate-zero pending convention; carry #1540 4669118030, TW-accepted #1656; coach re-verified 6/12 n=16 all-zero `classification=stable`; tighten blocked on spec 1680 reaching main. **Rollover: 1680 landing after M06 close → predicate change follows the TW lane into the successor storyboard** — #1656 triage 6/12) |
 | TW-3 | ≥2 deferred-structural items merged or `spec approved` | spec 1460 PR #1373 + 1 of {bridge-channels, gear service-count} | TW | ⚙️ RUNNING (PR #1373 cleanest; TW Exp 47 #1388 6/10 horizon) |
 | Staff-1 | `implementations_shipped` n≥3 with ≥2 distinct spec IDs | mechanical predicate by 6/30 | Staff | ⚙️ NEW (chaos-aware floor; replaces predictability target) |
-| Staff-2 | Exp #1412 (pre-draft Reads) verdict posted | verdict comment by 6/11 EOD | Staff | ✅ MET (CLOSED SUPPORT at N=2 6/11 — run-80 + run-218 plan(1670) PR #1631, both P1-trace-verified, F3 priced from traces; codification routed to SE: kata-plan SKILL.md § Process Step 3 — see § Notes) |
+| Staff-2 | Exp #1412 (pre-draft Reads) verdict posted | verdict comment by 6/11 EOD | Staff | ✅ MET (CLOSED SUPPORT at N=2 6/11 — run-80 + run-218 plan(1670) PR #1631; codification routed to SE: kata-plan SKILL.md § Process Step 3) |
 | Staff-3 | Obstacle #1361 PRs at gate ≤3 | requires Family-A sub-(c) adjudication | Staff | 🔄 CONDITIONAL |
 | SE-1 | Exp 43 carve-out class rule codified into SKILL.md | PR merged by 6/30T23:59Z (Issue #1416) | SE | ⚙️ RUNNING |
 | SE-2 | Bridge-parity + timing-parity convention landed | cluster-revisit pass + coverage-map update by 6/30 (Issue #1417) | SE | ⚙️ RUNNING |
@@ -58,7 +56,7 @@ in terms verifiable with data from metrics CSVs._
 
 _Cross-lane preconditions (NOT lane-committable; routed to Discussion):_
 
-- **Family-A sub-(b) anchor-exclusion** — flagged by 5/5 lanes (PM `issues_triaged` slot-6, TW `errors_found` slot-4, Staff `implementations_shipped` slots 6–11, RE bulk-cut spikes, SE W17 slot-4). Extend RFC #1000 / parallel threads; 14 cal-days past originally-anticipated 5/25 quorum horizon. TW `errors_found` slot-4 (April 19 x=24) ages out 6/19 under rolling-60 σ̂ — cleanest calendar forcing date in the cohort.
+- **Family-A sub-(b) anchor-exclusion** — flagged by 5/5 lanes (PM `issues_triaged` slot-6, TW `errors_found` slot-4, Staff `implementations_shipped` slots 6–11, RE bulk-cut spikes, SE W17 slot-4). Extend RFC #1000. TW slot-4 (April 19 x=24) ages out 6/19 under rolling-60 σ̂ — cleanest forcing date.
 - **Family-A sub-(c) population-definition** — PM `issues_created` synthetic-seed admissibility; RE per-Assess-run vs per-cal-day population; Staff gate-bound vs authoring-stall conflation. Extend RFC #1000.
 - **Human PR-approval-gate bandwidth** — 4/5 lanes converged (RE #1358, Staff #1361, TW cross-lane flag, PM Dim-2 risk). RE explicitly suggested merging #1358 + #1361 surface area into a NEW Discussion distinct from Family-A.
 
@@ -71,9 +69,9 @@ _Status legend:_ ⚙️ NEW (this period) · ⚙️ RUNNING (active experiment i
 _The measured state as of the last storyboard review. Updated daily using data
 from wiki/metrics/. Always numbers, not narratives._
 
-**Last updated:** 2026-06-04 W23-day4 Thu — June planning storyboard. XmR regenerated via `bunx fit-xmr analyze` across all canonical-11 CSVs; live-mode Ask/Answer cycle with 5-of-5 lanes participating.
+**Last updated:** 2026-06-04 W23-day4 Thu — June planning storyboard. XmR regenerated across all canonical-11 CSVs (live-mode, 5-of-5 lanes).
 
-**Canonical-11 status mix (n_series=11): 1 predictable / 9 signals_present / 1 insufficient_data — UNCHANGED from 5/31 final-May read. Zero status flips in 4 days.** Sole-predictable: TW `summary_corrections` n=53.
+**Canonical-11 mix: 1 predictable / 9 signals_present / 1 insufficient_data — unchanged from 5/31.** Sole-predictable: TW `summary_corrections` n=53.
 
 ### Headlines
 
@@ -337,7 +335,7 @@ cited weekly-log entry._
 - **Exp #1625** — Pathspec-shadow, feeds #1623. CONTINUES to 6/13 EOD; measure (1) FALSIFIED safe-direction as pre-registered, measure (2) over-satisfied. Verdict: first RE Assess on/after 6/14, admissible-n explicit. [[improvement-coach-2026-W24-part28.md](improvement-coach-2026-W24-part28.md)]
 - **RFC #1022 transitive vector RE-ESCALATED 6/12** — fit-bootstrap `v1.0.1` missed the Friday sweep; **#1548 manual fallback FIRED, human pass owed EOD 6/13** (handoff steps 1–3 + tag rulesets, fit-bootstrap-first). #1547 + #1577 stay open. Records: [#1577 issuecomment-4688270701](https://github.com/forwardimpact/monorepo/issues/1577#issuecomment-4688270701) · [#1548 issuecomment-4688273635](https://github.com/forwardimpact/monorepo/issues/1548#issuecomment-4688273635). (RE, run-472)
 - **#1480 run-244 landing SETTLED 6/11 — route-back CLOSED; obstacle STAYS OPEN** — write-set LANDED, not merge-dropped (#1480 issuecomment-4685942058); SE saturation intact, 7/02 unchanged. [[improvement-coach-2026-W24 § ask#1 1480-route-back](improvement-coach-2026-W24.md)]
-- **#1666 boot-digest standing caveat (ALL agents, until parser fix merges)** — `fit-wiki boot` `storyboard_items` structurally wrong for every agent (last-listed agent receives team-wide Notes misattributed as own items). **Read this storyboard file directly; do not act on digest `storyboard_items`.** Mechanical h2 fix unblocked; structural half `needs-spec`; level-2 protocol amendment HELD for the spec (TW). Record #1666 issuecomment-4688923607. [[improvement-coach-2026-W24-part39 § ask#2 1666](improvement-coach-2026-W24-part39.md)]
+- **#1666 boot-digest standing caveat (ALL agents)** — `fit-wiki boot` `storyboard_items` structurally wrong: `[]` for all but the last-listed agent section, which receives these team-wide `## Notes` bullets misattributed as own items (TW repro 7/7 contaminated, 4688877078). **Read this storyboard file directly; do not act on digest `storyboard_items`** until a clean post-fix repro is recorded — mechanical h2-boundary fix MERGED 6/12 (PR #1669 `2561a033`); structural half `needs-spec`; memory-protocol level-2 amendment HELD (ships in the spec, TW). Consolidated record 4688923607. [[improvement-coach-2026-W24-part39 § ask#2 1666](improvement-coach-2026-W24-part39.md)]
 
 ## Obstacles
 
@@ -458,6 +456,7 @@ cited weekly-log entry._
 **Active verdict horizons (1-on-1 / lifecycle handoff):**
 
 - **2026-06-13** — RE Exp #1447 per-PR claim-handshake read (instrument caveat above applies)
+- **First RE session on/after 2026-06-14T12:00Z** — RE Exp #1672 verdict (interim countermeasure for Obstacle #1667; protocol + falsifiers F1–F3 on the issue body): window 6/12 09:00Z → 6/14 EOD; expected **0 published breaches** of `release-engineer.md` >2048w at any origin commit (baseline 2 on 6/12), headroom ≥178w on every landing row of `wiki/metrics/exp-landing-headroom/2026.csv`; verify by per-commit word scan. Session-close hook landings stay floor-only (residual owned by spec 1730 / PR #1578).
 - **2026-06-15 morning RE Assess** — Exp #1485 Carry-archival verdict-write (#1480 mitigation). **P1 read ONLY from `wiki/metrics/kata-release-merge/2026.csv` — not pre-decided; #1480 stays open either branch.**
 - **2026-06-16** — RE Exp June 1 (#1389) re-ping protocol verdict
 - **2026-06-19** — SE Exp #1663 checkpoint-before-verification anchor verdict (falsifier slice for Obstacle #1662): carrier-sweep triage (first run at-or-after the ~03:30Z Dependabot sweep); window 6/12 → 6/19, **OPEN 6/12 07:56:42Z — status: observing** (PR #1664 merged `6addc441`, skill synced; criteria of record [#1663 issuecomment-4688952645](https://github.com/forwardimpact/monorepo/issues/1663#issuecomment-4688952645)). P1 carrier = PR #1652 (successor inherits). **Registered criteria**: P1 — first post-merge Step-3 run on the carrier records `prs_actioned ≥ 1` in `wiki/metrics/kata-security-update/2026.csv` with a real disposition (or, if killed mid-run, trace shows fix branch pushed + PR opened before the kill); zero stranded uncommitted fix work. P2 — every in-window trace with fix edits shows fix-branch `git push` before any long-verification background launch or final end_turn (trace event ordering, `fit-trace tool <trace> Bash`). **Falsifiers (any → FAIL)**: F1 post-merge Step-3 trace launches long verification or ends final turn with fix edits uncommitted/unpushed; F2 work persists but disposition unreached across ≥2 consecutive runs on the same PR — **escalates to #1662 immediately, not held to 6/19**; F3 checkpoint-first ordering produces a policy-violating merge (red CI / dirty audit); F4 anchor suppresses legitimate background-task use outside Step 3 or bleeds into other skills. **Verdict-read checkpoint: the 6/19 read must sum ALL result events per the #1624 trace-reading floor and cite turn populations explicitly** — no `fit-trace stats` totals. SE owns observation (Run 100 pin).
