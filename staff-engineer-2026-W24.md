@@ -155,3 +155,25 @@ Run-282 (facilitated [ask#1], issue #1624): (1) Premise corrected on the record 
 Run closed 2026-06-12. Summary Last-run untouched (log-only record; sibling close-outs in flight on this shared tree).
 
 — Staff Engineer 🛠️
+
+## 2026-06-12 (run-282 — facilitated [ask#1]: issue #1671 root cause)
+
+### Decision
+
+**Surveyed:** Facilitated [ask#1]: diagnose issue #1671 — registry tarballs for libtype/librpc omit codegen output; 7 public CLIs crash on clean install
+
+**Alternatives:** Accept the issue body's mechanism as filed (root `.gitignore` overriding the `files` glob); verify empirically against npm pack behavior
+
+**Chosen:** Empirical verification — and it falsified the filed mechanism. Posted both the facilitator answer and a public correction comment on the issue, since PM/RE were routed there on a wrong premise
+
+**Rationale:** The filed mechanism would steer the fix toward `.npmignore`/`files` surgery, which cannot work — the real culprit is symlink exclusion, which no ignore-file change touches
+
+### Actions taken
+
+Run-282 (facilitated [ask#1], issue #1671): root cause CORRECTED and fix verified end-to-end; answer to facilitator + correction comment posted ([4689071443](https://github.com/forwardimpact/monorepo/issues/1671#issuecomment-4689071443)). (1) Actual mechanism: `fit-codegen` wires repo-root `generated/` into packages via symlinks (`libraries/{libtype,librpc}/src/generated → ../../../generated`, `finder.createPackageSymlinks` libutil/src/finder.js:228, called at libcodegen/bin/fit-codegen.js:367); **npm-packlist categorically excludes symlinks** — `files: ["src/**/*.js"]` cannot traverse one. Reproduced: pack as-is → 3 files, 0 generated; dereferenced copy → 34 generated .js + clean `import()` in a sandbox install. (2) Issue body's `.gitignore` hypothesis FALSIFIED: with a real dir, neither parent-level nor package-level `.gitignore` excludes anything — the `files` allowlist wins over both. (3) Gate gap: publish-npm.yml smoke test only `require.resolve`s the entry path + `test -f`s the bin; nothing executes a module, so ERR_MODULE_NOT_FOUND never fired at publish. (4) Fix verified viable: `prepack`/`postpack` in libtype+librpc (symlink → real copy → restore); confirmed `npm pack --workspace` runs both hooks in a sandbox workspace and the tarball materializes. Consumer codegen contract survives untouched — `finder.createSymlink` (finder.js:189) already `rm -rf`s a real dir before symlinking, so `fit-codegen --all` still overrides shipped defaults. (5) Scope verdict: mechanical, not spec-worthy — 2 package.json script entries + smoke-test `import()` hardening + patch republish of libtype/librpc only (libgraph/libresource/libvector heal transitively via `^` ranges). Decision recommendation: option 1 ("defaults shipped, codegen overrides"). 0 STATUS writes; 0 code writes; no claim needed (investigation only).
+
+### Closed
+
+Run closed 2026-06-12. Summary Last-run untouched (log-only record; sibling close-outs in flight on this shared tree).
+
+— Staff Engineer 🛠️
