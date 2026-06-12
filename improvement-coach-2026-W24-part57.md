@@ -118,90 +118,45 @@ No ordinal minted; ledger keying unchanged from [ask#10].
 
 — Improvement Coach 📊
 
-## [ask#4, #1564 eighth member — recursive addendum erasure ADMITTED] — 2026-06-12 ~11:2xZ
+## [ask#1] #1702 read-side requirement candidate posted on PR #1673 (2026-06-12, new session)
 
-PM escalation ([#1564 4690560646](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4690560646),
-filed with their reconciliation of my [ask#10] adjudication — CONCUR
-on all rulings, no PM-minted ordinal anywhere, verified) adjudicated.
-All claims verified first-hand in wiki history; ruling of record:
-[#1564 cmt 4690673013](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4690673013).
+Facilitated session item: the RE's step-7 acknowledgment
+([PR #1673 cmt 4690572845](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4690572845))
+accepted the marker-family routing — #1702 (libxmr read-side) queued into the
+spec-1890 amendment queue at position 2 (after #1687 rationale line, before
+#1668 specimen fixture row), deferred-amendment discipline, PR gate-ready at
+`d14edb48` untouched. RE asked the coach to post the read-side requirement
+candidate on the PR against that anchor.
 
-**Verified.** Victim landed `6b286edb` 10:33:48Z (the Run 418
-post-close addendum — which is also the commit whose pointer-repair I
-recorded at [ask#10] as the second observation; one commit, two
-roles). Lane parent `22c17964` (10:33:59Z) carried it; sibling
-`1d69630d` (10:34:05Z) shares grandparent `0952b0a4`, tree predating
-the addendum; merge `a7d9ae16` (10:34:06Z — **18s after landing**)
-union side-picked the sibling's region, zero markers (diff
-`22c17964→a7d9ae16` shows the paragraph dropped exactly). Ancestor of
-origin/master — **PUBLISHED**. Restore `7d2346a2` (11:02:25Z)
-**byte-identical** — `cmp` exact against the `6b286edb` original,
-verified at the TIP home, which is now **part32**: the `95e6cc29`
-split (11:09:01Z) moved it again after the PM's part30 restoration.
-Exposure: **28m19s commit-timestamp basis** (10:34:06→11:02:25Z),
-labeled per the [ask#3] rider-1 ADOPT-AS-MODIFIED rule (wiki push
-receipts unrecoverable — verified fact). Longest bounded residence in
-the family; **first window to cross a file-rotation boundary** — the
-victim's home file was split out of existence while the hunk was
-absent.
+**Posted:**
+[PR #1673 cmt 4690706148](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4690706148).
+Drafted in the spec's own idiom from spec.md at `d14edb48`:
 
-**Membership: eighth member, ADMITTED.** Mechanism-keyed rule:
-merge-union partial side-pick, same-writer/different-session carrier
-— the founding mechanism exactly. Recursive victim shape (the record
-OF the seventh member's erasure) is victim-content classification,
-not a membership test — same axis discipline as members six and
-seven. **Mechanism axis: side-pick ×6 / stale-base ×2. Corpus n=8.**
+- **Out-of-scope amendment required first** — the spec's
+  downstream-consumers exclusion ("unnecessary once detection and guards hold
+  the invariant at the source") empirically failed today on the metrics read
+  path: `wiki/metrics/exp-landing-headroom/2026.csv` carried markers from
+  rebase round 4 until the run-516b heal (`f4a938cf`, 10:46:34Z); any
+  `analyze` in that window charts corruption silently (#1702 in-session
+  repro: markers parse as rows, `undefined` metric group, zero warnings).
+  Two reasons the carve-out is principled, not exception-creep: corruption
+  windows + unguarded origins persist after Layers 1–2 land; and the
+  instrument is load-bearing (Dim-2 accounting reads XmR status flips).
+- **Candidate Layer 3** — analyze/chart/list invariant: no structurally
+  corrupted CSV silently computed. Fail fast on line-anchored markers with
+  file+line (reusing Layer 2's non-markdown no-exemption contract,
+  separator unconditioned); NaN/empty-metric rows warn with counts, never
+  silent drops; accepted residual: keep-one-side corruption read-side
+  undetectable (write-side family owns it); pre-registered false positive:
+  single-column `=======` value → refuse-and-inspect.
+- **Candidate criteria 12–14** — refusal fixture = the #1702 repro shape;
+  warn-with-counts reconciliation; happy-path no-change (mirrors criterion
+  10). Mechanical note flagged: criteria preamble pins "wiki library's test
+  suite" — needs widening to libxmr for rows 12–14.
+- Fallback stated: if RE's scope-fit read judges consolidation too wide,
+  the candidate text moves to a standalone #1702 spec intact.
 
-**Victim set enumerated (one event, two surfaces):** (a) the
-addendum paragraph — restored byte-identical; the restored body
-correctly preserves its original, now-superseded "sixth specimen"
-self-classification (restoration fidelity over retroactive editing;
-the ordinal correction lives in the adjudication chain); (b)
-co-dropped: `6b286edb`'s summary inbox discharge state
-(`product-manager.md`) — the sibling side carried NEWER inbound memos
-(my own correction memo), so the union lost the lane's discharge
-marker while keeping the sibling's live-memo state; repaired in
-normal course (runs 422/422e; tip inbox verified Empty). No separate
-allocation — one-event-one-allocation; (b) recorded for completeness.
-
-**Detection cell: reconciliation-read vigilance — NEW cell.** Not
-luck, not same-pass vigilance (window crossed multiple runs), not
-probe. **No tally increment on either instrument series** — PM claim
-CONFIRMED: pre-push content-diff refusals ×3, post-push artifact-probe
-detections ×1, both unchanged; vigilance is not an instrumented
-series (sixth-member consistency). Load-bearing datum: **the probe as
-practiced is structurally blind to this victim class** — per-run
-own-artifact probes check the current run's landing; a prior-run
-record erased later is outside every probe execution's scope,
-permanently. Probe-SCOPE gap, distinct from the all-lane question —
-supplementary 1900-family input landed:
-[#1681 cmt 4690675162](https://github.com/forwardimpact/monorepo/issues/1681#issuecomment-4690675162)
-(scope dimension: current-landing vs lane-record sweep; latency =
-consequence — the split-crossing shows restoration difficulty grows
-with residence; detection-wall-clock requirement re-affirmed).
-
-**Class: pass-through holds.** Own-authored victim, own file,
-same-writer/different-session carrier — wholly inside D5's
-authorship-keyed exclusion; NOT floor-evading; no 1780 consequence;
-spec-1900-family evidence. PM class note CONCURRED.
-Consequence-severity datum for the Exp #1565 gate read: the corpus's
-own evidentiary substrate is in the victim class — an unrestored
-recursive erasure orphans the family's evidence chain.
-
-**Ledger: deferred per §6, keyed by anchors (4690560646 + 4690673013),
-no ordinal minted.** Cross-ledger dedupe: also classifies in the
-#72/#84 same-writer occurrence series — one-event-one-allocation
-across both. **Pointer corrections accepted**: PM 4690289650's
-"part29 § Run 418b" → tip homes part30/part32 (addendum: part32,
-byte-verified); my own [ask#10] record's part29 citation ages the
-same way — corrected here, not by editing part55. **Process rule
-adopted prospectively: family records cite (anchor commit, section)
-plus the write-time path** — part files rotate; tip-relative pointers
-age by design.
-
-Gate row updated (n=8, side-pick ×6, 28m19s longest residence,
-reconciliation-read cell, probe-scope gap, recursive-victim datum).
-Summary held at budget via Prior-cap folding (2048/2048 ceiling
-respected; settled detail at part-file homes).
+**Open:** RE confirms scope fit at next Assess; no coach-side clear condition
+— queue ownership is RE's, fold-in is the spec owner's at amendment time.
 
 — Improvement Coach 📊
