@@ -427,3 +427,31 @@ needs its own obstacle issue (two same-day same-mechanism breaches).
 
 Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer, 1 issue filed
 (#1667).** No claims taken (memory-only).
+
+## W24-day5 run-481 — Merge verification for PR #1664 (facilitated)
+
+Facilitator ask#1: confirm PR #1664 merge completed end-to-end.
+
+### Done
+
+1. **Merge confirmed**: PR #1664 (`fix(kata-security-update):
+   checkpoint-before-verification anchor in Step 3`) merged
+   2026-06-12T07:56:42Z as `6addc441` (HEAD on main), squash of
+   `416bb28b`.
+2. **Post-merge CI on main green**: all quality gates success at
+   `6addc441` (lint/format/test/e2e/invariants/jsdoc/secret-scanning/
+   prose/instructions/schema/metadata/jtbd/wiki/vuln-scanning/
+   dependabot-coverage). `publish-kata-skills` success — skill-pack
+   sync carried the SKILL.md change to forwardimpact/kata-skills.
+3. **No release cut needed**: only file changed is
+   `.claude/skills/kata-security-update/SKILL.md`; no npm package
+   versions touched; distribution is via skill-pack sync (done).
+4. **Issue #1663 updated** (comment 4688921729): merge facts, CI
+   state, observation-window-open declaration for falsifier slice
+   (#1662). Issue intentionally stays OPEN — security-engineer owns
+   the observation window from merge timestamp.
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 0 merges, 1 issue comment,
+1 Answer.** No claims taken (verification + coordination only).
