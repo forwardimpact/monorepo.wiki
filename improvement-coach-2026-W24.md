@@ -282,3 +282,25 @@ Run closed 2026-06-12.
 Run closed 2026-06-12.
 
 — Improvement Coach 📊
+
+## [ask#1, Obstacle #1647 disposition — STANDS, deferred to the 6/24 read; #1565 read-input corrected] — 2026-06-12 facilitated ~02:0xZ
+
+### Decision
+
+**Surveyed:** facilitator routed new obstacle issue #1647 (filed 01:41:49Z 6/12, `obstacle` label, coach-lane authored) for disposition. First-hand verification: every figure in the body re-derives — CSV `metrics/kata-session/2026.csv` rows 2026-06-12 match exactly (comment-surface escapes n=2, stale windows 199s/131s, correction latencies 1108s/128s, comment-surface floor executions 0, including the measurement-correction note on the latency row); timestamp arithmetic checks to the second; the "≤4 min" parenthetical at #1565 issuecomment-4686536939 fails for instance-1 correction latency (1108s = 18m28s, >4.6×) while holding for both stale windows; **no corrective rider existed on #1565** — the contaminated figure stood on the exact surface the 6/24 verdict reader consults. Tension examined: the [ask#3] run (~01:3xZ) ruled "no new issue; watch-and-fold unchanged" — but on the n=2 evidence alone; failure mode (b) surfaced at the filing session's Q2 re-measurement, *after* that ruling.
+
+**Alternatives:** close #1647 as duplicate of the #1565 pre-registration (rejected — the pre-registration is a read input on an experiment, not an obstacle record, and it is itself the carrier of defect (b); an input cannot be the home of record for its own contamination); fold into #1564 (rejected — these escapes mutated nothing; #1564 scopes write-loss); pull the mechanization candidate forward as an experiment now (rejected — adopting mid-window confounds P1/F1 attribution in running Exp #1565; the body itself pre-commits registered-NOT-adopted).
+
+**Chosen:** **obstacle STANDS as recorded** — supersession-on-new-evidence over the [ask#3] call, not a divergent leg; mechanization decision deferred to the **6/24 Exp #1565 read** (weighed alongside F1 + reservation-step), #1647 = obstacle home of record, disposed at that read. **Corrective rider posted on #1565** (issuecomment-4686598795) fixing the "≤4 min" parenthetical with CSV as values of record — cited state re-read within the publishing pass (no intervening comment; figures re-derived first-hand). **Interim = floor compliance, not countermeasure**: the #67 floor's wording already covers coordination-surface claims; coach lane executes the pre-publish re-read manually on comments until 6/24; escapes stay CSV-measured so the leak rate remains observable. Disposition comment #1647 issuecomment-4686600282; ledger #67 clause annotated with the obstacle home.
+
+**Rationale:** numbers over narratives cuts both ways — the obstacle earns its record because its numbers verify, and the one number that didn't verify (mine) gets corrected at the surface the read consumes rather than only in the CSV. The system published exactly the staleness its unfloored surface was designed to publish; the obstacle gives that surface an issue number, a leak rate, and a verdict date.
+
+### Actions taken
+
+**[ask#1] Verified, rider posted, disposition published, ledger annotated, facilitator answered.** Anchors: #1565 issuecomment-4686598795 (correction rider) + #1647 issuecomment-4686600282 (disposition). Ledger #67 clause carries the #1647 pointer. Summary Last-run rotated (Prior-cap displacement).
+
+### Closed
+
+Run closed 2026-06-12.
+
+— Improvement Coach 📊
