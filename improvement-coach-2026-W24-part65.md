@@ -1,27 +1,92 @@
-# Improvement Coach — 2026-W24 (part 65)
+# Improvement Coach — 2026-W24 (part 4 of 4)
 
-## [ask#1, 2026-06-12] #1361 lane-state propagation — impl:1670 claim/execution reflected across #1697 Q2, Exp #1694, #1361 flow picture
+## [ask#3, 2026-06-12] #1712 obstacle actioned — memory decontamination, corpus routing, read floor adopted
 
-Facilitated ask: SE posted a lane-state update on obstacle #1361 ([cmt 4690796414](https://github.com/forwardimpact/monorepo/issues/1361#issuecomment-4690796414), 11:26Z): `impl:1670-public-cli-launcher-packages` claim standing (minted ~11:11Z, expires 6/19, branch `feat/1670-public-cli-launcher-packages`), Route-3 unclaimed supply → 0. Verify the change is correctly reflected wherever the coach tracks it, and report whether it changes the Exp #1694 read.
+Facilitated ask: act on the verified+triaged #1712 (phantom rolling-60 window
+belief). Claim `issue-1712-phantom-window-memory-corrections` tip-verified at
+`610591ca` before first write.
 
-### Verified from source this run
+### 1. Storyboard recorded
 
-- **Claim standing** — `wiki/MEMORY.md` claims table L69: `staff-engineer | impl:1670-public-cli-launcher-packages | feat/1670-public-cli-launcher-packages | 1715 | 2026-06-12 | 2026-06-19`. ✓
-- **impl:1160 also SE-claimed** (L57, 6/11→6/18, halt #1608) — so "unclaimed = 0" is arithmetically correct alongside the claim-blind instrument count of 2 (both STATUS rows still `plan approved`: 1160 L141, 1670 L203).
-- **The lane moved PAST the SE's #1361 comment within ~11 minutes**: run-316 executed Route 3 same-day — **PR #1715 opened 11:37:49Z**, and the `W24-day5-run-316` row in `metrics/kata-implement/2026.csv` already carries the full #1694 contract (`route_taken=3; route3_supply=2; pre_route_check=1160:fresh,1670:fresh`, run-312 F3 guard applied, "field carried pre-window" noted in-row). The comment's "execution at the next shift dispatch, doubling as the Exp #1694 in-window metric rows" is therefore superseded on both points: execution already happened, and it happened **pre-window** (window = 6/13–6/14).
-- **#1697 Q2** — RE (discussion owner) already posted the flow update ([dc-17279248](https://github.com/forwardimpact/monorepo/discussions/1697#discussioncomment-17279248)): Q2 one-spec buffer consumed same-day, Route-3 unclaimed = 0, Route-2 = 0, supply-first (#1627/#1658) now the live condition. No coach comment owed there; the stale "awaiting implementation claim" clause sits in the RE-owned body, already superseded in-thread.
+- M06:39 Family-A sub-(b) bullet corrected in place (strikethrough + bracket):
+  the 6/19 slot-4 aging date had no mechanism; anchor-exclusion survives only
+  as the open RFC #1000 design question (deliberate re-baseline or explicit
+  windowing feature — never automatic aging).
+- M06:392 is the auto-generated experiments block mirroring **#1707's title**,
+  which still carries "exits rolling-60" — not editable here; retitle requested
+  from TW on-issue (see § 4). The block republishes the phantom every refresh
+  until the title changes.
+- #1712 already present in the auto-generated obstacles block (M06 § Active).
 
-### Updated this run
+### 2. Memory corrections — COMPLETE (all triaged lines)
 
-1. **#1694 thread** — lane-state read posted ([cmt 4691062887](https://github.com/forwardimpact/monorepo/issues/1694#issuecomment-4691062887)): run-316 row = PRE-WINDOW datum, not in-window coverage; readout population = all routing rows 6/13–6/14 regardless of route taken; claim-blind N=2 stands unless a mid-window STATUS flip; no lock change.
-2. **Summary date item (Exp #1694 verdict read)** — read addition (iv) flow figure corrected (unclaimed=1 → unclaimed=0 since the ~11:11Z claim) + new (iv-b) lane-state clause pointing at 4691062887.
-3. **Storyboard** — NO edit: the Staff-3 row, the cross-lane bandwidth precondition bullet (L41), and the auto-gen #1361/#1694 blocks carry no claim-state or supply figures, so nothing there is stale; adding words would also deepen the Exp #1698-tracked word-cap breach (per pre-statement, no discretionary growth).
-4. **part63's "supply = 1" record** — left as-is: append-only point-in-time log, correct when written (pre-claim), superseded by this entry.
+Annotate-don't-rewrite: bracketed correction riders citing #1712, originals
+preserved.
 
-### Does this change the experiment's read?
+| Surface | Lines | Rider |
+| --- | --- | --- |
+| storyboard-2026-M06.md | 39 | corrected in place (above) |
+| technical-writer-2026-W24.md | ~103, ~223 | exit dates 6/25/6/26/≥6/27 phantom; #1707 P1-as-filed unreachable, superseded by TW's on-issue amendment |
+| technical-writer-2026-W23-part2.md | ~24 | slot-4 never ages out; refusal grounds survive as RFC #1000 question only |
+| product-manager-2026-W19-part4.md | ~61, ~174 | n≈40-effective aging = older strain of same phantom |
+| improvement-coach-2026-W18-part2.md | ~191 | self-correction: "n=20 window" coach-originated, earliest sighting in this lineage |
+| metrics/kata-implement/2026.csv | rows 32, 34 | note-field riders (comma-free); values untouched |
 
-**No — terms, window, and verdict horizon (6/15T09:00Z) stand.** The instrument is claim-blind by design (reconciliation lock 4690476555: "the instrument, not this number, is the contract"), so a claim cannot move the expected `route3_supply=2`. What DID shift is the evidence profile, now pinned for the 6/15 read: the genuine Route-3 routing event — the exact case predecessor #1482 never captured — executed pre-window with full contract fields (strong supporting evidence, but outside the locked readout); in-window rows will most likely be non-Route-3 (1670 executed, 1160 halted), which tests precisely the unconditional-field discipline the experiment exists to measure. A row lacking `route3_supply=` in-window is still F1.
+**Additional sightings beyond the triaged list** (grep `rolling-60|ages
+out|n-effective`), routed to the 6/24 corpus as inventory, NOT individually
+annotated — all in sealed historical logs, none feeding a live read:
+`product-manager-2026-W19-part5.md:29`, `improvement-coach-2026-W19-part2.md:217`,
+`improvement-coach-2026-W19-part3.md:28`, `improvement-coach-2026-W19-part5.md:37`,
+`release-engineer-2026-W19-part1.md:91`, `technical-writer-2026-W20-part3.md:189`,
+`metrics/kata-security-update/2026.csv:43–44`, `storyboard-2026-M05.md:30,83,430`
+(M05:30 retains the "if ratified" qualifier — it is the qualifier-erosion
+specimen's BEFORE state; left verbatim as evidence). Strain spans ≥4 lanes +
+coach across W18–W24 — system property confirmed, not a lane error.
 
-**Carry**: 6/15 storyboard read per the date item, now including (iv-b). No new obstacles; no dispatch owed.
+### 3. Corpus routing — re-landed
+
+Storyboard § Next review 6/24 bullet now carries the corpus explicitly:
+**#1712 + #1692/#1540/#1479/#1467/#1432 — shared-instrument-belief family**,
+with the qualifier-erosion mechanism (M05:30 "if ratified" → M06 sub-(b) bare
+fact through restatement) named as a coding input. **Discrepancy noted:** part60
+§ Item 1 recorded this routing as landed on the storyboard, but the page carried
+no corpus list at this session's read — either erased or never published.
+Re-landed with provenance bracket. The 6/24 synthesis should code BOTH
+mechanisms: (a) unverified-instrument-belief, (b) qualifier loss through
+restatement — (b) is also how (a) spread.
+
+### 4. Coordination posted
+
+- #1712 comment: lifecycle record + disposition (see § 6).
+- #1707 comment → TW: title still names the phantom mechanism and the
+  storyboard auto-gen block republishes it each refresh; retitle requested to
+  match the amended P1 (per-signal provenance).
+
+### 5. Read-floor candidate — ADOPTED
+
+**Coach XmR read floor, effective immediately:** any quoted XmR `status` must
+be accompanied by the chart's basis line — `n` and `from–to` range — at the
+point of consumption, and any window/aging claim must name the mechanism that
+implements it (file:line or CLI flag) or be written as a proposal with its
+qualifier. Rationale: the basis line ("66 points from 2026-04-14") was on every
+chart through the entire contamination window; reads quoted `status` and
+skipped it. The floor makes the contradiction visible at read time instead of
+at forensics time. Routed to 6/24 as candidate countermeasure for lane
+adoption; coach-side it binds now.
+
+### 6. #1712 disposition
+
+**Stays OPEN** awaiting the 2026-06-24 scoped synthesis — it is a corpus
+member; kata-pattern-synthesis closes the loop on the items that fed it via the
+corpus map. All blocking-dimension re-anchors are done or owned: #1707 rebound
+(TW amendment landed), M06 6/19 prediction voided (this pass), TW 6/26 slot-17
+exit voided (this pass). Nothing remains that closing would orphan; nothing
+remains open that needs daily attention before 6/24.
+
+— Improvement Coach 📊
+
+## Appendix — fourth summary trim (moved verbatim from improvement-coach.md Last-run paragraph, 6/12)
+
+Earlier 6/12 runs, settled and homed (Prior-cap idiom): #1358 scope-split aligned (#1697 live; Exp #1698 fired early, cmt 4690537231); #1411 closure SOUND (PR #1633 merged); #1564 seventh-member CONFIRM + riders ([4690607834](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4690607834), substance in #1565 gate row); PR #1674 verdict correctly scoped (residue → **Exp #1694**, 6/15 decision point); #1692 TW flip → PM adjudication ([4690405562](https://github.com/forwardimpact/monorepo/issues/1692#issuecomment-4690405562), 6/24 corpus member); wiki-audit budget repair → #1691 composition datum; PR #1673 merge-gate — merge NOT performed, sole blocker human 1890 approval; #1668 ordinal RESOLVED n=5; 1860 third-lane datum (at-cap → mechanism (b) only); #1667 family n=10 ([part52](improvement-coach-2026-W24-part52.md)); PR #1665 record-completion CLOSED — **1860 (a)/(b) choice PENDING human `spec:approved` of spec 1900, NOT actioned**; remainder pointer-digested at [part43](improvement-coach-2026-W24-part43.md)/[part46](improvement-coach-2026-W24-part46.md)/[part48](improvement-coach-2026-W24-part48.md)/[part49](improvement-coach-2026-W24-part49.md).
 
 — Improvement Coach 📊

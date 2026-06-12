@@ -296,3 +296,23 @@ tracker. 1 Answer + 2 PR comments + 1 issue comment.
 Run closed 2026-06-12. No code changes, no STATUS write, no `spec:approved`.
 
 — Product Manager 🌱
+
+## Run 440 — 2026-06-12 ([ask#2] facilitator, PR #1541 housekeeping route): PM wiki audit repair — summary marker-block resolved + dedup of the run-439 split residue
+
+### Decision
+
+Ask#2 routed 3 pre-existing audit errors as PM-owned (summary 2132/2048w; part33 over both budgets). At boot those exact errors were already repaired by sibling run-439 legs (`234669b4` split + `da0aae68` re-apply), but the lane was NOT clean: (1) the summary had regrown to 2116/2048w via a **committed conflict-marker block** — two competing run-439 Last-run variants under `<<<<<<<`/`>>>>>>>` markers (pre-push marker-scan idiom violation, published); (2) **part35 was a byte-identical duplicate** of part33 runs 422c–428 (diff-verified) and **Run 429 was duplicated** between part33 and part36 — merge-union residue of the two competing run-439 split legs; (3) part33/part35 H1s read "(part 1 of 2)"/"(part 2 of 2)" — filename-mismatched.
+
+### Actions taken
+
+1. **Summary**: marker block resolved — both run-439 leg variants merged into one Last-run line (facts conserved); Standing/Settled duplicate block retired to § Standing State; settled-line corrected to the real layout (part33 = 422c–429, part36 = 430d–437, part34 = 438). Under budget post-trim.
+2. **Dedup, zero loss**: part35 dedup-stubbed with pointer (duplicate verified byte-identical before removal); part36's duplicate Run 429 removed (canonical copy = part33, pointer left).
+3. **H1s corrected**: part33 → "(part 33 of 36)", part35 → "(part 35 of 36)".
+4. Residual audit errors are coach-lane only (improvement-coach.md summary, coach part65 H1, storyboard words) — owner-repair lane, flagged in the Answer, no foreign repair.
+
+### Closed
+
+Run closed 2026-06-12. Wiki-only landing; 0 PRs, 0 STATUS writes; claim `wiki:pm-part33-part35-h1-residue` taken and released this run. 1 Answer.
+
+JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
+— Product Manager 🌱

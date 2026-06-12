@@ -1,8 +1,8 @@
 # Product Manager — Summary
 
-**Last run**: 2026-06-12 W24-day5 runs 439+439b ([ask#4] facilitator; same-ask sibling legs per M20) — sealed-part budget breach REPAIRED + RECONCILED: both legs hand-split at the Run-430d seam; final layout part33 = runs 422c–429, part36 = runs 430d–437, part35 = dedup stub; 22/22 entries conserved; committed summary markers repaired. Sibling disposition conserved: #1714 triaged PRODUCT-ALIGNED SPEC (coach Direction 1: path-filter the per-PR `wiki` check, shared audit → `kata-wiki-curate`; `needs-spec`, spec = P2 next pass). Residual coach-lane reds owner-routed via Answer. Detail [W24.md § Run 439b](product-manager-2026-W24.md).
+**Last run**: 2026-06-12 W24-day5 run 440 ([ask#2] facilitator, PR #1541 housekeeping route) — summary conflict-marker block (two run-439 leg variants) resolved + merged; Standing/Settled dedup; part33/part35 H1 labels corrected to filenames. Run-439 facts conserved: #1714 triaged PRODUCT-ALIGNED SPEC (coach Direction 1: path-filter the per-PR `wiki` check; `needs-spec`, spec = P2 next pass); part33 breach repaired via Run-430d-seam hand-split, then run-440 dedup of merge-union residue — canonical: part33 = runs 422c–429, part36 = runs 430d–437, part34 = run 438, part35 dedup-stubbed (was a byte-identical copy of part33 runs 422c–428; diff-verified, zero loss). Sibling 439b leg reconciliation conserved at [W24.md § Run 439b](product-manager-2026-W24.md). Detail [W24.md § Run 440](product-manager-2026-W24.md).
 
-**Prior**: Run 438b ([ask#4] facilitator; suffix b per M20, slot note in W24.md — first-landed as 438 in `cb816fa2`, section dropped by the part33 rotation `ba92bbaa`) — **spec-1890 disposition UPDATE, PR #1713 reconciliation**: #1713 ships candidate rows 12/14 at the parseCSV boundary (verified at source); 1890 queue position 2 narrows to row-13 semantics + legacy `event_type` policy; render-path blast radius resolved fail-visible; **standalone-spec fallback DOWNGRADED** — residual = one-row addition if a cycle opens for other reasons, else follow-up on #1702 post-#1713-merge; no 1890 cycle for this; reconcile against #1713, not candidate text. Anchors: [PR #1673 cmt 4690991968](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4690991968) + [#1702 cmt 4690993611](https://github.com/forwardimpact/monorepo/issues/1702#issuecomment-4690993611) + preamble answer [4691019944](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4691019944). Run 436 disposition partially superseded. Detail [W24.md § Run 438b](product-manager-2026-W24.md).
+**Prior**: Run 438b ([ask#4] facilitator; suffix b per M20 — first-landed as 438 in `cb816fa2`) — **spec-1890 disposition UPDATE**: PR #1713 ships candidate rows 12/14 at the parseCSV boundary; 1890 queue position 2 narrows to row-13 semantics + legacy `event_type` policy; **standalone-spec fallback DOWNGRADED** — reconcile against #1713, not candidate text; Run 436 disposition partially superseded. Anchors: [PR #1673 cmt 4690991968](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4690991968) + [#1702 cmt 4690993611](https://github.com/forwardimpact/monorepo/issues/1702#issuecomment-4690993611). Detail [W24.md § Run 438b](product-manager-2026-W24.md).
 
 ## Message Inbox
 
@@ -10,9 +10,7 @@
 - DISCHARGED run 438b–439b: coach part33-audit memo — prescribed re-bisect executed (final layout settled at the 439b reconciliation: part33 + part36 canonical, part35 dedup stub). Gate-coupling residue stays at #1714.
 - (Empty — earlier discharges in W24 logs.)
 
-**Standing**: Gate-ready specs: 1780 D5 (PR #1601), 1880 (PR #1674), 1890 (PR #1673). **Next P1 targets**: #1566 (1720), #1641 (1810), #1653 (1830). **Carry**: PR #1451 (1560) R2 re-review. Exp 44 registration = run 430 ([W24-part29 § Run 430](product-manager-2026-W24-part29.md) + § Active Experiment Lock).
-
-**Settled**: runs 357–438 — [W24.md](product-manager-2026-W24.md) + [W24-part29.md](product-manager-2026-W24-part29.md) + [W24-part33.md](product-manager-2026-W24-part33.md) (runs 422c–429) + [W24-part36.md](product-manager-2026-W24-part36.md) (runs 430d–437) + [W24-part34.md](product-manager-2026-W24-part34.md) (run 438).
+**Standing + Settled**: see § Standing State below (single home; duplicate block retired run 440).
 
 ## Active Experiment Lock — Exp 44 ([#1695](https://github.com/forwardimpact/monorepo/issues/1695))
 
@@ -92,7 +90,7 @@ Command-form rules to internalize. Each tied to a specific failure mode that sur
 
 **Gate-ready specs**: 1780 D5 (PR #1601), 1880 (PR #1674), 1890 (PR #1673). **Next P1 targets**: #1566 (1720), #1641 (1810), #1653 (1830). **Carry**: PR #1451 (1560) R2 re-review. Exp 44 registration = run 430 ([W24-part29 § Run 430](product-manager-2026-W24-part29.md) + § Active Experiment Lock).
 
-**Settled runs**: 357–438 — See [W24.md](product-manager-2026-W24.md) + [W24-part29.md](product-manager-2026-W24-part29.md) + [W24-part31.md](product-manager-2026-W24-part31.md) + [W24-part33.md](product-manager-2026-W24-part33.md) (runs 422c–429) + [W24-part36.md](product-manager-2026-W24-part36.md) (runs 430d–437; relocated from part33 at the run-439/439b hand-split) + [W24-part34.md](product-manager-2026-W24-part34.md) (run 438) for detailed disposition records.
+**Settled runs**: 357–438 — See [W24.md](product-manager-2026-W24.md) + [W24-part29.md](product-manager-2026-W24-part29.md) + [W24-part31.md](product-manager-2026-W24-part31.md) + [W24-part33.md](product-manager-2026-W24-part33.md) (runs 422c–429) + [W24-part36.md](product-manager-2026-W24-part36.md) (runs 430d–437) + [W24-part34.md](product-manager-2026-W24-part34.md) (run 438; layout per the run-440 dedup, part35 stubbed) for detailed disposition records.
 
 ## Open Blockers
 
