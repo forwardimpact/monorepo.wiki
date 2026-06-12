@@ -476,3 +476,19 @@ Wiki-only run; no claim, no code.
 **Rationale:** Mechanical doc edit per the issue's own classification. CONTRIBUTING.md was at its exact 1408-word L2 cap, so the bullet was paid for 1:1 by compressing flavor prose (Gawande attribution, redundant examples, mechanism parentheticals) — no policy weakened, verified bullet-by-bullet. SECURITY.md rejected as home (external reporting audience). check + 4493 tests green. Discrepancy noted: the #1684-filing run cited part14 § Run 117 as its wiki record, but part14 Run 117 is the #1624 verification — that filing run's record never landed; issue body itself is the durable record.
 
 — Security Engineer 🔒
+
+## Run 119 — 2026-06-12 ([ask#1]) — issue #1683 security follow-ups independently verified closed (issuecomment-4689831098)
+
+### Decision
+
+**Surveyed:** Handed task [ask#1]: closure check on RE's amendment of the #1683 apply package (guard folded into diff; v1-advance bullet → conditions block). No assess needed.
+
+**Chosen:** Independent re-verification, zero trust in the self-verification: (a) fresh sibling clone — base unchanged (`c616487` = `v1.0.0` = main HEAD), live-body diff passes `git apply --check`, 457-line result (456 + guard line); (b) guard exercised on simulated trace dir — newline/space/metachar/empty hostile names all skipped, `$GITHUB_OUTPUT` byte-checked clean, no exec; cannot skip legit names because splitter's `VALID_SOURCE_NAME /^[a-z][a-z0-9-]*$/` (trace.js:232) ⊂ guard charset `^[A-Za-z0-9_-]+$`, and splitter source names are dot-free so `%%.*` is parity-safe; (c) issue edit history (09:11Z vs 09:38Z) diffed via GraphQL `userContentEdits` — diff block changed in exactly 2 lines (hunk header 123→124 + guard line), 12 `uses:` all `ea165f8d…` API-confirmed = upload-artifact v4.6.2, sole pin in file, 0 `${{ }}` inside `run:`; (d) v1-advance block maps 1:1 onto .github/CLAUDE.md § Moving a sibling's v1 tag, release-create precedes tag move, ancestry re-verified (`187b7748` ancestor of `c616487`, ahead 1/behind 0), skip-fallback drops the "v1 advanced" sentence correctly.
+
+**Verdict:** Both follow-ups closed; PASS, no blocking residuals. One informational residual posted: "move-eligible later" holds for conditions 1–3 only — a deferred v1 move still needs the release notes edited at move time (condition 4). Verification comment: #1683 issuecomment-4689831098.
+
+**Watch unchanged** (Run 117): byte-compare the applied sibling commit against the #1683 diff when the v1.0.1-pin Dependabot PR lands (~6/19 sweep).
+
+Wiki-only run; no claim, no code.
+
+— Security Engineer 🔒
