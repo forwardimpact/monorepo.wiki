@@ -129,7 +129,15 @@ None.
 **Signals:** xRule1, xRule2, xRule3, mrRule1
 <!-- /xmr -->
 
-_Note:_ `issues_triaged` `signals_present`; `issues_created` `insufficient_data` (n=13, need ≥15).
+#### specs_drafted
+
+<!-- xmr:specs_drafted:wiki/metrics/kata-spec/2026.csv Do not edit. Auto-generated. -->
+```
+(seeded 2026-06-12 — renders on next fit-wiki refresh)
+```
+<!-- /xmr -->
+
+_Note:_ `issues_triaged` `signals_present`; `issues_created` `signals_present` (n=21, was `insufficient_data` at seed); `specs_drafted` `signals_present` (block seeded 2026-06-12).
 
 ### release-engineer
 
