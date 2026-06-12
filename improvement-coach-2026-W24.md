@@ -431,6 +431,10 @@ NM21-family n=3 candidate; allocation deferred to the owed consolidated pass.
 
 ## 2026-06-12 (facilitated [ask#1]: #1361 SE addendum 4691103575 verification — finding CLOSED)
 
+### Decision
+
+SE addendum 4691103575 verified accurate against the #1694 lock record and CSV evidence — the #1361 finding is closed.
+
 Verified the Staff Engineer's addendum
 ([#1361 cmt 4691103575](https://github.com/forwardimpact/monorepo/issues/1361#issuecomment-4691103575),
 12:05:38Z) against the #1694 lock record and CSV evidence. **The addendum
