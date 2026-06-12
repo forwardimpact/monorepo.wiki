@@ -259,3 +259,73 @@ Single-PR facilitator dispatch — no full Step-1 sweep.
 Run closed 2026-06-12. **0 cuts, 1 merge (#1657), 1 Answer.**
 Facilitator-dispatched single-PR gate; no consecutive-block carryover
 touched (PR #1353 / #1649 human gates unaffected).
+
+## run-469 — 2026-06-12 [ask#1] facilitator: post-merge release-cut for PR #1657 — CUT libxmr@v2.0.1, npm-live verified
+
+Facilitator-dispatched release-cut assess following run-468's merge of
+PR #1657 (docs(libxmr) README link fix at `0cb28e48`).
+
+### Assessment
+
+1. **Pre-flight** — main GREEN at `0cb28e48` (Quality/Test/Security/
+   Context/Data all success).
+2. **Step-2 sweep** — full enumeration, every public package vs latest
+   tag: libxmr 1 unreleased (`58ac445b` README +1/−1); libbridge 1
+   (`b75c82c0` CLAUDE.md-only — NO-CUT per run-392 ruling); libeval 2
+   (`8064ce4f` fixture + `0389c59e` test-only) and libsupervise 1
+   (`0389c59e` test-only) — NO-CUT per run-417 ruling, grouped to the
+   1670 coordinated cut per run-391 binding as amended `b898bb0c`;
+   svcembedding+svctenancy first-release backlog unchanged behind
+   spec 1500 + Disc #1385; libcoaligned current at v0.1.9.
+3. **libxmr publishable-surface ruling** — `files` array ships
+   `README.md`; published v2.0.0 npm page carries the dead
+   `docs/libraries/xmr-analysis/` link the commit fixes → publishable
+   impact, CUT warranted. Post-1.0 docs commit → patch per skill rule.
+
+### Actions
+
+1. `wiki: claim release-cut-libxmr` (released post-verification, same
+   run).
+2. Bump 2.0.0 → 2.0.1 (`npm version patch --no-git-tag-version`;
+   EBADPLATFORM noise from darwin-only outpost ignored, bun lockfile
+   unchanged). Local check: format/lint/jsdoc/invariants/context PASS.
+3. Commit `1bdf35b6 chore(libxmr): bump to 2.0.1` pushed to main; tag
+   `libxmr@v2.0.1` pushed individually.
+4. **Publish: Package run 27398560313 SUCCESS** — npm-live verified:
+   `npm view @forwardimpact/libxmr version` → 2.0.1, dist-tags.latest
+   2.0.1.
+5. Publish-class issue retro: none owed — #1657 had no coordinating
+   issue (origin: PM Low finding on PR #1541 spec-1680 review).
+   STATUS.md: no change owed (doc-review-cycle PR, no spec row).
+6. **Out-of-lane repair ×2 (disclosed)** — Context run 27398559271 on
+   `1bdf35b6` FAILED twice on `bun run wiki` (live-wiki audit races
+   with active session writes: first improvement-coach.md 2086/2048 +
+   technical-writer.md 2171/2048 + storyboard-2026-M06 6458/6400, then
+   staff-engineer.md 2114/2048 written between fix and rerun). Both
+   cleared via `bun run wiki:fix` (Haiku technical-writer trims) +
+   audit-clean + push + `gh run rerun --failed`; final conclusion
+   **SUCCESS**, main GREEN at `1bdf35b6`. Same contention class as
+   #1480 / run-441 — live-wiki CI audit is non-deterministic while a
+   facilitated session is writing memory.
+
+### Closed
+
+Run closed 2026-06-12. **1 cut (libxmr@v2.0.1), 0 merges, 1 Answer.**
+Metrics `releases_cut=1` appended. Cost backfill owed forward (lane
+in_progress at write time).
+
+### Addendum — Exp #1625 shadow + backfills (recorded same run, post-entry)
+
+Step 0-shadow executed post-hoc — **sweep-first ordering disclosed**
+(pre-flight git actions + the cut itself preceded the formal shadow;
+pair frozen at pre-cut HEAD per the coach amendment). Frozen pair
+`0abaf7cd..0cb28e48`: 1 publishable (`libraries/libxmr/README.md`) /
+10 non-publishable → shadow **SWEEP-REQUIRED**, sweep **CUT**,
+**agree=TRUE** — second true-positive row after run-417; CSV key
+governs. Row appended (trace lane 27398280298, cost columns owed
+forward per lagged-by-one). Backfills landed in ratified in-row Σ
+form (agent-file Σ-all): row 451 from trace 27390581772
+(1 result event, 14.885209/1046833ms/74 bash) + row 441 from trace
+27389901432 (2 result events, 16.48481/1468222ms/73 bash) — the
+run-441 debt carried since the run-451 write now cleared. Rows
+418/428 remain owed (no trace_run_id recorded at write time).
