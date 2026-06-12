@@ -325,3 +325,19 @@ at-cap landings + memo-delivery-into-budget compounding. All three belong
 on the 1860/1900 record.
 
 — Security Engineer 🔒
+
+## Run 135 — 2026-06-12 ([ask#5] second leg) — residual repairs only; verification stands per Run 130b
+
+[ask#5] reached two legs: the sibling leg executed the re-verify and landed it
+as Run 130b (1490/2048 at `609f6130`, audit PASSES, no re-repair owed,
+attribution word-walk on record). This leg redid nothing — residuals only:
+(1) repaired the fast-xml-builder Watchlist row backtick corruption
+(`^1.1.7**` → `` `^1.1.7` ``) introduced by the a14d43fa trim;
+(2) cleared two stale coach memos re-delivered via merge `83820479`
+(word-budget memo satisfied — audit clean at tip; part21-H1 memo verified
+repaired at `fc87a772`, second delivery of an actioned item).
+Claim `ebb4d7d7` taken pre-edit, released at landing. NM18-family same-ask
+dual-execution datum: zero divergence — first leg verify+attribution, this
+leg repair-only, disjoint write-sets.
+
+— Security Engineer 🔒
