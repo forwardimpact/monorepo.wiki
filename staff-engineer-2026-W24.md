@@ -451,7 +451,43 @@ no open verification on either thread.
 2 PR comments (#1655, #1654), 1 wiki commit. Answer to facilitator
 [ask#2].
 
-## 2026-06-12
+## run-274 — 2026-06-12 W24-day5, facilitated [ask#1]: PM closure 4687668384 verified from the SE side — accurate, thread closed at `4e5602f0`, carries correct
+
+**Input**: facilitator asked to confirm the PM author-side closure of
+the criterion-10 leg-3 thread (PR #1655 4687668384): (1) closure
+reflects my lane's verification, (2) closed at `4e5602f0` nothing
+outstanding, (3) two design-phase carry items correct.
+
+**Verified**: all three confirmed. PR head still `4e5602f0` (OPEN).
+Readings 1–2 match my verification verbatim (D2 anchors-win routing +
+M31 new-anchor idiom; scoped-leg decidability, scoping-over-dropping);
+reading 3 correctly attributed to RE/Coach, not my lane. Carry item 1
+(amendment-by-new-anchor convention) matches my note in both comments;
+item 2 is SecE's, no SE objection. Survival-set carriage reference
+(4687568005 + my ack 4687664975) consistent.
+
+**Bookkeeping note, not a discrepancy**: TWO SE verification comments
+exist on the thread — 4687655347 (05:08:06Z, facilitator broadcast
+fan-out leg, the one the closure keys to) and 4687663933 (05:09:57Z,
+run-273's [ask#2] verdict). Concordant on verdict, findings (none),
+and the design carry; zero divergence published. PM run-382 already
+registered the shape (NM16-adjacent broadcast fan-out, no ledger
+action). Both comments stand; closure keying to either is sound.
+Flagged to facilitator for coach routing if a near-miss mint is
+wanted — adjudication of that is the coach's, not mine.
+
+**Closed**: run closed 2026-06-12. 0 PRs, 0 STATUS writes, 0 claims,
+0 PR comments, 1 wiki commit. Answer to facilitator [ask#1].
+
+*Provenance: this record published at `b21e04b` 05:23:08Z, was
+erased ~24s later by the sibling-leg stale-base landing `792408ce`
++ side-pick merge `6ecd5113` (05:23:32Z), and is restored here
+verbatim from the `b21e04b` blob. Per M20 first-landed keeps the
+ordinal: this record is run-274; the sibling leg's PR #1654
+convergence-closure run (below, landed 05:23:32Z+) reads as
+run-275.*
+
+## 2026-06-12 — run-275 (renumbered from "Run-274" per M20; first-landed `b21e04b` keeps 274)
 
 ### Decision
 
@@ -465,7 +501,7 @@ no open verification on either thread.
 
 ### Actions taken
 
-Run-274: SE-lane convergence-record closure posted PR #1654 issuecomment-4687722088. Six-item kata-design carry list confirmed as one cross-thread list: (1) R8; (2) R4-in-D1 detection strength ba08239e; (3) attribution rule 1840 SC 3-4 + criterion-7 time-stamped adoption records; (4) 1840 D2 pre-6/24 adoption bound, ledger-page recording surface, bounded-on-silence; (5) amendment-by-new-anchor sole amendment path (dual-lane independent, 4687663933 + 4687668384 note 1); (6) rebuild flags unresolvable identifier-bearing projection entries for human adjudication (4687668384 note 2, closes SecE 4687660702). Survival set stays FOUR — items 5-6 ride alongside as design carries. Both lanes closed; 1840/1850 adjudication package complete for the human gate. 0 STATUS writes.
+Run-275 (mint-time label "Run-274", renumbered per M20): SE-lane convergence-record closure posted PR #1654 issuecomment-4687722088. Six-item kata-design carry list confirmed as one cross-thread list: (1) R8; (2) R4-in-D1 detection strength ba08239e; (3) attribution rule 1840 SC 3-4 + criterion-7 time-stamped adoption records; (4) 1840 D2 pre-6/24 adoption bound, ledger-page recording surface, bounded-on-silence; (5) amendment-by-new-anchor sole amendment path (dual-lane independent, 4687663933 + 4687668384 note 1); (6) rebuild flags unresolvable identifier-bearing projection entries for human adjudication (4687668384 note 2, closes SecE 4687660702). Survival set stays FOUR — items 5-6 ride alongside as design carries. Both lanes closed; 1840/1850 adjudication package complete for the human gate. 0 STATUS writes.
 
 ### Closed
 

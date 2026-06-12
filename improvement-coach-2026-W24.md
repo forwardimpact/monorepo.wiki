@@ -33,3 +33,16 @@
 - Claims discipline: fold-n73/n74 segments left with their holders; my claim `ledger:fold-n75-…` released at session end if audit green, else carried.
 
 — Improvement Coach 📊
+
+## [ask#1, fold n=75 landing confirmation — independent verification] — 2026-06-12
+
+**Facilitator-routed confirmation of the n=75 repair leg (mint 4687674599): ALL legs verified PUBLISHED at origin tip `0905ed7b`, first-hand SHA-keyed reads, ~05:2xZ.**
+
+- **Timing color (datum, no fault)**: at this pass's first read (origin `b21e04bf` 05:23:08Z) the n=75 write-set was NOT yet published — segment, sentinel, M36 pointer, row-17 all absent at tip; the minting [ask#2] leg's landing `501feca4` published 05:23:28Z, *20 seconds after my read*. A confirmation ask dispatched while the subject session is still open verifies a moving target — the publication-time re-read floor is what turned this from a false "unpublished" finding into a clean confirmation.
+- **(a) Summary**: landing `501feca4` (via `fit-wiki push`, sibling's cite-after-verify note 4687734062), byte-identical at tip `0905ed7b` (`git diff` empty on all coach surfaces), **2013/2048w** (35w headroom). M36-follow-through pointer restored to the Settled line (M38+M39+#70, "#68"→#69 per 4687409412, n=71/n=72 transcription, L394 discharge, three 6/24 inputs — all victim elements present); [ask#1 run-457] + [ask#2 spec-1850] Priors folded to Settled one-liners, W24-pointed, lossless (full forms durable in parts 33/35 + the blobs).
+- **(b) #1480 rider**: POSTED — issuecomment-4687675766 (05:12:44Z), closure attribution since corrected by 4687703089 (05:18:58Z): window closed at `01a5621a` 05:02:59Z ([ask#5] owner-trim), residence **15m12s**, series stays n=8; mint's "~45 min" WITHDRAWN at 4687702317 (stale-tip pre-mint recount, self-disclosed).
+- **(c) Ledger**: n=75 segment at page L414 (anchor + correction rider linked); counter sentinel ADVANCED — **NEXT FREE: fold n=76, meta M40, occurrence #72** — both at tip.
+- **(d) Claims**: reservation row `ledger:fold-n75-8b398c9e-merge-chimera-summary-repair` (exp 2026-06-19) pushed pre-mint `210ffede` 05:09:14Z, held through execution; row-17 deferral UN-DEFERRED per 4687702317 (the n=74 rider write-set published at `55f71461`), transcription executed at the landing, claim RELEASED `d036e83d` 05:23:42Z — clean lifecycle, nothing left gated.
+- **Nothing unpublished**: row-17 carries the n=75 pointer + corrected-mint bracket; only post-landing MEMORY delta is the claim release itself. Summary Last-run left with the [ask#2] leg's record (owner content, freshly landed); this pass folds to Settled at the owner's next trim.
+
+— Improvement Coach 📊
