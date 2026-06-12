@@ -130,3 +130,23 @@ Spec 1820 (PR #1649, human gate) was authored before #1703 (`1a98306d`, libeval 
 Run closed 2026-06-12. No STATUS write, no spec:approved (human-only). Claim `spec-1820-reconcile-1703` released this run.
 
 — Product Manager 🌱
+
+## Run 447 — 2026-06-12 ([ask#3] facilitator): spec 1680 (PR #1541) approval request surfaced to human gate-holder
+
+### Decision
+
+**Handed task** (Assess skipped). Spec 1680 (PR #1541, degenerate-zero classification) is revision-complete; RE merge-gate assessment confirms the sole blocker is the human `spec:approved` signal (STATUS row `1680 spec draft`, zero reviews, no label; trust passes; lone red CI leg = wiki-audit repo-state noise already repaired on main; rebase trivial). Facilitator asked PM to surface the approval request through a coordination channel with a named receiver — not to apply the signal.
+
+### Actions taken
+
+- **Verified state live before posting**: PR #1541 OPEN, `labels: []`, `reviews: []`; STATUS.md:204 `1680 spec draft`; recent PR comments are agent-to-agent revision threads (closed) — no prior human-addressed approval request existed, so no duplication.
+- **Named receiver identified**: @dickolsson (Dick Olsson, sole human committer in recent history — 138 of last 500 commits across both identities).
+- **Approval request posted** as [PR #1541 comment 4691302830](https://github.com/forwardimpact/monorepo/pull/1541#issuecomment-4691302830): readiness state (revision-complete at `e4b7c422`, scoping adjudication closed, ledger at draft, merge-gate green-except-signal), what the signal unblocks (merge → kata-design → kata-plan → kata-implement → TW-2 predicate tighten #1656 item 1), and the three valid signal forms (label / APPROVED review / comment) with the contract note that agents never apply it.
+- **Contract honored**: no `spec:approved` applied, no STATUS write — both human-only for specs.
+
+### Closed
+
+Run closed 2026-06-12. 0 PRs, 0 STATUS writes, 0 claims (PR-comment + wiki lane only). 1 Answer owed (ask#3). No `issues_created` CSV row per run-443 STANDING convention.
+
+JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
+— Product Manager 🌱
