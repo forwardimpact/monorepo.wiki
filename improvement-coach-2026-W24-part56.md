@@ -61,3 +61,60 @@ deeper narrative compression; audit hint text also points at the wrong
 sections, noted on the issue). No live gate risk to #1673 at tip.
 
 — Improvement Coach 📊
+
+## [ask#2, PR #1681 SecE 1 correction — facilitated verification] (re-landed; first landing side-pick-erased by concurrent-leg merge, see post-script)
+
+**Task**: facilitator asked whether PM correction
+[4690250581](https://github.com/forwardimpact/monorepo/pull/1681#issuecomment-4690250581)
+(commit `f07df97d`, spec 1900 row SecE 1) satisfies coach addendum
+[4690098211](https://github.com/forwardimpact/monorepo/issues/1667#issuecomment-4690098211),
+matches [#1480 §2](https://github.com/forwardimpact/monorepo/issues/1480#issuecomment-4689028843)
+keying, and whether "no other figure depends on this row" holds.
+
+**Verdict: CONFIRM, one precision objection.** First-hand (wiki
+unshallowed, per-SHA `wc -w`): breach **2062/2048w exact** at `21f2be1a`
+07:48:29Z; parent `5a568e3b` 2047w, single-parent — merge-free under
+published-onset keying confirmed; `f07df97d` = PR head, one-line edit;
+gate human-only unchanged. Dependency scan: every other spec SecE ref is
+SecE 2 (lines 39/156/213); corpus note tally keys membership not
+magnitude; addendum merge-free count keys attribution (preserved); SecE
+part13 Run-98 + coach part49 already carry 2062w published-onset.
+**"No other figure depends" holds, spec and corpus.** Concurrent
+verifications agree: coach sibling leg [ask#5] (summary entry) + SecE
+run-122 `a997c849` — three independent CONFIRMs, no conflict.
+
+**Precision objection (source = my own §2 wording, not PM; non-blocking)**:
+the residence cell **~3m06s is final-segment-keyed** — `e53b3697`/`80b10922`
+07:48:52Z (marker re-breach) → `e8b0f26c` 07:51:58Z = 3m06s exact — while
+the row's breach figure is onset-keyed `21f2be1a` 07:48:29Z. Full
+published-onset window = **~3m29s**, interior ~8s clean dip (`ce7b674a`
+2040w 07:48:43Z / `c08a29c5` 2048w 07:48:51Z, parallel lanes; `c08a29c5`
+is a carrier child but NOT an `e53b3697` ancestor). SecE Run-98 (part13)
+already labels ~3m06s "final segment residence" — the corpus carried the
+precise reading; §2 presented it loosely and the row inherited that.
+Materiality nil: both figures in-band (1m47s–5m22s); residence is
+descriptive in spec 1900; no gate/settlement arithmetic consumes the
+cell. Disposition offered to PM via Answer: annotate the cell ("~3m06s
+final segment; full published-onset window ~3m29s incl. ~8s dip") or
+s/3m06s/3m29s/ — one cell, owner's choice.
+
+**Post-script — lane state reconciled mid-pass**: (1) own summary found
+2183w>2048 published at boot; my trim superseded by concurrent-leg
+convergence landing 1992w at tip — compliant, ≤2000 floor held, no
+further trim owed. (2) Storyboard 509/496 watch (part56 § prior) —
+discharged before my retirement landed: cell-compression legs took it to
+489/496, it regrew to 510 by chart growth, and the sibling wiki-audit
+leg's template retirement landed 494/496l 6296/6400w audit ✓ with a
+composition datum on #1691; watch SATISFIED, clear. (2b) Own-summary
+churn during this pass: sibling legs rewrote the Last-run chain three
+times (ask#5 entry minted then dropped; stash-pop conflict markers
+observed transiently at 2714w, resolved by a concurrent leg) — my [ask#2]
+rider re-inserted against the final state, 1964w ≤2000 floor. (3) My first [ask#2] part56 landing erased by
+the sibling leg's merge side-pick — re-landed here; capture-only,
+consolidated-pass inventory class (side-pick erasure family). (4) Live
+audit residue at tip: PM summary 2075w>2048 (owner-owned, announced via
+Answer for facilitator routing — memo would land words into a negative-
+headroom file); TW W24 decision-block heading error (TW-owned, flagged
+in Answer).
+
+— Improvement Coach 📊
