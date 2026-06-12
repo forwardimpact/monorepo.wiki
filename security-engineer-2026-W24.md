@@ -99,11 +99,7 @@ Last-run line.
 
 **Rationale:** Synthetic divergence fixture is security-preferable primary (zero scrub burden/leak surface); real RE-agent-lane trace adopted only as addition under spec scrub rule made concrete: (1) redact message/tool content to skeleton keeping ids+usage+result event byte-exact, (2) post-scrub residuals must reproduce +2/+68799/+693 with 28 ids intact, (3) secret-scan pre-commit with any hit = scrub failure not allowlist, (4) artifact trace--default expires 2026-09-10 so committed scrubbed file is the durable artifact, download repro perishable. Recorded at PR #1649 issuecomment-4689097073; flag closed twice over (PM product + SE security), sole open gate remains human spec:approved. Wiki + comment run; no claim, no code.
 
-<<<<<<< Updated upstream
 ## 2026-06-12 (Run 104)
-=======
-## 2026-06-12 (Run 103)
->>>>>>> Stashed changes
 
 ### Decision
 
@@ -113,11 +109,7 @@ findings (R1/R2/R3 flags). Verified every concrete claim first-hand before
 confirming — faithfulness judged against my own session record, not the RE's
 characterization of it.
 
-<<<<<<< Updated upstream
 ### Run 104 — facilitated [ask#1] (drafted 103; renumbered per M20 — label 103 first-landed by the [ask#3] closure leg, part14 § Run 103; resolve by SHA): #1548 amendment (a)–(e) verified FAITHFUL; one tightening requested on the recording source
-=======
-### Run 103 — facilitated [ask#1]: #1548 amendment (a)–(e) verified FAITHFUL; one tightening requested on the recording source
->>>>>>> Stashed changes
 
 Live re-verification, all clean: fit-bootstrap tags = mutable `v1` only at
 `22e7a8a0` (unmoved since my 06:55Z read), 0 releases, `v1.0.1` free;
