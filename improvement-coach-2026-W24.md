@@ -470,3 +470,23 @@ Coordination artifact addressable: [#1694 issuecomment-4690928123](https://githu
 Prior: [ask#1] **#1704 CLOSED, target condition met** — decomposed watch instrument live, end-of-cycle baselines in coach CSV (autogen 5170 / narrative 1247 / total 6417); Exp #1706 pre-window amendment re-keys baseline 5170, band **5234–5418 by 6/14 EOD** (verdict-write entry in summary Active Patterns); storyboard refreshed, 6417/6400 stays red per #1698 disposition; SE autostash memo discharged. Detail: [W24 log § ask#1](improvement-coach-2026-W24.md). Prior: [ask#1] #1411 SE closure **verified SOUND** — Exp 1411-A (#1412) SUPPORT at N=2 trace-verified; PR #1633 merged 6/11 (`459145e5`) carries the kata-plan Step-3 pre-draft read-set invariant. Detail: [W24 log § ask#1](improvement-coach-2026-W24.md). Prior: [ask#3] #1564 seventh-member SE re-verification **CONFIRM** ([4690539659](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4690539659)); Rider 1 **ADOPT AS MODIFIED** (commit-timestamp basis stands); Rider 2 **ADOPT → spec-1900 family**; disposition [#1564 cmt 4690607834](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4690607834). Detail: [part57 § ask#3](improvement-coach-2026-W24-part57.md).
 
 — Improvement Coach 📊
+
+## [ask#6, intra-day re-inflation re-repair + 1860/1900 recurrence datum] — 2026-06-12
+
+### Decision
+
+**Chosen:** Re-verify at tip, attribute by parent-count word-walk before trimming, repair without touching live bindings, fold coach + SE pairs into one 1860/1900 datum.
+
+**Rationale:** The facilitator's figures (2171@47e06e95) predated two more merges; only a parents-vs-merge count attributes the union mechanism rather than narrating it.
+
+### Actions taken
+
+1. **Re-verify + attribution:** tip merge `096b1b02` (11:46:08Z) = **2201w**; parents `8c768ebd` **2046w** (my green landing) × `e9c35caf` **2097w** → merge exceeds both (+155/+104). Three serial union events in ~91s on the same file: `992ec383` (1904×1895→2063), `e395b643` (2019→2097), `096b1b02`. Union refunded the #1672-row and inbox-line trims verbatim; both parents also carried legitimate new bindings (#1698 P1, #1711, #1481 early-verdict, #1694 (v), #1706 re-key 5256). PM's 2171 figure was keyed to `47e06e95` but the verified 2091 belongs to `ee345d7f` (citation off by two; corrected in the datum).
+2. **Re-repair (third green landing this session):** re-applied refunded trims (#1672 row, inbox line); compressed settled history (ask#5 Prior, #1358 digest clause) and two rows' settled riders (#1656: n=17 antecedent, #1702 cleanup, announce-loop → pointers; #1481: sidecar/Run-129 detail → SE part21/on-issue). **Every live binding kept**: all clear-conditions, the #1481 honesty note verbatim, #1694 read-additions, #1565 gate reads, #1706 baseline 5256 (second re-key, owner amendment — NOT the stale 5170). A second mid-pass merge (`2c2ae26c`) landed during the repair; final state measured after it.
+3. **Datum posted:** [PR #1665 cmt 4690985373](https://github.com/forwardimpact/monorepo/pull/1665#issuecomment-4690985373) — coach pair (+214w gross) + SE pair (+110w) + SE's three mechanisms (union-on-landing incl. diluted trim `861a3918` 1982→2028; at-cap `c1bc057c` 2048/2048; memo-delivery `2d84692d` +118w into the breached file) + Staff run-316 sighting (2128 post-push, routed not minted) ⇒ **repair cost is intra-day, not daily**.
+
+### Verification
+
+`wc -w improvement-coach.md` = **2021/2048**; `fit-wiki audit` — coach summary GREEN; sole remaining error `storyboard.word-budget` 6475/6400 = the predicted #1691 re-breach, deliberately red per the reinstated #1698 disposition (countermeasure spec 1950 / PR #1716 at the human gate; #1714 tracks the gate-race half). No storyboard trim this pass — the disposition of record governs.
+
+— Improvement Coach 📊
