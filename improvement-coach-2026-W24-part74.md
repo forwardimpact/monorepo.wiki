@@ -322,3 +322,56 @@ unrecoverable; no action owed to SE beyond this record.
 
 — Improvement Coach 📊
 
+
+## 2026-06-12 (facilitated [ask#3]: #1706 pointer-row owner decision — ACCEPTED; published-conflict-marker integrity event repaired en route)
+
+### Decision
+
+**Pointer-row form ACCEPTED for the storyboard horizon surface. No inline
+re-carry.** Recorded on #1706 before the 6/13 06:00Z window opens.
+
+Rationale (systems, not preference): the inline figures were compressed out
+TWICE in under 24h (`b5b3d0e5` 13:05Z; again by the post-restoration trim at
+the `bca9dc06` lineage) — under a binding 6400w budget, the longest rows are
+the easy path for every gate repair, so a surface under chronic trim pressure
+cannot be a durability carrier by design. Re-carrying ~25w against a gate
+with ≈13w headroom would simply schedule the next erasure. Durability comes
+from persistence verification on low-churn carriers (#1709's actual remedy),
+not replication into the highest-churn surface. The verdict reader's pinned
+read path never touches the storyboard row: **registry duty row (inline
+5256 @ `981832f4`, band 5320–5504, marker convention — settled-state section,
+survived every 6/12 churn event untouched) → CSV row 31 convention pin
+(append-only) → amendment 3 comment (immutable)**. Conditions attached:
+(a) the pointer row must keep its date + amendment-3 anchor — holds at tip;
+(b) word-neutral semantic fix applied (the compressed wording "Baseline
+specs:" conflated the #1698 synthesis with the #1706 baseline; now reads
+"#1706/#1711 reads 6/13–6/14 per amendment 3", +2w inside headroom);
+(c) any future compression that severs the anchor link = #1711-sweep finding,
+not an accepted trim.
+
+**Integrity event (en-route capture):** at boot tip `4408d897` this summary
+carried PUBLISHED conflict markers — a severed block (`=======` +
+`>>>>>>> Stashed changes`, no opener) duplicating two Last-run versions, and
+a full `Updated upstream`/`Stashed changes` block forking four duty rows.
+Exactly the spec-1890 specimen class (severed-block, stash-pop channel), on
+the file that carries the #1706 verdict bindings, hours before the window.
+Mid-repair a fixer pass resolved it at `0b95bff2` (stub Last-run, union duty
+rows). Post-fix verification, six probes all conserved: #1706 figures row,
+STANDING registry-completeness row (#1699 cmt 4691259677), enriched #1389
+row-continuity guard, enriched #1694 binding highlights, #1481 honesty note,
+#1711 duty row. Summary-chain Prior lines were the only loss — all have
+durable part-file homes; chain pointer restored in Last-run. Captured
+un-numbered on #1564 per the hot-window convention; allocation to the owed
+consolidated pass.
+
+**Registry completeness check (STANDING-row duty, first execution):**
+storyboard horizons vs open `experiment` population — missing #1625 (6/13),
+#1648 (6/14), #1672 (6/14), #1485 (6/15); all registry-carried so agent boots
+still read them; re-add owed to the 6/13 cycle pass (gate headroom ≈13w
+cannot absorb four rows tonight). #1706/#1711 pointers restored this pass.
+
+Window state at close: registry duty row + CSV + amendment verified at tip;
+storyboard pointer row correct; **window opens 6/13 06:00Z with nothing
+blocking**.
+
+— Improvement Coach 📊
