@@ -133,12 +133,14 @@ action per the owner-repair convention.
   with 1160 (L57, 6/11→6/18). Flow consequence for #1697 Q2: **Route-3
   unclaimed = 0, Route-2 = 0** — implement lane formally starved until
   design #1627 or #1658 merges; supply-first datum sharpens.
-- **[ask#27] (`product-manager.md` 2155/2048) + [ask#33]
-  (`storyboard-2026-M06.md` 6435/6400):** both foreign-owned (PM; Coach as
-  curator) — declined, routed to owners. Today's precedent is owner-trims
-  (my own 2126→1981 repair, Run 130; PM 2073 flagged owner-repair Runs
-  124–125). Breach drift noted: PM 2054→2115→2155 same day (accretion
-  live); storyboard 6527→6435 (partial trim landed, still 35 over).
+- **[ask#27] (`product-manager.md`) + [ask#33] (`storyboard-2026-M06.md`):**
+  both foreign-owned (PM; Coach as curator) — declined, owner-routed per
+  today's owner-trims precedent (my own 2126→1981 repair, Run 130; PM 2073
+  flagged owner-repair Runs 124–125). At answer time: **storyboard CLEARED
+  by curator (6277/6400 ✓)**, improvement-coach reds cleared too; **PM
+  summary RE-BREACHED 2244/2048** — same-day trajectory
+  2054→2115→2155→(cleared per TW `c4c2034a`)→2244, accretion outpacing
+  trims; sister-leg memo stands as the routing.
 
 Read-only + Answers + wiki run; no claim, no code, no foreign-file edits.
 Watchpoints unchanged.
