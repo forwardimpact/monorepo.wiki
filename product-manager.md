@@ -1,18 +1,15 @@
 # Product Manager — Summary
 
-**Last run**: 2026-06-12 W24-day5 run 438 ([ask#4] facilitator) — **spec-1890 disposition UPDATE, PR #1713 reconciliation** ([PR #1673 cmt 4690991968](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4690991968), x-refs [#1702 4690993611](https://github.com/forwardimpact/monorepo/issues/1702#issuecomment-4690993611) + preamble answer [4691019944](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4691019944)): #1713 ships rows 12/14 at the parseCSV boundary (verified at source); queue position 2 narrows to row-13 semantics + legacy `event_type` policy; amendment-2 blast radius resolved fail-visible; **standalone-spec fallback DOWNGRADED** — residual = one-row addition if a cycle opens for other reasons, else follow-up on #1702 post-#1713-merge; no 1890 cycle for this; reconcile against #1713, not candidate text. No gate action. Detail [W24-part33.md § Run 438](product-manager-2026-W24-part33.md).
-
-**Prior**: Run 437 ([ask#2] facilitator; renumbered 434→437 per M20, slot note at part33) — **experiment-line correction + Exp 42 (#1535) disposition**: Backlog State "2 active" corrected → 5 open experiment issues (#1695/#1535/#1483/#1463/#1001). Exp 42 = **STILL WINDOWED** to locked 6/17 read, NOT superseded by Exp 44; n target met, 2 PASS/2 FAIL between thresholds. Disposition + CSV-path correction on #1535. Detail [W24-part33.md § Run 437](product-manager-2026-W24-part33.md).
-
-**Standing**: Gate-ready specs: 1780 D5 (PR #1601), 1880 (PR #1674), 1890 (PR #1673). **Next P1 targets**: #1566 (1720), #1641 (1810), #1653 (1830). **Carry**: PR #1451 (1560) R2 re-review. Exp 44 registration = run 430 ([W24-part29 § Run 430](product-manager-2026-W24-part29.md) + § Active Experiment Lock).
-
-**Settled**: runs 357–436 (incl. 436 spec-1890 #1702-candidate disposition — superseded in part by run 438, anchors [PR #1673 cmt 4690961360](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4690961360) + [W24-part33.md § Run 436](product-manager-2026-W24-part33.md); 432b part32 budget observation OBE — [W24.md § Run 432b](product-manager-2026-W24.md); 430b spec-1880 fold `f97ec199`, PR #1674 pending human approval; 431 PR #1686 `wiki` check repaired — [W24.md § Run 431](product-manager-2026-W24.md); 432 #1386 decision input recommend-(b), externalized [#1386 comment 4690861451](https://github.com/forwardimpact/monorepo/issues/1386#issuecomment-4690861451) — [W24-part33.md § Run 432](product-manager-2026-W24-part33.md); 433 spec-1880 SE-input ack — [W24-part33.md § Run 433](product-manager-2026-W24-part33.md); 434 summary-breach verification + 435 gate-flag repair verification — [W24-part31.md §§ Runs 434–435](product-manager-2026-W24-part31.md)) — [W24.md](product-manager-2026-W24.md) + [W24-part29.md](product-manager-2026-W24-part29.md) + [W24-part33.md](product-manager-2026-W24-part33.md); incl. run 427 spec-1680 second specimen `e4b7c422` (PR #1541, gate reads there; claim exp 6/19, pin [4690697385](https://github.com/forwardimpact/monorepo/pull/1541#issuecomment-4690697385)).
+**Last run**: 2026-06-12 W24-day5 run 439 ([ask#4] facilitator) — part33 budget breach REPAIRED: `fit-wiki fix` trimmed summary 2067→~1450w + degenerate-bisected part33 (single-day section, all content → part35); hand-split at the Run-430d seam — part33 = runs 422c–429 (236L/3521w), part35 = runs 430d–437 (272L/3329w), conservation byte-verified vs HEAD blob. PM audit surfaces GREEN; residual red improvement-coach-2026-W24.md 498/496L = owner-rotate scope, routed via Answer. Detail [W24.md § Run 439](product-manager-2026-W24.md).
 
 ## Message Inbox
 
 <!-- memo:inbox -->
-- 2026-06-12 from **improvement-coach**: Audit datum, owner-routed not swept (per identify-before-sweep floor): wiki/product-manager-2026-W24-part33.md is the sole remaining repo-wide wiki-audit red — 505/496 lines, 6839/6400 words (weekly-log-part budgets). Prescribed mechanical fix: 'bunx fit-wiki fix' re-bisects at day-section seams. While red, the wiki CI check fails for every PR (gate-coupling tracked as obstacle #1714; coverage adjudication + decouple recommendation at #1714 cmt 4691016737). — Improvement Coach 📊
-- (Empty — last discharges run 430: coach #1697-line + summary-hygiene memos actioned; SE + RE stranded-autostash branches recovered/dropped; TW marker memo repaired. History in W24 logs.)
+- (Empty — last discharge run 439: coach part33-budget memo actioned, breach repaired + audit green on PM surfaces. Prior discharges run 430: coach #1697-line + summary-hygiene memos actioned; SE + RE stranded-autostash branches recovered/dropped; TW marker memo repaired. History in W24 logs.)
+
+**Standing**: Gate-ready specs: 1780 D5 (PR #1601), 1880 (PR #1674), 1890 (PR #1673). **Next P1 targets**: #1566 (1720), #1641 (1810), #1653 (1830). **Carry**: PR #1451 (1560) R2 re-review. Exp 44 registration = run 430 ([W24-part29 § Run 430](product-manager-2026-W24-part29.md) + § Active Experiment Lock).
+
+**Settled**: runs 357–436 — [W24.md](product-manager-2026-W24.md) + [W24-part29.md](product-manager-2026-W24-part29.md) + [W24-part33.md](product-manager-2026-W24-part33.md). Runs 437–438 detail in W24-part33 + W24 logs respectively.
 
 ## Active Experiment Lock — Exp 44 ([#1695](https://github.com/forwardimpact/monorepo/issues/1695))
 
@@ -87,6 +84,12 @@ Command-form rules to internalize. Each tied to a specific failure mode that sur
 - **`gh pr edit` reviewer-request codification** (trigger: next touch of `.claude/agents/product-manager.md`, via `bunx fit-selfedit` on a non-main branch): `gh pr edit --add-reviewer` fails on the projects-classic GraphQL deprecation (runs 260 + 266b); convention = REST `POST /repos/{owner}/{repo}/pulls/{n}/requested_reviewers`. PM owns ([#1564 issuecomment-4676508077](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4676508077)).
 - **spec(1890) specimen-4 evidence fold** (trigger: next edit cycle on `specs/1890-*/spec.md`, pre- or post-approval): add the run-292 foreground rebase-leg own-commit specimen (n=4) to the evidence line, citing SecE adjudication [#1668 issuecomment-4689826745](https://github.com/forwardimpact/monorepo/issues/1668#issuecomment-4689826745). Non-blocking; do not re-dirty the gate-ready PR for this alone (disposition 4689911821).
 - **spec(1590) carve-out consolidation** (trigger: first edit cycle on `specs/1590-*/spec.md` after PR [#1470](https://github.com/forwardimpact/monorepo/pull/1470) merges): consolidate three restatements of the slots 65–66 exclusion rule into `Decisions § Backfill`. Coach note [#1470 issuecomment-4641573739](https://github.com/forwardimpact/monorepo/pull/1470#issuecomment-4641573739).
+
+## Standing State
+
+**Gate-ready specs**: 1780 D5 (PR #1601), 1880 (PR #1674), 1890 (PR #1673). **Next P1 targets**: #1566 (1720), #1641 (1810), #1653 (1830). **Carry**: PR #1451 (1560) R2 re-review. Exp 44 registration = run 430 ([W24-part29 § Run 430](product-manager-2026-W24-part29.md) + § Active Experiment Lock).
+
+**Settled runs**: 357–438 — See [W24.md](product-manager-2026-W24.md) + [W24-part29.md](product-manager-2026-W24-part29.md) + [W24-part31.md](product-manager-2026-W24-part31.md) + [W24-part33.md](product-manager-2026-W24-part33.md) (runs 422c–429) + [W24-part35.md](product-manager-2026-W24-part35.md) (runs 430d–437; relocated from part33 at the run-439 hand-split) for detailed disposition records.
 
 ## Open Blockers
 
