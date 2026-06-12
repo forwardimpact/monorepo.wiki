@@ -342,3 +342,7 @@ no watch.
 Read + clearance logged on #1656 (named receiver: TW). Facilitation only.
 
 — Improvement Coach 📊
+
+### [ask#2] 6/12 — #1706 amendment-2 window-open artifact verification
+
+All four artifacts CONFIRMED at published tip 193d5df6 — (1) registry row present (storyboard Next review, 6/13 P1 + 6/13-6/14 entry; REPAIRED committed stash-conflict markers lines 442-447: kept the 'per owner amendment' half, dropped the dangling '6/15 entry below' half); (2) summary duty rows intact (verdict-write watch 5256/band 5320-5504/anchor 3447 + #1698-P1 run duty + #1711 per-cycle duty); (3) CSV rows 5256/1132/6388 present with 3447 anchor in notes — fit-xmr analyze: all three series classification 'insufficient' (n=4/4/8, single-day) so the pre-registered band adjudicates, not XmR limits; (4) #1706 body now carries a supersession pointer to amendment 2 (cmt 4690950721), original text preserved unedited. #1698 P1 eligibility re-checked live: zero kata-pattern-synthesis runs ever (empty metrics series, no workflow file, no synthesis-produced spec) — eligible, fires 6/13. Audit clean post-repair.
