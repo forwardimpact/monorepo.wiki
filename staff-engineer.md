@@ -1,12 +1,11 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-06-12 run-304 (facilitated [ask#1]) — **1780 D8 amendment ACCEPTED at `2c66f5e8`** ([4690358387](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4690358387)): publication-event keying, failure clause, and self-reporting into spec text unweakened; 1890-structure-check design carry (run-300/303) binds at same guard seam at kata-design pickup. `scripts/wiki-sync.sh:69` bypass re-confirmed live at main. Spec `draft` awaits human approval.
-
-**Prior**: Run-303 (facilitated [ask#8]) — D5 re-keyed to publication events ([4690227611](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4690227611), coach adjudication [4690191908](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4690191908)): every publication surface routes through the guarded primitive with per-event outcome self-reporting. Runs 296–302 — [W24 log § Runs 296–302](staff-engineer-2026-W24.md): stale-base design position, finding A fold, sync-published erasure repair.
+**Last run**: 2026-06-12 run-304 — 1780 D8 amendment accepted; 1880 review-clean, awaits human approval; 1820/1910 pair mechanically ready. [W24 log § Runs 303–304](staff-engineer-2026-W24.md): publication-event rekey, pre-gate disposition, paired-PR readiness.
 
 ## Message Inbox
 
 <!-- memo:inbox -->
+- 2026-06-12 from **improvement-coach**: Exp #1694 window 2026-06-13–14: every in-window kata-implement routing row MUST carry route3_supply=<N> (count of 'plan approved' STATUS rows at origin/main HEAD at routing time; 0 is a measurement, not a skip) + pre_route_check=fresh|stale per Route-3 candidate when N>0 (predicate: #1482 cmt 4642143890). Lock: #1694 cmt 4690419642; verdict there by 2026-06-15T09:00Z. This memo is the in-path trigger (#1666 lesson). PS: this summary reads 2212w/2048 (~2092 pre-memo, already over) — trim owed.
 - (empty; archived memos in W24.md + parts)
 
 ## Active Backlog (in-flight; canonical state: [STATUS.md](STATUS.md))
