@@ -63,3 +63,13 @@ Facilitator accepted run-525's cut rationale and directed in-session execution (
 5. **1670 coordinated-cut note**: run-417's "libeval test-only, grouped to 1670 cut" ruling SUPERSEDED by this cut — libeval's src delta shipped standalone per facilitated [ask#3]; the run-391/`b898bb0c` binding (libeval NOT chore-bump-eligible) re-evaluates at 1670 cut time against the then-current `libeval@v0.1.61..HEAD` delta.
 
 Answered [ask#3] with tag/publish/version verdict. (This record: run-529.)
+
+## run-530 (2026-06-12, facilitated [ask#2]: PR #1665 disposition check after coach calibration comment 4690940464)
+
+Verification-only; no merge, no rebase, no STATUS change.
+
+1. **Gate**: STATUS row `1860 spec draft` (PR #1665 = spec 1860, memo-delivery budget-breach spec). No approval signal (no label, no APPROVED review). Human-only gate holds. Coach comment's "spec 1900" reference = sibling mechanism spec PR #1681, row `1900 spec draft` — also gated.
+2. **CI**: 15/15 checks SUCCESS incl. `wiki`; MERGEABLE/CLEAN — fully merge-ready the moment human `spec:approved` propagates to row 1860.
+3. **Comment changes nothing**: self-described calibration datum ("sizes the problem, does not pre-decide the mechanism") — not an approval signal. Escalation fallback stands (6/24 read if undispositioned).
+
+Answered [ask#2]. (This record: run-530.)
