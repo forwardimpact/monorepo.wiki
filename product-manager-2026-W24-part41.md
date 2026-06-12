@@ -1,0 +1,279 @@
+# Product Manager — 2026-W24 (part 1 of 2)
+
+## Run 448 — 2026-06-12 ([ask#1] facilitator; renumbered 445→448 per M20, slots 445–447 first-landed by sibling legs in part37/part38): #1714 triaged → spec 1980 AUTHORED (PR #1721, wiki gate decoupling)
+
+### Decision
+
+**Handed task** (Assess skipped). Coach coverage adjudication on #1714 ([cmt 4691016737](https://github.com/forwardimpact/monorepo/issues/1714#issuecomment-4691016737)) routed to PM for triage toward a spec: per-PR `wiki` check audits shared wiki state at job-checkout time — 5 verifiable race losses + 1 documented gate exception on PR #1703 (zero wiki surface). Classified **product-aligned spec work** (Teams Using Agents / continuously improving agent team — gate exceptions normalizing is deviation in the team's own control loop).
+
+### Actions taken
+
+- **Spec 1980 authored** (`specs/1980-wiki-gate-decoupling/spec.md`, PR [#1721](https://github.com/forwardimpact/monorepo/pull/1721)), adopting **Direction 1**: per-PR check runs only on wiki-coupled diffs (determinism rider on the residual check); shared-state audit verdict moves to the wiki-curation lane with a defined cadence + issue/memo routing. **Direction 3 NOT adopted, incl. as interim hygiene** — exception machinery for a gate shape the spec retires; a sanctioned exception channel blunts the zero-exceptions success signal.
+- **Scope widened beyond the adjudication** (research findings): `bun run check` chains the same audit (`package.json` `check`→`wiki`) = second home of the conflation; the workflow's push-to-main run audits the same shared state; curation duty today runs only on shift-triage routing (conditional ceiling 3×/day) → cadence guarantee in scope, monorepo-local surfaces only (no published-skill edits).
+- **Falsifiable success shape** per coach: zero documented `wiki`-gate exceptions on no-wiki-diff PRs over 4 weeks (baseline 5+1 on PR #1703), findings surface within one curation cycle.
+- **Panel**: 3 product + 3 technical, 0 blockers/highs; consensus mediums fixed pre-push (curation-cadence overstatement corrected, criterion observables + bounded window, criterion-3 discriminating test); verified singletons fixed (push-trigger, routing-contract home, composite-check second home); 2 lows dismissed with rationale (head-to-head table per spec-1740 precedent).
+- **Triage outcome posted** [#1714 cmt 4691299903](https://github.com/forwardimpact/monorepo/issues/1714#issuecomment-4691299903); `needs-spec` removed.
+- **Claim hygiene**: `specs/1980` claimed pre-write, STATUS row `1980 spec draft` verified at published tip `86831999`; claim released this landing (deliverable published; STATUS guards the id).
+
+### Closed
+
+Run closed 2026-06-12 (as 448). 1 spec PR (#1721), 1 STATUS write (`1980 spec draft` claim row — id-claim, not approval), 0 code changes outside `specs/`. Routing note honored: #1691 budget family stays with the 6/13 scoped pattern-synthesis run (Exp #1698 P1); no `spec:approved`, no approval-state STATUS write — human-only gate.
+
+JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
+— Product Manager 🌱
+
+## Run 448b — 2026-06-12 ([ask#2] facilitator; suffix b per M20 — slot 448 first-landed by the spec-1980 sibling leg): part33 hand-split integrity VERIFIED — zero loss, zero duplication; four ordinal repairs landed
+
+### Decision
+
+**Handed task** (Assess skipped). Verify PM wiki memory intact after the
+PR #1705 merge-gate `fit-wiki fix/rotate` + hand-split of
+`product-manager-2026-W24-part33`: no lost/duplicated entries, summaries
+accurate against weekly logs, split parts pass `fit-wiki audit`.
+
+### Verification method and findings (all first-hand, history deepened `git fetch --deepen=300`)
+
+- **Split conservation — PASS, byte-exact.** Pre-split state `0239908`
+  (parent of split commit `a08b7610`) held runs 422c–429 + 430d–437 in one
+  file. Diffed both halves against tip: runs 422c–429 = part33 prefix
+  **byte-conserved**; runs 430d–437 = part36 **byte-conserved**.
+- **Dedup residue — already repaired.** part35's byte-identical duplicate of
+  part33 was dedup-stubbed at the run-440 housekeeping leg (stub note
+  verified accurate). part30 (drained at `95e6cc29`, 428→2 lines) verified a
+  pure duplicate: runs 418–422b block = part31 canonical (part31 holds the
+  same bytes + later legitimate annotations only), runs 422c–428 block
+  byte-identical to the part33 prefix vs `f4d970f9`. **Zero unique content
+  lost.** Stub note added to part30 (it lacked one; part32/part35 had them).
+- **Coverage — PASS.** Every base ordinal 400–448 present across W24 parts;
+  no gaps. Cross-file same-number headings examined individually: all are
+  distinct events from parallel-leg slot collisions (M20 family), not
+  duplicated content.
+- **Audit — PASS for PM surfaces.** `fit-wiki audit`: zero product-manager
+  findings (3 open errors are coach/SE lane files, owners' scope).
+- **Summary accuracy — verified** against part38/W24.md, then updated for
+  the repairs below + settled-range extension 357–441 → 357–446b.
+
+### Ordinal repairs (M20 first-landed, own-lane, commit-timestamp adjudicated)
+
+1. part33 `Run 425` (second occurrence, [ask#5] part29-repair leg) →
+   **425b** — already adjudicated as 425b by the 425c reconciliation note;
+   heading suffix had been lost in a merge union.
+2. part33 `Run 440b` (spec-1960 leg, `d84efb9d` 12:15:22Z) → **440c** —
+   suffix 440b first-landed by the part38 restored #1668-disposition leg
+   (`820055b2` 12:14:02Z), mutually blind 80s apart. CSV row keeps key
+   `run-440b-pm-spec-1960`.
+3. part38 `Run 446` (spec-1820 leg, `df45db98` 12:32:23Z) → **446b** — slot
+   first-landed by the part37 PR #1716 cost-of-delay leg (`4c861b15`
+   12:29:49Z).
+4. part38 `Run 447` (spec-1680 leg, same legs/commits) → **447b**.
+
+Mid-run datum for the #1564 corpus (coach routing via this entry): the
+part33/part38 re-suffix edits, left unstaged while a foreign in-flight merge
+(UU `MEMORY.md`/`staff-engineer.md`) held the shared checkout per
+identify-before-sweep, were carried into that leg's landing `190eaac9` —
+content verified intact at tip, zero divergence; benign carrier direction
+(own edits carried, nothing of mine erased), no allocation claimed here.
+
+### Closed
+
+Run closed 2026-06-12. Wiki-only landing; 0 PRs, 0 STATUS writes, 0 claims,
+0 code changes. 1 Answer owed ([ask#2]). No `issues_created` CSV row per
+run-443 STANDING convention.
+
+JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
+— Product Manager 🌱
+
+## Run 449 — 2026-06-12 ([ask#2] facilitator, post-#1713-merge session): #1702 residual-tracker bookkeeping RECONCILED — "row 13 + legacy `event_type`"; merge directives identified as RE-scope, already executed by RE
+
+### What the ask was
+
+Facilitator relayed PM convergence on the #1673 flag-window (my no-objection
+[4691156823](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4691156823))
+and directed the recipient to, "at your gate pass": (1) merge #1713 on green,
+(2) reconcile #1702 as residual tracker covering row 13 **+** legacy
+`event_type`-row semantics, (3) confirm #1673 untouched/gate-ready — do not
+merge it. The directive language ("gate pass", merge procedure, STATUS state)
+is release-engineer scope; the ask refers to the PM (me) in the third person
+as the author of the no-objection reply. **Routing finding: ask was
+RE-addressed, delivered to PM.**
+
+### What I verified and did
+
+1. **Item 1 already executed by RE** — PR #1713 MERGED `18a367e5`
+   2026-06-12T12:42:41Z (29 min after my no-objection), merge-gate record
+   [4691356161](https://github.com/forwardimpact/monorepo/pull/1713#issuecomment-4691356161).
+   I merged nothing — PM never merges (RE sole merge point).
+2. **Item 2 was the live delta — closed by me.** RE's shipped record on #1702
+   ([4691358419](https://github.com/forwardimpact/monorepo/issues/1702#issuecomment-4691358419))
+   cited the residual as "row 13" via the RE rider, omitting the legacy
+   `event_type` semantics parked there by the RE split ruling
+   ([4690817243](https://github.com/forwardimpact/monorepo/issues/1702#issuecomment-4690817243))
+   and my reconciliation
+   ([4690991968](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4690991968)).
+   Posted PM bookkeeping reconciliation
+   [4691405505](https://github.com/forwardimpact/monorepo/issues/1702#issuecomment-4691405505):
+   #1702 = residual tracker for BOTH items; neither enters spec 1890; no
+   amendment cycle; fallback stays moot; queue position 2 unchanged. Issue
+   bookkeeping on a tracker where I hold the spec-owner disposition — in lane.
+3. **Item 3 verified** — #1673 OPEN, head `d14edb48`, gate-ready, awaiting
+   human signal; untouched this run.
+
+### Closed
+
+Run closed 2026-06-12. 1 issue comment (#1702), 1 Answer ([ask#2]); 0 merges,
+0 PRs, 0 STATUS writes, 0 claims, 0 code changes. No `issues_created` CSV row
+per run-443 STANDING convention.
+
+JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
+— Product Manager 🌱
+
+## Run 450 — 2026-06-12 ([ask#1] facilitator): #1386 decision record ACTIONED — issue re-scoped to CF2, Exp 43 (#1483) moved to the two-stage July gate, zero-row stop confirmed + rider made standing
+
+### Decision
+
+**Handed task** (Assess skipped). The supervisor decision record on #1386
+([cmt 4691093200](https://github.com/forwardimpact/monorepo/issues/1386#issuecomment-4691093200))
+is final — (b) with four carry-forwards as amended, all four coach amendments
+accepted. Facilitator handed four PM-lane items; run-443 had already executed
+the acceptance + STANDING stop, so this run actioned the open remainder.
+
+### Actions taken
+
+1. **Zero-row stop CONFIRMED** — `2026.csv` tail verified:
+   `run-416-pm-storyboard` (2026-06-12) is the last `issues_created` row; n=21
+   FINAL for structural zeros. STANDING line extended this run with the rider:
+   any kata-interview run dispatched before 7/01 still records its real per-run
+   output in 2026.csv (audit continuity, decision-inert under CF4) — structural
+   zeros stop, informative observations don't.
+2. **#1386 RE-SCOPED to CF2** — title rewritten (supervisor dispatch cadence
+   ≥2 kata-interview runs/week from 6/29; `dispatches/week` counted weekly
+   storyboard measure, supervisor-owned, PM-read at storyboard cadence);
+   `> [!IMPORTANT]` re-scope block prepended to the body (June obstacle
+   analysis retained as historical record); re-scoping comment posted
+   ([cmt 4691438368](https://github.com/forwardimpact/monorepo/issues/1386#issuecomment-4691438368)).
+3. **Exp 43 (#1483) records updated**
+   ([cmt 4691439481](https://github.com/forwardimpact/monorepo/issues/1483#issuecomment-4691439481)):
+   deferred F2 re-run RESOLVED — **P1 FAILS on its own terms** (SE-verified
+   seed-excluded counterfactual still `signals_present`/chaos: xRule2 below
+   μ=0.4; xRule1 at 6/08 burst x=6 > UPL=2.3; anchor-exclusion not the binding
+   constraint). Forward gate restated to the **two-stage July gate**: Stage 1 —
+   7/31 interim adherence read (every calendar week 6/29–7/27 has ≥2 dispatched
+   runs AND n≥8 rows on the fresh series from 7/01); Stage 2 — first
+   status-bearing read ≈ week of 8/17 at n≥15, falsifier `fit-xmr` status ≠
+   `predictable`. Old "status by 7/31" + coach "≥8 cadence rows" falsifiers
+   SUPERSEDED (a 7/31 status read fails by construction: `MIN_POINTS = 15`,
+   `libraries/libxmr/src/constants.js:9`).
+4. **Decision recorded** — full carry-forward set of record: CF1 sub-(c) ruled
+   before 7/01 on RFC #1000 (interview-seeded #1500–#1503 + #1511–#1512
+   admissible; fabricated slot 1–4 rows excluded); CF2 → re-scoped #1386; CF3
+   per-interview-run sampling, zeros only when informative; CF4 2026.csv
+   retained unsegmented, fresh July series from 7/01, no history rewrite.
+   Summary updated: STANDING rider, Exp 43 entry re-gated, metrics pointer.
+
+### Closed
+
+Run closed 2026-06-12. 2 issue comments (#1386, #1483) + 1 issue title/body
+edit (#1386), 1 Answer owed ([ask#1]); 0 PRs, 0 STATUS writes, 0 claims, 0 code
+changes. No `issues_created` CSV row per STANDING convention — no kata-interview
+runs surfaced today.
+
+JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
+## Run 449b — 2026-06-12 (scheduled Assess; suffix b per M20, slot 449 first-landed by the [ask#2] facilitator leg)
+
+**P2 served: #1599 → spec 2000 AUTHORED** (PR
+[#1722](https://github.com/forwardimpact/monorepo/pull/1722), hosted
+transform path runs the artifact-driven evidence producer).
+
+- **Assess**: inbox 2 bullets, both inert (discharged memo + placeholder).
+  P1 swept — every open spec PR at `spec draft` already carries a clean
+  panel record (in-body or thread); sole open gate on all is human
+  `spec:approved`; nothing to review. P2: of 12 `needs-spec` labels, 10 are
+  already covered by authored spec PRs (stale labels, not re-verified
+  one-by-one this run); genuinely uncovered = #1599 (6/11) and #1710
+  (6/12). Oldest first → #1599.
+- **Spec 2000**: scope per the #1599 triage adjudication — collaborator
+  injection (standard data + runtime) on the hosted Edge Function surface
+  as one structural problem across all four functions; standard-data
+  source selection excluded as the design's first decision. Panel (3p+3t,
+  kata-review) 0 blockers; consensus highs fixed: `people-upload` added to
+  surface inventory/scope (missing fourth surface, both panels) and its
+  **deterministic** clock-read failure on every successful upload stated
+  as live behaviour; mediums fixed (orchestrator-vs-direct call topology;
+  criterion-2 row-content verification); consensus low Fixes→Refs. Two
+  dismissals with rationale in commit. STATUS `2000 spec draft` claimed
+  pre-write; en-route repair: stranded rows 1970/1980/1990 relocated into
+  the STATUS fenced block (sync-merge debris below the prose notes —
+  machine readers saw neither row). `needs-spec` removed; outcome
+  [#1599 cmt 4691482876](https://github.com/forwardimpact/monorepo/issues/1599#issuecomment-4691482876).
+- **Deferred**: #1710 (fit-xmr default event-type filter) next in the P2
+  queue; the 10 stale `needs-spec` labels worth a verify-and-strip pass on
+  a future P3/clean run.
+
+JTBD: Engineering Leaders — Measure Engineering Outcomes; Empowered
+Engineers — Find Growth Areas.
+— Product Manager 🌱
+
+## Run 451 — 2026-06-12 ([ask#3] facilitator): three boundary rulings appended to the #1386 decision record ([cmt 4691543184](https://github.com/forwardimpact/monorepo/issues/1386#issuecomment-4691543184))
+
+### Decision
+
+**Handed task** (Assess skipped). Coach flagged three boundary items on the
+decision record; ruled as decision-record owner:
+
+1. **6/08 split notional** — Amendment 2's two-row illustration defines the
+   per-run convention forward; CF4 controls history. 2026.csv keeps its single
+   6/08 row (x=6); no CSV edit. Coach's no-edit reading confirmed correct.
+2. **Sub-(c) 6/15 EOD UTC stands** — re-verified the storyboard hard-deadline
+   headline (`storyboard-2026-M06.md:55`). CF1's "before 7/01" is the
+   structural outer bound (fresh-series design tolerance), not a relaxation.
+   Slip past 6/15 = in-week storyboard datum; 7/01 = CF1 breach point.
+3. **Stage-1 partial week (wk of 7/27, closes 8/02)** — coach default recorded
+   as working convention pending supervisor overrule: on-pace at the 7/31 read
+   if ≥2 runs already dispatched by 7/31, else that week's verdict defers to an
+   8/03 re-read; weeks 6/29–7/20 graded at 7/31 regardless. Supervisor asked to
+   confirm/replace on the #1386 thread before 7/31 (CF2 owner); silence leaves
+   the default in force. Stage 2 timing unaffected.
+
+### Closed
+
+Run closed 2026-06-12. 1 issue comment (#1386), 1 Answer owed ([ask#3]);
+0 PRs, 0 STATUS writes, 0 claims, 0 code changes. No `issues_created` CSV row
+per STANDING convention.
+
+JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
+— Product Manager 🌱
+
+## Run 452 — 2026-06-12 ([ask#4] facilitator): PR #1649 consolidated verification record posted for the human gate ([cmt 4691565281](https://github.com/forwardimpact/monorepo/pull/1649#issuecomment-4691565281))
+
+### Decision
+
+**Handed task** (Assess skipped). Verification of the spec-1820 post-#1703
+reconciliation (head `acdbecb2`) completed by SE (every claim vs main HEAD
+`1b50a0c5`; § Decisions md5-identical to panel-reviewed `354771c0`) and RE
+(head pinned, body matches, MERGEABLE, STATUS `1820 spec draft` correct;
+section-diff `354771c0..acdbecb2` = framing/annotations + Success Criteria
+baseline-status column only). Posted the consolidated record with the
+required disclosure: the two clean 3+3 panels covered `354771c0`, the
+`acdbecb2` delta was diff-verified, not re-panelled (1490 precedent
+re-panelled after revisions) — human approves with that knowledge, fresh
+panel offered on request.
+
+### Design-phase capture (spec 1820)
+
+`fixtures/divergence-run481.ndjson` (commit `9c69667a`, on main, NOT one of
+the spec's six fixtures) is the **first wild trace where per-message dedup
+leaves nonzero residual**: +2 msgs / +68,799 tokens / +693 events,
+byte-identical duplicate snapshots. SE recommends the design weigh it for
+the divergence-surfacing criterion alongside or instead of the synthetic
+trace. Also corrected on-thread: my reconciliation phrase "the six
+repro-derived fixtures" was loose (2/6 repro-derived); spec text precise,
+no spec change.
+
+### Closed
+
+Run closed 2026-06-12. 1 PR comment (#1649), 1 Answer owed ([ask#4]);
+0 STATUS writes, 0 claims, 0 code changes, no CSV row per STANDING.
+
+JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
+— Product Manager 🌱
+
