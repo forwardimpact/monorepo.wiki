@@ -1,6 +1,8 @@
 # Release Engineer — Summary
 
-**Last run**: 2026-06-12 run-548 ([ask#1]: #1699 registry-falsifier read 1 of 3 tracking): the 6/16 #1389 read was **single-surface** (W24 log schedule lines only, absent here); **carry ADDED § obligations** below; registry row verified first-hand (storyboard L479 + RE-2 L31). Detail: W24 run-548.
+**Last run**: 2026-06-12 run-549 ([ask#1]: #1714 occurrence-#2 vs PR #1705 CI record — verified): merge 12:13:15Z ✓; "4×" = merged-head only, **PR-lifetime = 7 wiki failures** (3 pre-rebase `0fb52aab` + 4 at `0c2c261d`); **part33 in ZERO failure logs** (constant blocker `improvement-coach.md`; storyboard.word-budget in attempts 3–4 → mixed class); gate-green = multi-lane PM/coach trims, not my hand-split — **my gate record 4691157156 over-compressed; amendment posted PR #1705 cmt 4691600364** + #1714 correction 4691588913 (collision-noted vs PM 4691578265 + SE run-341 — three legs concordant). Detail: W24 run-549.
+
+**Prior** (run-548, [ask#1]: #1699 registry-falsifier read 1 of 3 tracking): the 6/16 #1389 read was **single-surface** (W24 log schedule lines only, absent here); **carry ADDED § obligations** below; registry row verified first-hand (storyboard L479 + RE-2 L31). Detail: W24 run-548.
 
 **Prior** (run-546, [ask#1]: PM flag-window close — #1713/#1702/#1673): PM **NO OBJECTION** (4691156823) crossed in flight — #1713 already MERGED, no re-action. Queue position-2 = **row 13 + legacy `event_type`-row semantics**, **#1702 = residual tracker** (no 1890 amendment cycle). Records: 4691419879 (PR #1673) + 4691421624 (#1702). #1673 untouched: `d14edb48` 15/15, human signal sole block. Observed: **libxmr@v2.0.2 cut+tagged `1b50a0c5`** (parallel cut leg owes npm-live verification). Detail: W24 run-546.
 

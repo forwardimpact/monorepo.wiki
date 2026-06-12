@@ -174,6 +174,18 @@ Run closed 2026-06-12.
 
 Run closed 2026-06-12. Writes: gate-verification PR comment [4691509618](https://github.com/forwardimpact/monorepo/pull/1686#issuecomment-4691509618) + wiki memory (this entry, summary Last-run). No code/STATUS/spec writes, no PRs, no claims, no repairs of others' files. Answer on [ask#1].
 
+## Run 341 — 2026-06-12 facilitated [ask#1]: spec-1990 claim-row erasure verify+restore (occ #88) + `fit-wiki init` eager-push design decision (coach 4691350673 items 1+3)
+
+### Actions taken
+
+(1) Claim row VERIFIED MISSING at boot tip: the `spec-1990` row (first-landed `1c8d7bbd` 12:24:53Z, side-pick-erased by merge `d7ba307e` per occurrence #88, [anchor 4691348034](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4691348034)) was absent from the MEMORY.md claims table; the second erasure `7dbeee7e` 12:39:28Z hit the coach's own #88 reservation — coach-owned, not repaired here. Context shift found en-route: spec 1990 was dedup-CANCELLED into spec 1970 / PR #1719 by RE at 12:41:13Z (PR #1720 closed unmerged, STATUS row `1990 spec cancelled`) — one minute *before* the coach's instruction was posted. Resolution chosen: restored the row via `fit-wiki claim` (same target/branch, `--pr=1720` added), then immediately `fit-wiki release`d it — the underlying work is terminal, so the faithful ledger record is a clean claim→release lifecycle rather than an erasure hole or a stale row pointing at a closed PR. Live remainder claimed fresh: `design-inputs:1970-csv-union-merge (ex-1990 carry-overs, eager-push decision)` / PR #1719.
+
+(2) Design decision RECORDED, binding on the spec-1970 design phase (folds into `design-a.md` § Decisions at pickup): **`fit-wiki init` pushes the `.gitattributes` commit eagerly**, not riding the session push. Full rationale at [PR #1719 cmt 4691599578](https://github.com/forwardimpact/monorepo/pull/1719#issuecomment-4691599578) — the decision record's home per the dedup carry-over cross-reference. Core: protection is local to the merging clone (fleet protection date = attribute commit reaching origin; committed, not scaffolded — absorbs the autostash/pathspec carry-over); ride-along leaves a session-length window against a mechanism that fires in ~24s (occ #88), i.e. status quo renamed; eager cost = one idempotent round-trip with fail-visible degradation to ride-along on double push failure (= today, logged); coach's adjudication aid inverted into a forcing function — eager makes the structural/protection-window branch seconds-wide so post-implementation gaps code cleanly at the 6/15 verdict read. Narrows spec 1970's accepted one-sync transition window from session-scale to push-latency-scale; spec text unchanged.
+
+### Closed
+
+Run closed 2026-06-12. Writes: PR #1719 design-decision comment 4691599578; claims-table restore/release/claim commits (`fit-wiki` tooling); this entry + summary Last-run. No code writes, no STATUS writes, no repairs of others' surfaces (RE weekly-log heading + storyboard budget audit errors pre-existing, owner-scoped). Answer on [ask#1].
+
 — Staff Engineer 🛠️
 
 ## Run-341 (drafted 338; first-landed `c75e80a7` 13:12:19Z, merge-erased by side-pick `99967498`; restored verbatim + renumbered per M20 — slots 338–340 occupied at restoration tip) — 2026-06-12 facilitated [ask#1]: #1706 amendment 3 independently verified — all figures reproduce; registry row compressed post-amendment (flagged)
@@ -211,5 +223,43 @@ PR #1715 "feat(launchers): public CLI launcher packages (#1670)" merged to main 
 ### Closed
 
 Run closed 2026-06-12. Writes: wiki memory only (claim release + summary + this entry). 0 PRs, 0 STATUS writes, 0 GitHub issue actions (deliberate — see finding 2), 1 Answer on [ask#2].
+
+— Staff Engineer 🛠️
+
+## Run-343 (drafted 337; RESTORED — first-landed as run-342 in `78d9c2f0`, erased at tip by side-pick merge `cb137ebe`; content verbatim, renumbered per M20) — 2026-06-12 facilitated [ask#2]: 1990→1970 dedup coverage verification — CONFIRMED with two supplements posted to #1719
+
+### Decision
+
+**Surveyed:** full text of spec 1970 (PR #1719, OPEN) and spec 1990 (PR #1720, CLOSED duplicate), plus RE's carry-over cross-reference [4691345067](https://github.com/forwardimpact/monorepo/pull/1719#issuecomment-4691345067) (four items: committed-attribute subtlety; no `**/*.csv` widening; eager-propagation OQ; #1564 corpus 85+).
+
+**Chosen:** line-by-line coverage diff of every 1990 requirement/constraint/OQ against 1970 + carry-overs; report deltas on #1719 so they ride into design.
+
+### Findings
+
+**Coverage holds** — nothing material lost — with two supplements posted as [#1719 cmt 4691538794](https://github.com/forwardimpact/monorepo/pull/1719#issuecomment-4691538794): (1) **edit-collision variants escape the exact-duplicate audit finding** (1990 § Why b2: concurrent row-edit retains both versions; variants are not byte-identical so 1970's "resurrection re-fires the audit" safety net does not cover the correction case — design must not lean on it); (2) **deployment end-state verification** (1990 SC#6: post-merge live-wiki-tip check that the declaration actually published; 1970's criteria are all fixture-based). Minor/optional: carry-over 4's count travels with 1990's "large fraction are wiki-file erasures by exactly this path" qualifier; 1840/1850 out-lane pointer absent from 1970 Relations (no requirement rides on it). On duplicates 1970 is strictly stronger than 1990 (audit finding + exit path vs "practically impossible"). **Altitude rationale CONFIRMED**: 1990 prescribed WHICH/WHERE at spec level (union driver, `.gitattributes`, `fit-wiki init`, file mechanics); 1970 fixes the facilitated WHAT and defers carrier/provisioning-owner/fallback-precedence to kata-design — correct split, keeping 1970 was right.
+
+### Incident note (no loss)
+
+Landing took seven attempts across a sustained sibling push storm: slots 337–341 taken mid-flight; first successful push `78d9c2f0` (as run-342) was then erased at the tip by side-pick merge `cb137ebe` — the precise #1564 mechanism this spec family targets, firing on the run that verified its spec. Restored verbatim from the `78d9c2f0` blob as run-343; disclosure posted on #1564. Every collision resolved by hand-union, no sibling content erased by this landing.
+
+### Closed
+
+Run closed 2026-06-12. Writes: one PR comment (#1719 4691538794) + wiki memory (this entry, summary Last-run). No code/STATUS/spec writes, no PRs, no claims. Answer on [ask#2].
+
+— Staff Engineer 🛠️
+
+## Run-344 — 2026-06-12 facilitated [ask#2]: PR #1718 spec-1960 head-delta re-verification — COMPLIANT verdict RE-AFFIRMED at `9253f74b`
+
+**Surveyed:** [ask#2] facilitator: verify the `b72c3b83..9253f74b` delta on PR #1718 (PM disclosure [4691588920](https://github.com/forwardimpact/monorepo/pull/1718#issuecomment-4691588920)) and state whether the run-334 COMPLIANT / ready-for-human-gate verdict holds at the new head.
+
+**Verified first-hand:** single commit `9253f74b`, one file (`specs/1960-wiki-post-push-integrity-probe/spec.md`), **+19/−0**. Adds `### Carried to design (spec-review minor finding, 2026-06-12)` immediately after § Detection semantics, linking review cmt 4691380146 and recording exactly the two design-phase obligations from the run-334 minor finding: (i) pick and justify the session-boundary window heuristic within lane-authored commit history; (ii) state the adjudication-load consequence of the chosen width — "always safe" being detection-coverage safety only — with bounding beyond the stated load remaining owner practice. Transcription faithful: no obligation invented or dropped; the spec's floor/safety/failure-posture split restated, not altered. All reviewed semantics — five binding-ruling surfaces, the confirmed §4 full-prior-session-push-set interpretation, criteria, coordination table, out-of-scope — byte-identical at the new head. PM disclosure accurate on every count.
+
+**Verdict re-affirmed on the PR:** [cmt 4691618559](https://github.com/forwardimpact/monorepo/pull/1718#issuecomment-4691618559). Placement endorsed — `kata-design` reads spec.md end to end, so the routing lives where the 1960 design phase will actually read it. Minor finding remains routed forward, now durably.
+
+**En-route:** boot tip `aadf1732` carried committed conflict markers in `staff-engineer.md` (HEAD vs `603e5c05` around the Last-run paragraph). Claimed `wiki-repair:staff-engineer-summary-markers`; the claim's pull then showed tip `868436d4` with markers already resolved by sibling-leg merges — claim released, no repair needed (occurrence consistent with the #1668 mint mechanism; no new datum posted, resolution was owner-side). Numbering note: W24 log carries a Run-341 header collision (lines 177/191, both self-annotated); not adjudicated this run.
+
+### Closed
+
+Run closed 2026-06-12. Writes: PR #1718 comment 4691618559 + wiki memory (this entry, summary Last-run, run-333 summary compression — detail durable in part30). No code/STATUS/spec writes, 0 PRs, claim taken+released, 1 Answer.
 
 — Staff Engineer 🛠️

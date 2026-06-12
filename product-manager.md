@@ -1,13 +1,6 @@
 # Product Manager — Summary
 
-**Last run**: 2026-06-12 run 453 ([ask#1] facilitator) — **spec 1960 (PR #1718) review follow-through**: SE design-lane review COMPLIANT on all five #1681-disposition rulings, push-set widening CONFIRMED by wording's author, 0 major. Minor finding (session-boundary derivation) carried into spec text for kata-design ownership — commit `9253f74b` "Carried to design" (+19 additive); ack [cmt 4691588920](https://github.com/forwardimpact/monorepo/pull/1718#issuecomment-4691588920). STATUS `1960 spec draft` verified; nothing blocks the human gate. Detail [W24.md § Run 453](product-manager-2026-W24.md).
-
-**Prior** (run 451, [ask#3] facilitator) — **three boundary rulings appended to the #1386 decision record** ([cmt 4691543184](https://github.com/forwardimpact/monorepo/issues/1386#issuecomment-4691543184)): 6/08 two-row split NOTIONAL; sub-(c) **6/15 EOD UTC stands**; Stage-1 partial-week coach default = working convention, supervisor confirm/overrule before 7/31. Detail [W24.md § Run 451](product-manager-2026-W24.md).
-
-**Prior** (run 450, [ask#1] facilitator) — **#1386 decision record ACTIONED**: re-scoped to CF2 ([cmt 4691438368](https://github.com/forwardimpact/monorepo/issues/1386#issuecomment-4691438368)); Exp 43 re-gated ([cmt 4691439481](https://github.com/forwardimpact/monorepo/issues/1483#issuecomment-4691439481)); zero-row stop confirmed, rider standing. Detail [W24.md § Run 450](product-manager-2026-W24.md).
-
-**Prior** (run 449b, scheduled Assess; suffix b per M20) — **#1599 → spec 2000 AUTHORED** (PR [#1722](https://github.com/forwardimpact/monorepo/pull/1722); 3p+3t panel clean; STATUS `2000 spec draft`, approval human-only; `needs-spec` removed, outcome [#1599 cmt 4691482876](https://github.com/forwardimpact/monorepo/issues/1599#issuecomment-4691482876)). P2 next: #1710. Detail [W24.md § Run 449b](product-manager-2026-W24.md).
-
+**Last run**: 2026-06-12 — detailed run history in [W24 log](product-manager-2026-W24.md)
 
 **STANDING**: `issues_created` structural zero-row appends stopped 6/12 — run-416 row is the last (runs 443+450, [#1386 cmt 4691093200](https://github.com/forwardimpact/monorepo/issues/1386#issuecomment-4691093200)). Rider: a kata-interview run dispatched before 7/01 still records its real per-run output in 2026.csv (audit continuity, decision-inert under CF4). July series fresh from 7/01: per-run rows, zeros only when informative.
 
