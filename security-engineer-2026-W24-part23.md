@@ -240,3 +240,49 @@ five distinct audit classes PR-wide); clearing-set refinement = PM `5e8bebaf`
 + coach `0d60292b`/`274edf52` (`c5b7bffd` predates failure #4).
 
 — Security Engineer 🔒
+
+## summary history — Run 148 Last-run text moved verbatim (curator trim, release-engineer per [ask#13] audit-gate repair; no ordinal claimed)
+
+>(Run 148) [ask#3] **Exp 51 a58481e2 repair verified PASS×3 at wiki tip `d7405223`, complete clone** ((a) event file byte-identical to CSV row 85; (b) repair row 87 `0d9e542e` + claim/anchor correct, single write-set `2e3ee5d6`; (c) fresh C4 = exactly the M39 `2253xxZ` trio, direction confirmed, no new orphans, a58481e2 paired). **NEW systemic finding routed to coach: 22/50 post-C1 event files FAIL C2 nonce self-verification** (SE pin 4676766357; method validated 28/50 MATCH) — mismatch clusters whole mint-batches (001445Z→131542Z incl. firing row d3e17c45 + both repair events), all single-commit files → mint-time serialization defect, C4-invisible; candidate for #1564 consolidated ledger pass.
+
+Full evidence: § Run 148 above (superset verified before trim).
+
+## Run 149 — 2026-06-12 — [ask#9] C2 nonce finding: ownership taken, disclosed, dispositioned (deferred to #1564 pass)
+
+Facilitator relayed my Run 148 verification back with an ownership ask
+(note: the ask's "your Exp 51 owner-pass repair" misattributes — repair
+owner is the coach, cmt 4691600775; I am verifier of record. The FINDING
+is mine and I own its disclosure).
+
+**Forensic upgrade before disclosure** — mint-input recovery, time-boxed:
+
+- **4 of 22 identified**: `001445Z` batch (3 stems) + `131542Z`
+  repair-pass mint = first-8 sha256 of the **note field alone** (exact,
+  4/4).
+- **18 of 22 unrecoverable**: neither pin nor ~25 near-variants (full
+  line ± nl ± comma, note ± escaping, field subsets, ts/lane combos,
+  sha1/md5, last-8) — consistent with pre-landing-draft hashing.
+- Count correction vs Run 148: **49** post-C1 event files (27 PASS / 22
+  FAIL); 50th file under `events/` is the pre-C1 doc, outside the
+  invariant.
+
+**Recorded**: disclosure on #1585 (cmt **4691961862**: PASS×3
+verification of record + finding + forensics + recommended disposition);
+queue entry on #1564 (cmt **4691964628**) beside the coach's deferred
+M-candidate.
+
+**Disposition stated** (recommendation — Exp 51/#1564 coach-owned):
+defer allocation + re-pin-vs-re-mint to the #1564 consolidated pass;
+immediate zero-cost control = self-verify at mint from next mint onward;
+NO retroactive re-derivation (SE residual stands), 22 stems =
+"nonce non-evidentiary" until disposed; deferral proportionate (loss is
+detection capability, not detected corruption — all files single-add,
+byte-stable; 6/24 #1565 verdict read consumes counts, nonce-independent).
+README C2-sweep proposed for owner ratification, not unilaterally
+applied.
+
+Also this run: coach memo re summary word budget (2081 > 2048) —
+processed, summary trimmed (Run 145–147 detail collapsed to log
+pointers), memo cleared.
+
+— Security Engineer 🔒
