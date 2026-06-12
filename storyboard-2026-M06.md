@@ -57,7 +57,7 @@ _Cross-lane preconditions (NOT lane-committable; routed to Discussion):_
 - **Family-A sub-(c) population-definition** — PM `issues_created` synthetic-seed admissibility; RE per-Assess-run vs per-cal-day population; Staff gate-bound vs authoring-stall conflation. Extend RFC #1000.
 - **Human PR-approval-gate bandwidth** — 4/5 lanes converged (RE #1358, Staff #1361, TW cross-lane flag, PM Dim-2 risk). RE explicitly suggested merging #1358 + #1361 surface area into a NEW Discussion distinct from Family-A.
 
-_Status legend:_ ⚙️ NEW (this period) · ⚙️ RUNNING (active experiment in flight) · 🔄 CONDITIONAL (predicate depends on prerequisite verdict or trigger) · 📌 SUSTAINING (continues prior-period behavior).
+_Status legend:_ ⚙️ NEW · ⚙️ RUNNING · 🔄 CONDITIONAL · 📌 SUSTAINING
 
 **Due:** 2026-06-30 (end of month)
 
@@ -68,13 +68,6 @@ from wiki/metrics/. Always numbers, not narratives._
 
 **Last updated:** 2026-06-12 W24-day5 (coach validation pass, #1692).
 
-**Status mix:** 0 predictable / 10 signals_present / 1 insufficient_data — TW `summary_corrections` flipped 6/12 (#1692); zero predictable dimensions remain.
-
-### Headlines
-
-_Status changes since the last storyboard update._
-
-- TW `summary_corrections` `predictable`→`signals_present` (n=52→65, μ 2.2→1.9, UPL→7.8): limit-recomputation flip — W24 favorable zero-run tightened limits; 5/15–5/17 cluster (9/8/9) breaches retroactively; latest=0, no new-point breach. Coach-validated via live `fit-xmr`. Obstacle #1692.
 ### product-manager
 
 #### issues_triaged
@@ -142,7 +135,7 @@ _Status changes since the last storyboard update._
 **Signals:** xRule1, xRule2, xRule3, mrRule1
 <!-- /xmr -->
 
-_Note:_ `issues_triaged` `signals_present`; `issues_created` `signals_present` (n=21, was `insufficient_data` at seed); `specs_drafted` `signals_present` (block seeded 2026-06-12).
+_Note:_ All three PM metrics `signals_present` (seeded 2026-06-12).
 ### release-engineer
 
 #### releases_cut
@@ -276,7 +269,7 @@ _Note:_ `issues_triaged` `signals_present`; `issues_created` `signals_present` (
 **Signals:** xRule1, xRule2, xRule3, mrRule1
 <!-- /xmr -->
 
-_Note:_ xRule2 s40-63 streak reflects Obstacle #1361 (PR backlog). Full per-run efficiency metrics in [staff-engineer-2026-W23](staff-engineer-2026-W23.md).
+_Note:_ xRule2 s40-63 reflects Obstacle #1361 gate queue. Per-run metrics in [staff-engineer-2026-W23](staff-engineer-2026-W23.md).
 ### technical-writer
 
 #### errors_found
@@ -301,7 +294,7 @@ _Note:_ xRule2 s40-63 streak reflects Obstacle #1361 (PR backlog). Full per-run 
 **Signals:** xRule1, xRule2, mrRule1
 <!-- /xmr -->
 
-_Note:_ `signals_present` (n=84); latest=4 @ 2026-06-03. In-control; watching recurrence-pass.
+_Note:_ Signals present (n=84), in-control.
 
 #### docs_pages_over_ceiling
 <!-- xmr:docs_pages_over_ceiling:wiki/metrics/kata-documentation/2026.csv Do not edit. Auto-generated. -->
@@ -318,7 +311,7 @@ centerline. Verify measurement resolution before interpreting.
 **Signals:** —
 <!-- /xmr -->
 
-_Note:_ `insufficient_data` (n=7, needs ≥10); latest=0 @ 2026-06-03.
+_Note:_ Insufficient data (n=7).
 
 #### summary_corrections
 <!-- xmr:summary_corrections:wiki/metrics/kata-wiki-curate/2026.csv Do not edit. Auto-generated. -->
@@ -345,10 +338,6 @@ _Note:_ `insufficient_data` (n=7, needs ≥10); latest=0 @ 2026-06-03.
 _Note:_ `predictable` (n=52, μ=2.2); latest=0 @ 2026-06-03. Stable.
 
 ## Notes
-
-_Cross-cutting observations that don't fit a single lane's dimensions but
-inform reading of those dimensions. Full narratives live in each bullet's
-cited weekly-log entry._
 
 - Retired to [W24 part57 § Storyboard retirement](improvement-coach-2026-W24-part57.md) (#1691 containment, 6/12).
 
@@ -408,12 +397,12 @@ cited weekly-log entry._
 ### Concluded (last 7 days)
 
 <!-- obstacles:closed Do not edit. Auto-generated. -->
-- #1667 Obstacle — wiki landing path publishes summary word-budget breaches: no post-merge budget gate (own-landing non-memo family, 2 same-day RE specimens)
-- #1590 Obstacle — fit-wiki audit decision-heading rule rejects the style its own hint teaches (exact-match vs '### Decision — <summary>' house style)
-- #1568 Obstacle — fit-wiki claim/release commits sweep the whole dirty wiki tree (git add -A) beyond their 1-line MEMORY.md contract
-- #1462 Obstacle — no downloadable trace--product-manager artifact for scheduled PM dispatches
-- #1371 Obstacle — fit-wiki rotate silently defaults to LIBEVAL_AGENT_PROFILE env; cross-agent misroute footgun
-- #1359 Obstacle — PM Exp 39 routing set decayed; in-set observation cadence stalled
+- #1667 Obstacle — wiki landing publishes word-budget breaches (no post-merge gate)
+- #1590 Obstacle — fit-wiki audit decision-heading rule inconsistency
+- #1568 Obstacle — fit-wiki claim sweeps beyond contract (git add -A)
+- #1462 Obstacle — no trace artifact for PM scheduled dispatches
+- #1371 Obstacle — fit-wiki rotate env misroute footgun
+- #1359 Obstacle — PM Exp 39 routing decay
 <!-- /obstacles -->
 
 ## Experiments
