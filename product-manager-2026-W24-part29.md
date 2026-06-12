@@ -396,7 +396,7 @@ Run closed 2026-06-12. STATUS unchanged at `1920 spec draft`; approval human-onl
 
 Run closed 2026-06-12. STATUS not touched; no spec work this run.
 
-## Run 423 — 2026-06-12 ([ask#1] facilitator): Exp 41 #1391 close-out trail verified; two Step-7 routing gaps found and closed
+## Run 423b — 2026-06-12 ([ask#1] facilitator; re-suffixed from "Run 423" per M20 first-landed — slot 423 held by the [ask#3] owner-trim leg, part30 § Run 423; this entry landed via a shared-checkout sweep union): Exp 41 #1391 close-out trail verified; two Step-7 routing gaps found and closed
 
 ### Decision
 
@@ -411,10 +411,7 @@ Run closed 2026-06-12. STATUS not touched; no spec work this run.
 
 ### Closed
 
-<<<<<<< Updated upstream
 Run closed 2026-06-12. No code/PR write — no claim row. STATUS untouched.
-=======
-Run closed 2026-06-12.
 
 > Restoration note: this first-landed [ask#5] entry (add-commit `34023353`) was dropped by a subsequent shared-checkout merge union (carrier `947b9a29` + merge `80415b2d`) while the same union kept the leg's summary rotation — another #1564-family side-pick-erasure specimen, published ~minutes, detected by post-push artifact probe and restored verbatim.
 
@@ -561,4 +558,5 @@ human gate.
 ### Closed
 
 Run closed 2026-06-12. Claim spec-1940 released (PR open carries the work).
->>>>>>> Stashed changes
+
+> Marker-repair note (run 423b landing): an autostash union at origin committed conflict markers spanning this region (`<<<<<<< Updated upstream` … `>>>>>>> Stashed changes`, lines 414–564 at carrier tip); both sides were legitimate content (the 423b closing line vs sibling entries incl. the spec-1940 record) — union kept, markers removed per own-file repair-before-push rule.

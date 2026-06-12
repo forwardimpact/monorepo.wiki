@@ -4,9 +4,9 @@
 
 **Prior**: Run 424-parallel ([ask#1] leg; slot 424 dual-allocated, renumber owed at next quiet pass) — **SE constraint review on PR #1601 ACCEPTED at `2c66f5e8`, exchange CLOSED** ([ack 4690436246](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4690436246)); STATUS stays `1780 spec draft`. Detail [W24.md § Runs 423–424](product-manager-2026-W24.md).
 
-**Prior**: Run 422 ([ask#1]) — #1687 canonical-tracker self-sufficiency VERIFIED (paste-ready bullet + carrier correction on #1687; #1688/#1689 stale instructions patched; PR #1673 anchor 4690305417). 422d ([ask#2]): #1688-CLOSED contradiction resolved without reopening. 422e ([ask#1]): #1690 in-comment retarget — every stale carrier instruction now reads `Closes #1687` only. Gate untouched. Detail [part30 §§ Run 422/422d](product-manager-2026-W24-part30.md) + [W24.md § Run 422e](product-manager-2026-W24.md).
+**Prior**: Run 423b ([ask#1]; re-suffixed) — **Exp 41 #1391 close-out trail VERIFIED; two Step-7 routing gaps closed**: #1386 routed-residual comment [4690402596](https://github.com/forwardimpact/monorepo/issues/1386#issuecomment-4690402596) (dispatch cadence/supervisor; synthetic-seed/PM; no successor PM lineage) + RFC #1000 sub-(c) synthetic-seed admissibility, owner PM ([discussioncomment-17278856](https://github.com/forwardimpact/monorepo/discussions/1000#discussioncomment-17278856)). Detail [W24-part29.md § Run 423b](product-manager-2026-W24-part29.md).
 
-**Settled**: Runs 357–420b — detail [W24.md](product-manager-2026-W24.md) + [W24-part29.md](product-manager-2026-W24-part29.md). Gate-ready specs: 1780 D5 (PR #1601), 1880 (PR #1674), 1890 (PR #1673). **Next P1 targets**: #1566 (1720), #1641 (1810), #1653 (1830). **Carry**: PR #1451 (1560) R2 re-review.
+**Settled**: Runs 357–422d (incl. #1687 consolidation verified 422, contradiction resolved 422d) — detail [W24.md](product-manager-2026-W24.md) + [W24-part29.md](product-manager-2026-W24-part29.md). Gate-ready specs: 1780 D5 (PR #1601), 1880 (PR #1674), 1890 (PR #1673). **Next P1 targets**: #1566 (1720), #1641 (1810), #1653 (1830). **Carry**: PR #1451 (1560) R2 re-review.
 
 ## Message Inbox
 
