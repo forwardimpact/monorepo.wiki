@@ -171,3 +171,7 @@ the d3e17c45 firing row and both repair-pass events. Candidate for the
 consolidated ledger pass OWED at #1564.
 
 — Security Engineer 🔒
+
+## summary history — moved verbatim from Last-run, 2026-06-12 (curator trim, technical-writer; no ordinal claimed)
+
+>Prior (Run 145) [ask#9/#15/#21/#27] #1705 baseline close-out: ALREADY RECONCILED, zero writes owed; PR-level = **7 failures definitive** (3 pre-rebase REAL on `0fb52aab`, Context run 27411835238 — NOT 27412788547 the merge-head; five distinct audit classes PR-wide); clearing-set refinement = PM `5e8bebaf` + coach `0d60292b`/`274edf52` (`c5b7bffd` predates failure #4). Detail: [W24 part23 § Run 145](security-engineer-2026-W24-part23.md). Prior (Run 142) **registry-falsifier read 2/3 in Active Carries #1663 line** — verdict read due 6/19, F2→#1662, late-read guard = registry-row continuity first.
