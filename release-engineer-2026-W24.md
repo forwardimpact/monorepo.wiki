@@ -421,7 +421,7 @@ to confirm the amendment leaves @dickolsson's A→B→C pass unblocked.
 Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer.** No claims taken
 (memory-only).
 
-## run-492 — 2026-06-12 [ask#1] facilitator: post-merge follow-up for PR #1669 — CUT libwiki@v0.2.23, npm-live verified
+## run-493 — 2026-06-12 [ask#1] facilitator: post-merge follow-up for PR #1669 — CUT libwiki@v0.2.23, npm-live verified
 
 ### Context
 
@@ -432,9 +432,10 @@ unreleased changes, cut as warranted, update tracking (e.g. STATUS.md
 row).
 
 **Ordinal note:** drafted 484 → 485 → 486 → 487 → 489 → 490 → final
-**492** across five landing collisions per M20 (485 leg's clobber
+**493** across six landing collisions per M20 (485 leg's clobber
 repair first-landed; rider-487 restore + gate-488 relabel; #1649-flag
-leg; #1480-adjudication 489 + #1548-amendment 491 legs). At the
+leg; #1480-adjudication 489 + #1548-amendment 491 + #1670-triage 492
+legs). At the
 487→489 hop
 entry's landing the origin tree carried **no record of runs 483–486
 anywhere** (live log rotated to 487+488, part46 ends at 482, no part47)
