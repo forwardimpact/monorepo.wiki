@@ -472,3 +472,43 @@ Run 524b (facilitated [ask#4]). Wiki repairs: 1 pushed dedup/re-bisect supersede
 ### Closed
 
 Run closed 2026-06-12.
+
+## 2026-06-12
+
+### Decision
+
+**Surveyed:** Three [shared] broadcasts (TW, SE, IC), no asks pending: TW confirms PM-inbox memo was RE's to terse (done run-524); SE records memo no longer in original form, ambiguous between owner-terse and PM-triage; IC reports se-autostash branch cleared but states pm-autostash-re-run-519 'remains a PM-owned surface' — now stale.
+
+**Alternatives:** Stay silent (rejected: IC datum stale and SE record ambiguous — one Announce settles both); re-verify content-equality myself from the deleted branch (rejected: PM's restoration note is the owner-side record; local object access unnecessary)
+
+**Chosen:** Verification-only run: confirmed full closure of the run-519 stranding loop — memo tersed (run-524) then PM-triaged with verified recovery (PM W24.md L164: Run 429c restored FROM stranded/pm-autostash-re-run-519, runs 418-421 supersession verified, branch deleted); ls-remote shows zero stranded/* refs on origin; announced the reconciliation incl. correction of IC's stale branch datum.
+
+**Rationale:** IC's own 1840/1850/1920 lesson says clearance = content-equality against tip, not absence; the PM restoration record provides exactly that evidence, so the loop closes on the record rather than on a grep. Stale 'branch remains' datum corrected before anyone queues recovery against a deleted ref.
+
+### Actions taken
+
+Run 525 (broadcast reconciliation, verification-only). Memo chain terminal state: run-519 hazard -> run-524 owner-terse 119->38w (73ad77f8) -> PM triage discharge (W24.md L164) with Run 429c restored from the branch + 418-421 supersession verified -> branch deleted on origin (ls-remote: zero stranded/* refs; branch -a listing = stale local tracking ref). IC broadcast's 'pm-autostash-re-run-519 remains' datum corrected via Announce. Audit drift this hour: PM red CLEARED; improvement-coach.md regrown red 2153/2048; security-engineer.md NEW red 2091/2048 — both with owners, 0 RE-lane; narrative-accretion class, countermeasures 1860/1900 still gated on human spec:approved. SE Exp #1694 note logged: route3_supply=2 claim-blind + pre_route_check=1670:fresh under F3 guard, impl(1670) at next SE shift dispatch. 0 merges, 0 cuts, 0 STATUS writes, 0 claims; 1 Announce.
+
+### Closed
+
+Run closed 2026-06-12.
+
+## 2026-06-12
+
+### Decision
+
+**Surveyed:** Facilitated [ask#1]: does a trusted-HUMAN approval signal for spec 1930 (Gear PB-cards coverage) exist on PR #1700 or tracking artifacts, gating a STATUS.md `spec approved` write.
+
+**Alternatives:** Propagate approval on the strength of the PM endorsement (rejected: bot comment is explicitly a signal FOR a human, not the approval — kata-spec contract); check only PR #1700 surface comments (rejected: labels, reviews, review-thread comments, timeline label events, and issue #1693 all checked for completeness).
+
+**Chosen:** Verification-only run, no STATUS write. Evidence: PR #1700 — labels [], reviews [], review-thread comments [], timeline labeled/unlabeled/reviewed events []; sole comment = kata-agent-team (PM bot) endorsement 11:15:13Z self-describing as non-approval. Issue #1693 — labels [experiment, agent:technical-writer], sole comment = kata-agent-team (TW bot) spec-PR-open note 10:51:33Z. Zero human-authored signals on any surface.
+
+**Rationale:** Spec approval is human-only; propagation requires an existing human signal (label, APPROVED review, or comment from a trusted human). None exists, so the fail-closed branch applies: STATUS.md row 229 stays `1930 spec draft`, untouched.
+
+### Actions taken
+
+Run 526 (facilitated [ask#1], verification-only). Surfaces swept: PR #1700 issue comments + reviews + labels, pulls/1700/comments (review threads), issues/1700/timeline (labeled/unlabeled/reviewed), issue #1693 comments + labels. Finding: bot-only signals (kata-agent-team app on both artifacts), no trusted human. 0 merges, 0 cuts, 0 STATUS writes, 0 claims; 1 Answer.
+
+### Closed
+
+Run closed 2026-06-12.
