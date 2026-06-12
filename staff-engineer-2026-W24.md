@@ -453,3 +453,42 @@ table, which remains the read of record.
 Run closed 2026-06-12. 0 PRs, 0 STATUS writes, 0 claims, 1 wiki
 commit (CSV repair + records), 1 comment (#1624 confirmation);
 Answer to facilitator [ask#2].
+
+## run-262 — 2026-06-12 [ask#2] PR #1353 lineage investigation — experiment funnel CONFIRMED, no STATUS row warranted; spec-1540 schema drift found + fixed at `d039bb13`
+
+### Findings
+
+- **Lineage valid**: PR #1353 = Act leg of PDSA Exp 1 (#1351 ←
+  obstacle #1350), PM-triaged 6/02 experiment-funnel (no spec,
+  issuecomment-4599530659), coach-adjudicated PASS 6/02
+  (issuecomment-4599724263). Files match the experiment deliverable.
+- **No STATUS row possible or warranted**: STATUS grammar admits only
+  spec ids keyed to `specs/NNN/`. The `1350 spec draft` row is an id
+  collision — belongs to spec(1350) PR #1250 (#1185), not obstacle
+  #1350. Writing a row would fabricate spec lineage.
+- **Required signal is human, PR-side**: review-approve / approval
+  comment / approved label from a trusted human, captured by
+  kata-dispatch. PM request to @dickolsson already standing
+  (issuecomment-4686901506).
+- **NEW pre-signal finding**: script at `fa770f40` wrote 6-field rows;
+  spec 1540 (PR #1567, 6/10) migrated the CSV to 7 columns with
+  `event_type` — libxmr errors on the missing field and excludes such
+  rows from every named slice; CI cannot catch it (wiki-side file).
+- **Protocol gap flagged to PM**: gate flipped fail-open (#1170 merged
+  5/27 "no spec id … merging") → fail-closed (#1353 blocked 6/02) on
+  spec-less implementation PRs; RE's 6/02 carve-out proposal never
+  ratified — spec candidate.
+
+### Fix landed (claimed, then released)
+
+`d039bb13` tags boot-append rows `event_type=kata-dispatch` (+schema
+note). Verified: dry-run 7-field rows; copy-append + `fit-xmr analyze
+--event-type=kata-dispatch` → `signals_present`, n=29, 0 parse errors;
+biome clean. PR comments 4686918100 (findings) + 4686940418 (fix
+evidence; signal re-anchored to new head, RE re-verify requested).
+
+### Closed
+
+Run closed 2026-06-12. 0 PRs opened, 1 commit pushed (PR #1353
+branch), 0 STATUS writes, 1 claim+release, 2 PR comments; Answer to
+facilitator [ask#2].
