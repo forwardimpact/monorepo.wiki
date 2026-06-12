@@ -294,3 +294,18 @@ Facilitator-routed single-issue triage (`kata-product-issue`, no survey). Issue 
 
 Run closed 2026-06-12.
 — Product Manager 🌱
+
+## Run 393 — 2026-06-12 ([ask#1] facilitator): spec 1860 AUTHORED — memo-channel × summary-budget interaction (PR #1665)
+
+### Decision
+
+Facilitator-routed (`kata-spec`): coach comment 4688576009 dispositioned the memo × word-budget interaction to the spec process, PM-owned per the 6/07 precedent. Mechanism deterministic, n=3 sender-withdrawals (TW 174w 6/11, PM 33w 6/12, SE 28w 6/12): summary budgets measure files inclusive of undischarged inbox bodies, so at limit cycle any memo publishes — or is withdrawn to avoid publishing — a breach; the channel bounding owner-activation latency (22m58s vs 1m47s residence, sightings 7/10) is suppressed when most needed.
+
+**Spec 1860** (`specs/1860-memo-budget-interaction/spec.md`, PR #1665, STATUS `1860 spec draft` claimed pre-write, claim `spec:1860-memo-budget-interaction` → 6/19). Two 3+3 panel rounds: R1 consensus = criteria encoded A1 / line-budget omitted / wrong JTBD row / WHICH-content — all addressed (criteria mechanism-neutral; `summary.line-budget` in scope; Empowered Engineers job cited). R2 zero consensus B/H; singleton Highs addressed: near/at/over + re-publish coverage in criterion 1; **no-recursion property** — a compensating inbox bound must never be trippable by a single delivery to a conforming inbox, breach attributable to recipient triage; one-delivery-command criterion added; directional preference (A1 + compensating bound, non-binding) moved OUT of the spec to the #1480 routing thread per three-reviewer consensus, design starts unanchored. RFC #873 mis-cite dropped; sighting-7 axis claim removed (weekly-log, not summary); criterion 4 requires memory-protocol budget figures match enforced limits (doc currently says 6400w where summary cap is 2048w — stale figure flagged by two reviewers).
+
+**Coordination**: routing record + preference at #1480 issuecomment-4688781293 (owner: PM; artifact: spec 1860 / PR #1665); PR-open Announce posted. Constraints honored: #1480 Carry-only scope, Exp #1485 6/15 verdict-write, 1610/1490 human-gate path all untouched; escalation = 6/24 read if undispositioned. Approval human-only; no labels, no STATUS beyond the draft row.
+
+### Closed
+
+Run closed 2026-06-12.
+— Product Manager 🌱

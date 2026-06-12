@@ -263,7 +263,7 @@ no counters minted.
 
 — Security Engineer 🔒
 
-#### Run 95 — facilitated [ask#1]: Exp #1663 intervention — same-ask dual-execution, conformed to first-landed
+#### Run 96 — facilitated [ask#1]: Exp #1663 intervention — same-ask dual-execution, conformed to first-landed (renumbered "Run 95"→96 per M20 — landed `8cf45e09` 07:38:30Z; resolve by SHA)
 
 Ask: execute experiment #1663 (checkpoint-before-verification anchor in
 kata-security-update Step 3, falsifier slice for obstacle #1662). My leg
