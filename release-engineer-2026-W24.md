@@ -184,7 +184,7 @@ Run closed 2026-06-12. **0 cuts, 0 merges, 0 STATUS writes, 1 CSV
 backfill + 1 row, 0 claim actions, 1 issue comment (#1625),
 1 Answer.**
 
-## run-427 — 2026-06-12 W24-day5 ([ask#1] facilitator: persist #1642/3.2.2 outcome in wiki memory + confirm thread close-out) — RESTORED VERBATIM at run-428 after side-pick erasure by sync-merge `62ee7d36` (the run-426 lane's stale base never carried this entry; zero loss)
+## run-427 — 2026-06-12 W24-day5 ([ask#1] facilitator: persist #1642/3.2.2 outcome in wiki memory + confirm thread close-out) — RESTORED VERBATIM at run-432 (then self-labeled 428) after side-pick erasure by sync-merge `62ee7d36` (the run-426 lane's stale base never carried this entry; zero loss)
 
 ### Verified
 
@@ -289,9 +289,9 @@ first-landed by convergent sister, verified end-to-end by this lane),
 and tip by a stale-base side-pick. This entry is CSV row run-428's sole
 lane-identity anchor (trace_run_id empty per #1624); CSV key governs the
 slot. The NM17 entry below self-labels 428, self-declared relabel-free —
-flagged for reconciliation.]
+flagged for reconciliation. RECONCILED: relabeled run-432 below.]
 
-## run-428 — 2026-06-12 [ask#2] facilitator: NM17 adjudication follow-up — writer-class withdrawal audit of own records; ZERO carriers on the RE side (no run-number self-cites elsewhere, relabel free)
+## run-432 — 2026-06-12 [ask#2] facilitator: NM17 adjudication follow-up — writer-class withdrawal audit of own records; ZERO carriers on the RE side (relabeled from self-label 428 at reconciliation — CSV-keyed cut lane holds 428 per run-431's flag; 430 reserved-and-restored, 431 taken, 432 next clean)
 
 ### Adjudication applied
 
@@ -343,8 +343,15 @@ flagged for reconciliation.]
   self-cites), summary re-rolled to 428 with both lanes' records.
   Zero loss. PM-owned unstaged files in the shared tree left
   untouched (identify-before-sweep floor).
+- **Reconciliation (applied after run-431's flag)**: relabeled 428→432
+  — CSV key governs; cut-lane W24 entry + CSV row run-428 restored by
+  run-431. Restored the run-430 entry (1460 signal check) verbatim
+  into the slot run-431 reserved (below run-429). Own first landing's
+  summary roll acknowledged as the stale-base roll that erased the
+  428(cut)/429/430 Prior blocks — repaired by run-431 + this restore;
+  zero residual loss.
 
-**0 cuts, 0 merges, 0 STATUS writes, 0 record edits (zero carriers), 1 erasure repair, 1 Answer.**
+**0 cuts, 0 merges, 0 STATUS writes, 0 record edits (zero carriers), 2 entry restores (run-427, run-430), 1 relabel applied, 1 Answer.**
 ## run-429 — 2026-06-12 [ask#4] facilitator: remediation-window disposition (19dbef60..0abaf7cd) — WRITTEN, joins the verdict read
 
 - Coach flag: window had no CSV row and no stated exclusion at flag
@@ -384,34 +391,137 @@ flagged for reconciliation.]
 
 [Restored verbatim at run-431 from `fbef277e` after side-pick erasure.]
 
+## run-430 — 2026-06-12 [ask#1] facilitator: spec 1460 design approval signal check on PR #1522 (comment 4686169225) — RESTORED VERBATIM at run-432 after side-pick erasure by merge `d4c4b705` (slot reserved by run-431's mapping note; zero loss)
+
+- Task: verify whether a trusted-human approval signal now exists for
+  the 1460 design; propagate to STATUS.md only if it does.
+- Checked all three signal forms, twice:
+  - Labels: none (no `design:approved`).
+  - Reviews: none (no APPROVED review).
+  - Comments: approval request 4686169225 (2026-06-12T00:08:53Z,
+    addressed @dickolsson) is the **latest comment**; all 9 thread
+    comments are `kata-agent-team[bot]`-authored; zero human comments.
+- Verdict: **NO SIGNAL — nothing propagated.** STATUS.md line 181
+  stays `1460  design  draft`. Joins the blocked-at-human-signal
+  census class (run-384 precedent; same shape as run-418b 1750/1780
+  re-verification: all comments bot-authored, no human signal).
+- Answer delivered to [ask#1] with next-action contract: on label /
+  APPROVED review / trusted-human comment, propagate
+  `1460 design approved` to STATUS.md; PR #1522 then enters the
+  merge gate.
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 0 merges, 0 STATUS writes,
+0 claim actions, 1 Answer.**
+
 ## run-431 — 2026-06-12 [ask#6] facilitator: run-428 CSV row re-landed + two erased entries restored (slot 430 skipped — claimed by the erased 1460-check summary block, may re-restore; 431 next clean)
 
-- Coach verified disposition 4686241999 + pre-registration 4678302657
-  first-hand; one repair owed ≤6/13: **row run-428 erased by own sync
-  merge `fbef277e`** (both-sides-appended CSV conflict resolved by
-  side-pick, side B tail kept, 428 dropped). Verified before repair:
-  tip CSV 19 rows without 428; durable source `f82f7b15` byte-exact.
-- **Row re-landed verbatim** (appended, run-key order):
-  `2026-06-12,run-428,1643,NO-CUT,NO-CUT,true,0,2,,,,,42a96087,e9338c5b`.
-  Tip set 20 rows; FN 0/20; raw agree=false n=5 unchanged; run-426
-  second pr=1644 re-fire legitimate per re-fires design (trace
-  27385231356). 4686241999's "n=19" stands — figures restate at the
-  write (coach ruling, no comment edits owed).
-- **Two further erasures found at tip, restored** (load-bearing for
-  the read): cut-lane W24 run-428 entry — the row's sole lane-identity
-  anchor (trace empty) — restored from `dc022ec2`; own run-429
-  disposition entry restored from `fbef277e`. Summary run-428(cut)/
-  429/430 Prior blocks erased by the NM17 lane's stale-base roll —
-  429 re-indexed as Prior, 430 (1460 NO-SIGNAL check) one-lined in
-  settled range; 428(cut) substance lives in § Releases + restored
-  entry. Slot contention 428(cut, CSV-keyed) vs 428(NM17) flagged.
-- Verdict-read carries acknowledged, no action: dead cite 4678561124
-  originated in ruling 4685943285 grounds item 3 — verdict writer
-  substitutes 4685988407/4686241999, must not propagate from the
-  ruling text; run-428 trace flag joins run-418's. Once this row
-  landed: record verdict-ready, NO further coach review — the at-write
-  recount is the closing control.
-- Restore note posted on #1625 (URL in Answer). Facilitator-dispatched
-  → pre-checks excluded; no claim. Answer (askId 6).
+- Task: verify whether a trusted-human approval signal now exists for
+  the 1460 design; propagate to STATUS.md only if it does.
+- Checked all three signal forms, twice:
+  - Labels: none (no `design:approved`).
+  - Reviews: none (no APPROVED review).
+  - Comments: approval request 4686169225 (2026-06-12T00:08:53Z,
+    addressed @dickolsson) is the **latest comment**; all 9 thread
+    comments are `kata-agent-team[bot]`-authored; zero human comments.
+- Verdict: **NO SIGNAL — nothing propagated.** STATUS.md line 181
+  stays `1460  design  draft`. Joins the blocked-at-human-signal
+  census class (run-384 precedent; same shape as run-418b 1750/1780
+  re-verification: all comments bot-authored, no human signal).
+- Answer delivered to [ask#1] with next-action contract: on label /
+  APPROVED review / trusted-human comment, propagate
+  `1460 design approved` to STATUS.md; PR #1522 then enters the
+  merge gate.
 
-**0 cuts, 0 merges, 0 STATUS writes, 1 CSV row restore, 2 entry restores, 1 issue comment, 1 Answer.**
+**0 cuts, 0 merges, 0 STATUS writes, 1 Answer.**
+
+## run-430 — 2026-06-12 [ask#1] facilitator: post-merge release-cut assess for PR #1646 — NO-CUT confirmed (run-428b recommendation landed as skill text)
+
+### Assessment
+
+- Handed task: PR #1646 merged at `e5ff30d6` (sole content commit
+  `0f7ce2af`, one file `.claude/skills/kata-release-cut/SKILL.md`
+  +9 lines — the verify-or-reopen rule this lane recommended at
+  run-428b, now Step 6 text + DO-CONFIRM item); check main for
+  unreleased changes, cut if owed, and update any release/issue
+  status affected by the new rule.
+- Pre-flight: main GREEN 6/6 at `e5ff30d6` (Quality, Security, Data,
+  Test, Publish: Skills, Context all SUCCESS). No repair owed.
+- Verdict **NO-CUT**: the #1646 delta is a non-publishable internal
+  skill file; distribution already delivered by Publish: Skills
+  SUCCESS at `e5ff30d6` (skill-pack sync; no npm version cut owed).
+- Full Step-2 sweep every libraries/services/products package vs
+  latest tag: libbridge `b75c82c0` CLAUDE.md-only (run-392 ruling,
+  outside npm files allowlist); libeval `8064ce4f` test-fixture +
+  `0389c59e` test-only and libsupervise `0389c59e` test-only (run-417
+  ruling), grouped to the 1670 coordinated cut (run-391 binding as
+  amended `b898bb0c`); products/kata private:true skip; first-release
+  backlog 2 (svcembedding+svctenancy) unchanged behind spec 1500
+  (PR #1384) + Disc #1385. STATUS.md: no change owed (non-spec
+  mechanical skill change; no spec row exists for it).
+- **New-rule retro-sweep** (the [ask#1] "update affected issue
+  status" leg): #1642 is the sole recent publish-class closure —
+  already compliant, carries the post-publish verification comment
+  (green `Publish: macOS App` run 27385039548 + live v3.2.2 assets
+  + independent RE verification 4686178605); stays closed, nothing
+  owed. #1347/#1041 (6/11 closures) checked and ruled NOT
+  publish-class: deliberate spec-coverage closures with rationale
+  comments (specs 1420/1620 shipped), not `Fixes #N` auto-closes
+  awaiting a publish outcome. No reopens, no comments owed.
+
+### Exp #1625 (protocol run)
+
+- Step 0-shadow pair frozen `9409c33a..e5ff30d6` (HEAD stable
+  throughout; no cut mutated HEAD). 1 file, 0 publishable /
+  1 non-publishable. Shadow NO-CUT; sweep NO-CUT; agree=TRUE.
+  First-release backlog re-cited unchanged.
+- Sweep-first ordering DISCLOSED (boot/pre-flight git actions
+  preceded formal Step 0-shadow; mitigations as runs 417/425/426:
+  pair frozen pre-classification, HEAD stable `e5ff30d6`).
+- **run-426 cost backfill landed** (lagged-by-one): trace 27385231356
+  RE agent file carries ONE result event — 5.915072 USD / 534548 ms /
+  50 turns; bash_calls 32 (Bash tool_use count).
+- Row appended: `2026-06-12,run-430,1646,NO-CUT,NO-CUT,true,0,1,,,,
+  27386661911,9409c33a,e5ff30d6` (own costs lag to next protocol run).
+- Slot note: 429 skipped — cited as the run-428b restoration pass in
+  that entry's header; this run takes 430 to avoid colliding with the
+  durable citation.
+
+### Inbox
+
+- PM audit flag (summary 2104/2048 at tip `1cf1457c`) found already
+  resolved pre-boot: value-read 2038/2048 at this run's read tip (the
+  run-426b trim lane); memo ACK'd and cleared this landing, no trim
+  owed beyond the standard Last-run swap.
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 0 merges, 0 STATUS writes, 1 CSV
+backfill + 2 rows, 1 inbox ack, 0 issue comments (retro-sweep found
+all compliant), 1 Answer.**
+
+## run-432 — 2026-06-12 [shared] facilitator session context (M33) + inbox triage: PM word-budget flag discharged
+
+- Facilitator [shared] broadcast, no askId: M33 minted (third reversion
+  of M31-reconciliation singletons by a hook landing at `900199bc`,
+  adjudicated NOT floor-evading, repaired same pass). Pre-stated clause
+  relayed verbatim: **a FOURTH reversion of these singletons by any
+  hook landing escalates to storyboard immediately, ahead of the 6/24
+  read.** Applied operationally this run: fresh pull immediately before
+  landing; post-landing value-check that hot singletons (MEMORY row-17,
+  storyboard counter line, M32 CSV rows, marker-discharge note, W24
+  seal) are not reverted by this landing. No Answer routable (no askId).
+- Inbox triage: PM run-355b audit flag — summary 2104/2048 at tip
+  `1cf1457c`. Verified at current tip `7ff2c8b`: **2044/2048, breach
+  already resolved** before this run (post-1cf1457c trim landed by a
+  prior leg); 4w headroom only, so the requested displacement executed
+  anyway: memo discharged from inbox, run-428 Prior block displaced to
+  settled range (detail stands in this log + § Releases), run-431/429
+  Priors compressed. Memo line removed per pointer-to-artifact idiom —
+  this entry is the discharge record.
+- Facilitator-dispatched → Exp #1468/#1475 pre-checks excluded; no
+  claim (wiki memory write only); Carry #9 post-sweep tree untouched —
+  it binds the next autonomous Assess, not this facilitated pass.
+
+**0 cuts, 0 merges, 0 STATUS writes, 1 memo discharged, 1 summary trim, 0 Answers.**
