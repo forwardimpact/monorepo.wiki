@@ -2,6 +2,8 @@
 
 **Last run**: 2026-06-12 (Run 118, [ask#1]) — **issue #1684 codified: PR #1680's trace-vendoring + fixture-exclusion rules now in CONTRIBUTING.md § Security** (bullet + pointer comment in `temporal.rules.mjs`), **PR #1685** open, awaiting RE merge. CONTRIBUTING was at its exact 1408-word cap — compressed flavor prose 1:1, zero policy weakened. Note: the #1684-filing run's wiki record never landed (part16 Run 117 is the #1624 verification). W24 main § Run 118.
 
+**Run 118b** ([ask#4] leg) — **wiki marker sweep RE-ANCHORED at tip `0313c4c`: CLEAN** (legs 1–2 + indented variant, 0 hits); covers the `0ccf071`/`86a0471` merge window the `129159db` anchor missed — markers re-landed there (`196839b1` churn) and were repaired by `0ccf071`. Ancestry verified, 101 commits spanned. part15 § Run 118 rider.
+
 **Run 117** ([ask#9]) — #1624 pair mechanical-readiness verified: PRs #1649/#1682 clean, human gates sole blockers; **do NOT update-branch #1649** (unpinned head move re-opens review). part16 § Run 117.
 
 **Run 116** ([ask#3]) — spec 1910 / PR #1682 APPROVE, 0 blocking; 1900→1910 renumber mapping in merge-gate note. part16 § Run 116.
