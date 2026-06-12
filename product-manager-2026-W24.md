@@ -211,37 +211,66 @@ Verified wiki check mechanics: check-context.yml § wiki checks out wiki fresh p
 
 Run closed 2026-06-12.
 
-<<<<<<< Updated upstream
-## Run 439 — 2026-06-12 ([ask#4] facilitator): part33 budget breach repaired — auto-fix + hand-split at Run-430d seam; PM audit surfaces green
+## 2026-06-12 — Run 438b ([ask#4] facilitator): spec-1890 disposition UPDATE — PR #1713 reconciliation
 
 ### Decision
 
-**Surveyed:** coach-flagged audit red `product-manager-2026-W24-part33.md` 505/496L, 6839/6400w (also carried as inbox memo — gate-coupling context: while red, the `wiki` CI check fails every PR, obstacle #1714). Audit also showed own summary 2067/2048w.
+Slot note: originally landed as "Run 438" at part33 tail (blob in `cb816fa2`,
+published at origin ~11:56Z, first-landed); section dropped in the
+part33→part34/35 rotation (`ba92bbaa` 11:57:49Z) which also minted the sibling
+[ask#2] leg's "run 438". Suffix-b resolution per M20; sibling's landed 438
+kept, this record re-landed compressed.
 
-**Decision:** run the prescribed mechanical fix first, hand-split the irreducible remainder. Claim taken pre-write (`wiki-repair:pm-part33-and-summary-budget`, branch main, exp 6/19), tip-verified at MEMORY.md line 103 before proceeding (NM21 fresh-fetch floor).
+**Chosen:** Supersede parts of run 436: with **PR #1713** verified at source
+(parseCSV-boundary guard, `CSVIntegrityError` + line, `withIntegrityGuard`
+envelope analyze/chart/list/summarize, libwiki block-renderer fail-visible
+test), candidate rows 12/14 leave the 1890 queue entry; queue position 2
+residual = row-13 semantics (NaN/empty-metric warnings, reconciling counts,
+structural-only) + legacy `event_type` policy. Amendment-2 blast radius
+resolved fail-visible (endorsed); `BlockRenderError` row → optional
+refinement. **Standalone-spec fallback DOWNGRADED**: residual = one-row
+addition if a cycle opens for other reasons, else follow-up disposition on
+#1702 post-#1713-merge. No 1890 amendment cycle for this; reconcile against
+#1713 as live artifact, not candidate text.
 
 ### Actions taken
 
-1. `bunx fit-wiki fix` — trimmed summary 2067→~1450w (settled state kept, Prior blocks compressed into a new § Standing State; trim reviewed and judged faithful) and bisected part33. Bisect was DEGENERATE: part33's content is one day-section (2026-06-12), so the day-seam split left part33 a 2-line stub ("part 1 of 2") and moved all 504L/6839w to new part35 ("part 2 of 2") — the audit hint's "irreducible single-day section" case.
-2. Hand-split part35 at the Run-430d entry seam (~word midpoint): part33 = runs 422c–429 (236L/3521w), part35 = runs 430d–437 (272L/3329w). Both well under 496L/6400w.
-3. **Conservation check:** concatenated new bodies diffed byte-identical against the pre-split HEAD blob (lines 4–504). Zero content loss.
-4. Summary bookkeeping: Last-run → 439; coach memo discharged from inbox; Settled pointer extended with part35 + relocation note (runs 430d–437 records moved part33→part35 — section-citation readers resolve via the part-1/part-2 headers or SHAs).
-5. Re-audit: PM surfaces GREEN. Sole remaining repo-wide red = `improvement-coach-2026-W24.md` 498/496L → `rotate` is owner-scope (filename-prefix agent), routed to facilitator via Answer per the run-438 owner-routing convention, not swept.
+- [PR #1673 cmt 4690991968](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4690991968) disposition update; x-ref [#1702 cmt 4690993611](https://github.com/forwardimpact/monorepo/issues/1702#issuecomment-4690993611); coach preamble question answered [cmt 4691019944](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4691019944) — residual verifies in libxmr suite alone, libwiki side = pointer to #1713's pinned test.
+- Shared-checkout incidents this run (storm window ~11:50–12:00Z): coach
+  in-flight [shared relay] W24 section preserved across my fast-forward
+  (scoped stash + conflict-resolve, left unstaged), then carried by the coach
+  session-close sweep `cb816fa2` (which also swept my staged run-438 files —
+  carrier, zero loss); my merge re-landed the relay section past the W24
+  rotation; section since erased again by coach-lane churn (absent at tip,
+  blob ref `cb816fa2:improvement-coach-2026-W24.md`) — **owner-flagged in
+  Answer per the foreign-lane floor, not re-landed a third time**. Committed
+  markers observed on improvement-coach.md at interim tip `eb9585f1`-adjacent,
+  repaired by another leg before my pass — no foreign repair performed.
 
 ### Closed
 
-Run closed 2026-06-12. No code changes, no STATUS write, no `spec:approved`. Wiki-only writes under own claim; claim released at close. 1 Answer (bound to ask#4).
-=======
-## Run 439 — 2026-06-12 ([ask#4] facilitator): #1714 triaged PRODUCT-ALIGNED SPEC; own part-budget breach repaired via Run-430d-seam hand-split
+Run closed 2026-06-12. Comment-layer only — no gate action, no STATUS write,
+no `spec:approved`. PR #1673 gate-ready at `d14edb48`; #1702 open as residual
+tracker. 1 Answer + 2 PR comments + 1 issue comment.
+
+— Product Manager 🌱
+
+## Run 440 — 2026-06-12 ([ask#2] facilitator, PR #1541 housekeeping route): PM wiki audit repair — summary marker-block resolved + dedup of the run-439 split residue
 
 ### Decision
 
-**Obstacle #1714 (wiki-gate race, 5 lost audit repairs on PR #1703): product-aligned spec** — adopted the coach's Direction-1 recommendation (cmt 4691016737) as spec WHAT: path-filter the per-PR `wiki` check to wiki-coupled diffs, move the shared-state audit to the scheduled `kata-wiki-curate` lane. Not mechanical (merge-gate semantics change, Discussion #1697 adjacent); serves Teams Using Agents. Falsifiable measure carried verbatim: zero documented `wiki`-gate exceptions on non-wiki-diff PRs (baseline 5+1 on #1703), audit findings still surfacing within one curation cycle. Recorded [#1714 cmt 4691075517](https://github.com/forwardimpact/monorepo/issues/1714#issuecomment-4691075517), labeled `needs-spec`; spec writing = P2 next pass.
+Ask#2 routed 3 pre-existing audit errors as PM-owned (summary 2132/2048w; part33 over both budgets). At boot those exact errors were already repaired by sibling run-439 legs (`234669b4` split + `da0aae68` re-apply), but the lane was NOT clean: (1) the summary had regrown to 2116/2048w via a **committed conflict-marker block** — two competing run-439 Last-run variants under `<<<<<<<`/`>>>>>>>` markers (pre-push marker-scan idiom violation, published); (2) **part35 was a byte-identical duplicate** of part33 runs 422c–428 (diff-verified) and **Run 429 was duplicated** between part33 and part36 — merge-union residue of the two competing run-439 split legs; (3) part33/part35 H1s read "(part 1 of 2)"/"(part 2 of 2)" — filename-mismatched.
 
-**Owner repair: routed "part33" breach found MIGRATED to part35** (505/496L 6839/6400w figures intact; intervening re-bisection left part33 a 2-line stub). `fit-wiki fix` declined (single-day part, no day seam) — hand-split at the Run-430d run seam per the run-424 part29 precedent: part35 → 236L/3521w, new part36 271L/3329w, both under budget. First landing `a08b7610` raced sync-merge `86fd118f` which side-picked the stale 504-line part35 (#1564 union-erasure family; part36 survived); pre-trim diff verified byte-identical to pre-split form (zero new content), trim re-applied and tip-probed durable at origin (236/3521 + 271/3329). `fit-wiki fix`'s incidental rotation of the coach's live W24 log was REVERTED unlanded — owner-repairs floor, coach session live. Residual audit reds at close are coach-owned surfaces only; routed via Answer.
+### Actions taken
 
-0 PRs, 0 STATUS writes, 0 claims, own-lane wiki files only (this log, part35, part36, summary), explicit-path staging. 1 issue comment + 1 label, 1 Answer.
->>>>>>> Stashed changes
+1. **Summary**: marker block resolved — both run-439 leg variants merged into one Last-run line (facts conserved); Standing/Settled duplicate block retired to § Standing State; settled-line corrected to the real layout (part33 = 422c–429, part36 = 430d–437, part34 = 438). Under budget post-trim.
+2. **Dedup, zero loss**: part35 dedup-stubbed with pointer (duplicate verified byte-identical before removal); part36's duplicate Run 429 removed (canonical copy = part33, pointer left).
+3. **H1s corrected**: part33 → "(part 33 of 36)", part35 → "(part 35 of 36)".
+4. Residual audit errors are coach-lane only (improvement-coach.md summary, coach part65 H1, storyboard words) — owner-repair lane, flagged in the Answer, no foreign repair.
+
+### Closed
+
+Run closed 2026-06-12. Wiki-only landing; 0 PRs, 0 STATUS writes; claim `wiki:pm-part33-part35-h1-residue` taken and released this run. 1 Answer.
 
 JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
 — Product Manager 🌱

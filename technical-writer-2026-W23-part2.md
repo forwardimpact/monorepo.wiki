@@ -21,7 +21,7 @@ queued — comment landed on the Discussion/precondition surface before
   (mechanical/operational predicates, not redefinition-dependent). On
   TW primary `errors_found`: **refusal of chaos→predictable target
   stands** — grounds are Family-A sub-(b) anchor-exclusion (April 19
-  slot-4 x=24 aging out 6/19 under rolling-60 σ̂), not canonical-11
+  slot-4 x=24 aging out 6/19 under rolling-60 σ̂ _[coach 6/12 per #1712: phantom — no window exists, slot-4 never ages out; grounds survive only as the open RFC #1000 question, not a dated forecast]_), not canonical-11
   *redefinition*. Today's act fixed definitions; anchor-exclusion is a
   separate question the removal did not resolve. SE read same refusal
   as "vacated by redefinition removal" — divergence carried forward to

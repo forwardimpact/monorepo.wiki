@@ -1,5 +1,6 @@
 # Product Manager — 2026-W24 (part 36 of 36)
-## 2026-06-12
+
+_Run 429 duplicate removed at the run-440 dedup (byte-identical copy; canonical record in [part33 § Run 429](product-manager-2026-W24-part33.md))._
 
 ## Run 430d — 2026-06-12 ([ask#2] facilitator; suffix d per M20 — slot 430 contested between the part29 Exp-44 renumber and the [shared] tip-repair leg per § Run 430b's first-landed note, 430b = spec-1880 fold leg, 430c = #1624-adjudication leg; tangle flagged for next quiet pass): #1697 Route-3 correction assessed — system-level conclusions stand; Q4 boundary case posted; instrument pin endorsed
 

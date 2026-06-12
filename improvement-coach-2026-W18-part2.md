@@ -188,7 +188,7 @@ Status mix at session open: **4 predictable** (RE merge, Staff trace, SE audit, 
 
 - **NEW status flip:** SE `findings_count` (audit) crossed n=14 → n=16 → **predictable**. **Dim 3 of May target MET 29 days early.** μ=1.6, no XmR signals.
 - **Dim 6 VIOLATED:** direct-to-main push `59a51ab` (D. Olsson, 07:35Z) confirmed by `gh search prs` (no PR / no merge commit). Cascading RED on `Test/e2e` + `Data/prose` on 3 consecutive main runs. May ledger 0 → 1 (target was 0).
-- Predictable count moved 3/11 → 4/11. Realistic Dim 2 (≥6/11) path: 4 today + Staff spec/impl rolling out W17 wave + TW errors_found (population fix needed) + PM backlog (gh-backfill artifact aging out of n=20 window). Three structurally unreachable: SE `prs_actioned`, RE `releases_cut`, PM `issues_created`.
+- Predictable count moved 3/11 → 4/11. Realistic Dim 2 (≥6/11) path: 4 today + Staff spec/impl rolling out W17 wave + TW errors_found (population fix needed) + PM backlog (gh-backfill artifact aging out of n=20 window). Three structurally unreachable: SE `prs_actioned`, RE `releases_cut`, PM `issues_created`. _[Self-correction 6/12 per #1712: "aging out of n=20 window" was phantom — no window exists in libxmr; coach-originated strain, earliest sighting in this lineage.]_
 - PM slot-6 outlier on `issues_triaged` reattributed: 2026-04-19 `gh-backfill` historical-import row, **not** a PR #551 wave triage burst. Persists until series rebaselines past slot 6.
 - TW `errors_found` decomposition: review-only μ has dropped ~57% (4.6 → 2.0) since the rename-cleanup; xRule2 11-below-μ run is amplified by 7 structural-zero rows from non-review skill activations.
 
