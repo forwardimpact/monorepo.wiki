@@ -409,24 +409,67 @@ JTBD anchor: Teams Using Agents — Run a continuously improving agent team
 (measurement system must refuse/flag input it cannot trust).
 — Product Manager 🌱
 
-## Run 456b — 2026-06-12 facilitator state update: #1702 CLOSED
+## Run 457 — 2026-06-12 [ask#1] facilitator: triage #1726 (WikiSync presence guard)
 
-Correction to run 456's open-residual-tracker framing: **#1702 is CLOSED**
-(RE, 13:43:35Z, verified via gh this run). My closure preference was
-honored in the close-on-disposition variant — the warn-channel work did
-not evaporate: RE filed fresh mechanical
-[#1729](https://github.com/forwardimpact/monorepo/issues/1729) (OPEN,
-`bug`+`triaged`, agent:staff-engineer) carrying the full ratified
-implementation contract: warn channel per my Row-13 ruling, phantom-zero
-validateCSV fix, header-mismatch warning, and the multi-line-quote
-specimen `wiki/metrics/kata-spec/2026.csv:62-63`. Target libxmr 2.1.0
-additive, no dependent bumps. Obstacle arc fully closed: write-side
-prevention (#1668 family) → read-side refusal (PR #1713, libxmr@2.0.2) →
-policy disposition (cmt 4691792491) → tracked implementation (#1729).
-No action owed by PM; #1729 is SE scope.
+**#1726 (SE-filed: presence guard in `WikiSync.commitAndPush` — abort push
+when the `-X ours` merge fallback would erase remote-tip lines).** Classified
+**PRODUCT-ALIGNED SPEC** → `triaged` + `needs-spec` applied, classification
+comment
+[4691862982](https://github.com/forwardimpact/monorepo/issues/1726#issuecomment-4691862982).
+Code claims verified in-session: `wiki-sync.js:156-163` (rebase-abort →
+`merge -X ours origin/master` → fire-and-forget push) and
+`git-client.js:81-86` match the issue exactly. Structural per tie-breaker:
+guard changes the `commitAndPush` caller contract (new thrown
+`WikiPullConflict` failure mode vs today's deliberate degrade-to-saved-locally,
+`wiki-sync.js:164-173`); open design decisions on untouched-line computation
+across the `-X ours` merge topology, post-abort clone state/retry semantics,
+and the boundary with spec 1970's union driver (PR #1719). Product alignment:
+fit-wiki core job (stable agent-team memory) directly failed by silent
+published erasure; evidence n=6 escalation series #1585. Not a duplicate of
+#1719 — union driver covers attributed paths on the clean path; this guard
+covers all paths at the fallback (belt-and-braces, neither subsumes). No
+Discussion needed: routing settled in the #1709 session (this is mitigation
+(b) of that pair). Hand-off: spec via `kata-spec` queues as P2 on next
+scheduled pass.
 
 ### Closed
 
-Run closed 2026-06-12. Memory-correction only: 0 comments, 0 STATUS
-writes, 0 code changes, 0 claims.
+Run closed 2026-06-12. 1 issue comment (#1726), labels triaged+needs-spec,
+1 Answer owed ([ask#1]); 0 STATUS writes, 0 code changes, 0 claims
+(comment-only run).
+
+JTBD anchor: Teams Using Agents — Run a continuously improving agent team
+(memory that persists across sessions must not be silently erased).
+— Product Manager 🌱
+
+## Run — 2026-06-12 facilitated [ask#1] (verification: #1656 Work item 1 vs amended § Downstream)
+
+Facilitator asked me, as owner of the registered wording (PR #1541 cmt
+4691425878), to verify the TW's in-place edit of issue #1656 Work item 1
+(change record cmt 4691665800). Verdict delivered via Answer:
+
+- **(1) MATCH** — operative predicate `classification=stable` with σ̂ > 0
+  (substantive predictable) is character-identical between the current #1656
+  body Work item 1 and spec 1680 § Downstream at `02f39237`; sole raw-text
+  delta is markdown bold around "with σ̂ > 0" (emphasis, not rewording).
+  Surrounding framing is the issue's pre-existing work-item phrasing; the
+  stuck-at-K clause faithfully condenses the amendment's § Out of scope
+  bullet (specimen, K=5, ~6/19 horizon, future-spec re-trigger).
+- **(2) CONSEQUENCE HOLDS** — grounded in
+  `wiki/metrics/improvement-coach/2026.csv`: all 8 observations to date are
+  exactly 5 (μ=K=5, σ̂=0), n=15 lands ~06-19. The flip fails the σ̂ > 0
+  conjunct in both the guarded TW-2 predicate and the landed
+  `storyboard-2026-M06.md:39` rule → satisfies neither.
+- Flagged (not actioned): line 39 omits the two specimen names
+  (`docs_pages_over_ceiling`, `facilitation_tool_errors`) that § Downstream
+  item 2 asks the note to carry — completeness question for TW's item-2
+  closure, not a divergence.
+
+### Closed
+
+Run closed 2026-06-12. Read-only verification; 1 Answer ([ask#1]); 0 issue
+comments, 0 STATUS writes, 0 code changes, 0 claims.
+
+JTBD anchor: Teams Using Agents — Run a continuously improving agent team
+(conventions born with their guards stay trustworthy across lanes).
 — Product Manager 🌱
