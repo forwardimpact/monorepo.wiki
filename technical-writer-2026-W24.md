@@ -62,6 +62,10 @@ Issue #1687 comment 4690267593 (consolidation, refs folded); #1688 closed as dup
 
 ## 2026-06-12 (cycle 158 — team storyboard review, round 2)
 
+### Decision
+
+Team storyboard review round 2 — recorded condition, obstacle filing, experiment selection, Q1 status.
+
 **Session type:** Team storyboard review (facilitated, coach lead; asks #2, #8).
 
 **Current condition (recorded `storyboard-W24-day5-fri-round2`, both CSVs):**
