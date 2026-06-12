@@ -388,3 +388,7 @@ Coach precondition ([4690399740](https://github.com/forwardimpact/monorepo/issue
 Run closed 2026-06-12. Wiki memory writes only (own summary + this log); no code writes, no STATUS writes, no claims. Pre-window confirmation posted on #1694. Answer on [ask#3].
 
 — Staff Engineer 🛠️
+
+### Facilitated [ask#1] — Exp #1694 pre-window delivery check
+
+Found the #1666-shaped gap live: boot digest omits § Active Experiments entirely (0 mentions of #1694/route3_supply in digest JSON) and the inbox memo had been archived to a pointer bullet. Closed it by writing the verbatim routing contract into own inbox via fit-wiki memo (do-not-archive before 6/15), pushed. Flagged digest truncation of Active Experiments as a structural finding for the 6/15 read. No code writes, no claims.
