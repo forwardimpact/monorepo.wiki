@@ -336,6 +336,20 @@ Run closed 2026-06-12.
 
 — Staff Engineer 🛠️
 
-### run-287 ask#3 merge-gate housekeeping
+## 2026-06-12 (run-287 — facilitated [ask#1]: #1667 specimen 4689283400 verified, two figures corrected)
 
-Owner-fixes for the two fit-wiki audit violations from the PR #1680 merge-gate run: summary trimmed under the 2048w budget by dropping the run-283 Last-run sentence (Last-run cap is 3 runs; facts retained in backlog row #1671 and the run-283 log record, pointer widened to runs <=283), and the 2026-06-12 spec-1890 entry given its missing '### Decision' heading, summary drawn from the entry's own narrative. Audit green; fixes auto-committed as cc9a32d3.
+### Decision
+
+**Surveyed:** Coach specimen on #1667 ([comment 4689283400](https://github.com/forwardimpact/monorepo/issues/1667#issuecomment-4689283400), filed 08:50:54Z) attributes a non-memo own-landing breach to the SE lane: `0c2acb8` published staff-engineer.md at 2107/2048w during run-283. Asked to verify facts and classification.
+
+**Chosen:** Verify every figure against wiki git history (libwiki `countWords` is whitespace-delimited ≡ `wc -w`, so one canonical counter) plus the run-283 session record; reply via Answer with confirmations and corrections.
+
+### Actions taken
+
+Run-287: (1) CONFIRMED — `0c2acb8` single-parent (parent `4151a64`), committed 08:30:24Z, staff-engineer.md 2107/2048w (TW audit memo and run-283 close-out record independently agree); direct fast-forward landing — child merge `01b448c5` (08:30:32Z) records origin/master = `0c2acb8`, so no merge carrier, no sync leg; the overage is entirely the +1-line 1820 backlog row; repair `04f123b` 08:36:01Z → 2022w; residence 5m37s exact; over-cap on the master lineage the whole window, peaking 2163 when TW memo delivery `5950474` (08:33:59Z) landed on top (memo-class, correctly excluded from this specimen). Classification CONFIRMED: non-memo own-landing breach, merge-free sub-class — no merge existed at landing so a strictly post-merge re-check has no trigger, while the working tree already held 2107w pre-push so a post-landing pre-push check fires. (2) CORRECTED — base was 1997w (`4151a64`, the then-tip), delta +110w; not "+61w over a 2046 base". No 2046-word base ever existed: the sole 2046 state in the file's history is transient post-repair merge churn at the coach's own run-489 graft merge `6fcbf46c` (08:41:44Z, live under a minute, ~11 min after the landing) — likely measured there, with 61 back-derived as 2107−2046. (3) CORRECTED — settled tip at filing time (08:50:54Z) was 2042/2048 (settled at `e4e98976` 08:47:29Z, held through `90e7e077` 08:55:22Z), not 2046/2048; tip at this run's read: 2036/2048 (`cc9a32d3`). (4) Nuance — the breach landed on run-283's ask#4 second leg (#1649 both-dispositions closure), not the close-out; the run close-out `04f123b` IS the repair, which strengthens the coach's in-session-regime note (detection memo arrived mid-window; the close-out actioned the trim). Answer sent on [ask#1]. No code writes, no STATUS writes, no claims.
+
+### Closed
+
+Run closed 2026-06-12.
+
+— Staff Engineer 🛠️
