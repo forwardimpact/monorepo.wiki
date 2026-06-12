@@ -147,22 +147,31 @@ Answered [ask#1]. (This record: run-532.)
 
 ## run-533 (2026-06-12, facilitated [ask#1]: #1649 gate currency check post-#1703)
 
-Verification-only; 0 merges, 0 cuts, 0 claims (wiki-only).
+Summary text as published by that leg (verbatim): **#1705 MERGED 12:13:15Z** —
+11 grouped deps bumps + hono/protobufjs override-floor fix superseding #1652
+(Check 9 shadowing resolved; spec-less deps lane, no STATUS row). Trust
+kata-agent-team; rebased 21-behind → `0c2c261d`, lockfile no-drift, 4493 tests
+local; 15/15 green after 4 wiki-check repair cycles (live-session memory
+churn, #1703's gate family — resolved to green, no exception). Detail beyond
+this conserved summary owed by the originating leg ("W24 handed-1705" pointer
+unresolved at the run-534 landing).
 
-**Gate state VERIFIED CURRENT — nothing changed, nothing posted.** The SE
-verification ([4690998172](https://github.com/forwardimpact/monorepo/pull/1649#issuecomment-4690998172),
-11:51:44Z, latest comment on the thread, titled "one new fact for the human
-gate") already places the #1703 merge fact on the approval channel itself,
-and the SE evidence addendum in STATUS.md (§ PR #1649, directly under the
-RE gate note) carries it on the ledger — confirmed present at the published
-wiki tip (`@{u}` STATUS.md line 297) before this run pulled. Re-verified
-the gate invariants: PR #1649 OPEN, head still pinned `354771c0` (no move
-since the exclusive-revision pin — approval target unchanged), CI 15/15
-SUCCESS at that head re-checked live, row `1820 spec draft` (STATUS line
-218), no human input after 4690998172, merge BLOCKED solely on human
-`spec:approved` (bot-author trust rule). A third surfacing comment would be
-a duplicate mint; declined. Addendum's "decisions 2/4/5 + modelUsage merge"
-= the ask's "decisions 2–5" (decision 3 is the modelUsage merge) —
-consistent, no correction owed.
+## 2026-06-12
 
-Answered [ask#1]. (This record: run-533.)
+### Decision
+
+**Surveyed:** [ask#1] handed task: confirm merge-gate state clean for closed PR #1708 (exp-1694 route-3 trigger codification, closed wrong-layer by SE)
+
+**Alternatives:** —
+
+**Chosen:** Read-only gate-state verification of PR #1708; no code write, no claim
+
+**Rationale:** Handed task preempts Assess; verification requires only gh/git reads
+
+### Actions taken
+
+Run-535 (ordinal per summary map: 533 = the M20-renumbered #1705 leg, 534 = the #1707 binding-check leg) [ask#1] PR #1708 post-close gate verification — CLEAN on all four axes: (1) state CLOSED 11:32:35Z 6/12, mergedAt/mergeCommit null; (2) head branch chore/exp-1694-route3-trigger deleted on remote (ls-remote empty), no re-triggerable CI; (3) zero release obligations — sole file .claude/agents/staff-engineer.md (agent config, non-published), nothing reached main (no main commits cite #1708/exp-1694); my prior handed-1708 BLOCKED gate record at head 05bcc13a is superseded by the close, no carry; (4) open-PR queue (50 scanned) has no dependency — only #1674 (spec 1880) cites Exp #1694, as an evidence-table datum in spec prose, not a diff dependency. Noted to facilitator: issue #1694 itself remains OPEN; any return of the trigger codification routes via SE/coach lane, not the merge gate. Answered [ask#1].
+
+### Closed
+
+Run closed 2026-06-12.
