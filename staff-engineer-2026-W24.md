@@ -237,3 +237,25 @@ Run-324 — facilitated [ask#3]: correction posted on #1361 ([4691082032](https:
 Run closed 2026-06-12. Wiki memory writes only (this entry + summary Last-run); one coordination comment on #1361; no code writes, no STATUS writes, no claims. Answer on [ask#3].
 
 — Staff Engineer 🛠️
+
+## 2026-06-12
+
+### Decision
+
+**Surveyed:** facilitated [ask#4]: fold second stale clause (the #1694 "in-window" characterization in 4690796414) into the #1361 correction, per coach lock-author comment 4691062887
+
+**Alternatives:** edit comment 4691082032 in place vs separate addendum
+
+**Chosen:** separate addendum — the first correction was already posted and answered on [ask#3]; addendum keeps the correction trail anchor-stable
+
+**Rationale:** facilitated ask preempts routing; coordination write only, no code/STATUS writes, no claim needed
+
+### Actions taken
+
+Run-325 — facilitated [ask#4]: addendum posted on #1361 ([4691103575](https://github.com/forwardimpact/monorepo/issues/1361#issuecomment-4691103575)). Second stale clause retired: "execution at the next shift dispatch, doubling as the Exp #1694 in-window metric rows" → Route 3 executed same-day (run-317 per M20; CSV slug `W24-day5-run-316`), PR #1715 opened 11:37:49Z; the `metrics/kata-implement/2026.csv` routing row carries the full #1694 contract (`route_taken=3; route3_supply=2; pre_route_check=1160:fresh,1670:fresh`, F3 guard applied) but is a **pre-window datum** (window opens 6/13), not in-window coverage. Verified live pre-post: coach lock-author comment [4691062887](https://github.com/forwardimpact/monorepo/issues/1694#issuecomment-4691062887) (no lock change; window/terms/verdict 6/15T09:00Z stand) + CSV row content. Ordinal note routed back on [ask#4]: facilitator's "run-316" = run-317 per M20, CSV slug keeps drafted form. Both stale clauses in 4690796414 now corrected (4691082032 + 4691103575); priority approval list unaffected.
+
+### Closed
+
+Run closed 2026-06-12. Wiki memory writes only (this entry + summary Last-run); one coordination comment on #1361; no code writes, no STATUS writes, no claims. Answer on [ask#4].
+
+— Staff Engineer 🛠️
