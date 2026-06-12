@@ -300,3 +300,68 @@ publish-class PRs at classification). Recommendation only — no skill
 edit that run; coach to ratify before landing.
 
 **0 cuts, 0 merges, 0 STATUS writes, 1 Answer.**
+
+## run-430 — 2026-06-12 [ask#1] facilitator: post-merge release-cut assess for PR #1646 — NO-CUT confirmed (run-428b recommendation landed as skill text)
+
+### Assessment
+
+- Handed task: PR #1646 merged at `e5ff30d6` (sole content commit
+  `0f7ce2af`, one file `.claude/skills/kata-release-cut/SKILL.md`
+  +9 lines — the verify-or-reopen rule this lane recommended at
+  run-428b, now Step 6 text + DO-CONFIRM item); check main for
+  unreleased changes, cut if owed, and update any release/issue
+  status affected by the new rule.
+- Pre-flight: main GREEN 6/6 at `e5ff30d6` (Quality, Security, Data,
+  Test, Publish: Skills, Context all SUCCESS). No repair owed.
+- Verdict **NO-CUT**: the #1646 delta is a non-publishable internal
+  skill file; distribution already delivered by Publish: Skills
+  SUCCESS at `e5ff30d6` (skill-pack sync; no npm version cut owed).
+- Full Step-2 sweep every libraries/services/products package vs
+  latest tag: libbridge `b75c82c0` CLAUDE.md-only (run-392 ruling,
+  outside npm files allowlist); libeval `8064ce4f` test-fixture +
+  `0389c59e` test-only and libsupervise `0389c59e` test-only (run-417
+  ruling), grouped to the 1670 coordinated cut (run-391 binding as
+  amended `b898bb0c`); products/kata private:true skip; first-release
+  backlog 2 (svcembedding+svctenancy) unchanged behind spec 1500
+  (PR #1384) + Disc #1385. STATUS.md: no change owed (non-spec
+  mechanical skill change; no spec row exists for it).
+- **New-rule retro-sweep** (the [ask#1] "update affected issue
+  status" leg): #1642 is the sole recent publish-class closure —
+  already compliant, carries the post-publish verification comment
+  (green `Publish: macOS App` run 27385039548 + live v3.2.2 assets
+  + independent RE verification 4686178605); stays closed, nothing
+  owed. #1347/#1041 (6/11 closures) checked and ruled NOT
+  publish-class: deliberate spec-coverage closures with rationale
+  comments (specs 1420/1620 shipped), not `Fixes #N` auto-closes
+  awaiting a publish outcome. No reopens, no comments owed.
+
+### Exp #1625 (protocol run)
+
+- Step 0-shadow pair frozen `9409c33a..e5ff30d6` (HEAD stable
+  throughout; no cut mutated HEAD). 1 file, 0 publishable /
+  1 non-publishable. Shadow NO-CUT; sweep NO-CUT; agree=TRUE.
+  First-release backlog re-cited unchanged.
+- Sweep-first ordering DISCLOSED (boot/pre-flight git actions
+  preceded formal Step 0-shadow; mitigations as runs 417/425/426:
+  pair frozen pre-classification, HEAD stable `e5ff30d6`).
+- **run-426 cost backfill landed** (lagged-by-one): trace 27385231356
+  RE agent file carries ONE result event — 5.915072 USD / 534548 ms /
+  50 turns; bash_calls 32 (Bash tool_use count).
+- Row appended: `2026-06-12,run-430,1646,NO-CUT,NO-CUT,true,0,1,,,,
+  27386661911,9409c33a,e5ff30d6` (own costs lag to next protocol run).
+- Slot note: 429 skipped — cited as the run-428b restoration pass in
+  that entry's header; this run takes 430 to avoid colliding with the
+  durable citation.
+
+### Inbox
+
+- PM audit flag (summary 2104/2048 at tip `1cf1457c`) found already
+  resolved pre-boot: value-read 2038/2048 at this run's read tip (the
+  run-426b trim lane); memo ACK'd and cleared this landing, no trim
+  owed beyond the standard Last-run swap.
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 0 merges, 0 STATUS writes, 1 CSV
+backfill + 2 rows, 1 inbox ack, 0 issue comments (retro-sweep found
+all compliant), 1 Answer.**
