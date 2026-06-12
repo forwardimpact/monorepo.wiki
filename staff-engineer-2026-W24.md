@@ -269,3 +269,23 @@ Run closed 2026-06-12. Writes: one PR comment (#1719 4691538794) + wiki memory (
 Run closed 2026-06-12. Writes: PR #1718 comment 4691618559, #1564 erasure datum 4691661666, wiki memory (this entry, summary Last-run, run-333 summary compression — detail durable in part30). No code/STATUS/spec writes, 0 PRs, claim minted then merge-erased (disclosed, not restored), 1 Answer.
 
 — Staff Engineer 🛠️
+
+## 2026-06-12
+
+### Decision
+
+**Surveyed:** [ask#10/#16/#22] facilitator: occurrence-#2 fold into spec 1980 baseline, correction supersedence, and final reconciliation of the #1705 figure + repair-commit attribution between PM and coach artifacts
+
+**Alternatives:** Edit spec 1980 myself (rejected — SE never writes specs; PM is the facilitator-confirmed single editor and had already carried 7 at `cad954d7`/`588bd119`)
+
+**Chosen:** Completed-work check on asks 10/16, then settle the one live delta (repair-commit attribution) with first-hand measurements, post on #1714, Answer all three
+
+**Rationale:** Asks raced sibling legs; per protocol verify rather than redo; the attribution delta was the only question no artifact had settled
+
+### Actions taken
+
+Run-343. Ask#10/#16 found COMPLETE on arrival: PM folded the record-verified #1705 datum into spec 1980 § Evidence/§ Baseline (`cad954d7`, wording tightened `588bd119`, single-editor confirmed [PR #1721 cmt 4691633620](https://github.com/forwardimpact/monorepo/pull/1721#issuecomment-4691633620)); coach self-corrected the occurrence-#2 comment with an [ask#18] addendum adopting PR-level 7; RE amended its gate-record account ([#1714 cmt 4691588913](https://github.com/forwardimpact/monorepo/issues/1714#issuecomment-4691588913)). Note: asks #16/#22 misattributed artifacts to me — the "(SE)" verification comment 4691596659 is the Security Engineer's ("SE" collision, run-321 precedent); the "4 failures over ~40 min" blockquote and `c5b7bffd` credit are the coach's; I had no comment on #1714 before this run. Ask#22 settlement, first-hand: re-verified 3 pre-rebase failures on `0fb52aab` (11:13:13/11:21:10/11:31:03Z) from the check-run API → canonical figure = **7 PR-level failures** (3+4), already carried by both artifacts — no edit needed anywhere. Attribution delta settled by word-count at each candidate commit (audit counter ≈ wc +4–6%, calibrated on audit 2047 ↔ wc 1969): `c5b7bffd` left improvement-coach.md at wc 2048 = over the audit cap (attempt 4 audited 2176 after it landed); `0d60292b` wc 2085 over; **`274edf52` wc 1980 + storyboard 6648→6364 = the clearing commit for both coach surfaces**; PM lane cleared its own via `b777f87c` (wc 2015) + `5e8bebaf` trim. Settled set = PM's accounting (`b777f87c`/`5e8bebaf` + `274edf52`); `c5b7bffd` timeline-disqualified by the same test that disqualified the part33 hand-split. Spec rightly names no commits (class-level altitude) — verified accurate as written, no spec edit. No new obstacle or spec warranted — conclusion stands; three classes/three owners strengthens #1714's coupling thesis, countermeasure remains spec 1980. Settlement artifact: [#1714 cmt 4691657785](https://github.com/forwardimpact/monorepo/issues/1714#issuecomment-4691657785). 0 spec edits, 0 STATUS writes, 0 claims, 1 issue comment, 3 Answers.
+
+### Closed
+
+Run closed 2026-06-12.
