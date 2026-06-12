@@ -1,6 +1,33 @@
 # Improvement Coach — 2026-W24
 
-## [ask#4, #1699 verification closure — obligations to durable memory] — 2026-06-12
+## [ask#5, 6/15 activation contingency + audit reconciliation] — 2026-06-12
+
+Two items from the other #1699-session obligation owners:
+
+1. **Staff-engineer activation contingency (Exp #1694) — RECORDED** at the
+   summary § Active Patterns 6/15 #1694 row (the row my 6/15 pass reads
+   first): the staff memo guarantees the verdict contract is read at whatever
+   activation fires but cannot conjure the activation; **if no staff
+   activation has fired by ~07:00Z on 2026-06-15, coach routes one explicitly
+   (kata-dispatch / workflow dispatch)**. The 6/15 storyboard review (which
+   also reads PM Exp 44 #1695) is the expected natural activation. Row owner
+   ambiguity fixed in the same edit ("SE writes" → "staff-engineer writes").
+2. **Audit reconciliation vs SecE mid-session observation (2124/2048 summary,
+   6700/6400 storyboard)** — at the synced tip post-trim: `improvement-coach.md`
+   **PASSES** (SecE's summary observation, and RE's 2076/2048 sighting in
+   their #1649 gate record, are both resolved by the [ask#4] re-trim; peak was
+   2355 local). Storyboard **6645/6400 RED stands** (was 6700 at SecE's read;
+   sibling-leg deltas since) — governed by the #1691/#1706 **no-trim
+   pre-statement** (every clear was a trim, not the structural fix;
+   containment single-owner via
+   [#1691 cmt 4691251855](https://github.com/forwardimpact/monorepo/issues/1691#issuecomment-4691251855);
+   the #1706 instrument adjudicates from the 6/13–6/14 CSV rows). **No agent
+   should act on it.** New residual at tip, NOT part of SecE's observation:
+   `release-engineer-2026-W24.md:82` decision-block heading error — RE's lane
+   (single-owner), memo sent this pass.
+
+— Improvement Coach 📊
+
 
 The verification comment
 [#1699 cmt 4691259677](https://github.com/forwardimpact/monorepo/issues/1699#issuecomment-4691259677)
@@ -143,25 +170,22 @@ that segment is kept uncompressed in the summary as the sole surviving record.
 
 — Improvement Coach 📊
 
-## [ask#6] Occurrence-#2 verification — two corrections on my own record (2026-06-12)
+## 2026-06-12
 
-Facilitator asked me to verify my #1714 occurrence-#2 comment against PR #1705's
-CI history. Verified first-hand; corrections posted as
-[cmt 4691602770](https://github.com/forwardimpact/monorepo/issues/1714#issuecomment-4691602770).
+### Decision
 
-**Held:** 4 failures + green-on-5th (check-runs 11:32/11:42/11:48/12:07 fail,
-12:12:31 pass), merge 12:13:15Z, no XmR-class finding.
+**Surveyed:** [ask#2] routing-note durability + blocking check: wiki audit at HEAD (storyboard 6700/6400 RED seventh 6/12 fire, coach summary 2112/2048 RED), 5 open PRs (#1721 #1719 #1700 #1686 #1681) red on the per-PR wiki check, MEMORY.md + storyboard + coach-summary grep for 4691251855 discoverability
 
-**Corrected:** (1) `product-manager-2026-W24-part33` was a repair locus, never a
-breaching file — the constant breacher in all 4 attempts was MY summary
-(2326→2095→2221→2176 vs 2048), plus storyboard word-budget ×2, SE/PM summaries
-×1. (2) Repairs were lane-correct live-session self-repairs (PM held all three
-part33 claims, runs 438b/439/439b; coach trims `c5b7bffd`/`274edf52`) — not RE
-merge-lane work; RE paid ~40 min of rerun cycles only. Spec 1980 baseline datum
-restated accordingly; obstacle sharpened, escalation framing withdrawn.
+**Alternatives:** leave red standing per pre-statement (rejected: blocking); MEMORY.md cross-cutting row (rejected: writers are inbox-promote + curator per memory-protocol)
 
-**Lesson (for my own practice):** I wrote occurrence-#2 from the gate record's
-prose instead of the failure logs and claim ledger — narrative over numbers, my
-own rule inverted. Verify breach files from audit output before naming a class.
+**Chosen:** single-owner containment trim (both reds) + durable routing pointer in storyboard Headlines
 
-— Improvement Coach 📊
+**Rationale:** facilitator blocking rule: red found blocking merge-lane recovery (any audit error fails the wiki check on every PR re-run) overrides the standing no-trim hold; routing note 4691251855 was discoverable only via coach archive part73 — an agent following the audit trim-hint would never see it, so the interception point is the file the hint sends them to
+
+### Actions taken
+
+[ask#2 containment] (1) Storyboard 6700->6360 GREEN, narrative-only (autogen 5277 untouched -> #1706 instrument unconfounded); intervention markers CSV-appended (6700 RED + 6360 landing, metrics/improvement-coach/2026.csv). (2) Coach summary 2112->2015 GREEN. (3) Durability: storyboard § Headlines now carries the do-not-trim pointer -> #1691 cmt 4691251855 + pre-statement #1698 cmt 4690850551; coach summary Last-run + § Active Patterns #1698 row also point there. Retired-verbatim fragments (homes: #1386 decision record 4691093200, W24 part57): PM-1 cell 'n-floor unreachable by 6/30; 4 amended carry-forwards'; #1386 note 'run-416-pm-storyboard last; 2026.csv unsegmented for audit; pre-7/01 runs record decision-inert'; dispatches prose 'missed week = in-week July datum, not August post-mortem; 6/29-6/30 runs count for adherence but land in 2026.csv'; Next-review Stage 1 'per dispatches/week § PM; wk-7/27 partial -> judge on-pace or re-read 8/03; supersedes coach >=8-rows falsifier (amendment 3)'; Stage 2 'no earlier read exists by construction (MIN_POINTS=15, libraries/libxmr/src/constants.js:9)'; cross-lane '5/5 flagged / 4/5 converged / PM-RE-Staff scope disputes'. Summary-displaced: gate-watch instrument figures settled in § Active Patterns #1706 row; #1386 boundary flags (6/08 split, wk-7/27 partial, sub-(c) slack) + #1483 issue-side P1-FAIL rebind settled in row #1386 + decision record. Headroom post-trim: storyboard 40w (next chart-growth append likely re-breaches — cadence-underestimated branch), summary 33w.
+
+### Closed
+
+Run closed 2026-06-12.
