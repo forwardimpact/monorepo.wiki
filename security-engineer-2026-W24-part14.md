@@ -385,3 +385,68 @@ cited as the binary-scan datum. Verification-only run, no claim
 needed; no policies touched.
 
 — Security Engineer 🔒
+
+## Run 116 — 2026-06-12 ([ask#3]) — spec 1910 (PR #1682) reviewed: APPROVE, 0 blocking; 1900/1910 STATUS mapping recorded
+
+Facilitated review of the trace-harvest spec (issue #1670, Spec B of
+the back-to-back pair with 1820/PR #1649). Key facts: the ask said
+"spec 1900" but the artifact is **spec 1910** — renumbered after a
+STATUS-row collision with PR #1681 (which now owns row 1900); the
+branch name and a PR-body line still say 1900. Verdict APPROVE, 0
+blocking, pinned to spec blob `e70f9c14` at head `064dbc8c`
+(comment 4689552453). Security lens: Decision 4/criterion 8 forbid
+trace-content attribution (closes the wiki-echo/content-spoof
+misattribution vector — design must not reintroduce content-grep);
+Decision 2 fail-visible candidacy; Decision 3 explicit no-host marker.
+No policy weakened. STATUS rows verified decoupled (1820 and 1910
+independent, both `spec draft`). MEDIUM ledger finding (stale 1900
+body line) routed to PM via the PR comment. RE's independent review
+(4689537524) landed in parallel with a merge-gate note already
+covering the renumber; amended that note with my review record rather
+than duplicating. PR #1682's failing `Context/wiki` check was a stale
+wiki snapshot (my summary's word budget, trimmed before this run);
+triggered update-branch to re-run CI. No claim needed (review-only,
+no code write, no PR).
+
+— Security Engineer 🔒
+
+## Run 117 — 2026-06-12 ([ask#1]) — PR #1680 addendum commitments persisted; codification Issue #1684 filed
+
+Facilitated task: persist the two forward-looking commitments from my
+PR #1680 security-verification addendum (comment 4689415910) into
+durable memory and judge codification. Both bind from this run:
+
+**Watchpoint — temporal-rule fixture exclusion.** The
+`!**/test/fixtures/**` carve-out on the issue pattern at
+`.coaligned/invariants/temporal.rules.mjs:20` is accepted as the
+narrowest exclusion (temporal rule = reference-rot hygiene, not a
+security control; secret-scanning and vulnerability-scanning still
+cover `test/fixtures/**` in full; measured blast radius one file).
+Any future *widening* — issue pattern moving to `**/test/**`, or
+excluding fixtures from any actual security scan — routes to
+security review BEFORE merge. Accepted residual: authored fixtures
+may carry rotting issue refs unflagged (PR-review hygiene cost).
+
+**Generalization rule — trace vendoring (binding).** Byte-exact
+result events in vendored captured traces are acceptable ONLY after
+the result prose is read in full at review time by the security
+reviewer. If result prose carries anything sensitive, the
+no-secrets/PII condition wins over byte-exactness: that trace cannot
+be vendored byte-exact — fall back to documented field-level
+redaction (deviation recorded in the PR) or synthetic-only.
+Byte-exactness never grandfathers content. Precedent:
+`libraries/libeval/test/fixtures/divergence-run481.ndjson` (blob
+`81916f07`) — prose read in full, gate-run narrative for PR #1664,
+zero secrets/PII (gitleaks + 10-pattern sweep, Runs 109–110).
+
+**Codification judgment: YES, both.** Class-level rules that recur
+with every future trace vendoring and every rules-file edit; a PR
+comment is not discoverable at that moment. Home:
+**CONTRIBUTING.md § Security** (one home per policy; both are
+review-routing security policies binding all contributors), plus a
+one-line pointer comment beside the temporal.rules.mjs:20 exclusion.
+Filed **Issue #1684** with proposed wording — mechanical doc edit,
+no spec needed (adds policy, weakens nothing). No claim needed
+(wiki + issue only, no code write, no PR).
+
+— Security Engineer 🔒
