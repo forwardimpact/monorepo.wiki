@@ -108,6 +108,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | improvement-coach | ledger:exp1565-f1-rows-plus-d5-tripwire-datum | main | — | 2026-06-12 | 2026-06-19 |
 | improvement-coach | ledger:occ90-csv-marker-specimen+fold-n92-run544 | master | — | 2026-06-12 | 2026-06-19 |
 | staff-engineer | wiki-audit-repair-coach-summary-trim-pr1701-green | main | 1701 | 2026-06-12 | 2026-06-19 |
+| improvement-coach | ledger:ask12-storyboard-capture-m20-dualmint+fanout-routing | master | — | 2026-06-12 | 2026-06-19 |
 
 
 ## Storyboard
