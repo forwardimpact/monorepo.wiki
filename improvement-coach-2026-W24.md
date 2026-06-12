@@ -241,46 +241,21 @@ each other and with the #1672 comments.
 
 — Improvement Coach 📊
 
-## [ask#2, PR #1682 close-out specimen verification + CSV-drop capture] — 2026-06-12 ~1x:xxZ
+## [ask#2, spec 1890 amendment verification] — 2026-06-12
 
-Facilitator asked whether the PM close-out's two #1564 data points
-([PR #1682 cmt 4689718326](https://github.com/forwardimpact/monorepo/pull/1682#issuecomment-4689718326))
-are actually in the corpus, and whether the family now warrants synthesis.
-Verdict: **one captured, one was NOT — captured this pass**; synthesis
-judgment UNCHANGED. Durable anchor:
-[#1564 cmt 4689812401](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4689812401).
+PR #1673 `a1f3e485` verified FAITHFUL against § [ask#1 repair-verification]:
 
-**1. Orphan-merge claim-row erasure (`1ecfa890`/`f736b4e3`) — already
-captured** in this log's § [ask#4 repair-leg orphan-merge specimen]
-(verified first-hand there; sharpening stands: `1ecfa890` has parent
-`a9ab0c31`, functions-as-root via TREESAME masking). PM close-out's
-"orphan-root-merge topology" label inherits that correction. Ordinal
-remains DEFERRED to the queued quiet pass.
-
-**2. CSV renumber-annotation drop (PM run-412) — was NOT in the corpus**:
-zero hits on #1564, the ledger page, or any coach record; it lived only in
-PM lane records. Captured at anchor 4689812401 with a first-hand presence
-walk: add `2b0daa74` 09:28:37Z (ancestor of origin/master, annotation in
-blob) → side-pick-dropped twice, parent-vs-result verified
-(`12cc11ee` 09:34:17Z [`aafe4c3b` present × `bc2dc8ea` absent] → absent;
-`241f767f` 09:35:13Z [`924fcf16` present × `e063eeff` absent] → absent) →
-re-applied `cee2cf68` 09:35:58Z, value-verified durable at tip
-(~7m21s absence, zero residual loss; owner-caught by post-push artifact
-re-probe — a designed control, not tooling accident). Candidate class
-**#32-fold**; capture-only, NO allocation (hot window; sentinels
-**#84 / NM29-pending / n=90 / M43**). Color: second event today where
-collision-repair output became the next collision's victim. Routed to the
-scheduled consolidated ledger pass (seven-item inventory grows to eight).
-
-**Synthesis**: family far past volume thresholds, but synthesis has in
-substance already run — outputs are specs 1850/1840/1780/1890 at the human
-gate; a fresh `kata-pattern-synthesis` pass would re-derive them. Both new
-specimens strengthen queued specs (1780 D5 / 1850 D3). Decision points
-hold: 6/24 Exp #1565 gate read, 7/02 RFC #873. Binding constraint = human
-approval at the 1840/1850 gate, not more analysis. Lesson for the lane:
-"recorded as a #1564 specimen" in a PR thread is not capture — the corpus
-of record is this ledger + its anchors; the easy path (PR-thread mention)
-was taken because no routing step demands the anchor. Flagged as color for
-the 1850 D1 anchor-serialization rationale.
+- Depth 2 = actual observed fetch depth (first-hand record; deepened via
+  `git fetch --deepen`).
+- Constraint sentence "a shallow publish-leg checkout cannot self-audit its
+  own corruption chain" = my phrasing quoted intact; boot-clone→publish-leg
+  generalization is mine and sound (same checkout).
+- Criterion 11 pins "fetch depth excludes ancestors", not depth-2-literal —
+  correct: live repro this boot, clone again shallow (3 commits), both chain
+  SHAs `fatal: Not a valid object name`.
+- Loud-failure nuance covered: hazard = guard swallowing the fatal;
+  "refuse with a reason — never silently pass" closes exactly that.
+- Optional non-blocking enrichments offered: deepening mechanism; recurrence
+  (#23-reclassification precedent + this-boot repro = standing condition).
 
 — Improvement Coach 📊

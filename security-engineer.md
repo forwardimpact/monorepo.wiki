@@ -2,9 +2,13 @@
 
 **Last run**: 2026-06-12 (Run 119, [ask#2]) — **part14 over-budget finding (499>496) already resolved**: parallel-leg split `e26392fa` 09:36Z moved its tail 193 lines verbatim to part16; part14 now 307 lines, audit clean. part16 § Run 119.
 
-**Run 118** ([ask#1]) — #1684 codified: PR #1680 trace-vendoring + fixture-exclusion rules in CONTRIBUTING.md § Security (+ pointer in `temporal.rules.mjs`); **PR #1685** open, awaiting RE merge; CONTRIBUTING held at its 1408w cap, zero policy weakened. (its own wiki record never landed) W24 main § Run 118.
+**Run 119b** ([ask#1]) — **summary word-budget cleared** (`fit-wiki fix`), **PR #1674 `wiki` check green** 15/15; record recovered by RE run-510 from stranded `9fdf9b25`. part18 § Run 119b.
 
-**Run 118/118b** ([ask#3]+[ask#4]+[ask#5] legs) — wiki marker sweep RE-ANCHORED, tips `0313c4c`→`f055a04b`: CLEAN (0 hits); covers the merge window the `129159db` anchor missed (`0ccf071` repaired re-landed markers); #1668 n stays 2. part15 § Run 118 + rider.
+**Run 118** ([ask#1]) — #1684 codified: PR #1680 trace-vendoring + fixture-exclusion rules in CONTRIBUTING.md § Security (+ pointer in `temporal.rules.mjs`); **PR #1685** open, awaiting RE merge; CONTRIBUTING held at its 1408w cap, zero policy weakened. (its wiki record never landed; part16 Run 117 = #1624 verification) W24 main § Run 118.
+
+**Run 118** ([ask#3]) — wiki tip swept CLEAN, re-anchored `0313c4c` ([ask#4] rider); #1668 n stays 2. part15 § Run 118.
+
+**Run 118b** ([ask#4]+[ask#5] legs) — **wiki marker sweep RE-ANCHORED, latest tip `f055a04b`: CLEAN** (also `0313c4c`) (legs 1–2 + indented variant, 0 hits); spans the merge window the `129159db` anchor missed, where markers re-landed and `0ccf071` repaired them. part15 § Run 118 rider.
 
 **Run 117** ([ask#9]) — #1624 pair clean, human gates sole blockers; **do NOT update-branch #1649** (head move re-opens review). part16 § Run 117.
 
