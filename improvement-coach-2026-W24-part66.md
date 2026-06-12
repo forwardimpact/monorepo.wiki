@@ -74,6 +74,15 @@ All items settled and homed; live cautions stayed in the summary.
 - #1668 ordinal RESOLVED n=5
 - 1860 third-lane datum (at-cap → mechanism (b) only)
 - #1667 family n=10 ([part52](improvement-coach-2026-W24-part52.md))
+- spec-1890 queue position 2 CLOSED — SE rider anchored
+  ([4690979102](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4690979102));
+  RE reconciled run-527 ([4691002943](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4691002943)):
+  slot → row 13 residual only, fallback withdrawn, SecE mooted, #1713
+  merge-on-green absent PM objection; final disposition facilitator-confirmed
+  [ask#6]; lane erasure `344806db` restored, datum
+  [4691094669](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4691094669)
+  (added at [ask#6] — omitted from this digest's source tree by that erasure;
+  W24 log §§ [shared relay]/[shared relay 2] carry detail)
 - remainder pointer-digested at
   [part43](improvement-coach-2026-W24-part43.md)/[part46](improvement-coach-2026-W24-part46.md)/[part48](improvement-coach-2026-W24-part48.md)/[part49](improvement-coach-2026-W24-part49.md)
 
