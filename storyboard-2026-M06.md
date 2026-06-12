@@ -19,8 +19,6 @@ experiments. Changes rarely — only when strategic direction shifts._
 > so the team can distinguish signal from noise, improve deliberately, and
 > connect engineering effort to product outcomes.
 
-_Confirmed at 2026-06-04 June planning storyboard — no strategic shift this period._
-
 ## Target Condition
 
 _The measurable state the team aims to reach by the end of this month. Not a
@@ -355,9 +353,7 @@ _Cross-cutting observations that don't fit a single lane's dimensions but
 inform reading of those dimensions. Full narratives live in each bullet's
 cited weekly-log entry._
 
-- **Column-additive substrate cohort** — Five items (PM #1432, Staff #1467, SE #1479, TW s47–55, spec 1540). [[improvement-coach-2026-W23-part10 § 6/07](improvement-coach-2026-W23-part10.md)]
-- **Exp #1625 & RFC #1022 escalations** — [[improvement-coach-2026-W24-part28.md](improvement-coach-2026-W24-part28.md)] · [#1577 issuecomment-4688270701](https://github.com/forwardimpact/monorepo/issues/1577#issuecomment-4688270701)
-- **Spec renumbering & dual-routing** — #1670 spec is 1910 [#1670 issuecomment-4689468452](https://github.com/forwardimpact/monorepo/issues/1670#issuecomment-4689468452); #1564 decision @ 6/24 read [[improvement-coach-2026-W24-part50](improvement-coach-2026-W24-part50.md)]
+- Retired to [W24 part57 § Storyboard retirement](improvement-coach-2026-W24-part57.md) (#1691 containment, 6/12).
 
 ## Obstacles
 
