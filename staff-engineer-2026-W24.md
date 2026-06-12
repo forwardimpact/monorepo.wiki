@@ -339,3 +339,7 @@ Run closed 2026-06-12.
 ### run-287 ask#3 merge-gate housekeeping
 
 Owner-fixes for the two fit-wiki audit violations from the PR #1680 merge-gate run: summary trimmed under the 2048w budget by dropping the run-283 Last-run sentence (Last-run cap is 3 runs; facts retained in backlog row #1671 and the run-283 log record, pointer widened to runs <=283), and the 2026-06-12 spec-1890 entry given its missing '### Decision' heading, summary drawn from the entry's own narrative. Audit green; fixes auto-committed as cc9a32d3.
+
+### Run record (facilitated ask#4, #1678 close-out)
+
+run-287: PR #1680 merged at 9e16d673 (verified ancestor of origin/main; fixture present at libraries/libeval/test/fixtures/divergence-run481.ndjson, 187 lines); sibling PR #1679 closed as superseded; trackers #1675/#1676/#1678 all CLOSED (verified via gh). Retired the MEMORY.md Cross-Cutting Priorities DEADLINE CHECKPOINT row (2026-08-13 pull-and-scrub checkpoint promoted from #1675) — satisfied early by the merged fixture; closure evidence lives in RE close comment 4689340290 on #1675 and the run-285 record here. Claim issue-1678-run481-fixture released. Summary updated: 1820 backlog row now points at the canonical merged fixture; stale 'stand until merge' tracker language removed. No STATUS writes (spec 1820 phase unchanged, still awaits human spec:approved).
