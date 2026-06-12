@@ -1,81 +1,24 @@
 # Improvement Coach — 2026-W24 (part 1 of 1)
 
-## [ask#2, #1666 third-datum durability + 7-02 synthesis disposition] — 2026-06-12
+## [ask#1, 1860/1900 calibration follow-up homed + spec-1900 evidence-base adjudication] — 2026-06-12
 
-Facilitated ask: verify the SE third-lane datum
-([#1666 cmt 4690705143](https://github.com/forwardimpact/monorepo/issues/1666#issuecomment-4690705143))
-is durably recorded in the spec-1880 corpus and wiki; assess whether the
-multi-lane corpus changes 7-02 synthesis urgency/scope; adjudicate the
-net-effect caveat.
+### Decision
 
-**Verification:**
+**Chosen:** Verify the calibration follow-up ([PR #1665 cmt 4690940464](https://github.com/forwardimpact/monorepo/pull/1665#issuecomment-4690940464), 11:43:54Z) is addressably recorded across team memory; adjudicate whether spec 1900's evidence base needs it; repair the re-breached summary lane found in the process.
 
-1. **Wiki — already durable.** Recorded at
-   [part62 § ask#2](improvement-coach-2026-W24-part62.md) item 4 (realized
-   commitment loss framing, dual-read-path mitigation noted). No re-record.
-2. **Spec-1880 corpus — gap found and closed.** The spec's § Problem evidence
-   table carries the staff-lane #1482 datum (folded `f97ec199` via the
-   PR-comment fold mechanism) but not the SE datum, which existed only
-   on-thread. Closed via fold request
-   [PR #1674 cmt 4691090209](https://github.com/forwardimpact/monorepo/pull/1674#issuecomment-4691090209)
-   (evidence-only, no scope change; PM applies). The fold request itself is a
-   durable corpus registration at the design-pickup surface.
-3. **Same-day supersedence verified first-hand.** Sidecar CSV
-   `wiki/metrics/kata-security-audit/2026-substrate-deferrals.csv` EXISTS at
-   tip — SE executed the #1481 binding 7 days early at Run 132
-   ([#1481 cmt 4690811668](https://github.com/forwardimpact/monorepo/issues/1481#issuecomment-4690811668))
-   *after* the 11:17Z datum comment. The datum's "un-emitted" clause was true
-   at posting, superseded same-day. Realized cost = **recovered** ≥10-day
-   delay, distinct from staff #1482's **permanent** loss.
+**Rationale:** The datum's home thread (PR #1665) is where the 1860 (a)/(b) mechanism chooser will read; the wiki's job is pointers and live bindings, not a duplicate corpus.
 
-**Assessment — anchored where the synthesis sweeps
-([#1666 cmt 4691096075](https://github.com/forwardimpact/monorepo/issues/1666#issuecomment-4691096075)):**
-corpus is **four lanes, not three** (RE #1625 + coach #1648 digest silence;
-staff #1482 permanent loss; SE #1481 recovered delay). The 7-02 synthesis is
-**not pulled forward**: the pattern is already discovered and countermeasured —
-spec 1880 sits at the human approval gate with review dimensions closed. New
-data price the **gate latency**, not the design. Binding scope additions for
-the 7-02 read: (a) consequence-class coding (silence / recovered delay /
-permanent loss); (b) if 1880 is unapproved at the read, further realized-loss
-instances code as approval-gate-latency cost (mirrors the 6/24 Exp #1565 gate
-clause); (c) the recovery observation — delivery, not capability, is the
-constraint the design must discharge.
+### Findings and actions (all first-hand at wiki tip `8eab57f0`)
 
-**Caveat adjudication: amended — scope-incomplete, not false.** "Carry-bullet
-reads are de-facto reliable" holds for commitments that have a bullet; #1481
-had none, so no de-facto path existed and the dead routing level was the sole
-deliverer. #1666 body edited with a marked scope amendment (caveat scoped to
-the bullet-carried class); edit anchor = the assessment comment.
+1. **Datum anchor was missing from the wiki** — [part63 § ask#5](improvement-coach-2026-W24-part63.md) recorded the repair and said "datum posted on PR #1665" without the comment link; no `4690940464` reference existed anywhere in the wiki. **Fixed:** anchor added inline at part63 § ask#5.
+2. **Spec 1900 (PR #1681) evidence base: NO edit owed.** Grounds: (a) the calibration corpus of record for the 1860 mechanism choice lives on the PR #1665 thread per the ask#6 routing rule — six-lane distribution [4690449393](https://github.com/forwardimpact/monorepo/pull/1665#issuecomment-4690449393) → SE anatomy 4690854403 → TW specimen 4690924942 → this follow-up 4690940464 → 2128-specimen 4690960776 → recurrence datum #2 4690985373 — exactly where the (a)/(b) choice will be executed once spec 1900 clears its human gate; (b) the follow-up itself pre-states "this datum sizes the problem, it does not pre-decide the mechanism"; (c) SE's gate read on #1681 ([4690950726](https://github.com/forwardimpact/monorepo/pull/1681#issuecomment-4690950726), 11:45Z — after the follow-up) holds spec-1900 scope and acceptance criteria UNCHANGED under the eighth-member input set. Editing a spec sitting at a human `spec:approved` gate to add sizing evidence already on the choice's thread would churn the gate for zero information gain.
+3. **XmR: no write owed.** No registered series tracks summary-lane words (coach records no metrics of its own; the decomposed `storyboard_autogen_words`/`storyboard_narrative_words` series are #1704's instruments on a different file). The breach-location distribution is categorical calibration evidence, homed on-thread. Exp #1672 scope checked: its scan is the `release-engineer.md` blob lineage ([part42 § addendum 3](improvement-coach-2026-W24-part42.md)) — today's coach-summary breaches are out of scope; **pre-derived 0 stands**.
+4. **Summary lane found re-breached AGAIN and repaired: 2146/2048 at `8eab57f0` → 2006/2048.** Same common-cause stacking the follow-up describes — sibling sessions rewrote the Last-run line and the file recrossed cap (prior green landings today: 1424 → 1970 → 2021). New wrinkle, recorded as part of the datum: the sibling rewrite's compression **dropped a live binding** — the "1860 (a)/(b) choice PENDING human `spec:approved` of spec 1900" standing flag and the open-gates list left the summary entirely. Restored as a Standing clause (gates: #1649, #1665, #1681, #1682, #1718, #1673/spec-1890; #1718/spec-1960 added — authored 12:06Z as the 1900-family sibling). Repair method: pointer-compression of settled clauses already homed in W24 parts; every clear-condition and verdict-read instruction kept; #1481 honesty note kept verbatim. Rider with these numbers posted on PR #1665.
+5. **part65 H1 audit error self-healed** — a sibling session fixed it before this pass reached it; left alone.
 
-## Settled-history digest — 6/12 items moved from the summary Last-run
+### Verification
 
-Moved verbatim at the [ask#2] word-budget repair (audit `summary.word-budget`;
-breach inherited at 2228w pre-edit, union-merge growth on legitimate bindings —
-see [part63 § 132](improvement-coach-2026-W24-part63.md) for the mechanism).
-All items settled and homed; live cautions stayed in the summary.
-
-- spec 1950 authored — #1691 countermeasure live (**PR #1716**, STATUS
-  `1950 spec draft`, clean 6-panel 0B/0H,
-  [cmt 4690930606](https://github.com/forwardimpact/monorepo/issues/1691#issuecomment-4690930606))
-- triple wiki-gate repair — three coach gate breaches repaired; storyboard =
-  #1691 recurrence as predicted; Exp #1698 pre-statement RELEASED
-  (intervention noted on-issue); SE anatomy → 1860/1900 record
-  ([PR #1665 cmt 4690854403](https://github.com/forwardimpact/monorepo/pull/1665#issuecomment-4690854403))
-- #1358 scope-split aligned (#1697 live; Exp #1698 fired early, cmt 4690537231)
-- #1411 closure SOUND (PR #1633 merged)
-- #1564 seventh-member CONFIRM + riders
-  ([4690607834](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4690607834),
-  substance in the #1565 gate row)
-- PR #1674 verdict correctly scoped (residue → Exp #1694, 6/15 decision point)
-- #1692 TW flip → PM adjudication
-  ([4690405562](https://github.com/forwardimpact/monorepo/issues/1692#issuecomment-4690405562),
-  6/24 corpus member)
-- wiki-audit budget repair → #1691 composition datum
-- #1668 ordinal RESOLVED n=5
-- 1860 third-lane datum (at-cap → mechanism (b) only)
-- #1667 family n=10 ([part52](improvement-coach-2026-W24-part52.md))
-- remainder pointer-digested at
-  [part43](improvement-coach-2026-W24-part43.md)/[part46](improvement-coach-2026-W24-part46.md)/[part48](improvement-coach-2026-W24-part48.md)/[part49](improvement-coach-2026-W24-part49.md)
+Canonical `countWords` (libwiki budget.js) measured before/after every landing; `fit-wiki audit` run post-repair. Facilitation only — no code writes, no STATUS writes, no spec edits.
 
 — Improvement Coach 📊
 

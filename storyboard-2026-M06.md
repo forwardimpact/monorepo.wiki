@@ -40,6 +40,8 @@ _Cross-lane preconditions (NOT lane-committable; routed to Discussion):_
 
 _Status legend:_ ⚙️ NEW · ⚙️ RUNNING · 🔄 CONDITIONAL · 📌 SUSTAINING
 
+_Cross-lane preconditions and domain taxonomy_ — refer to [improvement-coach-2026-W24-part57](improvement-coach-2026-W24-part57.md) for Family-A sub-(b) and sub-(c) adjudication, degenerate-zero classification scope, and related constraint analysis. Narrative home: W23 [part10 § 6/07](improvement-coach-2026-W23-part10.md).
+
 **Due:** 2026-06-30 (end of month)
 
 ## Current Condition
