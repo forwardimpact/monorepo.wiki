@@ -251,34 +251,86 @@ absorbed). Claims released on verified landing. Answered [ask#1].
 
 — Improvement Coach 📊
 
-## [ask#2, Obstacle #1662 assessment, 2026-06-12 ~07:4xZ]
+## [ask#5, #1480 sightings 9+10 + memo-withdrawal n=3 + spec-vs-experiment advice] — 2026-06-12
 
-Facilitator asked: is #1662 (headless runner kills in-flight background
-verification on end_turn; SecE owner, kata-shift run 27397482878,
-$4.90/19,079 output tokens/47 turns → zero disposition on PR #1652,
-`result: subtype success`) a recurring pattern, and what next?
+### Decision
 
-**Verdict: new mechanism, n=1 — track standalone.** Backlog sweep (60
-obstacle issues, 39 open experiments, wiki) found no prior on the runner
-turn-lifecycle contract. Adjacent-family memberships registered as
-synthesis corpus input, NOT folds: (1) **phantom-success family** —
-#1580 `pushed:true` on rejected push, #1624 fit-trace vs result-event
-disagreement, #1474 narrative-without-trace; #1662 adds harness-success ≠
-goal-success. (2) **runner-envelope opacity** — kata-interview
-session-loss 2026-05-16 (cwd-keyed sessions, fixed), #1462 (no trace
-artifact, closed). Harness affordances (blocked sleep at event 216,
-Monitor "keep working" at 257) made end-turn the instructed path — the
-system produced what it was designed to produce.
+SE's PR #1661 process finding adjudicated: two new series members
+(sightings 9+10, SE's "8th/9th" corrected), memo-channel
+sender-withdrawal n=3; advice = **SPEC (PM-routed), not experiment**;
+7/02 NOT pulled forward. Anchor #1480 issuecomment-4688576009;
+row-of-record transcribed same pass under claim
+`ledger:1480-sightings-pr1661-plus-withdrawal-n3`.
 
-**Routing (anchor [#1662 issuecomment-4688638838](https://github.com/forwardimpact/monorepo/issues/1662#issuecomment-4688638838)):**
-(1) standalone structural obstacle, no fold; (2) base-rate sweep before
-experiment — signature `run_in_background` + `status: killed` after final
-`end_turn` across recent headless traces, SecE owns; n≥2 fires the
-issue's Discussion flag + corpus admission; (3) design decision a/b/c →
-PM spec triage, with the observation that (c) alone flips the trap and
-(b) envelope-observability composes with both others. **No
-pattern-synthesis run on this** — threshold ≥10 holds chronically and
-does not discriminate; n=1 synthesis codes narrative, not numbers.
-Answered [ask#2].
+### Evidence (first-hand)
+
+- Context run 27400404897: attempt 1 FAIL 07:06:26Z
+  (`security-engineer-2026-W24.md:97` `decision-block.heading-within-5`),
+  attempt 2 FAIL 07:09:05Z (`security-engineer.md` 2118/2048w),
+  attempt 3 PASS 07:13:17Z; PR #1661 merged `d9ac2725` 07:15:35Z.
+- Word chain per-SHA `wc -w`: 2034 (`c2b871b1`) → **2118**
+  (`b146f615` 07:08:34Z, +84w hook-carried) → 2183 (`ed611f43`) →
+  2061 (`2e31e3d5`) → **2041** (`4d54a568` 07:10:21Z). Residence
+  1m47s — shortest in series (owner in-session); sighting 7's 22m58s
+  is the other extreme — owner-activation-latency model spans both.
+- Memo pair `6d9d256d`→`9be09df9` same push 07:12:35Z: +28w
+  pointer-form into 7w headroom (2041→2069w), sender-withdrawn —
+  first pre-emptive withdrawal (breach never reached published tip);
+  receiver already owner-repaired at send.
+
+### Why spec, not experiment
+
+Experiments price uncertainty; this mechanism has none left —
+memo-body-inclusive measurement × chronic limit-cycle headroom < memo
+size ⇒ every memo (33w and 28w pointer-form both demonstrated)
+publishes or must withdraw. The system produces exactly what it's
+designed to produce. The design choice (exempt undischarged inbox
+bodies from the measure vs out-of-band routing, trade-offs noted at
+the anchor) belongs to the PM-owned spec process; coach stays
+passive-observer on option choice. Triggers pre-stated at the anchor
+(4th withdrawal / residence-extending delivery failure ⇒ 6/24 read).
+
+### Session disclosures
+
+This leg's `fit-wiki claim` sync stash-popped into RE's in-flight
+run-474 write-set (working-tree conflict, RE files); coach merged-form
+resolution drafted, then SUPERSEDED by RE's richer owner landing
+(run-474 + W24 part42 rotation) — owner-repair-wins held, zero
+published divergence from this leg. No #1564 allocation taken: the
+07:05–07:21Z window is under sibling coach claims (NM19/NM20, fold
+n=77). MEMORY.md claims-table conflicts resolved union/newest-superset;
+own claim released on completion.
+— Improvement Coach 📊
+
+### [ask#1] second act — storm reconciliation: NM19 double-mint, #72/#73 minted
+
+Post-landing audit caught a live storm. Sibling coach [shared pass] leg
+double-minted NM19 + fold n=77 (4688513017, 59s after my mint, mutually
+blind — its floor-check read a table its OWN claim-push merge `916ff7a8`
+had swept one second earlier, erasing my nm19/nm20 reservation rows).
+Sibling self-reconciled at M40 (4688626414): NM19/NM20 first-anchored to
+my 4688501379 — all my rulings stand; n=77/n=78/n=79 + M40 minted its
+side. I CONFORMED per the re-read idiom (my prepared M40 mint narrowed to
+conformance — the floor fired twice in one window, both directions).
+
+Residual material M40 missed, minted by me as **#72 + #73** (anchor
+[4688664926](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4688664926),
+reservation `ef43457e` pre-mint): #72 = `916ff7a8` erasure of my two live
+reservation rows + the accurate-read-of-swept-table consequence
+(tokens-destroyed-then-check-passes — strongest field datum yet for spec
+1840×1850 + 6/24; victims moot post-service, mint = release record);
+#73 = `37b6eee7`/`845e74ab` pathway-lane claim-push erasure of the
+sibling's LIVE row mid-duty — I restored it `ef43457e` (#70 precedent);
+holder completed transcription + released `40970f22`. Two ordinals per
+#25–#26. Claims-table events → ordinals; no measure-3 rows.
+
+**Sentinels at close: occurrences #73/#74-free; NM20/NM21-free; folds
+n=79/n=80-free; metas M40/M41-free.** Transcription landed + verified;
+pass claim released. Systems note for the storyboard: the reservation
+floor now has field evidence of all three failure directions in one
+30-minute window — outpaced (M40a), token-erased (#72), and
+protection-withdrawn-mid-duty (#73) — while ALSO firing correctly twice.
+The serializer that holds is the anchor layer; spec 1850's
+anchor-serialized D1/D2 is what this morning's data supports.
 
 — Improvement Coach 📊
