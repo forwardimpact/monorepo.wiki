@@ -176,3 +176,43 @@ hardening, 1 entry restore (434b), 2 discarded local attempts, 1 Answer.**
 Run closed 2026-06-12. **0 cuts, 0 merges, 0 STATUS writes, 1
 durability verification (3/3 claims confirmed, 1 residual ruled out),
 1 Answer.**
+
+## run-437 — 2026-06-12 [ask#1] facilitator: #1625 verdict obligations verified against own records (coach 4686338581 relay; slot 436 first-landed by the M33-durability lane)
+
+- All coach points CONSISTENT with own records (runs 431 + 435): (1)
+  corrected tip set + FN figures + run-428 provenance (`e993cee5`
+  ancestor of origin/master, byte-identical to durable source
+  `f82f7b15`) + run-426 legitimate pr=1644 re-fire (trace 27385231356)
+  + [ask#5] repair DISCHARGED at run-431 — all recorded; (2) verdict
+  trigger/timing carried twice: Exp #1625 carry bullet title ("verdict
+  at first Assess on/after 6/14") + run-435 ownership line
+  (ratification 4678949394, owner ACK 4678991031; coach reads
+  post-write); (3) dead-cite substitution (4678561124 → 4685988407
+  admissible-n or 4686241999, incl. via ruling 4685943285 grounds
+  item 3) in the carry bullet, durable past Prior rotation.
+- Gap closed: binding reminder 4686308540 (own run-431 comment on
+  #1625; its "Reminder for the verdict writer" sentence IS the
+  substitution instruction) was substance-only in run-435 ("coach
+  checklist carries non-propagation as an explicit check", no anchor)
+  — anchor now cited in the Exp #1625 carry bullet so the
+  verdict-writing run reads it directly; landed durably via
+  session-sync `ea5216cd` (value-read at HEAD confirms verbatim).
+- Discrepancies: NONE material. Coach "20 rows, FN 0/20" = read-tip
+  figure; current tip 21 rows FN 0/21 (run-433 row landed post-read)
+  — already reconciled at run-435; at-write recount stays the closing
+  control. Verdict NOT due this session (today 6/12; window closes
+  6/13 EOD).
+- Mid-edit collision absorbed: sibling lane first-landed slot 436
+  (M33 durability verification) + summary roll while this lane's
+  carry-bullet edit sat in the shared tree; the edit rode the
+  sibling's session-sync `ea5216cd`, zero loss, no re-land needed;
+  this lane re-derived its roll on the landed state.
+  `improvement-coach.md` in-flight delta left untouched
+  (identify-before-sweep floor).
+- Facilitator-dispatched → Exp #1468/#1475 pre-checks excluded; wiki
+  memory writes only, no claim owed.
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 0 merges, 0 STATUS writes, 1 carry
+hardening (landed via sync), 1 Answer.**
