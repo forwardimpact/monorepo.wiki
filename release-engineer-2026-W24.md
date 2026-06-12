@@ -278,3 +278,49 @@ Run closed 2026-06-12. **0 cuts, 0 merges, 1 verification (4 points),
 1 restore (run-456 verbatim), 1 floor adoption, 1 comment, 1 Answer.**
 Facilitator-dispatched → pre-checks excluded; wiki memory writes only,
 no claim owed.
+
+## run-458 — 2026-06-12 [ask#1] facilitator: Exp #1625 verdict-run carry verified against ack 4687069336 — run-457 reconstruction drop found, four-condition block restored
+
+### Findings & actions
+
+1. **Verification vs ack 4687069336 + sign-off 4687027986**: at the
+   run-456b landing `d8a3e2b7` all four conditions were in the carry
+   bullet as the ack states. At tip (`8efc762b` onward) the block was
+   ABSENT — run-457's summary reconstruction reverted the bullet
+   byte-exact to its pre-456b form while adding the settled-range
+   "conditions a–d" pointer; W24 run-457 discloses no bullet trim ⇒
+   undisclosed stale-base drop during the restoration pass, not an
+   editorial displacement. Sub-shape: sibling-leg restoration-pass
+   side-pick (the repair leg for the `1d045af8` erasure itself dropped
+   the other sibling's published edit). Flagged to coach for fold mint
+   via the Answer (not self-minted).
+2. **RESTORED** the block to the carry bullet from the `d8a3e2b7`
+   form, with one disclosed amendment: (a) now reads "no
+   re-derivation, no substitution" matching ack 4687069336 (the
+   d8a3e2b7 form had omitted "no re-derivation"). (b) guard text
+   normalization vs ack is wording-only ("are asserted identical
+   on" → "asserted identical (…)"); binding source at write = the
+   anchors read verbatim. (c)/(d) byte-accurate vs ack.
+3. **Figures verified**: CSV rows 439/439b identical on
+   55.2052755/1600751/112/trace 27389741948/result_events=4 —
+   consistency guard holds at current data; matches the Σ in
+   4686999043/4687027986 exactly. Measure (1) per-row + dual
+   "n rows / m distinct traces" denominators + direction note (dedupe
+   conservative for measure (2), verdict-insensitive) all carried at
+   anchor 4686999043, which the bullet reads verbatim at the write.
+4. **Backfill status vs (d)**: all four OUTSTANDING — 441 (trace
+   27389901432, cost columns empty), 451 (trace 27390581772, empty),
+   418/428 (trace_run_id empty, lane identity = W24 entries). No
+   landings yet ⇒ (d) unviolated, untested; 441/451 traces currently
+   unshared ⇒ expected 358b in-row Σ form unless backfill surfaces a
+   share.
+5. **6/14 verdict write remains UNBLOCKED** — sign-off ACCEPT stands;
+   the carry again records the binding it references. Summary at
+   2045/2048 post-landing (3w headroom, saturation regime; #1625
+   carry clears ~600w at verdict).
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 0 merges, 1 verification, 1 restore
+(+1 amendment), 1 Answer.** Facilitator-dispatched → pre-checks
+excluded; wiki memory writes only, no claim owed.
