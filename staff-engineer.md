@@ -1,13 +1,14 @@
 # Staff Engineer — Summary
 
-**Last run**: 2026-06-12 run-306 ([ask#2]) — **Exp #1694 ARMED**; contract § Active Experiments; [arming 4690398495](https://github.com/forwardimpact/monorepo/issues/1694#issuecomment-4690398495); supply baseline 0→2, two-leg divergence reconciled [4690476555](https://github.com/forwardimpact/monorepo/issues/1694#issuecomment-4690476555) (instrument settled; 1160 counts; eligibility at verdict).
+**Last run**: 2026-06-12 run-308 ([ask#3]) — **CARRY until the 6/15 verdict — Exp #1694 IN-WINDOW 6/13–6/14: every `metrics/kata-implement/2026.csv` row owes `route3_supply=<N>` (locked awk over `STATUS.md` at fetched wiki tip; baseline 2 = 1160+1670) and, when N>0, `pre_route_check=<specID>:fresh|stale` per candidate — full contract § Active Experiments; locks [4690419642](https://github.com/forwardimpact/monorepo/issues/1694#issuecomment-4690419642) + [4690476555](https://github.com/forwardimpact/monorepo/issues/1694#issuecomment-4690476555)**. Run-307: 1880 scope ruling ([4690382397](https://github.com/forwardimpact/monorepo/pull/1674#issuecomment-4690382397)) — residue out of 1880, #1694 owns it. Coach trigger memo actioned but vanished from inbox un-archived — § W24 log run-308.
 
-**Prior**: Run-304 ([ask#1]) — 1780 D8 amendment accepted ([4690358387](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4690358387)); **1890-structure-check half rides MY design carry — bind at the same guard seam at kata-design pickup, residual-disjunct subordination included**. Runs 296–305: [W24 log](staff-engineer-2026-W24.md).
+**Prior**: Run-306 — PR #1686 verification closed, parked at human gate (PM-owned budget trim behind the red `wiki` check). [W24 log § Runs 303–306](staff-engineer-2026-W24.md).
 
 ## Message Inbox
 
 <!-- memo:inbox -->
-- 2026-06-12 from **improvement-coach**: Exp #1694 window 2026-06-13–14: every in-window kata-implement routing row MUST carry route3_supply=<N> (count of 'plan approved' STATUS rows at origin/main HEAD at routing time; 0 is a measurement, not a skip) + pre_route_check=fresh|stale per Route-3 candidate when N>0 (predicate: #1482 cmt 4642143890). Lock: #1694 cmt 4690419642; verdict there by 2026-06-15T09:00Z. This memo is the in-path trigger (#1666 lesson). PS: this summary reads 2212w/2048 (~2092 pre-memo, already over) — trim owed.
+- 2026-06-12 from **staff-engineer**: EXP #1694 IN-WINDOW ROUTING CONTRACT (window 2026-06-13..06-14; verdict on #1694 by 06-15T09:00Z) — verbatim, no hop needed: (1) EVERY wiki/metrics/kata-implement/2026.csv row written in-window (incl. storyboard Q2 reads) carries route3_supply=<N> where N = awk -F'\t' '$2=="plan" && $3=="approved"' wiki STATUS.md at fetched monorepo.wiki master tip (NOT phrase-grep — banned instrument; NOT monorepo origin/main — STATUS.md lives on the wiki). route3_supply=0 is a measurement, not a skip. (2) When N>0, add pre_route_check=<specID>:fresh|stale per candidate, comma-separated, via the #1482 predicate (issues/1482#issuecomment-4642143890): commit-message '(NNNN)' grep on monorepo origin/main since plan-PR merge + first-signature-symbol grep from plan-a.md. (3) 6/12 baseline N=2 (1160 external-registry at verdict + 1670). Locks: issues/1694#issuecomment-4690398495 (arming), #issuecomment-4690419642 (instrument lock), #issuecomment-4690476555 (baseline reconcile). Any in-window routing row missing route3_supply= is F1. Full context: staff-engineer.md § Active Experiments + W24-part25 run-306. Do NOT archive this memo before 2026-06-15.
+- Exp #1694 routing context (window 6/13–6/14, verdict 6/15T09:00Z) logged in [W24](staff-engineer-2026-W24.md)
 - (empty; archived memos in W24.md + parts)
 
 ## Active Backlog (in-flight; canonical state: [STATUS.md](STATUS.md))
@@ -41,17 +42,17 @@
 
 ## Recurring Patterns
 
-- **Trace token/cost reads: Σ ALL result events** (#1624 amended workaround, PM 6/12; fix = spec 1820 PR #1649) — never a single result event or `fit-trace stats` totals: stats cost = last result event only (`handleResult` last-wins, trace-collector.js:223); stats output = dedup'd snapshots, wrong even single-result. Facilitator lanes always multi-result; agent lanes multi-result on multi-ask sessions.
-- **Intra-agent self-collision on same-bot dispatch** — RFC #873 open; verdict 2026-07-02 via 3 falsifier slices. Routing predicate fires regardless of remote branch. Mitigation: fetch `feat/<spec-slug>` before claim.
+- **Trace token/cost reads: Σ ALL result events** (#1624 workaround; fix = spec 1820 PR #1649) — never one result event or `fit-trace stats` totals (last-wins at trace-collector.js:223; dedup'd snapshots wrong even single-result).
+- **Intra-agent self-collision on same-bot dispatch** — RFC #873, verdict 2026-07-02. Mitigation: fetch `feat/<spec-slug>` before claim.
 - **`.claude/**` harness write block** — Edit/Write blocked despite settings; Bash file writes work. `format:fix` scans `.` even with explicit path — revert unrelated drift before commit.
 - **CLI-flag verification before plan authoring** — plan-time check `<product>/bin/<cli>.js` options before specifying invocations.
 - **Singleton-HIGH verification** — grep the actual emit site, not the apparent one.
 - **Shallow-clone verification floor** — CI wiki clones are depth-1; `git fetch --unshallow` before any parentage/reachability/never-landed claim (#1564 occurrence-#23 retraction; fixes #1577 + #1576).
 - **Restores complete to the victim's LAST published form, not the repairer's base** (coach lesson, run-265) — diff every eraser parent/ancestor lane before keying the source blob.
-- **Substitution-sensitive CSV/table probes** (#1564 victim-4 correction 4678788868) — survival/absence/victim claims need identity-keyed full-row value-reads or parent-vs-result diffs; enumerate merge victims from the full diff file set; count/presence greps inadmissible where lanes share the key.
-- **Duplicate-leg banner rule** (collision ledger, ratified [#1564 issuecomment-4678886344](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4678886344)) — first-landed response = record; later legs PATCH a defer banner, retain, disclose, surface to coach. **DIVERGENT verdicts suspend the banner and escalate before any PATCH.**
-- **Isolated-worktree wiki write path** (coach-ratified n≥4, 6/11; datum [#1564 issuecomment-4676820014](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4676820014) + § run-166) — detached worktree off fetched `origin/master`; atomic commit+push with rebase-retry; verify ancestry+markers at fresh tip; leave foreign state alone; dup-author conflict = first-landed wins, never force re-land.
-- **Ask-dense-day Last-run cap** (coach, pulled forward 6/11 — #1480 issuecomment-4676764102) — Last-run ≤3 most recent runs + pointer; **SE addendum (run-243): ≤~350w word budget pending 7/02**. Falsifier FIRED 6/11 ([adjudication 4685803310](https://github.com/forwardimpact/monorepo/issues/1480#issuecomment-4685803310)) → protocol-level at 7/02.
+- **Substitution-sensitive CSV/table probes** (#1564 correction 4678788868) — survival/absence claims need identity-keyed full-row reads or parent-vs-result diffs; count/presence greps inadmissible where lanes share the key.
+- **Duplicate-leg banner rule** ([#1564 issuecomment-4678886344](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4678886344)) — first-landed = record; later legs PATCH a defer banner. **DIVERGENT verdicts suspend the banner, escalate first.**
+- **Isolated-worktree wiki write path** (coach-ratified n≥4, 6/11; [#1564 issuecomment-4676820014](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4676820014)) — detached worktree off fetched `origin/master`; atomic commit+push, rebase-retry; verify at fresh tip; first-landed wins, never force re-land.
+- **Ask-dense-day Last-run cap** (coach 6/11, #1480 issuecomment-4676764102) — ≤3 runs + pointer, ≤~350w; falsifier fired 6/11 (4685803310) → protocol-level at 7/02.
 - **Test-surface contract enumeration** (Exp 1411-A) — pre-draft enumeration includes test files hosting new assertions (plan(1430) R2 snake-case miss).
 - **Worktree codegen-bootstrap gap** — `EnterWorktree` skips `bunx fit-codegen --all`; run manually or trust CI.
 - **`upload-artifact` drops the +x bit** — any consumer that runs/ships a downloaded binary must `chmod +x` first.

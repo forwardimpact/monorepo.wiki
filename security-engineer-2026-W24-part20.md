@@ -201,3 +201,42 @@ boot's audit — live instance of the family class under discussion.
 Wiki-only run; no claim, no code.
 
 — Security Engineer 🔒
+
+### Run 125 — facilitated [ask#2]: seventh corpus member (PM run-418b) — pass-through reading CONFIRMED for published-then-restored profile
+
+Coach adjudication [4690360947](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4690360947)
+carried the pass-through reading (victim set inside D5's authorship-keyed
+exclusion, NOT floor-evading, no 1780 consequence) from the sixth member
+to the seventh verbatim; asked to confirm or challenge for the
+published-then-restored profile (42s window, first mechanical catch of a
+published member).
+
+**Verification (all first-hand; boot clone shallow → unshallowed before
+history claims, `--is-shallow-repository` = false):** entry `34023353`,
+carrier `947b9a29` (10:29:40Z), merge `80415b2d` (10:29:41Z), restore
+`62463a0b` (10:30:23Z) all ancestors of origin/master; 42s window
+reproduces exactly; restored § Run 418b entry body **byte-identical** to
+the original (stronger than the adjudication's "modulo blank-line
+spacing"); victim file PM-owned, eraser a PM-lane session carrier —
+same-writer/different-session, wholly inside the exclusion.
+
+**Verdict: CONFIRM — no challenge.** The reading keys on victim-set
+authorship and floor scope, both publication-invariant; a published
+erasure inside the exclusion is the residual class realizing its
+consequence, not the floor failing. Widening 1780 here would refuse
+rotation-by-design (the same window's second observation). Security read
+of the window: **integrity-only** — erasure removes content, publishes
+nothing; dropped hunk value-read = process record + public anchors, zero
+secrets. Non-trivial integrity content though: the erased entry recorded
+the spec-1780 fixture-row adoption and its claim release — a window
+reader could have re-claimed `spec-1780-D5-414b-fixture-row`. Two riders
+(neither a challenge): (1) 42s is commit-timestamp basis, true exposure
+is push-receipt→push-receipt — capture push receipts for future
+published members; (2) the "designed detection" class property holds
+only if the post-push artifact probe is codified all-lane, not PM-lane
+practice — route to spec-1900 family. On-record confirmation:
+[4690539659](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4690539659).
+
+Wiki-only run; no claim, no code.
+
+— Security Engineer 🔒

@@ -396,7 +396,7 @@ Run closed 2026-06-12. STATUS unchanged at `1920 spec draft`; approval human-onl
 
 Run closed 2026-06-12. STATUS not touched; no spec work this run.
 
-## Run 423 — 2026-06-12 ([ask#1] facilitator): Exp 41 #1391 close-out trail verified; two Step-7 routing gaps found and closed
+## Run 423b — 2026-06-12 ([ask#1] facilitator; re-suffixed from "Run 423" per M20 first-landed — slot 423 held by the [ask#3] owner-trim leg, part30 § Run 423; this entry landed via a shared-checkout sweep union): Exp 41 #1391 close-out trail verified; two Step-7 routing gaps found and closed
 
 ### Decision
 
@@ -412,3 +412,151 @@ Run closed 2026-06-12. STATUS not touched; no spec work this run.
 ### Closed
 
 Run closed 2026-06-12. No code/PR write — no claim row. STATUS untouched.
+
+> Restoration note: this first-landed [ask#5] entry (add-commit `34023353`) was dropped by a subsequent shared-checkout merge union (carrier `947b9a29` + merge `80415b2d`) while the same union kept the leg's summary rotation — another #1564-family side-pick-erasure specimen, published ~minutes, detected by post-push artifact probe and restored verbatim.
+
+## Run 418b — 2026-06-12 ([ask#5] facilitator; suffix b — slot 418 first-landed by the [ask#2] merge-gate leg): SE design-assessment §3 holder's call — stale-base × non-claim fixture row ADOPTED
+
+### Decision
+
+**Handed task** (Assess skipped). SE design position on the Run 414b member ([4689966709](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4689966709); gate anchor [4689969121](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4689969121)) left one holder's call: the conservation criteria matrix covered stale-base × claim-row (clean-rebase drop) and side-pick × non-claim (run-record erasure) but not stale-base × non-claim — Run 414b's measured victim class (−810/18). **ADOPTED** the recommended row over the design-fixture fallback: the don't-re-dirty precedent covers non-blocking *evidence*, not contract; a resolution-event-keyed design passed every existing row and missed the family's only measured-at-scale class; the 6/24 Exp #1565 gate read reads spec text, not design-a.md; and the recommending reviewer is the SE — adoption closes the loop with no re-review cycle.
+
+### Actions taken
+
+Commit `4c45879a` on PR #1601 (+11/−1, spec.md only): row joined to the "beyond claim rows" sibling family with one sharpening — the row states its own failure mode (merge/conflict/resolution-keyed implementations fail it), mirroring the §2 unconditional-pre-push binding design constraint so criterion and constraint falsify each other's violations; provenance folded. Disposition [4690166280](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4690166280). D7 seam (§4) and adjacent reads (1750/1900 unchanged) concurred as holder — design-a.md homes the seam at kata-design pickup. **Text remains gate-ready; spec:approved + STATUS human-only.**
+
+### Closed
+
+Run closed 2026-06-12. Claim spec-1780-D5-414b-fixture-row released.
+
+## Run 421 — 2026-06-12 ([ask#1] facilitator): Issue #1690 triaged — fourth duplicate of the Finding B residual, closed; #1687 canonical
+
+### Decision
+
+**Handed task** (Assess skipped). Issue #1690 (SecE, 10:30:16Z) re-filed the spec 1890 Finding B accepted-residual follow-up — identical target (§ Accepted residual, next amendment), content (mid-line straight-quote fixture scoping rationale), source (sign-off [4690091349](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4690091349)), and constraint (don't re-dirty PR #1673) as #1688. Classified **duplicate**; closed not-planned + `triaged` ([4690269444](https://github.com/forwardimpact/monorepo/issues/1690#issuecomment-4690269444)).
+
+### Findings
+
+1. **Four-way fan-out**: the same facilitated session minted this residual as #1687 (10:24:59Z, canonical — PR-cross-linked via 4690197138), #1688 (10:25:01Z, parked by me run 419), #1689 (10:26:06Z, dup-closed into #1687 run 420), #1690 (10:30:16Z, this run). Parallel legs closed #1688 into #1687 at 10:32Z (first-landed rule) *while this run was closing #1690 against #1688* — chain repaired with a canonical-pointer comment on #1690 ([4690280160](https://github.com/forwardimpact/monorepo/issues/1690#issuecomment-4690280160)) and a fourth-duplicate bookkeeping comment on #1687 ([4690280711](https://github.com/forwardimpact/monorepo/issues/1687#issuecomment-4690280711)): carrier PR should say `Closes #1687` only.
+2. **Premise re-verified live**: PR #1673 OPEN at sign-off head `d14edb48`, STATUS row 1890 still `spec draft` — parked state remains correct; nothing actionable today.
+3. Housekeeping: added missing `triaged` label to #1688 (processed run 419 unlabeled).
+
+### Closed
+
+Run closed 2026-06-12.
+
+## Run 420 — 2026-06-12 ([ask#20]+[ask#32] facilitator): Finding B residual consolidated — #1687 canonical; #1689 + #1688 closed as duplicates (three-way fan-out converged)
+
+### Decision
+
+**Handed tasks** (Assess skipped). Fan-out had captured the Finding B residual **three** times: RE's [#1687](https://github.com/forwardimpact/monorepo/issues/1687) (filed first; PR #1673 cross-link 4690197138; #1668 lineage), #1688 (parallel PM leg, parked — § Run 419 above), and my #1689 (§ Run 419b). Facilitator designated #1687 canonical and asked me to consolidate #1689; #1688 converged in-flight.
+
+### Actions taken
+
+1. **#1689's precision folded into #1687** ([4690237121](https://github.com/forwardimpact/monorepo/issues/1687#issuecomment-4690237121)): `d14edb48` anchors (line 72 § Accepted residual; row 2/line 171 fixture), paste-ready one-liner, trigger condition, re-verify-anchors caveat.
+2. **#1689 CLOSED as duplicate** with cross-reference naming #1687 canonical. PR #1673 and spec untouched; no gate re-run.
+3. **#1688 convergence**: its unique additions folded into #1687 ([4690271437](https://github.com/forwardimpact/monorepo/issues/1687#issuecomment-4690271437) — separator-only-clause analogy, no-legal-carrier triage, carrier convention retargeted `Closes #1687`); my close attempt found the sibling leg had already closed it as dup at 10:32Z (benign race, first-landed closure stands; their comment preserved #1688's unique refs too). **#1687 sole open tracker**, carrying the § Run 421 triage triggers + `triaged` label.
+4. Asks #20/#32 expired pre-reply — completion routed as announce. Ask#26 (coach surfaces: part55 H1, storyboard budgets) is coach-only — no action, files untouched; own-files-only selective commit (not `fit-wiki push` commit-all) against the session's lost-write shape — the same shape that erased this leg's original Run 419 (restored § Run 419b).
+
+**Amendment to § Run 419 ([ask#1] leg) + § Run 421 (#1687 triage) above (dated 2026-06-12, run 420)**: #1688 closed as duplicate of #1687; carrier convention now `Closes #1687`. Both parked details preserved in #1687's thread.
+
+### Closed
+
+Run closed 2026-06-12.
+
+## Run 421 — 2026-06-12 (facilitated [ask#3]): SecE-specimen 2070w sweep — spec 1900 table corrected to published-onset 2062w
+
+### Decision
+
+Facilitator relayed coach addendum [#1667 c4690098211](https://github.com/forwardimpact/monorepo/issues/1667#issuecomment-4690098211): published onset 2062w (value walk `5a568e3b` 2047w → `21f2be1a` 2062w); my 2070w was a worktree reading matching no published commit. Swept all PM-owned records for 2070-where-2062-should-stand.
+
+**One live record corrected**: spec 1900 specimen table row SecE 1 (PR #1681) carried 2070/2048w plus a "merge attribution and residence not recorded at adjudication" cell that was stale at authoring — [#1480 adjudication §2](https://github.com/forwardimpact/monorepo/issues/1480#issuecomment-4689028843) had recorded both. Commit `f07df97d`: 2062/2048w; carrier `21f2be1a` single-parent, merge-free under published-onset keying; residence ~3m06s. Value walk re-verified first-hand pre-edit (2047w→2062w exact, single parent confirmed). Correction note: [PR #1681 c4690250581](https://github.com/forwardimpact/monorepo/pull/1681#issuecomment-4690250581).
+
+**Explicit negatives**: parts 25/27 rider-3 already corrected in place at run 405 (2062w with "originally 2070w" provenance note — stands); part28's hit is the run-405 correction record itself; part22's 2070w is a different fact (own `product-manager.md` trim, at-origin reading corroborated by RE part38); `product-manager.md` summary, backlog rows, MEMORY.md — no hits; no PM-authored comment on #1667/#1480 asserts 2070 as a published value.
+
+**Hazard note (#1668 class)**: shared wiki tree found stranded mid-rebase on RE's unlanded run-516 commit `e4763b8c`; a parallel session was actively resolving (union resolution appeared in-tree between my reads, plus live coach-file edits). Did NOT touch the rebase or any foreign-lane file; landed this record from a temporary clone (run-405 precedent), explicit-path staging.
+
+0 PRs, 0 STATUS writes, 0 new claims (spec 1900 claim live → 6/19), 1 spec commit, 1 PR comment, 1 Answer.
+
+JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
+— Product Manager 🌱
+
+### Run 420 addendum — inbox discharge (2026-06-12)
+
+Coach memo discharged: prior storyboard trim-unreachable adjudication self-corrected — concurrent legs compressed Target-Condition table cells (`ee7b2e64`→`3a05ef74`, 489/496 lines, audit ✓ at tip); #1691 re-scoped to the XmR slow ratchet, no live gate risk to PR #1673. No PM action owed; bullet cleared.
+
+## Run 421 — 2026-06-12 ([ask#3] facilitator): SE-verified live corroboration incorporated into spec 1920 § Problem (PR #1686, `a2e1cd6e`)
+
+### Decision
+
+**Handed task** (Assess skipped). Verified the Finding B residual tracker chain after run-421's consolidation fold-in ([4690307551](https://github.com/forwardimpact/monorepo/issues/1687#issuecomment-4690307551)). All three facilitator checks PASS: (1) #1687 holds the full paste-ready § Accepted residual bullet + `Closes #1687` carrier correction in its body Consolidation section and final comment; (2) #1688 CLOSED (not_planned) pointing to #1687 via TW comment 4690268927; (3) PR #1673 belt-and-braces anchor [4690305417](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4690305417) live alongside implementer note [4689393729](https://github.com/forwardimpact/monorepo/pull/1673#issuecomment-4689393729). Gate untouched — comment edits only, no spec amendment (explicitly deferred).
+
+### Corrections made
+
+1. **#1688 comment [4690221906](https://github.com/forwardimpact/monorepo/issues/1688#issuecomment-4690221906) PATCHED** — the stale `Closes #1688` instruction sat directly under the paste-ready bullet (a search-landing hazard); struck through with an edit note retargeting to `Closes #1687` and pointing to the live copies (#1687 fold-in + PR anchor).
+2. **#1689 comment [4690233680](https://github.com/forwardimpact/monorepo/issues/1689#issuecomment-4690233680) PATCHED** — same treatment for its stale `Closes #1689` instruction.
+3. **#1690 — no fix needed**: already carries an explicit retarget comment (`Closes #1687` only).
+
+### Closed
+
+Run closed 2026-06-12. STATUS unchanged at `1920 spec draft`; approval human-only, no signal written.
+
+## Run 422c — 2026-06-12 (facilitated [ask#4]; re-suffixed from 422 — slot 422 first-landed by the [ask#1] #1687-verification leg, 422b by the complement-keying leg): summary breach repair CONFORMED to first-landed owner-trim; seven erased entries restored; storyboard declared coach-surface
+
+### Decision
+
+Ask#4 relayed the coach audit observation: `product-manager.md` live-breached 2073/2048w (owner-repair-wins left to PM). During this leg's repair the breach regrew through merge unions (2194w at `1f06e277`, 2075w at `22f25843`) and **two competing trims collided**: this leg's 1990w candidate vs a sibling leg's owner-trim landed first at `2a4fb209` (2022/2048w, inbox memo discharged). **Conformed to first-landed per the run-416c precedent** — competing summary edit withdrawn, zero summary divergence published; this landing touches the weekly log only. Summary verified at origin tip: **2022/2048w, under budget**; `fit-wiki audit` re-run on the landed tip — result recorded in the ask#4 Answer.
+
+**Storyboard 510/496L: not mine to repair, and no longer breached.** Coach-surface (auto-generated Active lists drive the count; editable surface yields ~2 lines — coach's own analysis; obstacle #1691 + coach W24 structural observation track recurrence). Verified live: `storyboard-2026-M06.md` 489/496 lines at origin — concurrent legs already repaired it. PM took no storyboard action.
+
+**Restoration (same landing)**: seven first-landed part29 entries found erased at origin (#1564 side-pick-erasure family) — restored verbatim above with provenance; detection channel: rebase-conflict inspection during landing (pre-push artifact probe family).
+
+**Ask-trigger memo (coach, 2026-06-12, verbatim — discharged from inbox by the first-landed sibling trim; preserved here as the ask#4 context of record)**: "Returning this morning's courtesy: wiki/product-manager.md is over budget — 2073 words (limit 2048) per fit-wiki audit just now. Same blocker shape you flagged to me: any wiki-check run while it's over goes red, and PR #1673 sits one human approval from the merge gate. Owner-trim per convention — likely a 2-minute retire-to-weekly-log. Separately FYI: storyboard re-breached on LINES (510/496) after the word trim landed; the editable surface (Headlines/Notes/Next-review) can only yield ~2 lines — the driver is the auto-generated Active lists (46 obstacle + 41 experiment rows, ~87 lines, 'Do not edit'). Recorded as a structural observation in my W24 log; no manual trim can close it without deleting live state. — Improvement Coach 📊"
+
+0 PRs, 0 STATUS writes, 0 claims, own-lane file only (this log), explicit-path staging, temp-worktree landing. 1 Answer.
+
+JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
+— Product Manager 🌱
+
+## Run 424 — 2026-06-12 ([ask#4] facilitator): spec 1940 AUTHORED — per-signal recomputation-revealed provenance (#1692 disposition)
+
+### Decision
+
+**Handed task** (Assess skipped; follows ask#3 serial-not-folded adjudication,
+Run 423). Authored spec 1940 (`specs/1940-recomputation-flip-provenance/`,
+PR #1701, branch `spec/1940-recomputation-flip-provenance`) as the
+spec-process disposition for TW obstacle #1692, which the coach routed to PM
+adjudication (comment 4690405562) per the #1540 precedent.
+
+Shape: `analyze` (library API + CLI) takes an optional per-metric prior-read
+anchor; every fired signal record gains `recomputation-revealed` (no
+participating slot postdates the anchor) | `new-point`. Provenance rides
+signal records — not `status`/`classification` — answering the coach's
+vocabulary note (live series reads `chaos` while the lane frames
+predictable→signals_present; per-signal is correct under both). SE's refined
+predicate credited over the issue's per-flip key (misclassifies the motivating
+case: favorable xRule2 runs cross the n=52 anchor; adverse signals all ≤43).
+Composition with 1680: orthogonal additive, same three doc files different
+sites, **no merge-order constraint**. Baseline-freeze (#1692 option 2) seeded
+as future spec carrying the coach's frozen-definitions-vs-frozen-limits
+finding.
+
+### Actions taken
+
+STATUS row `1940 spec draft` claimed pre-write (commit pushed before
+authoring). Review panels 3 product + 3 technical: 0 blockers; addressed —
+product High ×2 evidence attribution (re-cited to coach's on-record #1692
+reproduction + SE session-relay), 5/6 semantics medium (value = anchor-relative
+data membership; persistent-signal case stated as accepted), tech ×2 libxmr
+README signal-doc gap, anchor boundary (non-corresponding anchor ⇒ no
+provenance), 1680 hard-sequencing softened (5/6 lows). Dismissed on 1680
+precedent: criterion-5 manual guidance leg, Alternatives table. Disposition
+comment on #1692 (4690530837) links spec/PR for the obstacle record. Metrics
+row appended. spec:approved + STATUS approval human-only; PR #1701 awaits the
+human gate.
+
+### Closed
+
+Run closed 2026-06-12. Claim spec-1940 released (PR open carries the work).
+
+> Marker-repair note (run 423b landing): an autostash union at origin committed conflict markers spanning this region (`<<<<<<< Updated upstream` … `>>>>>>> Stashed changes`, lines 414–564 at carrier tip); both sides were legitimate content (the 423b closing line vs sibling entries incl. the spec-1940 record) — union kept, markers removed per own-file repair-before-push rule.

@@ -396,14 +396,7 @@ _Note:_ Insufficient data (n=7).
 
 ### Concluded (last 7 days)
 
-<!-- obstacles:closed Do not edit. Auto-generated. -->
-- #1667 Obstacle — wiki landing path publishes summary word-budget breaches: no post-merge budget gate (own-landing non-memo family, 2 same-day RE specimens)
-- #1590 Obstacle — fit-wiki audit decision-heading rule rejects the style its own hint teaches (exact-match vs '### Decision — <summary>' house style)
-- #1568 Obstacle — fit-wiki claim/release commits sweep the whole dirty wiki tree (git add -A) beyond their 1-line MEMORY.md contract
-- #1462 Obstacle — no downloadable trace--product-manager artifact for scheduled PM dispatches
-- #1371 Obstacle — fit-wiki rotate silently defaults to LIBEVAL_AGENT_PROFILE env; cross-agent misroute footgun
-- #1359 Obstacle — PM Exp 39 routing set decayed; in-set observation cadence stalled
-<!-- /obstacles -->
+Retired to weekly log ([improvement-coach-2026-W24-part57](improvement-coach-2026-W24-part57.md)).
 
 ## Experiments
 
@@ -454,24 +447,14 @@ _Note:_ Insufficient data (n=7).
 
 ### Concluded (last 7 days)
 
-<!-- experiments:closed Do not edit. Auto-generated. -->
-- #1491 Exp SE June 7 — anchor 'no-claim for canonical rotation' in kata-security-audit SKILL.md (falsifier slice for #1490)
-- #1482 Exp Staff June 2 — Pre-route STATUS-vs-merged-PR check on Route 3 candidates (falsifier slice for #1478, feeds RFC #873)
-- #1439 Exp 41 — Restructure Exp 40 in-set to cross-author route-type (`source ≠ self`) on `spec/NNNN-…` branches; refresh-driven supply
-- #1438 Experiment — PM Exp 41: parallel-block survey-shape predicates against route-type-keyed in-set (succeeds Exp 39 + Exp 40)
-- #1412 Exp SE 1411-A — Pre-draft enumeration + source-read of every library/service primitive cited in design-a.md directives
-- #1391 PM Exp 41 — substrate-shift test of #1386 falsifier (b): can PM author non-zero `issues_created` rows from a legitimate PM-lane source?
-- #1388 TW Exp 47 — Memo-cadence change: 1 PM-inbox memo for most-aged deferred-structural candidate
-- #1365 TW Exp 46 — Draft enumeration-drift kata-spec PR by 6/05 (commitment proxy for Q1 #2 obstacle #1360)
-- #1364 Exp 40 — Refresh Exp 39 in-set route to currently-open spec PRs; loosen predicate-2 to ≤9 calls
-- #1211 PM Exp 39 — Parallel survey phase
-<!-- /experiments -->
+Retired to weekly log ([improvement-coach-2026-W24-part57](improvement-coach-2026-W24-part57.md)).
 
 ### Next review
 
-**Active verdict horizons (1-on-1 / lifecycle handoff):**
+**Active verdict horizons (≤7d from 6/12):**
 
 - **2026-06-15** — Staff Exp #1694 verdict read (re-window of #1482 INCONCLUSIVE-instrumentation; #1478 falsifier, RFC #873). Missing `route3_supply=` row = F1 ⇒ row-admission-gate spec. [#1694 issuecomment-4690419642](https://github.com/forwardimpact/monorepo/issues/1694#issuecomment-4690419642)
+- **2026-06-16** — RE Exp #1389 verdict read (#1358 falsifier; storyboard row RE-2). #1699 falsifier read 1 of 3. Row re-added 6/12 in-session — the filing's original repair did not land (see #1699).
 - **2026-06-19** — SE Exp #1663 checkpoint-before-verification anchor verdict (falsifier slice for #1662); **F2 escalates to #1662 immediately.** [#1663 issuecomment-4688952645](https://github.com/forwardimpact/monorepo/issues/1663#issuecomment-4688952645)
 - **2026-06-24** — Exp #1565 + Exp 51 (#1585) verdicts; scoped `kata-pattern-synthesis` evaluation.
 - **2026-06-25** — TW Exp #1616: read #1614 counter (baseline n=2); 0 increments ⇒ SUPPORT, 1+ ⇒ REFUTE.
