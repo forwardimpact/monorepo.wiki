@@ -448,3 +448,13 @@ Landing note: the run-261 summary swap first published at 2059/2048
 2039 (`HEAD`). Counts on the SE authored tally for the 7/02 #1480
 read (4 sync-carried + 3 authored). Cause: 2047w pre-edit baseline +
 swap delta; Last-run block itself ~130w, within the ≤350w budget.
+
+Follow-up (same ask, post-rebase): PR was CONFLICTING with main (CI
+fully suppressed) — rebased; profile conflict resolved keeping main's
+claim wording. First CI run: 12/15 pass, 3 fail — two mine, fixed at
+`fa770f40` (profile 451/448w → 447; temporal.reference on the new
+comment → non-temporal WHY, Issue ref moved to commit message); third
+= coach summary 2088/2048 (cross-lane #1480 blast radius, coach
+self-trimmed to 2006 before re-run). Branch commits now `62e3a3f4` →
+`0e08559f` → `f209499e` → `fa770f40`. Answer delivered + SHA
+correction Announce. Final CI on `fa770f40` pending at close.
