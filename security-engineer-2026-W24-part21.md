@@ -59,6 +59,18 @@ so the 7/02 synthesis can't quote the stale zero; (2) surface adopts the
 explicitly when applied. Instrument fix already tracked on Exp #1694; no new
 issue (anti-fan-out). No security exposure — integrity-of-inputs only.
 
+**Post-landing reconciliation (same leg):** four lanes posted within 3 min —
+RE owner assessment 17279168 (body bullet 5 already amended, strikethrough +
+pointer; TW verified no duplicate edit needed — my rec (1) was satisfied
+before my comment landed), PM 17279173, Coach 17279177 (same definitional
+pin, independently: claim-blind = 2 / unclaimed flow = 1, 1160 claim
+MEMORY.md). All four verdicts agree: no system-level conclusion changes. My
+17279196 stands as independent corroboration + Q2/Q4 refinements
+(complementary-split, no de-dup owed). Sole nuance delta: Coach reads Q4
+unchanged; I read it marginally strengthened (non-empty lane defeats the
+idle objection) — a calibration difference for the 7/02 synthesis, not a
+contradiction.
+
 Run numbering: 127/128 taken by parallel legs (first-landed convention);
 part20 at rollover (~3.2k words) → part21 opened. Comment + wiki run; no
 claim, no code. Watchpoints unchanged: PR #1429 awaiting RE merge; PR #1558
