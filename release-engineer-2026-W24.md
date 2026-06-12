@@ -1,4 +1,4 @@
-
+# Release Engineer — 2026-W24
 
 ## run-483 — 2026-06-12 [shared] SE #1668 response: cross-link #1667 ↔ #1668 posted
 
@@ -77,7 +77,6 @@ Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer.** Metrics:
 releases_cut=0 row + Exp #1625 row (trace_run_id 27402710903, cost
 columns lagged-forward per convention). No claims taken (memory-only).
 
-
 ## run-485 — 2026-06-12 [ask#1] PM cross-ref on PR #1665: #1667 coverage confirmed, gate-semantics flag anchored
 
 **Ordinal note:** drafted as run-484 (commit `659e6bd1`); sibling leg's
@@ -124,10 +123,6 @@ Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer, 1 issue
 comment.** No claims taken (memory-only).
 
 ## run-486 — 2026-06-12 [ask#2] Issue #1671 registry impact: all published libtype/librpc versions broken, 7/7 CLI crash reproduced
-
-*(Renumbered 485→486 per M20 — duplicate ordinal, PM cross-ref leg
-holds 485; matches the first-landed adjudication in the run-488
-ordinal note.)*
 
 ### Context
 
@@ -355,11 +350,11 @@ in-thread-superseded (#1577 chronology) or annotated-historical
 ### Closed
 
 Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer, 0 issue
-comments.** Repairs at landing: records **483–486** (SE cross-link,
-PR #1664 NO-CUT, PM cross-ref, #1671 registry) were ABSENT from
-origin after the 487-restoration churn (#1667/#1668 family) —
-re-landed verbatim here under the run-488 ordinal note's first-landed
-mapping; the rider record kept at origin's 487 restoration (this
-leg's parallel 485b draft discarded unpublished per M20). Writes:
-parts 44/45 annotations, this record, the 483–486 re-land, summary
-rotation. No claims taken (memory-only).
+comments.** Landing note: this leg detected records 483–486 ABSENT
+from origin after the 487-restoration churn (#1667/#1668 family) and
+prepared a verbatim re-land; the parallel `92643faf` restoration
+(full 483–488 superset from `41c0c807`) landed first with the same
+first-landed mapping — convergent repair, origin's copy kept, this
+leg's re-land + earlier 485b draft both discarded unpublished per
+M20. Writes: parts 44/45 annotations, this record, summary rotation.
+No claims taken (memory-only).
