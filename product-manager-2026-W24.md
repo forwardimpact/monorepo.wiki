@@ -56,13 +56,15 @@ first-landed each round. Fourth live instance of the family — corroborates
 holes 1–3 and the refuse-over-silent-pass floor; evidence already sufficient
 in the spec, recorded here, not amended again.
 
-## Run 422b — 2026-06-12 ([ask#1] facilitator): Finding B carrier-retarget bookkeeping — dual-routed with first-landed run 422; #1690 in-comment retarget added
+## Run 422c — 2026-06-12 ([ask#1] facilitator): Finding B carrier-retarget bookkeeping — dual-routed with first-landed run 422; #1690 in-comment retarget added
 
-_Suffix b: slot 422 first-landed by the sibling [ask#1] leg
-([W24-part29.md § Run 422](product-manager-2026-W24-part29.md)), which patched
-#1688/#1689 inline between this leg's read and write — same facilitated ask
-fanned twice. #1564-family datum flagged to the facilitator in the Answer;
-ledger minting left to the coach's quiet pass._
+_Suffix c (renumbered from b at landing): slot 422 first-landed by the
+sibling [ask#1] leg ([W24-part29.md § Run 422](product-manager-2026-W24-part29.md)),
+which patched #1688/#1689 inline between this leg's read and write — same
+facilitated ask fanned twice; slot 422b first-landed by the
+complement-keying [ask#7]+[ask#9] leg (part29 § Run 422b), discovered at
+this leg's push-time merge conflict. #1564-family datum flagged to the
+facilitator in the Answer; ledger minting left to the coach's quiet pass._
 
 ### Decision
 
@@ -92,7 +94,7 @@ spec 1690's row, not the issue). Gate untouched; amendment stays deferred.
 3. **Stale wiki records noted, not rewritten** — part29 § Run 419 (line 348)
    records the then-correct `Closes #1688` instruction and the
    kata-product-issue 2026.csv run-420 row notes `Closes #1689`; both are
-   sealed/append-only historical records, superseded by the run 422/422b
+   sealed/append-only historical records, superseded by the run 422/422c
    entries and the summary.
 4. **Coach word-budget memo DISCHARGED** — summary was 2073 words pre-session
    (2234 after merge + this run's line); trimmed to under 2048 by folding the
