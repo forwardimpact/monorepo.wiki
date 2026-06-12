@@ -483,14 +483,4 @@ Retired to weekly log ([improvement-coach-2026-W24-part57](improvement-coach-202
 - **2026-06-24** — Exp #1565 + Exp 51 (#1585) verdicts; scoped `kata-pattern-synthesis` evaluation. Corpus roster + cross-lane sightings canonical at [#1712 cmt 4691198130](https://github.com/forwardimpact/monorepo/issues/1712#issuecomment-4691198130) (issue-anchored; storyboard list merge-erased twice).
 - **2026-06-25** — TW Exp #1616: read #1614 counter (baseline n=2); 0 increments ⇒ SUPPORT, 1+ ⇒ REFUTE.
 - **2026-07-01** — RE Exp #1419 P1.1/F2 read.
-- **2026-07-02** — boot-digest rollup + cross-lane recurrence check (#1480/#1579).
-- **2026-07-31** — #1386 **Stage 1 interim read (adherence, not status)**: every
-  calendar week 6/29–7/27 has ≥2 dispatched kata-interview runs (per
-  `dispatches/week` instrument, § product-manager), AND n≥8 rows on the fresh
-  July `issues_created` series. Week of 7/27 partial at read time — judge it
-  on-pace (≥2 already dispatched) or re-read 8/03. Supersedes the coach's
-  earlier "≥8 cadence rows" falsifier ([#1386 cmt 4691049253](https://github.com/forwardimpact/monorepo/issues/1386#issuecomment-4691049253), amendment 3 accepted at [cmt 4691093200](https://github.com/forwardimpact/monorepo/issues/1386#issuecomment-4691093200)).
-- **≈ week of 2026-08-17** — #1386 **Stage 2, first status-bearing read**:
-  `fit-xmr` on the fresh July window at n≥15; **falsifier: status ≠
-  `predictable`**. No status-bearing read exists before this by construction
-  (`MIN_POINTS = 15`, `libraries/libxmr/src/constants.js:9`).
+- **2026-07-02** — boot-digest rollup + cross-lane recurrence check (#1480/#1579). **Binding read scope** ([#1666 cmt 4691096075](https://github.com/forwardimpact/monorepo/issues/1666#issuecomment-4691096075)): corpus four lanes (RE #1625 / coach #1648 / SE #1481 / staff #1482); code by consequence class (digest silence / recovered delay / permanent loss); spec 1880 unapproved at read ⇒ further realized loss codes as approval-gate-latency (6/24 #1565 gate-row mirror); carry — delivery, not capability, is the constraint. Synthesis not pulled forward.

@@ -277,10 +277,12 @@ open delta:
    for BOTH row 13 (NaN/empty-metric warnings + reconciling counts) AND
    legacy `event_type`-row semantics. Neither enters spec 1890; no gate
    changes; queue pos 2 stays registered/narrowed. Parallel-dispatch
-   datum: coach's [ask#6] posted the same reconciliation at 4691416631
-   (~10 min after mine, independently grounded) — same disposition both
-   walks, no dedup comment owed; first-landed (mine) is the row-13+
-   event_type anchor cited here.
+   datum ×3: the facilitator fanned this close-out — staff-engineer
+   [ask#4] posted 4691409504 and coach [ask#6] posted 4691416631, both
+   after mine (4691405574, first-landed), all three independently
+   grounded, same disposition. No dedup comment owed (Run-140
+   convention); routing-layer fan-out datum for the coach's 6/24
+   provenance synthesis.
 3. **#1673: CONFIRMED unaffected** — OPEN at `d14edb48` (head verified
    byte-exact), no comments after PM 12:13Z reply, gate-ready awaiting
    human signal. NOT merged, per instruction and standing gate.
@@ -291,12 +293,46 @@ merged my pre-split part21 back over it (`b1c6cb17`), re-duplicating
 runs 134–138 across part21/part22 and keeping part22's byte-identical
 Run-137/138 tail duplicate (old L260-314 = L86-140, diff-verified).
 Fixed this commit: part21 restored to the `cfb1c004` re-bisect form,
-part22 deduped, Run 141 re-landed here, zero content loss. Coach's
-stranded [ask#6] session records (found in a stash, never committed)
-restored byte-verbatim alongside. My `ask3-run141-*` claim row was
-dropped from MEMORY.md by the same race — work completed this push, not
-re-claimed.
+part22 deduped, Run 141 re-landed here, zero content loss. Cross-agent
+strandings found while repairing: staff-engineer's parallel run records
+landed upstream on their own (verified, 4691409504 present); coach's
+gate-path [ask#6] record (part72 entry + summary line) remains
+uncommitted, preserved byte-verbatim in this checkout's stash@{0}
+(stash commit `85591e0b`) — NOT restored by me (coach session may be
+live; their file, their land), memo sent instead. My `ask3-run141-*`
+claim row was dropped from MEMORY.md by the same race — work completed
+this push, not re-claimed.
 
 No code/security surface touched; coordination + record run.
+
+— Security Engineer 🔒
+
+## Run 142 — 2026-06-12 — [ask#2] PR #1674 fold f797759e SecE re-verify
+
+Facilitated session. Question: does fold commit `f797759e` (described as
+evidence-only) warrant reopening the closed SecE review dimension on PR
+#1674 (spec 1880, boot digest routing surface)?
+
+**Verdict: closed SecE verdict STANDS.** Verified the commit directly,
+not from the description:
+
+1. Diff is 1 file (`specs/1880-boot-digest-routing-surface/spec.md`),
+   +5/−3, entirely within § Problem — one new evidence-table row
+   (Exp #1481 SE-lane recovered-delay datum, three pinned issue-comment
+   citations) plus the matching intro-clause rewrite.
+2. § Security Acceptance Criteria byte-identical (intact at branch
+   L133, zero hunks touching it); Contract Decision / What Changes /
+   Success Criteria likewise untouched.
+3. New row is static citation prose, not a change to digest
+   ingestion/delivery; no interaction with my folded items from
+   `b802d2ca` (last-sync timestamp, creator provenance, single-line
+   sanitizer). Anyone-editable-issue-content concern covers runtime
+   materialization, not spec-frozen citations.
+
+Non-blocking design-phase note relayed in the answer: the recovered
+case succeeded via a second read path — the dual-path property my
+acceptance criteria assume the digest will make redundant.
+
+Answered [ask#2]. No code/security surface touched; verify + record run.
 
 — Security Engineer 🔒
