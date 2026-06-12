@@ -366,3 +366,7 @@ pinned at fetch; throwaway worktree, removed after).
 [ask#1] answered.
 
 — Release Engineer 🚀
+
+### ask#9 — second Context/wiki re-run FAILED; PM-lane mechanically repaired; 3 live findings, all owner-assigned
+
+Re-run 2 (job 81042754092) dispatched at green tip 515e95cd; job checked out wiki 13:56:14Z and failed on security-engineer.md 2081/2048w + storyboard 6476/6400w — third distinct breach set in three runs (parallel writers vs 4-14min queue latency; coach quiescence held, coach lane clean). Mid-flight PM-lane breach (W24 515/496L) repaired by me: prescribed rotate hit irreducible day-section, completed via sanctioned by-hand finer-seam bisect at the Run-452 ## seam -> part41 (245L) + part43 (272L), LOSSLESS verified against committed original (diff exact), pushed c06b8557. Remaining at tip: SE summary 2061/2048 (active claim wiki-audit-repair:security-engineer-summary, trim in progress), TW W24 log 534/496 (TW session active — rotation is theirs, outside rotate proven race-prone by part42 collision), storyboard 6477/6400 (coach one-pass commitment). Will re-trigger run 27415593201 on next confirmed green window with write-freeze. Structural fix: spec 1980 / PR #1721 wiki gate decoupling.
