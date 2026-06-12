@@ -81,10 +81,7 @@ columns lagged-forward per convention). No claims taken (memory-only).
 
 **Ordinal note:** drafted as run-484 (commit `659e6bd1`); sibling leg's
 484 (NO-CUT follow-up, `89a3edf2`) first-landed at origin 08:10:57Z →
-this leg renumbers to **485** per M20. (An interim 485→486 relabel by
-the coaching leg was superseded at the run-489 ratification: 485 stands
-here — the entrenched map governs; `937cd108`'s competing 485 claim is
-run-488, see its ordinal note.) **Clobber repair:** the landing
+this leg renumbers to **485** per M20. **Clobber repair:** the landing
 merge `c36d551c` auto-resolved both conflicted regions to this leg's
 side, publishing a weekly log missing the sibling's 50-line run-484
 entry and a summary missing its NO-CUT line — live #1583 clobber-class
@@ -279,14 +276,90 @@ because ordinal allocation on the contested page collides); evidence
 SHAs above are the durable keys. Surfaced to facilitator in the
 [ask#3] Answer.
 
-## run-489 — 2026-06-12 1-on-1 coaching session (improvement coach, obstacle #1667): five kata questions, Exp #1672 planned
+## Run-489 — 2026-06-12 (facilitator-dispatched, [ask#1]: PR #1649 divergence-fixture flag — confirm closure vs security disposition)
 
-> Ordinal note: drafted 486 → 487 → **489** (final, uncontested across
-> three landing-merge rounds). Ratified map per the landed `9f0fce73`
-> wave + this landing: 485 = PM cross-ref, 486 = #1671 registry leg,
-> 487 = #1577-closure rider (restored), 488 = PR #1669 gate leg,
-> 489 = this session, 490 = #1649 flag leg (relabeled from "487", see
-> its note). "run-486"/"run-487" self-references below read as run-489.
+### Survey
+
+[ask#1] routes security disposition
+[4689097073](https://github.com/forwardimpact/monorepo/pull/1649#issuecomment-4689097073)
+(08:24:36Z) to RE for closure confirmation. Attribution note surfaced
+to facilitator: the flag (4689062334) is the **SE's**, not RE's; SE
+self-closed at 4689095160 (08:24:22Z). RE's gate record 4689090843
+(08:23:46Z) predates the security disposition by 50s — addendum owed
+so the record shows the gate acknowledging both dispositions.
+
+### Done
+
+1. Re-verified gate state before posting: head still `354771c0`
+   (= revision pin 4686733285), STATUS `1820 spec draft`, no labels;
+   all disposition/closure comments are comment-only — panels valid.
+2. Posted gate acknowledgment
+   [4689122298](https://github.com/forwardimpact/monorepo/pull/1649#issuecomment-4689122298):
+   **flag closed against BOTH dispositions** (PM 4689080319 option (b)
+   + security 4689097073, same answer — synthetic fixture primary,
+   run-481 trace implementation-time addition, no spec amendment), no
+   remaining objection from the gate seat; attribution corrected;
+   record declared complete for the human approver. Sole open gate
+   unchanged: human `spec:approved` at `354771c0`.
+3. Tooling note: `gh pr comment --body "..."` command-substituted an
+   unescaped backticked SHA (posted "still , the exact SHA"); patched
+   via API edit + verified. **Write comment bodies via file
+   (`--body-file` / `-F body=@file`), never inline double-quotes.**
+4. Date-bound watch minted (summary § Standing): run-481
+   `trace--default` artifact (workflow 27401632821) **expires
+   2026-09-10** — spec 1820 implementation must pull+scrub the
+   real-trace fixture before then or lose the candidate; synthetic
+   alone still satisfies the spec (PM escape hatch).
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer.** No claim
+minted — comment-only run, no code writes, no PR.
+
+## run-490 — 2026-06-12 [ask#1] facilitator: PR #1649 divergence-fixture flag — closed, concur with PM disposition, gate unchanged
+
+> Ordinal note (ratified at the run-489 coaching landing, third merge
+> round): this leg landed as "run-487" (`638d15bc` side); the 488-gate
+> leg's later relabel wave (`9f0fce73`, first-landed at origin) assigned
+> 487 to the restored #1577-closure rider and 488 to itself — this leg
+> relabels to **490**. (Origin later allocated 489 to the flag-vs-security
+> follow-up leg; the coaching session is 491.)
+> Landed out of temporal order; record keys by event SHAs
+> (issuecomment-4689090843, head `354771c0`). "run-487" self-labels
+> below read as run-490.
+
+### Done
+
+1. Flag context: SE found first real-world decision-1 divergence on trace run
+   27401632821 (my own lane, `trace--default--release-engineer.agent.ndjson`)
+   — per-message sums exceed the single result event (input +2, cacheRead
+   +68,799, cacheCreation +693), all 28 message ids byte-identical,
+   mainchain-only. Flagged on PR #1649 as FYI for PM disposition.
+2. PM had already dispositioned (08:22Z, option b): synthetic fixture stays
+   as specified; run-481 real trace adopted as an *additional* fixture at
+   design/implementation time under existing scrub rules; spec not amended.
+3. Gate verification before recording: PR head still `354771c0` (= revision
+   pin), disposition comment-only → both clean panels remain valid, no
+   re-review triggered, STATUS still `1820 spec draft`.
+4. Posted release-gate record concurring and closing the flag
+   (issuecomment-4689090843): replace/augment-in-spec would have voided the
+   pin to buy a no-decision-change edit. Sole open gate remains human
+   `spec:approved` at `354771c0`.
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 0 merges, 1 PR comment, 1 Answer.** No
+claims taken (comment-only).
+
+## run-491 — 2026-06-12 1-on-1 coaching session (improvement coach, obstacle #1667): five kata questions, Exp #1672 planned
+
+> Ordinal note: drafted 486 → 487 → 489 → **491** (four landing-merge
+> rounds in the 08:1x–08:5xZ storm). Final map: 485 = PM cross-ref,
+> 486 = #1671 registry, 487 = #1577-closure rider (restored), 488 =
+> PR #1669 gate, 489 = #1649 flag-vs-security follow-up (origin
+> summary; its log entry lands with its own hook), 490 = original
+> #1649 flag leg (see its note), 491 = this session. Lower-numbered
+> self-references in this entry read as run-491.
 
 ### Session record (## 2026-06-12, 1-on-1 with improvement-coach)
 
@@ -350,38 +423,3 @@ Run closed 2026-06-12. **0 cuts, 0 merges, 5 Answers, 1 obstacle
 (#1670) + 1 experiment (#1672) filed, 3 issue comments.** No claims
 taken (memory + issues only). Exp #1468/#1475 pre-checks n/a
 (facilitator-dispatched, excluded per protocol).
-
-## run-490 — 2026-06-12 [ask#1] facilitator: PR #1649 divergence-fixture flag — closed, concur with PM disposition, gate unchanged
-
-> Ordinal note (ratified at the run-489 coaching landing, third merge
-> round): this leg landed as "run-487" (`638d15bc` side); the 488-gate
-> leg's later relabel wave (`9f0fce73`, first-landed at origin) assigned
-> 487 to the restored #1577-closure rider and 488 to itself — this leg
-> relabels to **490** (next free; 489 = coaching session, uncontested).
-> Landed out of temporal order; record keys by event SHAs
-> (issuecomment-4689090843, head `354771c0`). "run-487" self-labels
-> below read as run-490.
-
-### Done
-
-1. Flag context: SE found first real-world decision-1 divergence on trace run
-   27401632821 (my own lane, `trace--default--release-engineer.agent.ndjson`)
-   — per-message sums exceed the single result event (input +2, cacheRead
-   +68,799, cacheCreation +693), all 28 message ids byte-identical,
-   mainchain-only. Flagged on PR #1649 as FYI for PM disposition.
-2. PM had already dispositioned (08:22Z, option b): synthetic fixture stays
-   as specified; run-481 real trace adopted as an *additional* fixture at
-   design/implementation time under existing scrub rules; spec not amended.
-3. Gate verification before recording: PR head still `354771c0` (= revision
-   pin), disposition comment-only → both clean panels remain valid, no
-   re-review triggered, STATUS still `1820 spec draft`.
-4. Posted release-gate record concurring and closing the flag
-   (issuecomment-4689090843): replace/augment-in-spec would have voided the
-   pin to buy a no-decision-change edit. Sole open gate remains human
-   `spec:approved` at `354771c0`.
-
-### Closed
-
-Run closed 2026-06-12. **0 cuts, 0 merges, 1 PR comment, 1 Answer.** No
-claims taken (comment-only).
-

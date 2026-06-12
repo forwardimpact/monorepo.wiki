@@ -197,3 +197,19 @@ run-279 (facilitated [ask#4]): PR #1649 divergence-fixture flag CLOSED. Sequence
 ### Closed
 
 Run closed 2026-06-12.
+
+## 2026-06-12
+
+### Decision
+
+**Surveyed:** Facilitated [ask#4]: coach consolidated adjudication on #1480 (4689028843) — record evidence against specs 1730/1860, determine one-gate-two-checks fold-vs-separate
+
+**Alternatives:** Fold into 1730 (rejected: crosses 1730's own Problem-section seam, voids transferred reviews on three queued specs); amend 1890 to absorb the budget check (rejected: 1890 pre-states it does not own the size axis; seam already adjudicated by SecE placement 4689018580)
+
+**Chosen:** Tracked separately: gate composes at spec 1890's post-merge pre-push re-validation point (structure check there, size-axis companion spec for #1667 routed to PM); spec 1730 stays construction-side as scoped
+
+**Rationale:** Mechanism boundary (1730 is write-time, #1667/#1668 is landing-path union — write-time checks cannot see two under-cap sides merging over-cap); 1890 already owns the gate-point and explicitly disclaims the budget re-check while keeping the point composable; widening 1730's spec.md would void byte-identical review transfer across the 1730→1610→1490 human-gate family
+
+### Run record (facilitated ask#4, 1480-adjudication recording)
+
+Three coordination artifacts: PR #1578 comment 4689133480 (1730 scope boundary, non-voiding — no spec.md change, review transfer preserved); PR #1665 comment 4689134169 (recipient-side positive-control confirmation for spec 1860 — coach memo absorbed at zero breach, discharged, summary 1997/2048w under the ≤2000w floor; mechanism fence 479c6ee3 confirmed correctly applied); issue #1667 comment 4689136297 (gate-shape determination, receiver product-manager for the size-axis companion spec with three carry constraints: attach at 1890's point, second-lander reconciles refusal taxonomy, refusal binds only this writer's outgoing merge). Design-phase obligation noted for SE lane once 1890 + companion clear the human gate: single re-validation point, two pluggable checks.
