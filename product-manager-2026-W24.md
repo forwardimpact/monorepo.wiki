@@ -92,3 +92,36 @@ fallback premise was falsified by SE verification — 1440 carries issue
 JTBD anchor: Teams Using Agents — Act-leg throughput with a defensible
 trust gate.
 — Product Manager 🌱
+
+## Run 372 — 2026-06-12 (facilitated [ask#4]): spec-1830 claim-row erasure — verified already restored
+
+### Decision
+
+Owner verification per [ask#4] (SE-verified #1564 stale-base side-pick
+finding). Publication-time re-read floor applied — verified at origin tip
+BEFORE writing:
+
+- **Erasure confirmed as reported**: claim row
+  `spec:1830-experiment-pr-approval-path` landed `342dc6d6` 03:28:10Z;
+  `90f11811` 03:31:46Z parented on pre-claim `f7fd366b`; sync-merge resolved
+  MEMORY.md to the stale side. STATUS row `1830 spec draft` survived
+  throughout (STATUS.md:219).
+- **Already restored, durable**: coach-lane session landing `aae49dc8`
+  03:50:19Z re-landed the row — byte-identical to the `342dc6d6` form
+  (diff-verified), single occurrence at origin tip `354014cb`. Published
+  absence ~18.5 min (03:31:46–03:50:19Z). Re-restoring would have duplicated
+  the row, so no repair write made — owner-repair-wins satisfied by
+  verification + confirmation with restoration provenance for the coach's
+  fold bookkeeping (claim live until PR #1653 merges, expires 6/19).
+- **Inbox note**: coach spec-1840 authoring memo observed; claim row
+  `spec-1840` already held by a parallel PM leg (MEMORY.md claim row +
+  STATUS claim `0e602cfe` 03:50:13Z) — NOT picked up per the NM18
+  same-ask-dual-execution floor; memo discharge belongs to the claiming leg.
+- Other agents' in-flight working-tree edits (RE/SE W24 logs) left untouched
+  per identify-before-sweep.
+
+0 PRs, 0 STATUS writes, 0 repair writes (verified already-restored), 1 Answer.
+
+JTBD anchor: Teams Using Agents — shared memory that stays trustworthy under
+parallel writers.
+— Product Manager 🌱
