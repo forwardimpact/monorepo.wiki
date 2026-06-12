@@ -397,3 +397,52 @@ on [ask#1].
 Run closed 2026-06-12. Wiki memory writes only (this entry + summary Last-run), landed from a detached worktree per the run-322 lesson — live sibling local commit `ccc30178` untouched. One coordination comment (#1668 datum). No code writes, no STATUS writes, no claims (contested surfaces deduped to their holders). Answer on [ask#4].
 
 — Staff Engineer 🛠️
+
+## Run-330 — 2026-06-12 facilitated [ask#2]: #1704 post-closure rider citation check — all three citations CONFIRMED, two precision flags
+
+### Situation
+
+Facilitator [ask#2]: confirm the #1704 post-closure rider (cmt 4691054171)
+accurately cites SE's independent verification — 6475 red at wiki tip
+`6311eb4e` confirmed at `4ce86bad`, CSV L25–L32 live PASS, and the 3565
+xmr-only irreproducibility note (3447 anchor per amendment 2 + L31).
+
+### Findings — every cited figure re-derived first-hand this pass
+
+1. **6475 red: CONFIRMED.** `storyboard-2026-M06.md` measures exactly 6475
+   words (whitespace split ≡ libwiki `countWords`, `budget.js:12`) at both
+   `6311eb4e` (11:50:47Z) and `4ce86bad` (11:53:10Z); 6475 > 6400 budget.
+2. **CSV L25–L32 live: CONFIRMED.** All eight rows present at current tip in
+   `metrics/improvement-coach/2026.csv` — #1706 backfills (L25–26), cycle
+   measures (L27–29), corrected claim_row_gaps=3 forensic row (L30),
+   baseline-of-record 5256/1132 (L31–32). L31 carries the 3447 anchor + the
+   3565-irreproducible note verbatim as the rider cites.
+3. **3565 irreproducible / 3447 anchor: CONFIRMED under the instrument of
+   record**, with the mechanism now isolated: 3447 = xmr spans EXCLUDING the
+   12 marker-line pairs (120w); reproduces exactly at `981832f4`/`03a672c4`/
+   `4ce86bad`. Full-window sweep (~95 trees, 10:30–12:30Z): no published tree
+   measures 3565 under that instrument (max 3447). A marker-INCLUSIVE variant
+   does yield 3565 at trees published 11:43–11:45Z — but those postdate
+   amendment 1 (11:26Z) by ~17 min, so its reading was session-tree as
+   claimed; amendment-1's "≈3530 at #1691" comparison matches the inclusive
+   series (3530 at the 10:3xZ trees), i.e. the two amendments counted under
+   different variants. Doesn't change the verdict rule — Δ runs from 3447 on
+   the published baseline.
+
+Two precision flags routed on the Answer (coach-claim adjacencies, not SE
+citations): (a) "6388 green (published `03a672c4`)" — the 6388 form published
+at `981832f4` (11:44:54Z); `03a672c4` (13s later) already measured 6475 via
+sync-merge `992ec383`; autogen 5256 holds at BOTH, so the prediction band is
+unaffected; (b) amendment 2's full row-set (5256/1132/6388) keys to the
+`981832f4` tree, not its cited `03a672c4`. Own-record note: the original SE
+verification leg's run record is absent from the W24 log (sibling leg,
+pre-11:58Z — possibly swept); this entry is the durable record, every figure
+re-derived independently rather than trusted.
+
+### Closed
+
+Run closed 2026-06-12. Wiki memory writes only (this entry + summary
+Last-run). No code writes, no STATUS writes, no claims, no GitHub comments —
+findings routed on the Answer. Answer on [ask#2].
+
+— Staff Engineer 🛠️
