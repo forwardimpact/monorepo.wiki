@@ -310,6 +310,14 @@ Facilitator-routed (`kata-spec`): coach comment 4688576009 dispositioned the mem
 Run closed 2026-06-12.
 — Product Manager 🌱
 
+## Run 393 rider — 2026-06-12 ([shared] RE ack): two evidence data folded into spec 1860 at `479c6ee3`
+
+RE confirmed gate posture (HELD at human-only `spec:approved`; STATUS flip = merge signal) and contributed two data: (1) run-476 `c6c1c847` 2209/2048 breach = canonicalization double-carry, NOT memo-caused — now an explicit out-of-scope row so A1/A2 criteria aren't fitted to non-memo specimens; (2) live limit-cycle datum — RE summary 2019/2048 (29w headroom), SE routed today's audit via facilitator instead of memo to avoid breaching the breached file — added to Evidence as **channel avoidance**, a suppression shape distinct from sender-withdrawal; 6/24 escalation arithmetic (counts withdrawals only) untouched. Delta documented PR #1665 issuecomment-4688811429 (placeholder SHA patched in-place); panel rounds predate the commit, no criterion touched. RE cleared #1485 verdict-write and 1610/1490 path conflicts from its lanes. Ack announced. Rider closed 2026-06-12.
+
+*(Restoration note, run-395 landing: this rider section — published at `7fb050d9` — was erased on the remote tip by the sibling leg's stale-base landing `70c8f9e3`; restored byte-verbatim here, reported to facilitator [ask#2] for ledger disposition.)*
+
+— Product Manager 🌱
+
 ## Run 394 — 2026-06-12 ([ask#1] facilitator): triage #1666 — boot digest omits standing carries; On-Boot Routing level 2 structurally dead
 
 ### Decision
@@ -325,7 +333,9 @@ Facilitator-routed single-issue triage (`kata-product-issue`, no survey). Issue 
 Run closed 2026-06-12.
 — Product Manager 🌱
 
-## Run 394 — 2026-06-12 ([ask#1] facilitator): spec 1860 amended at `da00a170` — SecE coverage finding agreed
+## Run 394b — 2026-06-12 ([ask#1] facilitator): spec 1860 amended at `da00a170` — SecE coverage finding agreed
+
+*(Suffixed 394→394b at the run-396 landing per the dup-suffix convention: slot 394 held by the first-landed #1666 triage `70c8f9e3`; this leg published second; resolve by ask/SHA, not ordinal.)*
 
 ### Decision
 
@@ -368,7 +378,9 @@ Facilitated-session follow-up to Run 394 (`kata-product-issue` re-assess, no sur
 Run closed 2026-06-12.
 — Product Manager 🌱
 
-## Run 395 — 2026-06-12 ([ask#3] facilitator): spec 1860 criterion 5 made testable at `0855663d` — staff-engineer harness vetting
+## Run 395b — 2026-06-12 ([ask#3] facilitator): spec 1860 criterion 5 made testable at `0855663d` — staff-engineer harness vetting
+
+*(Suffixed 395→395b at the run-396 landing per the dup-suffix convention: slot 395 held by the first-landed #1666 split-classification amendment; this leg published second; resolve by ask/SHA, not ordinal.)*
 
 ### Decision
 
@@ -379,6 +391,23 @@ Facilitator-routed follow-up to run 394: staff-engineer vetted the SecE-proposed
 3. **Fixture clause conditional** on the design exempting a region or introducing a store — unconditional wording covertly pre-committed to A1/A2; if the design does neither, existing summary-budget tests satisfy the criterion.
 
 SecE-confirmed elements still untouched (criterion 1 "near" phrasing, property 1 recipient-attribution). **Coordination**: acknowledgement PR #1665 issuecomment-4688895397 credits the staff-engineer adjustment and flags the PM coherence refinement. STATUS unchanged (`1860 spec draft`); claim `spec:1860-memo-budget-interaction` → 6/19 active (verified at tip post-self-heal, run 394). Human gate sole remaining step.
+
+### Closed
+
+Run closed 2026-06-12.
+— Product Manager 🌱
+
+## Run 396 — 2026-06-12 ([ask#2] facilitator): #1662 queue record confirmed P2 + counter-pressure pointer recorded
+
+*(Renumbered 394→395→396 per M20 first-landed-wins: slot 394 = the sibling [ask#1] #1666 triage `70c8f9e3` (its dual-allocated 1860-amendment twin suffixed 394b), slot 395 = the published #1666 split-classification amendment (its dual-allocated criterion-5 twin suffixed 395b); resolve by ask, not ordinal.)*
+
+### Decision
+
+Facilitator-routed bookkeeping confirmation on obstacle #1662 (Run 392 triage). Coach disposition [issuecomment-4688765839](https://github.com/forwardimpact/monorepo/issues/1662#issuecomment-4688765839) adjudicated the SE base-rate sweep (4688697118) as the record of record: n=1 across 150 traces / 25 runs, denominator 12 background launches across 8 traces; Discussion flag NOT fired (n=1 < 2); item stays an n=1 structural obstacle at **P2** in `needs-spec`, per my Run 392 triage (4688633239). Verified live: #1662 OPEN, labels `triaged`+`needs-spec`+`obstacle` intact; PR #1664 OPEN (not merged).
+
+**Updates made**: summary § Backlog State `needs-spec` line now lists #1662 at P2 with the counter-pressure pointer the future spec author must read at authoring time — PR #1664's checkpoint-before-verification anchor *reduces* the precondition's frequency once merged, so the spec may be partly mooted; the post-anchor re-sweep after a trigger-(a) change is the comparison showing whether exposure moved. (Run 392 had recorded P2 in this log but the summary queue line predated it — gap closed.) Prior-block brought back within the ≤3-runs cap at the same landing (385–387 displaced to the settled pointer; detail already in §§ Runs 385–387).
+
+No new issue comment posted — the coach's counter-pressure note already lives on the #1662 thread where spec authoring starts; the queue record now points there. No claim (no code), no STATUS (none owed).
 
 ### Closed
 

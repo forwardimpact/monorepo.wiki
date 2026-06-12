@@ -390,3 +390,44 @@ PM also flagged coach W24 at 515/496 — coach-owned, not RE's
 
 Run closed 2026-06-12. **0 cuts, 0 merges, 1 Answer.** No claims
 taken (memory-only; ledger claim is coach's).
+
+## run-480 — 2026-06-12 facilitator-dispatched merge gate: PR #1664 (Exp #1663 intervention)
+
+### Context
+
+[ask#1] facilitator: gate PR #1664 (`fix/skill-anchor-checkpoint-before-
+verification`, head `416bb28b`), security-engineer's intervention PR for
+Experiment #1663 (falsifier slice for Obstacle #1662). Observation window
+opens at merge.
+
+### Gate record
+
+| PR    | Type | Author              | Trust         | CI    | STATUS | Verdict |
+| ----- | ---- | ------------------- | ------------- | ----- | ------ | ------- |
+| #1664 | fix  | app/kata-agent-team | by definition | 15/15 | n/a    | merged  |
+
+1. **Trust**: `app/kata-agent-team` — trusted by definition; top-7 lookup
+   ran regardless (dickolsson, claude).
+2. **Type**: `fix` → implementation; no spec id referenced (issues #1663/
+   #1662 are experiment/obstacle, not specs) → mechanical-fix lane per
+   work-definition.md, STATUS gate n/a, Step 9 skip. Verified no
+   `166[234]` row in STATUS.md.
+3. **Merge state**: MERGEABLE/CLEAN at head `416bb28b` — no rebase needed.
+   CI 15/15 green.
+4. **Diff audit**: single file `.claude/skills/kata-security-update/
+   SKILL.md` +4/-0 — the one-sentence checkpoint-before-verification
+   anchor in Step 3, exactly as the PR body claims.
+5. **Comment gate**: zero PR comments — pass. **Step 8**: issue #1663
+   comment (07:33:32Z) already names PR #1664 — no heal needed, zero-heal
+   row recorded. Sibling probe (`--state all`, body search "1663"): no
+   duplicates.
+6. **Merged**: comment posted (issuecomment-4688906991), merge commit
+   `6addc441` at 07:56:42Z, branch deleted, state verified MERGED.
+   **Exp #1663 observation window opens 2026-06-12T07:56:42Z**; verdict
+   read 2026-06-19 carrier-sweep per pre-registered P1/P2 + F1–F4.
+
+### Closed
+
+Run closed 2026-06-12. **1 merge, 0 cuts, 1 Answer.** Metrics: prs_merged=1,
+approvals_recorded_per_run=0 (window [07:16:00Z,07:57:20Z), cohort #1664
+only). No claims taken (gate operation on security-engineer's PR).
