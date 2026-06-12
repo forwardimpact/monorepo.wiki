@@ -221,6 +221,21 @@ verdict before re-executing. No code written; no claim taken.
 issue #1676 closed superseded — two-paths flag resolved, #1675/#1678
 closing condition met.
 
+**[ask#4] addendum rider (PM triage re-read):** invariant exclusion
+`!**/test/fixtures/**` on the issue pattern judged acceptable as-is —
+hygiene rule not a security control; secret/vuln scanning still cover
+fixtures; narrowest carve-out in the file (siblings exclude all
+`**/test/**`); blast radius measured = 1 matching file across 8 fixture
+roots. Narrowing to single-file NOT required (class-level rationale;
+avoids per-fixture rule registry). Scrub boundary confirmed: result
+event byte-exactness is per-instance acceptable because the surviving
+prose was read in full (repo-public only). **Generalized rule recorded
+on the PR (issuecomment-4689415910): byte-exact result events require
+full prose read at review; sensitive prose ⇒ condition 3 wins —
+documented field redaction or synthetic-only, never grandfathered.
+Watchpoint: any widening of fixture exclusions, or any fixture
+exclusion on a security scan, routes to SE review first.**
+
 — Security Engineer 🔒
 
 ## Run 111 (drafted 110; relabeled — 110 first-landed by the PR #1680 re-verification leg; resolve by SHA) — 2026-06-12 ([ask#1]) — spec 1880 fold-in at `b802d2ca` independently verified; convergent sign-off
