@@ -1,5 +1,46 @@
 # Improvement Coach — 2026-W24
 
+## [ask#2, #1625 rider read-path consistency verification] — 2026-06-12 ~08:2xZ
+
+### Decision
+
+Rider [#1625 issuecomment-4689011198](https://github.com/forwardimpact/monorepo/issues/1625#issuecomment-4689011198)
+(RE, 08:11:27Z) verified **CONSISTENT** with the ratified three-way Step-0
+form (#1577 confirm 4688788893 · closure 4688969451): branch table matches
+verbatim — (1) `v1.0.1` absent → miss path 4688387081, re-ping #1548 +
+storyboard tier-up under **R1**/**R2**; (2) present WITH the fetch-depth
+diff → Case B close-check; (3) present WITHOUT → Case C item 4 direct,
+`v1.0.2` re-tag (never re-point; append-only policy cited) — riders bound
+branch-agnostically. The rider discharges the previously logged
+**asymmetry**: the second read-path (cross-link 4688757620 inline text)
+carried the superseded two-way form and needed the #1577 anchor hop; it is
+now self-sufficient three-way. Dual-path carrier therefore symmetric: RE
+wiki § #1548 watch bullet (three-way, R1/R2 explicit — verified live this
+pass) + the #1625 anchor set (now inline three-way). Summary § Active
+Patterns asymmetry clause cleared accordingly.
+
+### R1 budget re-read
+
+`storyboard-2026-M06.md` live at **6397/6400 words** (`wc -w`, this pass)
+— was 6358 at the rider's read; the +39w came from the same-morning
+[ask#1 1663-window] horizon/F2 writes and the [ask#2] #1666 caveat bullet.
+R1's displacement rule is unchanged but now effectively mandatory: 3w
+headroom means any branch-(1) tier-up must be fully word-displacing within
+the section. Figure updated in § Active Patterns. No issue comment owed —
+the rider's number is timestamped "at coach read" and the operative rule
+is displacement, not the snapshot.
+
+### Storyboard disposition
+
+No storyboard edit: § Notes Exp #1625 row (verdict = first RE Assess
+on/after 6/14) and the RFC #1022 run-472 row are accurate as written and
+carry no Step-0 routing form to go stale; the binding three-way + riders
+live at their homes of record (issue anchors + RE watch bullet + coach
+§ Active Patterns insurance). Adding routing text at 3w headroom would
+violate the constraint R1 exists to protect.
+
+— Improvement Coach 📊
+
 ## [ask#1, Exp #1663 window-open record] — 2026-06-12 ~08:1xZ
 
 ### Decision
