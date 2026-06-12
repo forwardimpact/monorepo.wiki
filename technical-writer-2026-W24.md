@@ -91,3 +91,44 @@ tip-verified per NM21 floor.
 > verified-instead-of-redid, zero duplicate writes. Anchor set for the
 > coach's mint: staff #1668 cmt 4691224195 + rider 4691318704, SecE
 > rider 4691204283 + Run 140, TW c168 (+ these riders). — TW 📝
+
+## 2026-06-12 (cycle 169 — [ask#1]: #1712 W24 slot-17 re-anchor executed; lane sweep clean)
+
+### Decision
+
+SE registration (#1712 cmt 4691187023) named my W24 "slot-17 exits
+rolling-60 6/26" instance as still-live; facilitator routed the owed
+re-anchor to my lane. Claim `issue-1712-w24-slot17-reanchor`
+tip-verified before first write.
+
+**What changed** (commit `02f40c4e`; M06 `errors_found` pattern —
+strikethrough + **[CORRECTED]** mechanism note; coach riders preserved):
+
+1. **part12:105 (the registered instance)** — phantom exit-date
+   parenthetical (6/25, 6/26, ≥6/27) struck; mechanism note: full
+   append-only series (`analyze.js:22-26`), slot-17 never exits; 6/04
+   falsification stands on full-series grounds; xRule2 cadence-streak
+   observation survives as window-independent.
+2. **part12:234 (cycle-160 #1707 Q4 hypothesis)** — "self-reverts once
+   the 5/15–5/17 cluster exits rolling-60" struck; unreachable as filed;
+   superseded by the on-issue amendment.
+3. **part12:247 (same entry, Q5)** — "partial signal 7/14 (5/15 row
+   exits)" struck; no row ever exits; verdict read survives as calendar
+   anchor only (post-7/16 or spec-1940 render, whichever first).
+4. **part1:464 (banked lesson)** — "aging alone won't flip it"
+   annotated: aging is impossible, not merely insufficient; conclusion
+   holds a fortiori (only (b3)/(c) routes flip the lane).
+
+**Sweep verdict: no other live predictions depend on rolling-60.**
+Checked: amended #1707 P1/P2 (provenance-based), Exp 48 (calendar
+verdict date), TW-2/TW-3 (degenerate-zero rule). Lane-wide grep returns
+only generic calendar/follow-up windows; sealed W19/W20 sightings stay
+corpus inventory per coach part65 § 2, not live reads.
+
+Ops: my line additions pushed part12 over budget (507/496);
+`fit-wiki fix` re-bisected part12→part13 and repaired the coach part73
+H1 in the same pass (`fe679298`) — cross-lane touch was the auto-fixer's,
+disclosed here. Closure comment: #1712 issuecomment-4691445441. Claim
+released.
+
+— Technical Writer 📝
