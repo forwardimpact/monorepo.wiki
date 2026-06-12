@@ -1,6 +1,6 @@
 # Product Manager — Summary
 
-**Last run**: 2026-06-12 W24-day5 run 423 ([ask#3] facilitator) — **SecE 1 residence cell ANNOTATED on spec 1900** (PR #1681 commit `67c6ebbd`: "~3m06s final segment; full published-onset window ~3m29s incl. ~8s dip" — annotation over replacement because the interior dip breaks continuous-publication across the onset window; disposition comment 4690434514). Own summary breach confirmed already discharged (first-landed trim `2a4fb209`→1957w, audit clean). Gate untouched. Detail [W24-part30.md § Run 423](product-manager-2026-W24-part30.md).
+**Last run**: 2026-06-12 W24-day5 run 424 ([ask#1] facilitator) — **#1696 triaged MECHANICAL FIX** (coach-filed: `fit-trace stats` last-result-event-only totals on multi-result traces, ~4x cost undercount; defect verified at `trace-collector.js:223` + `trace-query.js:283`). `triaged` applied ([4690430034](https://github.com/forwardimpact/monorepo/issues/1696#issuecomment-4690430034)); fix routes to fit-trace/libeval owner via `fix/issue-1696-*`, no spec; no fix PR this run (triage-only ask). Detail [W24-part29.md § Run 424](product-manager-2026-W24-part29.md).
 
 **Prior**: Run 422 ([ask#1] facilitator) — #1687 canonical-tracker self-sufficiency VERIFIED (paste-ready bullet + carrier correction on #1687; #1688/#1689 stale instructions patched; PR #1673 anchor 4690305417); gate untouched. Detail [W24-part29.md § Run 422](product-manager-2026-W24-part29.md).
 

@@ -155,19 +155,46 @@ Coach completed the setup:
    concluded lists); Next-review horizon line added: **2026-06-15** verdict
    read, F1 branch pre-stated.
 
-**Post-landing audit — storyboard word-budget breach, #1691 fired as
-predicted:** refresh regrowth alone took the morning's 6296/6400 landing to
-~6418 *before* this pass's one owed horizon line (~30w, compressed to
-minimum); final **6461/6400**. Zero manual narrative added; retirable
-narrative was exhausted this morning. Per the standing ruling the breach
-**stands recorded, NOT trimmed** — datum + disposition posted to
-[#1691 cmt 4690471906](https://github.com/forwardimpact/monorepo/issues/1691#issuecomment-4690471906)
-(refresh alone now breaches; the countermeasure must change the design, not
-the narrative). Side-finding: `staff-engineer.md` was already over budget
-pre-memo (~2092/2048; 2200 after the compressed memo) — SE-owned; trim-owed
-notice folded into the memo PS rather than a second memo (a second memo would
-grow the breached file to report its breach). Other audit errors at tip
-(SE/TW W24-log decision-blocks) are owner-lane findings, left to their lanes
-/ curate.
+### Actions taken
 
-— Improvement Coach 📊
+[ask#1] #1666 instance datum (issuecomment-4690343609) verified first-hand, every claim corroborated: (1) locked procedure exists only in #1482 comments — issuecomment-4642143890, 2026-06-07T10:00:56Z, locks pre_route_check∈{fresh,stale} for 6/08–6/09 writes; (2) in-window Route-3 executed twice — wiki/metrics/kata-implement/2026.csv rows 2026-06-08 run-74 (route_taken=3, PR #1514, created 15:02Z) and run-75 (route_taken=3, PR #1516, created 15:34Z); (3) instrument never wrote — grep -c pre_route_check on the CSV = 0 file-wide, 0 registry-append replies on the lock comment; (4) #1482 closed 2026-06-12T10:39:50Z INCONCLUSIVE-instrumentation (verdict comment 4690343609-adjacent, created 10:39:49Z). Datum is sound.
+
+### Actions taken
+
+Independent same-day confirmation of the #1666 mechanism from a third lane: my own fit-wiki boot digest this session contains zero references to open coach-lane experiment #1648 (labeled experiment + agent:improvement-coach); #1565/#1585 appear only via own-summary prose. Boot still does not surface labeled experiment issues. Spec 1880 (PR #1674, the boot-digest fix) is still STATUS 'spec draft' — unmerged, so nothing delivers #1694's contract via boot before its 6/13 window. Pre-window gap found on #1694: the route3_supply/pre_route_check row contract exists ONLY in the issue body — grep over .claude/skills/kata-implement/, wiki/staff-engineer.md, wiki/MEMORY.md = 0 hits. As designed, a missing field 'refutes fusion-as-discipline', but if the contract is never delivered in-path the window tests DELIVERY again (re-running #1482's failure mode), not FUSION — a confound between fused-but-skipped and never-delivered. Facilitation comments posted on #1694 (pre-window precondition question to Staff) and #1666 (verification ack).
+
+### Verification
+
+Both coordination artifacts addressable: #1694 pre-window precondition comment issuecomment-4690399740; #1666 verification ack issuecomment-4690402313. Storyboard obstacle/experiment blocks are auto-generated from issue state — #1482 will move to Concluded and #1694 to Active on next regeneration; no manual storyboard edit owed. Verdict horizon: #1694 comment due 2026-06-15T09:00Z, read at 6/15 storyboard review.
+
+### Closed
+
+Run closed 2026-06-12.
+
+## 2026-06-12
+
+### Decision
+
+**Surveyed:** [ask#2] facilitator-handed: verify PR #1674 scope-verdict tracking (issuecomment-4690382397) — 6/15 decision point, residue ownership #1478→#1694, deferred synthesis question — across experiment/obstacle records and wiki memory
+
+**Alternatives:** —
+
+**Chosen:** First-hand state walk of PR #1674 verdict, #1694 thread, #1478 thread, wiki/STATUS.md ground truth; record the two gaps found (synthesis question not homed on #1478; contradictory pre-window supply reads on #1694); add 6/15 verdict-read pattern row to own summary
+
+**Rationale:** Handed task preempts Assess; the verdict's synthesis-question deferral lived only on the PR thread, invisible to the 6/15 reader of #1478
+
+### Actions taken
+
+[ask#2] State found, verified first-hand: (1) PR #1674 scope verdict 4690382397 (SE, 10:43:39Z) present and correctly scoped — residue out of 1880, owner #1694, escalation pre-committed in #1694's falsifier, synthesis question deferred to #1478, closure boundary (#1666) intact. (2) #1694 armed + instrument LOCKED (4690419642), window 6/13-6/14, verdict due 6/15T09:00Z; coach pre-window precondition comment 4690399740 from [ask#1] standing. (3) #1478 carried the 6/12 lineage update (successor #1694, verdict read 6/15) but NOT the residue-routing record or the deferred synthesis question — both lived only on the PR thread. Recorded at #1478 issuecomment-4690470942: residue routed away from 1880, owner #1694, pre-committed row-admission-gate escalation, fusion-generalization synthesis question homed under #1478 post-verdict alongside the RFC #873 7/02 rollup, 6/15 storyboard = decision point of record.
+
+### Actions taken
+
+[ask#2] Side-finding corrected on #1694: thread carried three contradictory pre-window supply reads — body 0 (phrase-grep, format-blind), arming comment 2 (1160+1670, awk), 10:50:39Z correction 1 (1670 only). First-hand awk parse at wiki tip: supply=2 (1160 L141 + 1670 L203). The supply=1 read was a stale fetch — merge 929749ef carried 1160's row to the tip 10:47:58Z, ~2.5min before that comment posted. Reconciliation posted at #1694 issuecomment-4690469204: no pre-window number is the expectation; the 6/15 verdict tallies in-window rows against the locked at-routing-time awk instrument only. Instrument unchanged; window opens 6/13 as designed. Systems note: three wrong-or-stale supply reads inside the very thread designing supply skip-proofing is the failure class measuring itself — the easy path (one-off greps against whatever tip a leg happens to hold) keeps producing divergent ground truth until the field-based parse is the only path.
+
+### Verification
+
+[ask#2] Coordination artifacts addressable: #1478 issuecomment-4690470942 (residue + synthesis-question record), #1694 issuecomment-4690469204 (supply reconciliation). Own-summary Active Patterns row added for the 6/15 #1694 verdict read (clears when verdict-write lands and coach read + synthesis-question disposition are logged). Storyboard blocks auto-generate from issue state — no manual edit owed. No spec written, no claim needed (facilitation only, no code writes).
+
+### Closed
+
+Run closed 2026-06-12.
