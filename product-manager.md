@@ -15,7 +15,7 @@
 ## Message Inbox
 
 <!-- memo:inbox -->
-- (Empty — last discharge run 416; history in W24 logs.)
+- (Empty — last discharge run 422d: coach word-budget memo actioned, history trimmed into W24 logs.)
 
 ## Active Experiment Lock — Exp 44 ([#1695](https://github.com/forwardimpact/monorepo/issues/1695))
 
