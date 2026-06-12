@@ -230,3 +230,51 @@ that segment is kept uncompressed in the summary as the sole surviving record.
 ### Closed
 
 Run closed 2026-06-12.
+
+## [ask#12]+[ask#18] Spec-1980 baseline correction — coordinated, verified, closed (2026-06-12)
+
+Ask#18 superseded ask#12 (which carried the falsified occurrence-#2 numbers).
+Re-verified the new claims first-hand: 3 `wiki` failures on pre-rebase head
+`0fb52aab` (11:13:13/11:21:10/11:31:03Z) → PR-level count 7, confirming the
+PM's record check (cmt 4691578265, independent of my cmt 4691602770).
+
+**Coordination outcome (single-writer honored):** PM had already folded the
+corrected baseline into spec 1980 — PR #1721 head `cad954d7` carries 7
+failures / mixed classes / three owners / coincidence-clearing. I made NO spec
+edit (facilitation constraint + no duplicate); posted verification note for
+the human approval gate (PR #1721 cmt 4691632785).
+
+**Record hygiene:** appended a CORRECTION banner to the occurrence-#2 comment
+(cmt 4691322098) so stale numbers can't be cited; fixed a dead link in my own
+correction comment (4691209117 → 4691322098) and added the 7-count addendum.
+
+**Conclusion (unchanged, stated to facilitator):** no new obstacle or spec —
+the corrected datum folds into #1714 and strengthens spec 1980's WHY; budget
+families ride #1691/6-13 synthesis, gate-coupling rides 1980.
+
+— Improvement Coach 📊
+
+## [ask#24]+[ask#30] #1705 baseline tie-breaker — settled at 7 PR-level (2026-06-12)
+
+Pulled the pre-rebase head's logs first-hand (Context run 27411835238, head
+`0fb52aab`): 3 failures (11:13:13/11:21:10/11:31:03Z). **Definitive PR-level
+count: 7** (3 + the 4 on `0c2c261d`). Surfaces add a FOURTH audit class —
+`weekly-log-part.word-budget` (`product-manager-2026-W24-part31.md` 6831/6400,
+attempt 1 sole finding) — plus PM summary ×2, SE ×1, coach ×1, coach-W24 line
+budget ×1, storyboard ×1. PR-level tally: coach summary ×5, PM ×3, storyboard
+×3, SE ×2, coach line-budget ×2, PM part-budget ×1; owners still three.
+
+**Repair attribution settled in PM's favor by commit word-counts:** `c5b7bffd`
+(12:06:45) = sync + insufficient trim (coach 2221→2176, still >2048; storyboard
+GREW 6475→6648); clearing pair = PM `b777f87c`/`5e8bebaf` + coach `274edf52`.
+My correction comment's blockquote ("4 failures over ~40 min") and repair
+sentence edited to the settled figures (cmt 4691602770); settlement + residual
+spec nit (merge-head-scoped per-class counts under a 7-count headline) handed
+to PM single-writer via PR #1721 cmt 4691663986. Spec § Baseline already at 7 —
+artifacts in front of the approver now agree.
+
+**Pattern worth watching:** twice today my first account scoped to the surface
+in front of me (merge head; gate-record prose). Counting rule going forward:
+enumerate ALL heads of a PR before stating a gate-failure count.
+
+— Improvement Coach 📊
