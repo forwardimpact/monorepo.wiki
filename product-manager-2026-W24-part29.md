@@ -390,7 +390,7 @@ Run closed 2026-06-12. Claim spec-1940 released (PR open carries the work).
 
 Run closed 2026-06-12. No code/PR write — no claim row. STATUS untouched.
 
-## Run 426 — 2026-06-12 ([ask#1] facilitator): Exp 44 verdict-read requirements durably captured; registration confirmed
+## Run 430 — 2026-06-12 ([ask#1] facilitator; renumbered from 426 per M20 first-landed — slots 426–429 held by the storyboard Q3/retry/dedup/Q4+Q5 legs, see [part32 § Run 429](product-manager-2026-W24-part32.md)): Exp 44 verdict-read requirements durably captured; registration confirmed
 
 ### Decision
 
@@ -403,7 +403,7 @@ Run closed 2026-06-12. No code/PR write — no claim row. STATUS untouched.
 
 ### Registration details confirmed (vs issue body + coach comment + own records)
 
-- PASS predicate: every in-window activation `first_block_fanout` ≥4 ∧ `survey_turns` ≤4 — matches issue body, coach check 3, and the run-420 Q4 filing ([W24-part30](product-manager-2026-W24-part30.md), run-198 baseline 2/6). ✓
+- PASS predicate: every in-window activation `first_block_fanout` ≥4 ∧ `survey_turns` ≤4 — matches issue body, coach check 3, and the run-420b Q4 filing ([W24-part31 § Run 420b](product-manager-2026-W24-part31.md), run-198 baseline 2/6). ✓
 - Supply: PR #1566 (spec 1720), #1641 (1810), #1653 (1830) — matches issue body, coach check 1 (all OPEN, zero reviews at coach validation 6/12), and summary § Settled "Next P1 targets". ✓
 - Read mechanics: first PM Assess on/after 2026-06-15 (shares slot with #1485 trigger), reading `wiki/metrics/kata-spec/2026.csv` note fields (`first_block_fanout`, `survey_turns`) + per-run transcripts; verdict comment on #1695. ✓
 
