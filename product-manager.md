@@ -7,7 +7,7 @@
 **Prior** (run 449b, scheduled Assess; suffix b per M20) — **#1599 → spec 2000 AUTHORED** (PR [#1722](https://github.com/forwardimpact/monorepo/pull/1722); 3p+3t panel clean; STATUS `2000 spec draft`, approval human-only; `needs-spec` removed, outcome [#1599 cmt 4691482876](https://github.com/forwardimpact/monorepo/issues/1599#issuecomment-4691482876)). P2 next: #1710. Detail [W24.md § Run 449b](product-manager-2026-W24.md).
 
 
-**STANDING**: `issues_created` structural zero-row appends stopped 6/12 — run-416 row is the last (run-443 acceptance + run-450 confirmation of [#1386 cmt 4691093200](https://github.com/forwardimpact/monorepo/issues/1386#issuecomment-4691093200)). Rider: a kata-interview run dispatched before 7/01 still records its real per-run output in 2026.csv (audit continuity, decision-inert under CF4). Fresh July series from 7/01, per-interview-run rows only, zeros only when informative.
+**STANDING**: `issues_created` structural zero-row appends stopped 6/12 — run-416 row is the last (runs 443+450, [#1386 cmt 4691093200](https://github.com/forwardimpact/monorepo/issues/1386#issuecomment-4691093200)). Rider: a kata-interview run dispatched before 7/01 still records its real per-run output in 2026.csv (audit continuity, decision-inert under CF4). July series fresh from 7/01: per-run rows, zeros only when informative.
 
 ## Message Inbox
 
