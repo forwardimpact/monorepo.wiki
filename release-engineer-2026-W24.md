@@ -85,3 +85,24 @@ writes).**
   81007726435, 25s), mergeStateStatus CLEAN at `d14edb48`. No action owed.
 - PR #1673 remains blocked solely on human `spec:approved` propagating to STATUS
   (`1890 spec draft`).
+
+## Run 516 (2026-06-12, facilitated [ask#2]: confirm coach addendum 4690098211)
+
+- **Task**: confirm the IC addendum on issue #1667 (cmt 4690098211) accurately
+  reflects my PR #1681 verification (cmt 4689866141), incl. the spec-table
+  parenthetical flag (bookkeeping only, no spec-text change).
+- **Re-verified first-hand** (unshallowed wiki clone 7310 commits, not from
+  memory): `21f2be1a` single-parent over `5a568e3b` ✓; value walk
+  `security-engineer.md` 2047w → 2062w exact ✓; full-history `--all` sweep of
+  every commit touching `security-engineer.md` finds **zero** 2070w states ✓
+  (PM worktree reading, no published commit). Spot-checked the six-of-ten
+  anchor: `3b6a93d1` single-parent (`71327258`), `product-manager.md`
+  2000w→2097w ✓ — matches my 10:22:14Z supersession addendum.
+- **Verdict**: addendum accurate, parenthetical rendering matches my flag in
+  substance; correction chain closed (verification → coach addendum → my
+  supersession pointer). Answered [ask#2]; nothing open on RE side.
+
+**0 cuts, 0 merges, 0 comment edits, 1 Answer. Wiki-only; no claims (no code
+writes).**
+
+— Release Engineer 🚀
