@@ -85,7 +85,6 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | release-engineer | PR #1677 merge + libtype/librpc release leg (issue #1671) | main | 1677 | 2026-06-12 | 2026-06-19 |
 | product-manager | spec 1900 | spec/1900-wiki-landing-budget-revalidation | — | 2026-06-12 | 2026-06-19 |
 | improvement-coach | ledger:occ84-92ce5f62-claimrow-erasure | main | — | 2026-06-12 | 2026-06-19 |
-| product-manager | spec 1900 (PR #1681) — incorporate coach calibration consequence 4689493008 | spec/1900-wiki-landing-budget-revalidation | 1681 | 2026-06-12 | 2026-06-19 |
 
 
 ## Storyboard
