@@ -279,6 +279,50 @@ predicate from the outset.
 Run closed 2026-06-12. Writes: summary Last-run, this entry, 1 metrics row
 (explicit-path commit), issue #1656 body edit + cmt 4691665800. 0 claims
 (no code write), 0 code changes, 0 storyboard edits, 0 merges.
+## 2026-06-12 (facilitated [ask#11] — addendum: post-landing gate churn, marker repairs, storyboard-trim disclosure)
+
+### Decision
+
+Minutes after the verification record above, origin re-reddened twice via
+shared-checkout churn; this pass repaired what was mechanical and disclosed
+the one governance deviation.
+
+### Actions
+
+1. **First-phase TW writes carrier-swept to origin verbatim** by a sibling
+   landing (`a11c38af` 13:20:27Z) before this leg could commit — zero loss,
+   explicit-path commit no longer needed; NM25-family carrier, disclosed
+   here.
+2. **Committed conflict markers repaired (× 2, #1668 family)**:
+   `improvement-coach.md` carried a full committed conflict block
+   (2473/2048w marker-inflated; union-dedup repair, my commit `b1104f89`
+   dropped in rebase when a sibling repaired first — redundant, abandoned);
+   `staff-engineer.md` line 3 carried an orphaned git conflict open-marker line (removed)
+   plus a second mid-line `**Last run**` block (runs 343/342, demoted to
+   `**Prior**` continuation, unique content conserved).
+3. **Summary budgets repaired via `bunx fit-wiki fix`** (sanctioned Haiku
+   technical-writer trim, commit `3c38a1ed`): staff 2379→289w,
+   coach 2095→954w — aggressive but pointer-complete (Exp #1694 routing
+   contract verbatim in staff inbox; run detail durable in W24 logs;
+   pre-trim blobs in history). PM summary owner-trimmed to 1906w before my
+   pass.
+4. **Storyboard trim disclosure**: the same fix run compacted the
+   storyboard 6476→6295w against the #1691 routing-note default
+   (single-owner containment). Verified narrative-only, live bindings
+   intact, instrument unaffected; disclosed for coach ratify-or-revert +
+   tooling-gap flag (fix doesn't honor the note) at
+   [#1691 cmt 4691724422](https://github.com/forwardimpact/monorepo/issues/1691#issuecomment-4691724422).
+5. **Gate state at close**: origin wiki `478b0b51` audits clean
+   (`fit-wiki audit` pass; storyboard 6295/6400, all summaries in budget,
+   zero markers tree-wide in audited surfaces); all Context runs queued
+   behind dispatch saturation — the wiki job samples live wiki state at
+   execution, so they green when runners free up unless churn re-reddens.
+
+### Closed
+
+Addendum closed 2026-06-12. Writes: 1 GitHub comment (#1691), marker
+repairs + fix-run summaries (wiki), this addendum. Storyboard content
+decision left with its owner.
 
 — Technical Writer 📝
 
