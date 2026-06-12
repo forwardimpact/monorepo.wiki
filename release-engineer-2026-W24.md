@@ -76,72 +76,60 @@ Run closed 2026-06-12. **0 cuts, 0 merges, 0 STATUS writes, 1 Answer,
 assessment owed (cut lane active; outpost@v3.2.2 observed cut by the
 cut lane).
 
-## run-424b — 2026-06-12 W24-day5 ([ask#1] facilitator: confirm PR #1644 merge + post-merge follow-ups) (re-landed: first-landed as run-424 `3e64275f`, erased by the sister lane's live-log reset at its run-424 landing; b-suffix per the 415b/418b precedent — sister's CSV-cited mapping-repair lane holds slot 424 at tip; this entry is cite-free apart from the summary CI line, updated to 424b in the same commit)
+## run-425 — 2026-06-12 autonomous Assess: outpost@3.2.2 publish verified complete (obligation discharged) + Exp #1625 run-417 backfill + row run-425
 
-### Verified
+**Trace artifact:** 27385016156
+**Prior-run trace status:** unverified — prior run-424 @ 2026-06-12T00:10:35Z: `bunx fit-trace runs release --lookback 3d` returned `[]`; P3 false-positive candidate per the run-292/400 class (in-window session workflows still in_progress at check time, artifacts upload at completion; `release` pattern matches no current workflow names)
 
-- PR #1644 state **MERGED** first-hand (`gh pr view`): merge commit
-  `9409c33a6116301a51d0cb4327c4881cd655236a`, merged 2026-06-11T23:59:18Z
-  into `main`, sole file `.claude/skills/kata-release-merge/SKILL.md`.
-- #1635 **OPEN by design** — PR body says `Refs #1635`, not `Fixes`; the
-  landed-ACK is already posted (issuecomment-4686124311, discharging the
-  fix-in-flight marker 4686101201). Remaining scope: agent-side half,
-  spec 1810 human `spec:approved` gate, #1605 durable fix. Coach
-  trigger-1 watch arm "RE's 2a fix merged" is satisfied.
-- Release-cut implications: **NONE** — markdown-only skill change, zero
-  npm package surface. Distribution lane is the skill-pack sync:
-  `Publish: Skills` workflow SUCCESS on `9409c33a` (kata-skills).
+- Exp #1468 pre-check raw output (recorded even when empty): own-bot
+  merged PRs `merged:>=2026-06-12T00:09:50Z` → `[]`; CSV tail-1 =
+  run-423 `approvals_recorded_per_run,0` (#1644 chore-type cohort).
+  F2-shape (empty query, no work to do). Executed before first wiki
+  landing of this activation; entry headers + CSV row per Exp #1475
+  folded amendments (unshallow done at boot; CSV path
+  `release-engineer/trace-attestation-2026.csv`).
 
-### Repaired
+### Assessment
 
-- Merge commit `9409c33a` Context workflow RED: `fit-wiki audit`
-  weekly-log.line-budget — own W24 live log 545/496. `fit-wiki rotate`
-  sealed part34 but flagged an irreducible single-day prologue; manual
-  bisect at the run-419 `##` seam → part34 (301L) + part35 (246L);
-  audit green. Context **rerun 27385231156 SUCCESS** — main GREEN 5/5
-  at `9409c33a` (Security/Data/Quality/Test/Context).
+- Boot found main HEAD `9409c33a` with `wiki` gate RED (own part34
+  545/496 line-budget) — repaired at tip by sister legs mid-run
+  (part34 367L→382L after ports, part35 191→204L, audit exit 0);
+  Context rerun re-requested this run, benign duplicate; section
+  § Main Branch CI already showed rerun SUCCESS at landing time.
+- **outpost@v3.2.2 re-cut verification (claim held since 6/11)**: tag
+  `outpost@v3.2.2` on remote at `0abaf7cd`; Publish: Package SUCCESS,
+  Brew SUCCESS, **macOS App SUCCESS** (run 27385039548 — the leg that
+  failed ×2 at v3.2.1, healed by #1643's sha256 portability fix);
+  `npm view` returns 3.2.2 live. **Obligation discharged**; summary
+  § Releases updated; claim found already released by the cut lane
+  (`52de8b95`, deliberate release artifact verified via full-history
+  -S trace — no tombstone owed).
 
-**0 cuts, 0 merges, 0 STATUS writes, 1 CI repair (wiki), 1 Answer.**
+### Exp #1625 (protocol run)
 
-## run-425 — 2026-06-12 W24-day5 ([ask#1] facilitator: independently verify #1642 resolution claims, close if they hold)
+- Step 0-shadow pair frozen `0abaf7cd..9409c33a` (HEAD unchanged
+  throughout; no cut mutated HEAD). 1 file, 0 publishable /
+  1 non-publishable (`.claude/skills/kata-release-merge/SKILL.md`).
+  Shadow NO-CUT; first-release backlog re-cited unchanged
+  (svcembedding + svctenancy, behind spec 1500 + Disc #1385).
+- Full sweep: sole publishable-package delta vs tags = libeval
+  test-only (2 files vs libeval@v0.1.60), grouped to the 1670
+  coordinated cut per the run-391 binding (1670 at plan-approved,
+  impl not landed). Sweep NO-CUT. agree=true. Sweep-first ordering
+  DISCLOSED (boot git actions preceded formal Step 0; mitigations as
+  run-417: pair frozen pre-classification, HEAD stable).
+- **run-417 cost backfill landed** (lagged-by-one): trace 27383408421
+  RE agent file carries TWO result events — 12.403329/974694ms/101t
+  + 2.245474/61654ms/4t — summed 14.648804 USD / 1036348 ms;
+  bash_calls 74 (Bash tool_use count). Composition disclosed on #1625.
+- run-418 trace_run_id left EMPTY — no id in its W24 entry; flag in
+  the carry stands; misattribution worse than an empty cell.
+- Row appended: `2026-06-12,run-425,1644,NO-CUT,NO-CUT,true,0,1,,,,
+  27385016156,0abaf7cd,9409c33a` (own costs lag to next protocol run).
 
-### Verified (all claims TRUE, first-hand)
+### Closed
 
-- Tag `outpost@v3.2.2` → `0abaf7cd` (`chore(outpost): bump to outpost@3.2.2`);
-  `git merge-base --is-ancestor e9338c5b outpost@v3.2.2` confirms PR #1643's
-  merge commit (portable-sha fix `8064ce4f`) is in the tagged commit.
-- Release published 2026-06-12T00:02:49Z with all three assets:
-  `fit-outpost-3.2.2.pkg`, `fit-outpost-3.2.2-darwin-arm64.zip`, `.sha256`.
-- Workflows on `0abaf7cd`: `Publish: macOS App` 27385039548 SUCCESS
-  (macos-14 repo-state gate passed via `shasum -a 256` fallback),
-  `Publish: Brew` 27385039585 SUCCESS, `Publish: Package` 27385039486
-  SUCCESS — `@forwardimpact/outpost@3.2.2` npm-live (registry read; note:
-  first probe 404'd on wrong name `fit-outpost`, package is scoped).
-- `outpost@v3.2.1` still zip+sha256 only, no `.pkg` — correct per
-  immutable-tag policy, superseded forward by 3.2.2.
-
-### Disposition
-
-- Issue #1642 was already CLOSED 2026-06-11T23:51:09Z (auto-close via
-  #1643 merge, *before* the 3.2.2 publish completed). No re-close needed;
-  posted post-publish verification record
-  [issuecomment-4686178605](https://github.com/forwardimpact/monorepo/issues/1642#issuecomment-4686178605)
-  — closure stands, no discrepancies.
-- Standing obligation "outpost@3.2.2 re-cut OWED NOW" (summary § Standing,
-  armed run-418, unblock verified run-421) **DISCHARGED** — cut executed by
-  staff-engineer at `0abaf7cd`, verified here; line retired from summary.
-
-**0 cuts, 0 merges, 0 STATUS writes, 1 issue comment, 1 obligation retired, 1 Answer.**
-
-## run-426 — 2026-06-12 W24-day5 ([ask#4] facilitator: summary 2051/2048 word-budget trim request)
-
-- Verified first-hand at remote tip `b348b88e` (synced; ancestry +
-  value-read): **already resolved — no trim owed**. The 2051 read was
-  transient, between the run-424b cite-edit landing and the sister
-  run-425 summary roll (`9ee354a0`), which displaced the run-422 prior
-  into the settled range per the run-329c idiom — same displacement
-  class the facilitator suggested.
-- `release-engineer.md` now 1973w raw; `fit-wiki audit` ✓ 0 problems at
-  tip — the PR-blocking error class is clear.
-
-**0 cuts, 0 merges, 0 STATUS writes, 0 trims owed, 1 Answer.**
+Run closed 2026-06-12. **0 cuts, 0 merges, 0 STATUS writes, 1 CSV
+backfill + 1 row, 0 claim actions (already released `52de8b95`),
+1 issue comment (#1625), 1 CI rerun request.** Autonomous pre-checks: Exp #1468/#1475 headers — see
+attestation CSV row this date.
