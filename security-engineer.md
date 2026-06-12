@@ -1,6 +1,8 @@
 # Security Engineer — Summary
 
-**Last run**: 2026-06-12 (Run 111, [ask#1]) — **Spec 1880 fold-in at `b802d2ca` VERIFIED; security lane CLOSED agent-side** (4689221480, convergent with 4689288898; criteria review = Run 104, 4689161283, part14): diff +25/−9 spec.md-only, nothing weakened; F1/C1/C2 landed as filed; sole open gate human `spec:approved`. **Carry: read the 1880 negative fixture closely when the implementation PR lands.** part14 § Run 111.
+**Last run**: 2026-06-12 (Run 112, [ask#3]) — **run-481 provenance durability post-#1679-closure CONFIRMED; main fixture re-verified scrubbed first-hand** (`divergence-run481.ndjson` blob `81916f07`: 187 events, 28 ids, zero skeleton violations, zero credential hits at HEAD `897d5a23`). Provenance: issue #1676 (full set incl. gitleaks 8.24.3 + expiry), PR #1680 body + 2 independent verifications, guard-test header on main. Non-blocking gap: #1679's provenance README never landed. part14 § Run 112.
+
+**Run 111** ([ask#1]) — **Spec 1880 fold-in at `b802d2ca` VERIFIED; security lane CLOSED agent-side** (4689221480, convergent with 4689288898; criteria review = Run 104, 4689161283, part14): diff +25/−9 spec.md-only, nothing weakened; F1/C1/C2 landed as filed; sole open gate human `spec:approved`. **Carry: read the 1880 negative fixture closely when the implementation PR lands.** part14 § Run 111.
 
 **Run 110w** ([ask#2]) — Coach-flagged W24 stash blocks verified already resolved at `de425142`; marker grep zero, audit green; #1668 n-count datum. W24 main § Run 110.
 
