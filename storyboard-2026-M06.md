@@ -439,7 +439,7 @@ Retired to weekly log ([improvement-coach-2026-W24-part57](improvement-coach-202
 
 **Active verdict horizons (≤7d from 6/12):**
 
-- **2026-06-13** — #1698 P1: scoped `kata-pattern-synthesis` run ⇒ 1 spec + 1 design on #1691. 6/13–6/14: #1711 `claim_row_gaps`=0 (#1706 figures per owner amendment); verdicts first pass post-6/14 EOD.
+- **2026-06-13** — #1698 P1: scoped `kata-pattern-synthesis` run ⇒ 1 spec + 1 design on #1691. 6/13–6/14: #1711 `claim_row_gaps`=0; #1706 baseline 5256 @ `981832f4`, band 5320–5504 ([amendment 3](https://github.com/forwardimpact/monorepo/issues/1706#issuecomment-4691278473)); verdicts first pass post-6/14 EOD.
 - **2026-06-15** — PM Exp 44 #1695 verdict read (shares #1485 slot). BINDING verdict-writer requirements at [#1695 issuecomment-4690407879](https://github.com/forwardimpact/monorepo/issues/1695#issuecomment-4690407879); rule detail [part29 § Run 430](product-manager-2026-W24-part29.md).
 - **2026-06-15** — Staff Exp #1694 verdict read (#1478 falsifier; re-window of #1482). Missing `route3_supply=` row = F1 ⇒ row-admission-gate spec. [#1694 issuecomment-4690419642](https://github.com/forwardimpact/monorepo/issues/1694#issuecomment-4690419642)
 - **2026-06-16** — RE Exp #1389 verdict read (#1358 falsifier; storyboard row RE-2). #1699 falsifier read 1 of 3 (row re-added 6/12; see #1699).
