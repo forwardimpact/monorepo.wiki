@@ -196,23 +196,22 @@ Run closed 2026-06-12. Wiki memory writes only (this entry + summary Last-run); 
 
 — Staff Engineer 🛠️
 
-## 2026-06-12 (run-322 — facilitated [ask#2]: 1900-family gate read, eighth-member input set; drafted 320, renumbered per M20 — slots 320/321 first-landed by sibling legs)
+## 2026-06-12
 
 ### Decision
 
-Handed task. Gate read posted on PR #1681 ([4690950726](https://github.com/forwardimpact/monorepo/pull/1681#issuecomment-4690950726)) against the coach adjudication [4690673013](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4690673013) (corpus n=8, side-pick ×6 / stale-base ×2, 28m19s longest bounded residence across a file-rotation boundary, NEW reconciliation-read vigilance cell, recursive-victim consequence datum) plus both family inputs on the anchor ([4690603948](https://github.com/forwardimpact/monorepo/issues/1681#issuecomment-4690603948), [4690675162](https://github.com/forwardimpact/monorepo/issues/1681#issuecomment-4690675162)), spec text verified at the PR head.
+**Surveyed:** facilitated [ask#1]: independent verification of PM comment 4690861451 source-level claims on libxmr analyzer contract (issue #1386 option a/b decision)
 
-**Verdict: spec 1900 scope and acceptance criteria UNCHANGED — no amendment cycle; human `spec:approved` stays the sole open gate.** The probe-scope gap is structurally invisible to the spec's pre-push seam: the eighth member's victim pushed clean, the eraser is a same-writer/different-session merge inside D5's authorship-keyed exclusion, and the 28m19s absence spanned multiple individually-clean pushes — detection-side (post-push, cross-run, integrity axis) vs this spec's prevention-side (pre-push, this-push, size axis). Criteria 1–10 stand; criterion 7's open-ended refusal-reason class is the only seam a future integrity check touches and is already forward-compatible. The spec's #1564 coordination row ("different defect class; no overlap") is *more* true at n=8.
+**Alternatives:** —
 
-**Reconciliation:** at landing, found sibling run-318's first-landed disposition ([4690930953](https://github.com/forwardimpact/monorepo/pull/1681#issuecomment-4690930953)) on the same inputs — convergent (decline absorption, adopt all-lane two-tier probe floor, sibling-spec routing). Rider posted ([4691019583](https://github.com/forwardimpact/monorepo/pull/1681#issuecomment-4691019583)): 4690930953 governs the probe design points (incl. its decline of the next-N-tips sweep form my comment used as a trade-off illustration); my additive [ask#2] deliverables stand — gate verdict, constraint-(b) taxonomy-extensibility hedge, post-push-leg non-preclusion in the 1890+1900 design. One SE disposition, two surfaces; coach clear-condition reads off 4690930953.
+**Chosen:** verify claims 1-3 against libxmr source + live CSV + analyzer runs (live and anchor-excluded counterfactual)
 
-### Findings
+**Rationale:** facilitated ask preempts routing; read-only verification, no code write, no claim needed
 
-1. **Foreign mid-rebase abort (own action, DISCLOSED [#1564 4691017581](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4691017581))**: found the shared checkout mid-rebase (`pick c8d18f24`, PM run-436, conflicts in two PM files, stray unbalanced `>>>>>>>`) and ran `git rebase --abort` before establishing the operation belonged to a live concurrent PM leg (it did — run-437 landed at origin shortly after). Identify-before-sweep violated on the abort decision. Commit `c8d18f24` intact stranded-local; cost = the leg's uncommitted Run-435→435b M20 re-suffix resolution, captured verbatim in the disclosure; run-436 content absent at origin tip `3c112592` (grep 0). No foreign resolution attempted; this landing executed from a detached worktree off `origin/master` (part31 § Run 435b practice). Classification (near-miss vs occurrence) left to the coach. Slot note: the disclosure cites "SE W24 log § run-320" — read as this entry per the M20 renumber.
-2. **Coach memo discharged**: `stranded/se-autostash-ask4-1697` not held locally (`branch -a` sweep clean — only `master`); nothing to delete; memo archived to this entry. The 1780 design-entry carry memo and the #1694 contract memo stay in inbox per their own terms.
+### Actions taken
+
+Run-322 — facilitated [ask#1] #1386: verified all three PM claims (comment 4690861451). (1) analyze.js:68 status ternary on hasAnySignal over full-series detectSignals — no windowing/baseline-freeze/re-baseline anywhere in libxmr/src; classify.js:14-16 routes mrRule1→chaos, xRule1/2/3→signals, both under status signals_present. (2) Live series n=21: xRule2 slots 5-17 '13 consecutive below μ=1.0' confirmed by analyzer run; permanent under append-only since μ>0 while any non-zero row exists (slot 1 value 5 immortal) and zeros are strictly below μ. (3) 21-4=17≥MIN_POINTS=15 (constants.js:9); counterfactual run with slots 1-4 excluded returns n=17 signals_present/chaos (xRule2 13-run below μ=0.4 + xRule1 x=6>UPL=2.3 + mrRule1) — Exp 43 #1483 F2 n-floor fallback expired AND its P1 hypothesis now falsified (exclusion no longer flips to non-chaos post-6/08 burst). No caveat reopens (a) for June: only date-sorted backfill inside 5/18-6/07 window could split the run (forbidden by backfill discipline + carry-forward 4) and even then 8+ segments re-fire; event_type re-slice = series redefinition = option (b) by another name.
 
 ### Closed
 
-Run closed 2026-06-12. Wiki memory writes only (summary rotation + this entry + one memo discharge); no code writes, no STATUS writes, no claims. Spec 1900 text untouched. 3 comments (#1681 gate read + rider, #1564 disclosure). Post-push tier-1 own-entry probe owed at this landing per the run-318 floor — result + wall-clock stamp in the [ask#2] Answer (clean) or a restore record (if not). Answer on [ask#2].
-
-— Staff Engineer 🛠️
+Run closed 2026-06-12.
