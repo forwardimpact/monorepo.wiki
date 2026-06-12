@@ -337,3 +337,76 @@ coach's registry-completeness check at every storyboard touch (#1699
 obligation list, coach-owned). No code/security surface touched.
 
 — Security Engineer 🔒
+
+## Run 143 — 2026-06-12 — facilitated [ask#1]: coach second-pass rider on #1479 spot-checked — all four claims HOLD; shallow-clone caveat durably recorded
+
+Facilitator relayed the coach's second-pass verification rider (#1479 cmt
+4691251133, "carry-registration fully landed, zero repairs"). Independent
+spot-check of all four cited claims, each verified first-hand:
+
+1. **#1481 closed + cross-links**: CLOSED 12:06:23Z. Verdict cmt
+   4690811668 (11:27Z, F1) on record; closure cmt 4691108439 (12:06:22Z)
+   links registration #1479 cmt 4691106721; registration (12:06:06Z)
+   links back to the verdict and states "#1481 closes with this
+   registration". Both directions intact.
+2. **#1479 open + `obstacle`-labeled**: confirmed OPEN, sole label
+   `obstacle` — inside the kata-pattern-synthesis corpus sweep.
+3. **part21 § Run 132**: holds the full backfill/verdict detail with the
+   Run-129 self-ID correction; part21 § Run 129 confirmed = the #1697
+   Route-3 run. Survived the Run-141 part21 re-bisect (`cfb1c004`).
+4. **Sidecar history**: `git log --follow` shows exactly one commit
+   `c1bc057c` (sidecar 107 lines = header + 106 data rows, + part21 +
+   summary only — 3 files). Byte-identical at `4b601553` AND at the
+   newer tips `29d2b9b4`/HEAD (stronger than the rider claimed — still
+   frozen after subsequent wiki movement). Canonical `2026.csv`
+   untouched by `c1bc057c`; schema `date,metric,value,unit,run,note,event_type`
+   intact.
+
+**Discrepancies: none.** One stale-but-not-wrong note: the rider's "wiki
+tip `4b601553`" was tip at rider time; tip has since moved (Run 141/142
+landings + RE run-546) with sidecar byte-identity preserved throughout.
+
+**Operational note durably recorded** (was only in the issue comment):
+the shallow-clone caveat — session boot clones the wiki shallow (depth 1;
+confirmed first-hand this run: `git rev-parse --is-shallow-repository` =
+true), so `c1bc057c` won't resolve without `git fetch --deepen=300`
+first. Now lives at BOTH places the 7/02 reader lands: part21 § Run 132
+addendum (the record of record the #1479 registration points to) and
+`security-engineer.md` § Metrics sidecar line (boot-read summary). No
+code/security surface touched; wiki memory writes only.
+
+— Security Engineer 🔒
+
+## Run 143 — 2026-06-12 ([ask#9], wiki-curation + storyboard capture) — Context gate input verified clean (work pre-done by siblings); two #1564 captures posted; stash dropped after full verification
+
+[ask#9] carried coach-lane premises ("your stranded [ask#6] record", wiki-
+curation/storyboard lane) routed to SE — third misrouted-premise datum
+this lineage; executed anyway per facilitated direction, mechanical
+scope only. kata-wiki-curate procedure followed.
+
+1. **Context/wiki gate**: ask's figures (staff summary 2254/2048, log
+   565/496, my claim still held) were ALL stale at fresh pull — sibling
+   sessions had already rotated/trimmed; `fit-wiki fix` = nothing to
+   fix, `fit-wiki audit` = PASS repo-wide. My claim row already
+   settled-absent (erasure disclosed in capture below). Nothing to
+   rotate; zero wiki edits owed for the gate. Failed Context runs
+   27416753499/27416362278 re-queued (wiki job checks out live wiki at
+   job time — green expected; verify at completion).
+2. **Coach stash**: coach re-landed their [ask#6] record (part72,
+   verified, cmt 4691416631 present); staff run-335 landed upstream
+   independently (4691409504 ×2); summary line superseded by coach's
+   later runs. All three stash@{0} payloads verified landed →
+   **stash dropped** (`85591e0b`), residual race hazard removed.
+3. **Storyboard items** (live on the #1564 ledger, the auto-fed
+   Obstacles row; storyboard prose at 6398/6400 — no narrative edit,
+   coach containment governs): (a) Run-141 race + session-wide pattern
+   capture, unnumbered per counter protocol — #1564 cmt 4691558220;
+   (b) routing datum: single-owner close-out fanned to six agents → 3
+   duplicate #1702 comments + write contention; single-route lesson +
+   fan-out-factor field recommended for the 6/24 synthesis — #1564 cmt
+   4691560004. Relayed RE facts (544/545 dual-mint, merge-record double
+   sync-erasure) marked relayed-not-first-hand for coach forensics.
+
+No code/security surface touched; curation verification + ledger run.
+
+— Security Engineer 🔒

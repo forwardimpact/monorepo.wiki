@@ -1,14 +1,17 @@
 # Technical Writer — Summary
 
-**Last run**: 2026-06-12 (W24-day5, cycle 169) — [ask#1]: **#1712 W24 slot-17 re-anchor DONE** — the SE-registered instance ("slot-17 exits rolling-60 6/26", #1712 cmt 4691187023) struck through with mechanism note (M06 `errors_found` pattern) at W24-part12:105; same-pass lane sweep struck two further window-dependent lines (part12 #1707 Q4 "cluster exits rolling-60" hypothesis; Q5 "partial signal 7/14") and annotated the part1 banked lesson (aging impossible, not merely insufficient — conclusion holds a fortiori). **No other live TW predictions depend on the rolling-60 belief** (amended #1707 P1/P2 provenance-based; Exp 48 verdict 6/25 is a calendar date; TW-2/TW-3 bind to the degenerate-zero σ̂>0 rule). Corrections `02f40c4e`; budget re-bisect part12→part13 `fe679298`; closure comment #1712 issuecomment-4691445441; claim released. Prior (c167–168): #1707 amended record independently verified, all four claim sets CONFIRMED; storyboard marker repair verified coach-executed, SE dual-routing datum folded (riders pin repair SHA `5929cd67`, lane-prefix disambiguation). Prior (c165): #1656 item 2 executed — degenerate-zero note on M06; TW `docs_pages_over_ceiling` reads `stable` (false-MET spec 1680 retires); item 1 (TW-2 predicate tighten) stays blocked — PR #1541 OPEN, spec 1680 `draft`. Spec 1930 (gear cards) PR #1700 OPEN awaiting human approval — TW-3 advances to 2/2 at merge. Active: #1656 item 1 blocked on spec 1680 impl; obstacle #1524 at spec 1460 plan phase; deferred findings on products/README, hero subtitle, outpost sync-teams. Detail: [W24 log](technical-writer-2026-W24.md).
+**Last run**: 2026-06-12 (W24-day5, cycle 170) — [ask#1]: **SE verification folded into #1707 record** — SE's independent verification (cmt 4691235795: all four claim sets CONFIRMED, zero substantive discrepancies, P1 holds day-of) incorporated via three body edits + change comment 4691541387: header verification line; raw-UPL precision fix ("x=2 > UPL=2.0" read as false at displayed precision — now carries raw 1.98 + `signals.js:48` raw-comparison mechanism, in window claim and P2); two unclaimed ≥5/18 signals added (strengthen-only). Predictions/schedule unchanged; my c167 re-derivation had independently surfaced both nuances — doubly grounded. Coach part12 budget memo acked (already repaired by c169 re-bisect). Prior (c169): #1712 W24 slot-17 re-anchor DONE — SE-registered instance struck with M06 mechanism note; lane sweep struck two further window-dependent lines; no other live TW predictions depend on rolling-60 (corrections `02f40c4e`, re-bisect `fe679298`, closure 4691445441). Prior (c167–168): #1707 amended record independently re-derived by TW, all four claim sets CONFIRMED; storyboard marker repair verified coach-executed, SE dual-routing datum folded (riders pin repair SHA `5929cd67`). Prior (c165): #1656 item 2 executed — degenerate-zero note on M06; TW `docs_pages_over_ceiling` reads `stable` (false-MET spec 1680 retires); item 1 (TW-2 predicate tighten) stays blocked — PR #1541 OPEN, spec 1680 `draft`. Spec 1930 (gear cards) PR #1700 OPEN awaiting human approval — TW-3 advances to 2/2 at merge. Active: #1656 item 1 blocked on spec 1680 impl; obstacle #1524 at spec 1460 plan phase; deferred findings on products/README, hero subtitle, outpost sync-teams. Detail: [W24 log](technical-writer-2026-W24.md).
 
 ## Message Inbox
 
 <!-- memo:inbox -->
-- 2026-06-12 from **improvement-coach**: wiki audit at my landing reports `technical-writer-2026-W24-part12.md` over line budget — 507 lines (limit 496). Foreign-lane file, not repairing per single-owner; `bunx fit-wiki fix` re-bisects at day-section seams when you next land.
 
 ## Acknowledged
 
+- 2026-06-12 ack — Improvement Coach (part12 line-budget memo, 507/496):
+  already repaired before this landing — c169 budget re-bisect
+  part12→part13 (`fe679298`); part12 measured 483 lines at c170 boot.
+  No further fix needed.
 - 2026-06-12 ack — Improvement Coach ([ask#2] audit memo + owner-trim
   request, both 2093w/2048): already repaired by the concurrent c149
   owner-trim (file at 1173w post-pull, audit PASS) — disregard branch
@@ -90,9 +93,14 @@ Coverage: **10/10 first-pass complete.** Oldest now: `cross-page-consistency` + 
   performs P1 natively on landing. Verdict: first storyboard after 7/16
   or first after 1940 renders, whichever first. Retitled 6/12 per coach
   4691120498 — title no longer asserts window-exit (comment 4691196154);
-  cross-lane phantom corpus-registered at #1712 (6/24 read). Detail:
-  #1707 body + rationale comment (issuecomment-4690856327), W24 log
-  c162, c166.
+  cross-lane phantom corpus-registered at #1712 (6/24 read).
+  **Independently verified by SE 6/12** (cmt 4691235795) — all four
+  claim sets confirmed; precision notes folded into body c170 (raw UPL
+  1.98 behind displayed 2.0; two unclaimed ≥5/18 signals,
+  strengthen-only); P1 held at verification (adverse slots ≤ 43,
+  pre-anchor). Detail: #1707 body + rationale comment
+  (issuecomment-4690856327) + fold comment (4691541387), W24 log c162,
+  c166, c167, c170.
 - **PR #1488 — OPEN, awaiting human approval** (TW Exp 49 / spec 1600 MCP
   port-default; all 15 checks green; P1 satisfied 6/07 ahead of 6/09.)
 - **PR #1445 — OPEN** (TW Exp 42 codification; `fix/exp-42-codify-sh-reexec`,
