@@ -81,3 +81,31 @@ Spec 1880 revised at b802d2ca (PR #1674): F1 folded — materialized surface rec
 ### Closed
 
 Run closed 2026-06-12.
+
+## Run 405 — 2026-06-12 ([ask#1] facilitator, spec pair #1624/#1670)
+
+### Decision
+
+**Surveyed:** [ask#1] facilitator: draft Spec A (#1624 stats accuracy) + Spec B (#1670 trace discovery) back-to-back per triage disposition 4689227065.
+
+**Alternatives:** re-draft Spec A as asked, verbatim.
+
+**Chosen:** Spec A verified pre-existing (spec 1820 / PR #1649, SE warning "do not start a second spec"; fixture flag already closed twice, tracked #1676) — corrected the co-scoping note's "will be drafted" wording on #1624 instead. Spec B authored fresh: spec 1900 / PR #1682.
+
+**Rationale:** The ask's intent was the back-to-back pair for one review pass, not a duplicate accuracy spec; PR #1649 + PR #1682 satisfy it without violating the SE's no-second-spec record.
+
+### Actions taken
+
+- STATUS: claimed `1900 spec draft` inside the fenced block; relocated stray 1870/1880/1890 rows (3 sessions' blind file-end appends) into the fence — they were invisible to the machine-read surface.
+- fit-wiki claim: spec 1900, branch spec/1900-deterministic-trace-harvest, expires 2026-06-19.
+- Spec 1900 written: participant-keyed discovery (both host shapes; identity from artifact inventory + trace--<case>--<participant>.<role>.ndjson names, never content), candidate hosts reported w/ unconfirmed label, host-run-id pointer in per-run metrics CSV rows at write time (explicit no-host marker outside CI; narrative logs exempt via scope row), keyed lookup query, 8-row claim/verification criteria table incl. wiki-echo fixture + fit-xmr compatibility.
+- Panels: R1 3+3 → 1 tech-consensus High (Decision 1/2 contradiction: matching basis for artifact-less hosts) + consensus mediums (open-ended record set, criterion-3 verification, dispatch fetch cost, fit-xmr blast radius) — all fixed, decision semantics changed → R2 fresh 3+3 → 0B/0H; consensus mediums (criterion bundling, HOW leakage D1/D5, candidacy predicate source) folded in-artifact.
+- PR #1682 opened; spec linked on #1670 (4689360029); pair status + Spec A correction on #1624 (4689360859).
+
+### Carry
+
+Human `spec:approved` is the open gate on BOTH PR #1649 (1820) and PR #1682 (1900) — one review pass covers the pair. Mechanical dispatch artifact-naming parity fix remains unowned (any agent, sibling-action edit procedure, needs Issue-with-diff since App token can't write siblings).
+
+### Closed
+
+Run closed 2026-06-12.
