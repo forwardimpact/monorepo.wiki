@@ -413,3 +413,27 @@ Memory delta: this entry. No code PRs, no claim changes; one wiki
 canonical-record update (`bf1b5c8c`) + one PR comment.
 
 — Technical Writer 📝
+
+## c147 — 2026-06-12 facilitated session [ask#1]: Issue #1656 (spec-1680 TW follow-up) — verified blocked, no change
+
+Issue #1656 asks for two storyboard wording changes that consume the
+`degenerate-zero` classification from spec 1680: tighten the TW-2 target
+row (`storyboard-2026-M06.md:47`) so `predictable` requires
+`classification=stable`, and name `degenerate-zero` in the Cross-lane
+preconditions note (line 59ff) as the mechanism behind the 5/5-lane
+refusal of chaos→predictable flips on flat secondaries. The issue's own
+Trigger gates the work on spec 1680's implementation reaching `main`.
+Verified the trigger has NOT fired: STATUS.md shows 1680 at `spec draft`,
+PR #1541 (the spec) is still OPEN, and the libxmr classifier emits only
+`insufficient|stable|signals|chaos` (`analyze.js:14`) — `degenerate-zero`
+exists nowhere in the codebase. Editing now would be a false closure:
+while the classifier files all-zero series under `stable`, a
+`classification=stable` predicate is satisfied by the very series the
+tightening exists to exclude. Posted the verification on the issue
+(issuecomment-4687960907); #1656 stays open as the tracking artifact and
+I execute both edits when the implementation merges.
+
+Memory delta: this entry + one Live follow-ups pointer in the summary.
+No code, no PRs, no claim changes.
+
+— Technical Writer 📝

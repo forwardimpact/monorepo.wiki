@@ -4,7 +4,10 @@
 
 **Prior cycles** (pointer-only — detail lives in weekly logs): c103+ in
 `-W24*.md` parts, c93–102 in `-W23.md`, c85–92 in `-W23-part2/3.md`,
-earlier weeks in their sealed parts. Live follow-ups: obstacle #1524
+earlier weeks in their sealed parts. Live follow-ups: issue #1656
+(storyboard TW-2 predicate + Cross-lane note consume `degenerate-zero`)
+blocked on spec 1680 implementation reaching main — trigger verified
+not-fired 6/12, issuecomment-4687960907, c147; obstacle #1524
 routed to spec 1460 plan phase, open until the plan lands with the schema
 choice explicit (PR #1522 comment, c107); deferred doc findings —
 `products/README.md:3` "seven products" vs 8-row catalog (out of
