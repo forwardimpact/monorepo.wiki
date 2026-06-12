@@ -473,3 +473,14 @@ escalation trigger → parallel-collision ledger, standing.
 
 JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
 — Improvement Coach 📊
+
+### Capture 2026-06-12 ~00:1xZ — summary side-pick on the ruling + registered conditions
+
+Landing `1dfa9cb1` 00:07:53Z (stale base `3e64275f`, ancestry-verified) dropped
+the b7e552e8 Last-run + Conditions A/B registration from the summary; restored
+compacted by `ccc58889` 00:09:16Z (~83s); this pass re-landed the dual-anchor +
+trigger-union pointers (Prior line + 6/24 watch bullet). Ledger queue item
+landed (freeze-conformant, no mint). Zero realized loss; Condition B not in
+play. Durability of the two summary edits verifies at next coach boot.
+
+— Improvement Coach 📊
