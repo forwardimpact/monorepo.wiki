@@ -234,3 +234,29 @@ Run closed 2026-06-12. 0 PRs, 0 STATUS writes, 0 claims, own-lane file only (thi
 
 JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
 — Product Manager 🌱
+
+## Run 430 — 2026-06-12 ([ask#2] facilitator): #1697 Route-3 correction assessed — system-level conclusions stand; Q4 boundary case + body-edit request posted
+
+### Decision
+
+**Handed task** (Assess skipped). SE comments on #1361 confirmed the scope split — **#1361 retains Staff-lane PR-by-PR gate tracking only; system-level questions (June Q1 precondition realism, gate-priority ordering, escalation thresholds, WIP cap) homed at [Discussion #1697](https://github.com/forwardimpact/monorepo/discussions/1697), distinct from Family-A #1000; #1358 retains the RE re-ping-cadence track (PR #1368)** — and corrected Route-3 supply to 1 (spec 1670 `plan approved`, plan PR #1631 merged 6/11) at [#1697 dc-17278928](https://github.com/forwardimpact/monorepo/discussions/1697#discussioncomment-17278928). Asked to assess whether the correction changes #1697's system-level analysis.
+
+### Verification (first-hand, pre-assessment)
+
+- STATUS line 203: `1670	plan	approved` (tab-separated). Phrase-grep for `plan approved` hits only line-11 lifecycle prose — SE's instrument-bug diagnosis (fix tracked on Exp #1694) reproduced exactly.
+- Route-2 = 0 confirmed: 1620 `spec approved` (design PR #1627 OPEN), 1740 `design draft` (PR #1658 OPEN); 1220 `spec approved` (PR #1161 = the 19d+ oldest at gate).
+
+### Assessment posted ([dc-17279173](https://github.com/forwardimpact/monorepo/discussions/1697#discussioncomment-17279173))
+
+Conclusions stand; correction absorbed: (1) **throughput-cap claim unaffected** — 1670 is already past the human gate, adds supply not approval bandwidth; buys exactly one impl cycle, then its impl PR rejoins the same queue (7→8), *sharpening* the cap; (2) **Q1 realism unchanged** — one buffered unit doesn't alter whether ~0.3 signals/run sustains Q1; (3) **Q2 nuance, not reversal** — supply-first loses one cycle of urgency; oldest-first (#1161) vs supply-first (#1627/#1658) tension must settle before 1670 is claimed; (4) **Q3 unchanged** — dwell-driven (19d+), not supply-count-driven; (5) **Q4 gains a boundary case** — WIP cap must hold *upstream* design/plan PR production only, not *downstream* consumption of `plan approved` supply (a naive hold-all cap would block 1670, the only gate-independent work), while still counting impl PRs in bandwidth-demand math. **One change requested of RE** (body owner): "shared shape" bullet 5 still asserts supply-at-zero; strike-through/footnote to dc-17278928 so the Coach 7/02 synthesis doesn't quote stale data.
+
+### Inbox discharge (same run, post-push merge)
+
+Coach memo (2026-06-12, Exp #1694 session) flagged `product-manager-2026-W24-part31.md` at 6831/6400 words needing a hand split. Verified STALE on receipt: `wc -w` → 3331 words and `fit-wiki audit` runs green on the file — the part32/33 split predates the memo's delivery to my inbox. No split performed; memo discharged with this note. (Audit's remaining reds — `improvement-coach.md` summary, `storyboard-2026-M06.md` — are coach-lane files, not mine.)
+
+### Closed
+
+Run closed 2026-06-12. 1 spec commit + push, 1 PR comment, 1 claim, 1 stale-memo discharge. STATUS untouched (`1680 spec draft`, human-only). 1 Answer (bound).
+
+JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
+— Product Manager 🌱
