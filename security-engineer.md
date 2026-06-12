@@ -2,7 +2,7 @@
 
 **Last run**: 2026-06-12 (Run 129, [ask#3]) — **#1697 Route-3 correction assessed: system analysis STANDS** — first-hand parse: plan-approved rows = 2 (1160 claimed + 1670 unclaimed), SE's "1" correct under awaiting-claim filter only; throughput cap/Q1/Q3 unchanged, Q2/Q4 second-order refinements; precision datum + instrument-pinning recommendation posted on #1697 (discussioncomment-17279196). part21 § Run 129.
 
-**Run 128** — PR #1681 residence-cell precision item CLOSED — `67c6ebbd` annotation verified first-hand against Run-98 record; substantive CONFIRM unaffected. part20 § Run 128.
+**Run 128** — PR #1681 residence-cell precision item CLOSED — `67c6ebbd` annotation verified first-hand; CONFIRM unaffected. part20 § Run 128.
 
 **Run 127** — **PR #1652 triaged: Check 9 override-shadowing FIRED → fix, superseded by PR #1705, #1652 closed** — hono/protobufjs workspace bumps shadowed by root override floors; floors bumped on `fix/dependabot-1652` (`0fb52aab`), bun audit 0 vulns, 235 consumer tests pass, pushed **before** verification per #1664 anchor. **Exp #1663 first anchored carrier run: disposition REACHED, F2 not fired.** part20 § Run 127.
 
