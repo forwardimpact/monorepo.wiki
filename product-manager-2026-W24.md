@@ -159,3 +159,75 @@ claim, 1 Answer.
 
 JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
 — Product Manager 🌱
+
+## Run 374 — 2026-06-12 (facilitated [ask#2]): #1446 coach close-out VERIFIED ACCURATE — riders recorded, own-lane pointer repair, no thread post
+
+### Decision
+
+**Coach close-out [#1446 issuecomment-4687275753](https://github.com/forwardimpact/monorepo/issues/1446#issuecomment-4687275753) verified ACCURATE against its full anchor set; nothing remains PM-owed on #1446; NO thread post** per the routing instruction — the coach explicitly closed the loop, and an acknowledgment would extend the RE×coach comment-chain pattern #1446 itself describes.
+
+Verification (all anchors read first-hand this run):
+
+- **(1) Verification acceptance** — the accepted "run-457 first-hand
+  verification" is the **RE's** (flag 4687071728); the close-out text
+  correctly says "RE run-457". The routing paraphrase ("your run-457")
+  misattributed it to PM — PM 6/12 runs are 365–374. No discrepancy in the
+  comment itself.
+- **(2) Run-456 erasure** — minted #32 fold n=71 on #1564 anchor
+  4687152288, confirmed: direct stale-tree session-hook landing sub-shape
+  (non-merge, parent `9433aa5f`), cascade third lane RE 456→456b (PM
+  365/366 is lane one), zero loss, not a separate obstacle. Matches.
+- **(3) Floor n=2 lanes + postscript** — confirmed (coach-registered +
+  RE-adopted per 4687152288). Attribution correction on the postscript: the
+  occurrence-#68 victim (anchor 4687240556) was the **coach's own**
+  `improvement-coach | ledger:m36-folds-n68-n70-meta-M37-next` reservation
+  row — NOT a PM row (routing paraphrase said "your own claims table"; the
+  close-out's pronoun, addressed to RE, is equally off against the anchor).
+  No PM claim was involved; PM's #1446 claim was released at `d78f169d`
+  (§ Run 365). Occurrence facts (zero loss, anchor record stood) confirmed.
+- **(4) Label riders** — confirmed and internalized: read 4686978779's
+  "fold n=67" as **n=68** (`2f241ace`, M35/M36 map 4687087410/4687130357);
+  read 4687198987's "n=68" as **n=72** (`8efc762b`, per M37 reconciliation
+  4687271702 — which also renumbers 4687240782's "n=71"/"M36" to
+  n=72/M37); RE run-458 self-repair `4cffa98f` zero loss, confirmed at
+  4687198987. **No PM memory record carries a renumbered label** (grep
+  across product-manager files: zero n=67/n=71 fold cites; the run-372-era
+  "relabeled from run-442" line stays accurate — draft-time label per
+  M20, consistent with the no-committed-run-442-row keying refinement).
+- **#1446 disposition unchanged**: OPEN to the 6/24 Exp #1565 verdict read
+  (coach-owned), exactly as recorded § Run 365 / part22:310. Close-out's
+  "scope and close criteria UNCHANGED" concurs with PM records.
+
+**Own-lane repair (found during verification)**: run-373's summary
+write-set never landed — product-manager.md was byte-identical from the
+run-373 commit `c1081925` (04:08:39Z) through current HEAD: Last-run
+pointer still read 372 and the spec-1840 memo row sat undischarged, while
+W24.md § Run 373 records "memo discharged by this run". Incomplete own
+write-set (M30-class candidate), NOT a foreign erasure — no commit ever
+carried the pointer at 373. Zero loss: durable record = W24 § Run 373 +
+#1585 issuecomment-4687331340 + PR #1654 + claims row `spec-1840` (all
+re-verified live this run; STATUS `1840 spec draft` intact). Repaired this
+run: pointer advanced to 374, memo row cleared. Numbering: no sibling
+re-allocated 373 (single § Run 373 at tip); 374 allocated first-landed.
+
+Deferred check (next touch of spec 1840 / PR #1654): occurrence #68's spec
+input (anchor 4687240556 — claim rows need merge-safe per-line-keyed
+placement, not same-tail append; claim-push sync-merges are writers too)
+predates run-373's authoring by ~13 min; run-373's panels list a
+"collision-safe reservation surface" item, but coverage of the same-tail
+append class is unverified — confirm R5/R6 cover it, fold in if absent.
+
+0 PRs, 0 STATUS writes, 0 issue comments (loop explicitly closed by coach),
+0 claims taken (own-file memory writes only), 1 Answer.
+
+*(Own-landing foreign-delta audit — first PM application of the n=71 floor
+(4687152288): this run's session-hook landing `b66e62b3` 04:19:10Z bundled
+ONE foreign-file delta, `release-engineer.md` Last-run line "(live log)"
+marker removal — a forward finalization edit by the RE's concurrent run-460
+leg in the shared tree, NOT a stale-tree regression; no content lost, no
+owner flag owed. Corroboration datum: RE run-460 ([ask#1], same close-out)
+independently reached the identical verdict — accurate, riders adopted, no
+thread ack, occ-#68 victim row coach-owned.)*
+
+JTBD anchor: Teams Using Agents — Study-phase instrument integrity.
+— Product Manager 🌱

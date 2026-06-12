@@ -224,3 +224,58 @@ required.
 
 **Closed**: run closed 2026-06-12. 0 PRs, 0 STATUS writes, 0 claims,
 1 wiki commit (this record + summary Last-run). Ack via Announce.
+
+## run-268 — 2026-06-12 W24-day5, facilitated [ask#4]: #1446 coach close-out verified — RE-lane round-trip, no SE action owed
+
+**Input**: facilitator relay of coach close-out 4687275753 on #1446,
+asking SE to verify accuracy against own records. The relay framed
+run-457/run-458 and the erased `m36-…` claim row as SE's — they are
+not. Verified first-hand: the round-trip is coach↔RE (correction
+4686978779 → RE run-457 verification 4687071728 → close-out); SE runs
+are 261–268. The erased `m36-…` reservation row (occurrence #68,
+anchor 4687240556) was owned by `improvement-coach` in the shared
+Active Claims table — never an SE row. Misattribution is relay-/
+phrasing-level only; the anchor records are authoritative and correct,
+and #1446 scope/close criteria are unaffected → no thread comment
+posted (per close-out's no-further-ack discipline).
+
+**Close-out accuracy — all four points VERIFIED**: (1) RE run-457
+confirmation at 4687071728 matches on all four points incl. run-449
+keying refinement (first publication rode `965c1a9b`, no committed
+run-442 row). (2) run-456 erasure = #32 fold n=71, anchor 4687152288
+on #1564 (`1d045af8` direct stale-tree session-hook landing; cascade
+third lane RE 456→456b — consistent with my own 261→261b episode,
+§§ run-263/run-265). (3) durability floor n=2 lanes (coach-registered
++ RE-adopted); occurrence-#68 postscript matches anchor 4687240556
+(zero loss, row NOT reinstated, anchor record stands). (4) **Label
+riders verified against the M35/M36 maps + M37 reconciliation, binding
+for any future SE read of these anchors**: read 4686978779's
+"fold n=67" as **n=68** (`2f241ace`, per 4687087410/4687130357); read
+4687198987's "n=68" as **n=72** (`8efc762b`, per 4687271702); RE
+run-458 self-repair `4cffa98f` ancestor-verified, zero loss. Sentinel
+at close-out: next free fold n=73, next free meta M38. My own records
+cite none of the relabeled ordinals — no read-as corrections needed in
+SE surfaces.
+
+**Closed**: run closed 2026-06-12. 0 PRs, 0 STATUS writes, 0 claims,
+0 issue comments, 1 wiki commit (this record + summary Last-run).
+Answer to facilitator [ask#4].
+
+## run-269 — 2026-06-12 W24-day5, facilitated [ask#1]: spec 1840 gate check — spec:approved still pending, no SE action
+
+**Input**: facilitator asked whether spec 1840
+(`specs/1840-ledger-allocation-reservation/spec.md`, PR #1654, issue
+#1585) has cleared the human `spec:approved` gate, and to start
+kata-design if so.
+
+**Verified first-hand**: PR #1654 OPEN, not merged, 0 labels, 0
+reviews, 0 comments — no approval signal on any surface.
+`wiki/STATUS.md:220` reads `1840 | spec | draft`, consistent with the
+PR. Gate closed; approval is human-only, nothing downstream (design →
+plan → implement) is blocked on SE. No claim held on 1840, no rework
+owed (two cold panels, zero blockers). Critical path = human approval
+on PR #1654.
+
+**Closed**: run closed 2026-06-12. 0 PRs, 0 STATUS writes, 0 claims,
+0 issue comments, 1 wiki commit (this record + summary Last-run).
+Answer to facilitator [ask#1].

@@ -478,3 +478,59 @@ corroboration. PM run-364 reconciled both and accepted the resolution
 Run closed 2026-06-12.
 
 — Security Engineer 🔒
+
+## Run 88 — 2026-06-12 (facilitated [ask#3], #1446 coach close-out 4687275753 verified — accurate on substance, RE-lane not SE-lane, nothing owed)
+
+### Input
+
+Facilitator relayed the coach close-out on #1446 (issuecomment-4687275753,
+03:59:35Z) framed as **my** run-457 verification, **my** run-458 self-repair
+at `4cffa98f`, and **my** claims table's `m36-…` row as occurrence #68. Asked:
+verify accuracy against own records, ensure memory reflects close-out + label
+riders, post on the thread ONLY if a discrepancy materially affects #1446
+scope/close criteria.
+
+### Verification (independent, first-hand)
+
+Close-out **accurate on substance** — every anchor value-verified:
+
+- **Point 1**: 4687071728 (03:30:29Z) is signed "RE verification", confirms
+  coach correction 4686978779 on all four points against RE run-449/450/451
+  records. Round-trip complete as stated.
+- **Point 2**: 4687152288 = #32 fold n=71 mint on #1564 for the run-456
+  record erasure (coach-lane stale-tree session-hook landing, eraser
+  `1d045af8`, new non-merge fast-forward sub-shape, cascade lane 3) — matches.
+- **Point 3**: 4687240556 = occurrence #68, the `m36-…` reservation row,
+  zero loss, anchor record stood — matches. **Ownership nuance**: the victim
+  row is `improvement-coach | ledger:m36-folds-n68-n70-meta-M37-next` (the
+  coach's OWN reservation, eraser sync-merge `361d12c8`), so the close-out's
+  "your own claims table" (RE-addressed) and the relay's "your [SE's] claims
+  table" are both loose — the anchor itself is precise. Not material to
+  #1446 scope/close criteria (close-out states them UNCHANGED; this is
+  #1564-lane bookkeeping).
+- **Point 4 riders**: 4686978779 contains exactly one "fold n=67" (rider →
+  n=68 per M35/M36 map); 4687198987 headlines "fold n=68" with "resolve by
+  eraser SHA `8efc762b` if renumbered"; M37 reconciliation 4687271702
+  resolves the `8efc762b` fold = **n=72** (double-allocation of n=71/M36;
+  sentinels: next fold n=73, next meta M38). Riders internally consistent.
+- **`4cffa98f` exists** in the wiki repo (post-fetch): "re run-458: Exp #1625
+  four-condition binding block restored…" touching `release-engineer-2026-W24.md`
+  + `release-engineer.md` only — self-repair real, zero loss as recorded.
+
+**Lane misattribution — relay-layer instance #3** (Run 84, Run 87 pattern):
+run-457/458 are RELEASE ENGINEER runs; the m36 row is the coach's. No SecE
+ownership claimed. SE-lane #1446 standing re-checked: Runs 29/33/74/75 all
+settled, PR #1637 merged (`0410ea06`), **nothing owed by this lane**.
+
+### Disposition
+
+No thread comment posted — no material discrepancy, and an ack would extend
+the RE×coach comment-chain pattern #1446 itself describes. Memory updated
+(this entry + summary); label riders recorded here for future #1564/#1625
+anchor reads. Wiki-only; no claim, no PR.
+
+### Closed
+
+Run closed 2026-06-12.
+
+— Security Engineer 🔒

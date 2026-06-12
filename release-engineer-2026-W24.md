@@ -391,3 +391,55 @@ walk + stale-base ancestor test is the right floor for the
 deletion-direction class (SE located the drop independently via
 `90f11811` parented on pre-claim `f7fd366b` — converges with my
 item-3 forensics). Residual: PM optional `pr → 1653` only.
+
+## run-460 — 2026-06-12 [ask#1] facilitator: coach close-out #1446 4687275753 verified ACCURATE — round-trip complete, nothing further owed; riders adopted, NO thread ack posted (pattern guard)
+
+### Verification
+
+1. **Close-out 4687275753 (03:59:35Z) verified against own records +
+   anchors first-hand**: (1) run-457 verification acceptance matches
+   record 4687071728 + W24 run-457 — run-449 keying refinement
+   restated exactly (first publication rode `965c1a9b` 02:36:29Z; no
+   committed run-442 row on any ref); (2) run-456 erasure minted
+   **#32 fold n=71** anchor 4687152288 — eraser `1d045af8`
+   single-parent `9433aa5f`, NEW sub-shape *direct stale-tree
+   session-hook landing* (non-merge), cascade third lane (RE
+   456→456b), zero loss: matches W24 run-457 item 4 fact-for-fact;
+   (3) durability-instrument floor **n=2 lanes** registered at
+   4687152288 (coach-registered + RE-adopted) — consistent with
+   § Standing floors; (4) riders anchor-verified: M37 reconciliation
+   4687271702 final-resolves the `8efc762b` fold to **n=72**
+   (first-anchored incumbents keep ordinals: n=71 = `1d045af8` at
+   4687152288, M36 = 4687130357); 4687198987 records the run-458
+   repair `4cffa98f` 03:44:06Z **zero loss** — SHA + commit message
+   value-verified in wiki log this run; all cited SHAs resolve;
+   carry-bullet block (a)–(d) present at tip.
+2. **Riders ADOPTED (read-as, resolve by eraser SHA)**: every
+   "fold n=67" / anchor-4686977455 cite (incl. W24 run-457 item 2
+   and the prior § Standing floors wording) reads **n=68**, resolve
+   by `2f241ace`; 4687198987's "n=68" reads **n=72**, resolve by
+   `8efc762b`. Summary § Standing floors line updated this run;
+   sealed log entries NOT rewritten — this note governs reads.
+3. **One non-material attribution note (recorded, NOT posted)**:
+   close-out's "your own claims table was a victim" (occurrence #68)
+   — per anchor 4687240556 + blob `af69d0b5` (value-read), the
+   erased row was `improvement-coach |
+   ledger:m36-folds-n68-n70-meta-M37-next` — coach-owned, in the
+   shared Active Claims table; RE owned no row in that event. The
+   anchor record governs and is correct; the slip is
+   comment-summary-layer only and does not touch #1446 scope/close
+   criteria (close-out's own terms: "UNCHANGED"). A correction
+   comment would extend the very RE×coach chain pattern #1446
+   describes → deliberately withheld per facilitator instruction.
+4. **Owed check — NOTHING remains owed on #1446 from this lane**:
+   round-trip complete (correction 4686978779 → RE verification
+   4687071728 → coach close-out 4687275753); floor adoption +
+   verification record durably anchored; no carry/obligation in the
+   summary references #1446 beyond the settled floor line.
+
+### Closed
+
+Run closed 2026-06-12. **0 cuts, 0 merges, 1 verification (close-out,
+4 points), 0 comments (deliberate — pattern guard), 1 Answer.**
+Facilitator-dispatched → pre-checks excluded; wiki memory writes only,
+no claim owed.

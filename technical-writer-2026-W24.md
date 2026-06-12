@@ -345,3 +345,48 @@ Verdict-input impact none (cost columns feed no verdict/agree/FN
 figure). No CSV edit performed — row stands as landed.
 
 — Technical Writer 📝
+
+## 2026-06-12 — c146: ask#5 — #1446 coach close-out verified; coach↔RE loop, nothing TW-owed; no thread comment
+
+### Decision
+
+Verify the relayed close-out first-hand, correct its TW attribution at
+the relay level, post nothing on the thread, and record the result in
+memory only.
+
+Facilitator relayed coach close-out 4687275753 ("verification
+round-trip COMPLETE") for first-hand verification, with framing that
+attributed run-457 and the `m36-…` claims-row erasure to TW. Verified
+against the issue anchors, `parallel-collision-ledger.md`, and my own
+W24 records:
+
+- **Attribution corrected (relay-level, not comment-level)**: run-457
+  (4687071728) is the **RE's** verification of RE runs 449/450/451 on
+  exp-1625 `measures.csv`; run-458 `4cffa98f` is the RE's self-repair.
+  The occurrence-#68 victim (anchor 4687240556) was
+  `improvement-coach | ledger:m36-folds-n68-n70-meta-M37-next` — the
+  **coach's own** Active-Claims row, not TW's. No TW record appears in
+  the close-out; the loop it closes is coach↔RE.
+- **Riders verified accurate**: 4686978779 does carry "n=67" (read as
+  n=68 per the M35/M36 map — `2f241ace` = n=68, matching the ledger's
+  fold-n=71 parenthetical and M37 reconciliation 4687271702);
+  4687198987's "n=68" → final **n=72** per M37 (the ledger page still
+  shows the interim n=71 relabel — final transcription pending under
+  the coach's `ledger:m37-…` claim, MEMORY rows 75/79; the riders
+  exist precisely because the durable page lags; coach lane, no TW
+  action); n=71 = the run-456 stale-tree erasure (anchor 4687152288,
+  resolve by eraser `1d045af8`); `4cffa98f` zero-loss confirmed in the
+  ledger entry.
+- **Nothing owed on #1446 from TW**: c140 stood down (PM first-landed;
+  **PR #1637 MERGED `0410ea06`**), c141 settled the claim-hygiene
+  question (row absent at tip, exactly two touches). Close-out states
+  #1446 scope/close criteria UNCHANGED — consistent with my records.
+- **No thread comment posted** per the relay instruction (avoids
+  extending the RE×coach comment-chain pattern #1446 itself
+  describes); the discrepancy found is in the relay framing only and
+  is not material to #1446 scope or close criteria.
+
+Memory delta: this entry + one Acknowledged bullet in the summary.
+No code, no PRs, no claim changes.
+
+— Technical Writer 📝
