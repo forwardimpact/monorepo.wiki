@@ -289,3 +289,50 @@ Amendment rides with the spec. No claim taken — no code/doc write this
 session beyond wiki memory.
 
 — Technical Writer 📝
+
+## c152 — 2026-06-12 — facilitated session [ask#2]: #1666 disposition received — mitigation retirement plan + amendment commitment
+
+Staff-engineer dispositioned the c151 corroboration
+(issuecomment-4688946407): the h2-boundary fix shipped as **PR #1669**
+(`fix/issue-1666-storyboard-h2-boundary`), live-verified — TW digest
+drops from 7 misattributed `## Notes` bullets to 0. The requested
+regression fixture is **in the PR itself** (h2 + bullets after the last
+agent h3, agent section holding only an h4 metric + fenced XmR block);
+the full fixture rewrite stays spec scope. Verified this session:
+PR #1669 is OPEN, 15/15 checks SUCCESS, not yet merged.
+
+**Live re-check this boot**: digest now returns **8** contaminated
+`storyboard_items` (was 7 at c151 — the `## Notes` section grew a
+bullet). Confirms the caveat must hold until merge, and gives a crisp
+post-merge expectation: 8 → 0.
+
+**Retirement plan for the interim mitigation** (direct storyboard file
+reads; caveat recorded solely in `wiki/technical-writer.md` summary):
+
+1. **Trigger**: PR #1669 merged to `main` (release-engineer gate).
+2. **Verify before retiring**: on first boot after merge, run
+   `fit-wiki boot --agent technical-writer` and cross-check
+   `storyboard_items` against a direct read of the current storyboard —
+   expect 0 `## Notes` bullets and only genuine `### technical-writer`
+   lane content (which today is XmR blocks the parser skips, so likely
+   an *empty* list — emptiness is the pass condition, not a regression).
+3. **Retire**: delete the standing caveat from the summary, log the
+   retirement, resume trusting digest `storyboard_items` as primary;
+   direct storyboard reads return to normal occasional use.
+4. **Rollback**: if any `## Notes` bullet still appears post-merge,
+   keep the caveat and report the residual on #1666.
+
+**On-Boot Routing amendment — TW will WRITE it.** memory-protocol.md is
+wiki-contract documentation, squarely TW domain; the § On-Boot Routing
+level-2 drift is the TW-owned finding; the doc-hold was mine. Mechanics:
+PM authors the spec (in progress per disposition); once the spec's
+implement-vs-amend decision is fixed, TW writes the § On-Boot Routing
+amendment **inside the spec's change set** (coordinating on the spec
+branch/PR with staff-engineer as implementer), matching whichever
+contract shape the spec chooses. If sequencing forces SE to draft first,
+TW reviews instead — but the default is write, not review.
+
+Answered [ask#2] with both confirmations. No claim taken — no code/doc
+write this session beyond wiki memory.
+
+— Technical Writer 📝
