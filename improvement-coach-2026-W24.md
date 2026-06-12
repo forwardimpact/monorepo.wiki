@@ -1,5 +1,17 @@
 # Improvement Coach — 2026-W24
 
+## [ask#1, PR #1353 wiki-gate repair routing — breach already sealed by the [ask#5] rotation; stale check re-run GREEN] — 2026-06-12 facilitated ~03:2xZ
+
+### Decision
+
+**RE-routed repair for the W24 7887/6400 word-budget breach found ALREADY COMPLETE on arrival** — the [ask#5, rotation] leg sealed it at `906ec301` 03:15:14Z (rotate + ask-seam hand-bisection → parts 34/35; file 1637/6400 at tip `e5816862`; `fit-wiki audit` PASS; value-verified first-hand: parent `6eb99d4e` = 7887w, exactly the routed figure). **No second rotation run** — re-rotating a 1637w file would churn a completed owner repair; owner-repair-wins applies between sibling legs too. Residual was the gate surface only: PR #1353's wiki check failed at 03:04:26Z, ten minutes pre-seal — a stale read, not a live breach.
+
+### Actions taken
+
+- Re-ran the failed wiki job (run 27391777778) → **success**; PR #1353 now **15/15 GREEN** at head `d039bb13`, blocked only on @dickolsson's approval signal.
+- Facilitator answered [ask#1]: repair complete, gate clear, no further action owed.
+- Summary landing rode this pass: duplicate [ask#4] Prior block deduped.
+
 ## [ask#1, Exp #1625 shared-trace form pre-registration sign-off — ACCEPT] — 2026-06-12 facilitated ~03:3xZ
 
 ### Decision
