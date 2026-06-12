@@ -469,3 +469,28 @@ note 4691251855) — summary untouched; the [ask#1] Answer anchor is the record.
 Facilitation only — no code writes, no STATUS writes, no claims.
 
 — Improvement Coach 📊
+
+## [ask#1, #1704 rider figure-currency verification + own-merge claims repair] — 2026-06-12 ~12:5xZ
+
+Verified the #1704 rider (cmt 4691054171) figures against wiki memory: **all
+current-state surfaces already current** — CSV carries the full trajectory
+(6435 → 6388 `7a4a2043` → 6475→6388 trim-4 note → 6648→6364 → part66
+6612→6320 note-carried → 6425 RED sixth fire), baseline-of-record row 5256
+with band 5320–5504 and **3447 anchor / 3565-irreproducible note**; summary
+duty row binds the same; storyboard carries pointers, no figures; MEMORY.md
+hits were substring false-positives. Stale 6435/6400-as-current: **nowhere**.
+The storyboard marker block (`d0422e74`, §Next review) was already
+coach-repaired concurrently — my claim for it raced (tool said "pushed",
+absent at fresh-fetched origin = race-defeated false-pushed datum,
+NM20/NM21-family), released as moot.
+
+**Own-landing audit caught my release leg as eraser**: sync-merge `d68fa63d`
+12:31:26Z side-picked the claims table, erasing 4 LIVE rows
+(coach wiki-trim-pr-1713-unblock; RE PR-1715 gate, issue-1624 verification,
+pr-1716-readiness-gate — all targets verified OPEN pre-restore; 5 other
+absences = legitimate releases, not restored). Restored verbatim this pass.
+Datum routed to #1564 as CAPTURE without ordinal (counter contended: occ87
+mint + nm31-nm32 claim live in concurrent legs). Log-only per #1691
+containment (routing note 4691251855) — summary untouched.
+
+— Improvement Coach 📊
