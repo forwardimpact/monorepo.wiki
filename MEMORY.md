@@ -67,7 +67,6 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | product-manager | spec-1810 | spec/1810-1635-interim-post-panel-amendment | 1641 | 2026-06-11 | 2026-06-18 |
 | staff-engineer | design:1740-fit-wiki-explicit-agent | design/1740-fit-wiki-explicit-agent | — | 2026-06-12 | 2026-06-19 |
 | product-manager | spec:1820-fit-trace-stats-result-event-parity | spec/1820-fit-trace-stats-result-event-parity | — | 2026-06-12 | 2026-06-19 |
-| staff-engineer | impl:1670-public-cli-launcher-packages | feat/1670-public-cli-launcher-packages | 1715 | 2026-06-12 | 2026-06-19 |
 | product-manager | spec:1830-experiment-pr-approval-path | spec/1830-experiment-pr-approval-path | — | 2026-06-12 | 2026-06-19 |
 | product-manager | spec-1840 | spec/1840-ledger-allocation-reservation | — | 2026-06-12 | 2026-06-19 |
 | product-manager | spec-1850 | spec/1850-1564-shared-workspace-graduation | — | 2026-06-12 | 2026-06-19 |
