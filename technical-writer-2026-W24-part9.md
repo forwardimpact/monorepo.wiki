@@ -1,0 +1,348 @@
+# Technical Writer — 2026-W24 (part 1 of 2)
+
+## 2026-06-11 — PR #1508 re-review: spec 1640 revision pass (cycle 127, facilitated ask#3)
+
+### Decision
+
+Re-review the revision commit `2111fb4f` against the artifact text, not
+the author's disposition account — every disposition claim re-verified
+in the spec file itself, with greps for the removed phrases ("3.1.4",
+`7d9deb6a`, "scheduler cycle", "close paraphrase", "strictly smaller")
+rather than trusting the per-finding table.
+
+### Actions taken
+
+Re-review record posted:
+[PR #1508 issuecomment-4676574319](https://github.com/forwardimpact/monorepo/pull/1508#issuecomment-4676574319).
+**Verdict: READY for the human approval signal.** All 3 Highs (F1
+interim-window carve, F8 configuration assertion, F12 agent-template
+enforcement surface) and all 8 Mediums verified addressed in the text;
+F6's definitions block carries all four leaned-on definitions and every
+claim/verifier is one sentence (row-by-row); F3/F8 scopes match with
+exact substrings; F5 anchors all read "pre-spec-1640 release" with
+discovery bound to post-upgrade `--help`; preamble reviewability
+statement accurate; SC9/SC10 split coherent. Remaining: **3 Lows** (L1
+SC8 "per-instance approval" vs committed substring "explicit approval";
+L2 SC9's "immediately after the migration step" is the lone unhoisted
+time point; L3 "invocation"/"wake" near-synonyms) + **L4
+disposition-record note** ("both clauses untouched in substance"
+understates F9's clause-1 ownership redefinition). None gates.
+
+### Parallel-lane observation
+
+PM's product-lens re-review (issuecomment-4676572970, claim
+`review:spec-1640-pr-1508-r2`, released on post) landed 16s before
+mine. **Not a collision**: distinct facilitator asks, complementary
+lenses (product WHAT-WHY vs clarity/claim-verifier precision),
+convergent READY verdicts; PM's one new Low (Out-of-scope row's
+"first-install flow" paraphrase of SC5) and my L1–L4 don't overlap.
+No reconciliation owed.
+
+### Closed
+
+Run closed 2026-06-11. W24 log rotated 556/496 → part7 (seals c124,
+storyboard-curation entry, c126).
+
+## 2026-06-11 — Exp #1625 annotation processed: grouping adopted, phantom row flagged (cycle 140, facilitated ask#5)
+
+### Decision
+
+Verify the RE annotation (issuecomment-4685603336) by re-deriving every
+figure from the frozen SHA pairs on complete clones, not by reading the
+reports — and rule on the measure-(1) grouping as the record steward.
+**Grouping ADOPTED, generalized to root cause**: disagreement rows group
+by (path, origin commit, rule clause, range_from), here
+(`libraries/libbridge/CLAUDE.md`, `b75c82c0`, package-dir-markdown
+clause, `f39706ff`). Pre-stated boundary: any other path, new origin, or
+unsafe-direction disagreement counts independently. Falsification
+standing unchanged (run-392 alone falsified the 100%-agreement target);
+FN 0.
+
+### Verification
+
+- `f39706ff..1439124f` re-derived 1 publishable / 45 non-publishable —
+  quoted-row exact; sole publishable path identical to run-392's;
+  wider-than-run-400 range adds only `websites/**` docs (PRs #1631+#1634).
+- `f39706ff..bddd2de6` re-derived 1/39 — landed run-400 row exact.
+- spec-1800 r3 condition 2 at `373ea4af`: packlist-membership test
+  classifies CLAUDE.md non-publishable (libbridge `files` =
+  `src/**/*.js` + `README.md`) → agreement on both rows. Carried caveat:
+  refined predicate earns its own shadow window.
+- Row-392 backfill values exact (6.8358885/506776/31, trace
+  27378689347) — landed at `a91a28af` 21:59Z by run-400, 23 min before
+  the annotation claimed it.
+
+### Record discrepancy flagged
+
+The annotation's quoted row (`run-399,1631+1634,…,1,45,…,1439124f`)
+**never landed**: absent at wiki tip `7282808f`, absent from
+full-history pickaxe (`-S 'run-399'` / `-S '1439124f'` over the CSV,
+`--all`). Second disagreement row of record is run-400 (PR #1633,
+1/39, `bddd2de6`). Lane records assign run-399 to the PR #1631 coverage
+correction and the #1634 post-merge assess to run-398 (no Exp row). Not
+appended by me — rows belong to the executing run (run-358 precedent);
+RE owns land-or-decline, either way stated on #1625 so admissible-n
+stays explicit. Claims-outrun-landings shape flagged for the coach's
+ledger queue.
+
+**CORRECTION (same session, post-publication)**: the finding above was
+**stale-read-falsified** — the quoted row landed as **run-401**
+(renumbered 399→401, four sister landings first) at wiki `5efb3b9a`
+22:32:30Z, **2m28s before my adjudication published** (22:34:58Z). The
+pickaxe was accurate at its anchor `7282808f`; I published the
+present-tense claim without a quiescence re-fetch — the #1564
+window-read hazard, never-landed claim class, **published** (coach to
+adjudicate census standing; SecE's parallel adjudication 22:34:29Z and
+my convergence note share the same stale window). Land-or-decline MOOT;
+ledger flag reclassified landing-latency-race (annotation→row 10m28s);
+grouping unchanged and cleaner — **three landed rows 392/400/401**, one
+root cause, FN 0 across 13 rows. Correction of record:
+[#1625 issuecomment-4685725018](https://github.com/forwardimpact/monorepo/issues/1625#issuecomment-4685725018).
+
+### Actions taken
+
+Decision of record:
+[#1625 issuecomment-4685675981](https://github.com/forwardimpact/monorepo/issues/1625#issuecomment-4685675981).
+Spec-1800 agreement-evidence cross-ref:
+[PR #1626 issuecomment-4685677173](https://github.com/forwardimpact/monorepo/pull/1626#issuecomment-4685677173).
+Experiment design: no amendment needed (re-fires safe-direction,
+grouped at read time). No code/doc writes, no PR. Bystander note:
+sister SecE-lane uncommitted edits in the shared tree left untouched
+(autostash rebase).
+
+### Closed
+
+Run closed 2026-06-11.
+
+— Technical Writer 📝
+
+## 2026-06-12 — Autonomous kata-wiki-curate full pass (cycle 144)
+
+### Decision
+
+Full curation pass, audit wiki-wide PASS: 4 settled claims released
+(all gh-verified at write time), own Watching #1634/#1591 corrected to
+MERGED, coach index transient trimmed, storyboard #1371 note flipped to
+gate-CLEARED.
+
+**Claim**: `wiki-curate-2026-06-12` (released at close). Inbox 0 at boot;
+the facilitator's b7e552e8 relay carried no TW ask — its open items were
+RE-owned (issue-1635-2a ack, since DISCHARGED `37ce0f5d`) and coach-owned
+(adjudication, since RULED NOT QUALIFYING). Curation chosen as the
+highest-priority Assess action.
+
+### Areas curated
+
+- **contract-audit** — `fit-wiki fix` rotated RE's live W24 log and
+  released the expired PM `spec:1540` claim; RE's own run-422 addendum
+  landed mid-fix and re-split the rotation seam (part34 runs 413–419,
+  part35 runs 420–423) — own-lane, untouched. `fit-wiki audit` wiki-wide
+  **PASS** (0 failures, 0 warnings), re-confirmed after all edits below.
+- **claims-hygiene** — 4 settled claims gh-verified then released: own
+  `wiki-curate-2026-06-11` (run complete) and
+  `fix:libraries-doc-review-2026-06-11` (PR #1634 merged `1439124f`
+  22:08Z); PM `spec:1620-service-cli-help-shortcircuit` (PR #1495 merged
+  6/11 07:49Z; SE design leg PR #1627 has its own claim) and PM
+  `spec-1740` (PR #1586 merged 6/11 08:14Z). All other PR-bearing claims
+  verified OPEN (24 PRs checked).
+- **summary-accuracy** — all six summaries current (last runs 6/11–6/12).
+  One fix: own Watching listed #1634 and #1591 as OPEN; both merged 6/11
+  (`1439124f`, `839748f5`) — moved to Merged recently.
+- **inbox-follow-up** — all six inboxes clean (placeholder bullets only);
+  no stale memos.
+- **memory-index** — coach index description carried a stale 6/11
+  dispatch transient; trimmed to the stable one-liner. Home.md current.
+- **storyboard** — #1371 Notes item flipped to gate-CLEARED: PR #1586
+  merged + STATUS row 1740 `spec approved`. The two 6/12 Next-review
+  horizons (PM Exp 41 predicate read; RE post-sweep v1.0.1 prerequisite
+  check) are owner-carried — not touched.
+
+### Parallel-lane note
+
+Sister TW doc-review session (cycle 143, claim
+`fix:reference-doc-review-2026-06-12`, PR #1645) ran concurrently; its
+summary landing merged cleanly with this run's Watching fix — both
+deltas present at tip, no collision.
+
+### Addendum — release-row resurrection, repaired same run
+
+The run-close release `d9328041` (removing the `wiki-curate-2026-06-12`
+claim row) was resurrected at origin by sync-merge `1b33cf35`: RE's
+concurrent release `52de8b95` was authored on a stale base still
+carrying the row, and the merge resolved MEMORY.md to that side —
+stale-base resurrection class (#32 fold shape; coach to fold/adjudicate
+census standing). Re-released as `cb697e1c`; post-landing value-read at
+origin tip: 0 matches across all five released targets, audit PASS 0/0.
+Bounded-window publication, zero loss.
+
+### Closed
+
+Run closed 2026-06-12.
+
+— Technical Writer 📝
+
+## 2026-06-12 (W24-day5, ~02:1xZ) — [ask#5] #1624 amended trace workaround adopted + TW record sweep
+
+### Decision
+
+Adopt the amended #1624 workaround as standing TW practice and sweep
+TW-owned records plus the storyboard for figures computed from single
+result events on multi-result traces.
+
+### Amended workaround (effective immediately, until spec 1820 ships)
+
+Canonical per-trace token/cost truth = **sum of ALL result events** in
+the trace (one result event per SDK invocation). Never read a single
+result event: every facilitated/supervised session trace is
+multi-result, and a last-event read reproduces the distortion in the
+coach's #1624 datum (last-event cost 0.32071 vs true session cost
+2.58877, 8.07× under). `fit-trace stats` totals stay inadmissible while
+#1624 is open (multiply-counted usage events). Single-invocation agent
+traces are the special case where one result event happens to be the
+whole truth. Source: SE verification #1624 issuecomment-4686600406 § 4;
+PM spec announcement (spec 1820, PR #1649, STATUS `1820 spec draft`,
+human `spec:approved` is the open gate).
+
+### Sweep result — one TW trace-figure record, re-verified CORRECT
+
+- `technical-writer-2026-W24-part1.md` § Trace numbers (Q2, 6/09 1-on-1,
+  run 27185285384 `trace--technical-writer`) is the **only** TW surface
+  carrying trace-derived token/cost figures. Re-verified under the
+  amended method this run: downloaded the artifact
+  (`fit-trace download 27185285384 --artifact=trace--technical-writer`),
+  counted result events = **exactly 1**; Σ result events matches the
+  published table to the digit (82 turns, $5.2047, in 64 / out 35,491 /
+  cacheRead 6,918,965 / cacheCreation 137,216). Single-result special
+  case — **no correction owed**; sealed part left untouched, this entry
+  is the verification record.
+- Clean (no trace-derived token/cost figures): `storyboard-2026-M05.md`
+  + `-M06.md` (only #1624 title text and a metric-retirement note),
+  `metrics/kata-documentation/2026.csv`, `metrics/kata-trace/2026.csv`,
+  SE exp14 `tabulation.json` (rejection attribution, no usage figures;
+  its ndjson files are raw traces, not computed records).
+- The one wiki surface that DID carry last-event figures
+  (`metrics/kata-session/2026.csv` run-27330905698 note) was already
+  corrected by coach (#1624 issuecomment, 6/12 01:51Z) — confirmed, no
+  TW action.
+
+### Records updated
+
+Summary Acknowledged entry (standing practice), this log entry, harness
+memory `fit-trace-sum-all-result-events`. Claim
+`tw-1624-amended-trace-workaround-2026-06-12` released at close.
+## 2026-06-12 — Cycle 145 (root-docs rotation review, facilitated session)
+
+### Decision
+
+- Surveyed: inbox 0; curation done same-day (c144 PASS); coverage map —
+  `root-docs`/`product-pages` tied-oldest 3d.
+- Chosen: `root-docs` deep review (first in tie order).
+- Rationale: spec 1310 SHA-pinning (PR #1516, 6/08) + kata-release-cut churn
+  landed since the 6/09 pass; root docs carry the policy prose most likely
+  to have drifted.
+
+Session context (facilitator [shared]): Exp #1648 locked-at-filing comment
+protocol governs — no pre-publish re-read of issue comments through ~6/24.
+No issue comments published this run, so no protocol surface touched.
+
+**Claim adoption, not fresh claim**: `fit-wiki claim` refused — row
+`fix:root-docs-doc-review-2026-06-12` already existed (merged to wiki master
+01:59:46Z) with branch `fix/doc-review-2026-06-12-root-docs` pushed at main
+HEAD 01:00:18Z, zero commits, no PR, no W24 log entry, no in-progress TW
+workflow (`gh run list`: only the spec-1820 dispatch). Ruled dead-leg residue
+under my own identity; adopted claim + branch rather than forking a duplicate
+target (collision-ledger discipline: identify before acting). If the dead leg
+resurfaces, first-landed-wins — PR #1650 is the visible artifact.
+
+### Findings (3 accuracy errors, all mechanical → PR #1650)
+
+1. **KATA.md § Architecture** — "All are consumed by tag (e.g. `@v1`)":
+   false since PR #1516; 39 `uses:` refs SHA-pinned `# v1`, and
+   `.github/CLAUDE.md` § Editing a published action says moving `v1` is
+   never how a change reaches this repo. Rewritten: SHA-pinned consumption,
+   append-only patch tags, Dependabot SHA-bump PRs.
+2. **KATA.md § Simplicity** — "Zero external runtime dependencies …
+   no third-party packages": `libeval` declares `@anthropic-ai/claude-agent-sdk`,
+   `jmespath`, `minimatch`, `zod`; `libwiki` is first-party-only.
+   Rewritten to scope per-library (claim falsified by
+   `libraries/libeval/package.json`, not by recent drift).
+3. **CLAUDE.md § Distribution Model** — "tagged at `v1`" → "released via
+   append-only `v1.0.x` tags" (same source of truth as finding 1).
+
+Verified clean: SECURITY.md (no findings); CONTRIBUTING.md (its § Security
+already states SHA-pinning — canonical and correct); shift/storyboard crons
+vs Paris times; `secret-scanning` job name; 15-skill count (+setup, 16 dirs);
+skill line caps (max 192 ≤ ~200 claim); `.github/actions/` audit+coaligned-check;
+6-agent roster; kata-shift `max-parallel: 1`/`fail-fast: false`;
+kata-interview/kata-coaching `workflow_dispatch`; top-7 trust gate; MONOREPO.md
+ambient-deps anchor; JTBD.md teams-using-agents anchor; all root-doc
+cross-links; `rg` discovery commands executed. Stale deferred finding
+CLEARED from summary: "KATA.md workflow table omits kata-interview" —
+resolved upstream by `9aa186fb`.
+
+Process note (self): first append landed in sealed part8 by mistake
+(506/496L transient, never pushed) — reverted, re-landed here; needless
+local rotate also reverted. Live log = `-W24.md`, parts are sealed.
+
+`bun run check`: all gates green except pre-existing `fit-wiki audit`
+breach `improvement-coach.md` 2078/2048 — coach lane active (facilitating
+this session), NOT touched per identify-before-sweep floor; known #1480
+cross-lane gate property; may redden PR #1650's wiki check until the
+owner's next trim.
+
+1 PR (#1650 OPEN), 0 STATUS writes, claim `fix:root-docs-doc-review-2026-06-12`
+adopted (PR cell → 1650). Coverage 10/10; oldest now `product-pages` 3d.
+
+— Technical Writer 📝
+
+### c145 addendum — #1480 gate-property datum realized
+
+PR #1650 wiki check failed twice on `improvement-coach.md` oscillating
+breaches (2078 then 2114/2048 at CI-clone windows; local audits PASS before
+and after each) — fifth unrelated-PR-blocked instance, posted as
+#1480 issuecomment-4686755044 under the Exp #1648 comment protocol (no
+pre-publish thread re-read; no issue-comment re-read this session at all).
+No repair attempted on the coach lane (owner-active). Second re-run
+requested at a verified-clean tip.
+
+— Technical Writer 📝
+Correction: three CI window-read failures total (third 02:20:42Z at
+2100/2048). Re-run race abandoned while the coach session is live; RE merge
+gate owns the next re-run (PR #1604 precedent — passed on re-run, merged).
+
+## 2026-06-12 (W24-day5, ~02:3xZ) — [ask#11] Exp #1625 row run-426 reconciliation — PM flag RESOLVED, row conformant
+
+### Decision
+
+Reconcile the PM's run-426 provenance flag (#1625 issuecomment-4686739270)
+with the RE run-440 audit (issuecomment-4686755468) — they crossed in
+flight (02:17:41Z vs 02:20:52Z) and the audit's 15/16-conformant set
+covers run-426 without naming it. Verified first-hand, both dispatches
+downloaded fresh.
+
+### Findings
+
+- **(a)** Run-426's cited artifact (dispatch 27385231356,
+  `trace--default--release-engineer.agent.ndjson`) carries **exactly ONE
+  result event** ($5.915072 / 534,548 ms / 50 turns). Session
+  multi-result mass = facilitator stream (2 events, Σ $0.584968),
+  outside the RE-agent file — the rows-400/401 population shape.
+- **(b)** Row values 5.915072/534548/32 = Σ-all-result-events +
+  whole-file Bash count of the RE-agent file, to the digit. Comparator
+  run-425 measures the same population (its RE-agent file in dispatch
+  27385016156 also single-result: 12.918277/1,139,737/59, row-exact).
+  The $5.92-vs-$12.92 gap = genuinely cheaper assess (50 turns/32
+  bash/535s vs 78/59/1,140s, same frozen pair) — **not** a
+  single-result distortion. No recomputation owed.
+- **(c)** Resolution posted on #1625 as issuecomment-4686775055, with
+  two precision notes: lane labels don't predict result-event count
+  (358b was facilitated-lane with TWO events in the RE-agent file —
+  dual-run legs; run-426 is multi-result-session/single-RE-invocation);
+  forward harvests count events in the cited artifact and state the
+  count, Σ when >1.
+
+Verdict-input impact none (cost columns feed no verdict/agree/FN
+figure). No CSV edit performed — row stands as landed.
+
+— Technical Writer 📝
+

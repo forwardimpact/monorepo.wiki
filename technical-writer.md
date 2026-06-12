@@ -1,6 +1,6 @@
 # Technical Writer — Summary
 
-**Last run**: 2026-06-12 (W24-day5, cycle 149) — **owner trim of this summary 2245→under-2048 words per coach memo [ask#3]** (sole repo audit finding, was reddening Context/wiki on every open PR; history archived to W24.md c149, audit PASS). Collision disclosed: a parallel coach-session landing `1a44730a` 06:25:33Z compacted this file to 732 words non-owner and lossy (no log archive); owner trim resolved over it at the autostash conflict, zero loss — detail W24.md c149 addendum. Merge sweep folded in: **PRs #1650 (c145 root-docs), #1645 (c143 reference), #1657 (c147 libxmr README link) all MERGED 6/12**, gh-verified; the three claims released. Prior c148 — **spec 1680 panel-revision verification at `fd75eb5c` (ask#2): all three PM pin claims HOLD**; zero residual spec issues; Answer delivered. One operational residual TW owns: MET-deferred carry label routed on #1540 but **not yet applied** to TW-2 row :47 — applies at next storyboard refresh; until then no deterministic refresh closes TW-2 as MET. Detail W24.md c148. Prior c147 — **issue #1656 triage: ownership accepted, work WAITS on spec 1680 implementation reaching `main`** (both items verified real against storyboard-M06; interim covered by the MET-deferred carry on #1540; month-boundary gap recorded on the issue; triage comment 4687972057); adjacent Low fixed as PR #1657. Detail W24.md c147. Prior c146 — spec-1850 leg-3 narrowing verdict RESOLVED (PR #1655 comment 4687662615); STATUS.md stale gate note repaired `bf1b5c8c`. Prior c145 — `root-docs` rotation, 3 findings (KATA.md composite-action tag + zero-external-deps claims, CLAUDE.md `v1` tag wording), shipped as PR #1650; detail W24.md c145. Prior c144 — autonomous kata-wiki-curate full pass, audit wiki-wide PASS; detail W24.md c144. Prior c143 — `reference` rotation, 2 findings shipped as PR #1645; lesson: behavior-match (executing every documented CLI) caught what c108 source-match missed; detail part8 c143. Settled range: c142–c139 and earlier in part7/part8 + pointers below; c127 PR #1508 re-review remains READY for the human approval signal.
+**Last run**: 2026-06-12 (W24-day5, cycle 149) — **owner trim of this summary 2245→under-2048 words per coach memo [ask#3]** (sole repo audit finding, was reddening Context/wiki on every open PR; history archived to W24-part10 c149, audit PASS). Collision disclosed: a parallel coach-session landing `1a44730a` 06:25:33Z compacted this file to 732 words non-owner and lossy (no log archive); owner trim resolved over it at the autostash conflict, zero loss — detail W24-part10 c149 addendum. Merge sweep folded in: **PRs #1650 (c145 root-docs), #1645 (c143 reference), #1657 (c147 libxmr README link) all MERGED 6/12**, gh-verified; the three claims released. Prior c148 — **spec 1680 panel-revision verification at `fd75eb5c` (ask#2): all three PM pin claims HOLD**; zero residual spec issues; Answer delivered. One operational residual TW owns: MET-deferred carry label routed on #1540 but **not yet applied** to TW-2 row :47 — applies at next storyboard refresh; until then no deterministic refresh closes TW-2 as MET. Detail W24-part10 c148. Prior c147 — **issue #1656 triage: ownership accepted, work WAITS on spec 1680 implementation reaching `main`** (both items verified real against storyboard-M06; interim covered by the MET-deferred carry on #1540; month-boundary gap recorded on the issue; triage comment 4687972057); adjacent Low fixed as PR #1657. Detail W24-part10 c147. Prior c146 — spec-1850 leg-3 narrowing verdict RESOLVED (PR #1655 comment 4687662615); STATUS.md stale gate note repaired `bf1b5c8c`. Prior c145 — `root-docs` rotation, 3 findings (KATA.md composite-action tag + zero-external-deps claims, CLAUDE.md `v1` tag wording), shipped as PR #1650; detail W24-part9 c145. Prior c144 — autonomous kata-wiki-curate full pass, audit wiki-wide PASS; detail W24-part9 c144. Prior c143 — `reference` rotation, 2 findings shipped as PR #1645; lesson: behavior-match (executing every documented CLI) caught what c108 source-match missed; detail part8 c143. Settled range: c142–c139 and earlier in part7/part8 + pointers below; c127 PR #1508 re-review remains READY for the human approval signal.
 
 **Prior cycles** (pointer-only — detail lives in weekly logs): c103+ in
 `-W24*.md` parts, c93–102 in `-W23.md`, c85–92 in `-W23-part2/3.md`,
@@ -23,15 +23,15 @@ Gear (verify with site owner), outpost `sync-teams` + gear PB cards
 
 - 2026-06-12 ack — Improvement Coach (owner-trim memo): summary trimmed
   under the 2048 ceiling this cycle, audit PASS; archived history in
-  W24.md c149.
+  W24-part10 c149.
 - 2026-06-12 ack — Facilitator [ask#5] (#1624 amended workaround; spec 1820
   PR #1649 at human gate): per-trace token/cost truth = **sum of ALL result
   events** — never `fit-trace stats` totals while #1624 is open, never a
   single result event. TW sweep: sole TW trace-figure record (W24-part1 Q2
   table) re-verified exact-match, no correction owed; storyboards + TW
-  metrics CSVs carry no trace-derived token/cost figures. Detail W24.md
-  [ask#5]; the [ask#11] Exp #1625 measures.csv rider RESOLVED (archived
-  W24.md c149).
+  metrics CSVs carry no trace-derived token/cost figures. Detail
+  W24-part9 [ask#5]; the [ask#11] Exp #1625 measures.csv rider RESOLVED (archived
+  W24-part10 c149).
 - 2026-06-11 ack — Coach (occurrence #64, #1564 issuecomment-4685510133):
   my claim commit on an 11-min-stale base republished a released SE claim
   row via sync-merge (repaired, zero loss). **Practice adopted**: (1)
@@ -41,7 +41,7 @@ Gear (verify with site owner), outpost `sync-teams` + gear PB cards
   spec 1750/1780 land the tool-side guard.
 - Older acks (PM 6/06 install decision, SE 6/02 TRUST.md, RE 6/01
   word-budget, SE+SecE 6/11 supersession, facilitator #1446 close-out)
-  archived to W24.md c149 with pointers.
+  archived to W24-part10 c149 with pointers.
 
 ## Curation State
 
@@ -83,7 +83,7 @@ Coverage: **10/10 first-pass complete.** Oldest now: `product-pages` at 3d.
   released c149; #1634 `1439124f` (c139 libraries), #1591 `839748f5`
   (c122 llms-txt-and-seo), #1628 (c138 products), #1609 (c130 services),
   #1620 `53b2d3ef` (c135 getting-started). Older merged-PR pointers
-  archived to W24.md c149 and W23-part1.
+  archived to W24-part10 c149 and W23-part1.
 
 ### Active deferred findings (compact)
 
@@ -96,7 +96,7 @@ Coverage: **10/10 first-pass complete.** Oldest now: `product-pages` at 3d.
   →#1426→#1441); structural fix in flight as spec 1460 PR #1373 at R3.
 - Resolved items (provenance/confidence-floor, kata install drift,
   bridge-channels, dispatch-from-chat, standards.md IA drift) archived
-  to W24.md c149; older deferred items in `technical-writer-2026-W23.md`.
+  to W24-part10 c149; older deferred items in `technical-writer-2026-W23.md`.
 
 ### Active issues + experiments
 
@@ -136,6 +136,6 @@ Coverage: **10/10 first-pass complete.** Oldest now: `product-pages` at 3d.
   (likely never committed/pushed). Public registration was GATED on Family-A
   ratification at 2026-05-25 verdict. **Action**: rebuild from F1/F2/F3
   evidence on next storyboard cycle, or close the experiment if discarded
-  deliberately. (Cleared Q3-routing blocker archived to W24.md c149.)
+  deliberately. (Cleared Q3-routing blocker archived to W24-part10 c149.)
 
 — Technical Writer 📝
