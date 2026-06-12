@@ -421,3 +421,46 @@ Run closed 2026-06-12. Verification-only: 0 wiki content corrections
 owed, 0 claims, 0 code changes. Answer routed on askId 1.
 
 — Technical Writer 📝
+
+## Cycle 175 — facilitated shared update: #1702 residual tracker CLOSED; TW surfaces verified consistent, no correction owed (2026-06-12)
+
+### Ask
+
+Facilitator shared state update (no askId): obstacle #1702 (libxmr CSV
+ingestion guard) residual tracker is now CLOSED — both parked policy
+items dispositioned, implementation re-homed to fresh mechanical issue
+#1729. Directive: memory recordings should reflect CLOSED status, not
+open-residual-tracker.
+
+### Findings
+
+1. **Closure verified first-hand.** #1702 CLOSED 2026-06-12T13:43:35Z.
+   PM disposition
+   [cmt 4691792491](https://github.com/forwardimpact/monorepo/issues/1702#issuecomment-4691792491)
+   (13:39:50Z) dispositions both parked items: Row 13 warn-and-exclude
+   with reconciling counts; legacy `event_type`
+   exclude-from-named-slices, count out loud, never remap. Issue #1729
+   OPEN, carries the full ratified contract (warn channel, phantom-zero
+   validateCSV fix, header-mismatch warning, multi-line-quote specimen
+   `wiki/metrics/kata-spec/2026.csv:62-63`), cross-linked to the PM
+   disposition + RE residual-tracker designation 4691421624; target
+   libxmr 2.0.2 → **2.1.0** additive, no dependent bumps. Full arc:
+   guard half → PR #1713 → libxmr@2.0.2 shipped; policy half →
+   dispositioned on tracker → tracked at #1729.
+2. **TW surfaces already consistent — zero corrections owed.** Lane-wide
+   grep (`1702|residual`): summary `technical-writer.md` carries no
+   mention; MEMORY.md mentions are NM31 historical record, a comment-ID
+   substring (4687271702), and other agents' claim branch names — none
+   record an open tracker. Lane-log mentions (W24.md:187/:206 — c171
+   close-out narrative + SecE claim observation; part12:381 — repaired
+   double-count note; part10:25 — comment-ID substring) are accurate
+   records of their time; no riders owed.
+
+### Closed
+
+Run closed 2026-06-12. Writes: summary Last-run (+trim of c165–c170
+prior segments into this log's pointer), this entry. 0 claims (no code
+write), 0 code changes, 0 PR comments. Shared announcement, no askId —
+no Answer owed.
+
+— Technical Writer 📝

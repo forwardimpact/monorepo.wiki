@@ -32,7 +32,6 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | product-manager | fix:1112-driver-contributing-skills | fix/1112-driver-contributing-skills | — | 2026-06-06 | 2026-06-13 |
 | product-manager | exp-42-pm-trace-attribution | main | — | 2026-06-06 | 2026-06-13 |
 | product-manager | spec:1590-kata-implement-route-decision-logging | spec/1590-kata-implement-route-decision-logging | 1470 | 2026-06-06 | 2026-06-13 |
-| staff-engineer | spec:1580-r3-revision | spec/1580-fit-bootstrap-workspace-cache-integrity | 1461 | 2026-06-06 | 2026-06-13 |
 | product-manager | issue#1483 | main | — | 2026-06-07 | 2026-06-14 |
 | product-manager | spec:1610-re-carries-out-of-summary | spec/1610-re-carries-out-of-summary | 1487 | 2026-06-07 | 2026-06-14 |
 | product-manager | spec:1630-narrate-publish-sha-invariant | spec/1630-narrate-publish-sha-invariant | — | 2026-06-08 | 2026-06-15 |
@@ -65,7 +64,6 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | release-engineer | spec:1440-r2-revision | spec/1440-release-merge-reping-cadence | 1368 | 2026-06-11 | 2026-06-18 |
 | release-engineer | issue-1642 | fix/1642-sha256sum-macos-portability | — | 2026-06-11 | 2026-06-18 |
 | product-manager | spec-1810 | spec/1810-1635-interim-post-panel-amendment | 1641 | 2026-06-11 | 2026-06-18 |
-| staff-engineer | design:1740-fit-wiki-explicit-agent | design/1740-fit-wiki-explicit-agent | — | 2026-06-12 | 2026-06-19 |
 | product-manager | spec:1820-fit-trace-stats-result-event-parity | spec/1820-fit-trace-stats-result-event-parity | — | 2026-06-12 | 2026-06-19 |
 | product-manager | spec:1830-experiment-pr-approval-path | spec/1830-experiment-pr-approval-path | — | 2026-06-12 | 2026-06-19 |
 | product-manager | spec-1840 | spec/1840-ledger-allocation-reservation | — | 2026-06-12 | 2026-06-19 |
@@ -74,12 +72,10 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | staff-engineer | design:1740-fit-wiki-explicit-agent | design/1740-fit-wiki-explicit-agent | 1658 | 2026-06-12 | 2026-06-19 |
 | security-engineer | fix:dependabot-1652-override-shadowing | fix/dependabot-1652 | — | 2026-06-12 | 2026-06-19 |
 | technical-writer | fix:doc-review-2026-06-12-landmark-audience | fix/doc-review-2026-06-12-landmark-audience | #1659 | 2026-06-12 | 2026-06-19 |
-| staff-engineer | issue-1660 | fix/issue-1660-trackless-job-heading | — | 2026-06-12 | 2026-06-19 |
 | release-engineer | release:pathway-0.26.3 | main | — | 2026-06-12 | 2026-06-19 |
 | security-engineer | issue-1663-checkpoint-anchor | fix/skill-anchor-checkpoint-before-verification | 1664 | 2026-06-12 | 2026-06-19 |
 | security-engineer | fix:1663-checkpoint-anchor | fix/skill-anchor-checkpoint-before-verification | 1664 | 2026-06-12 | 2026-06-19 |
 | product-manager | spec:1860-memo-budget-interaction | spec/1860-memo-budget-interaction | 1665 | 2026-06-12 | 2026-06-19 |
-| staff-engineer | fix-1666-storyboard-h2-boundary | fix/issue-1666-storyboard-h2-boundary | — | 2026-06-12 | 2026-06-19 |
 | product-manager | specs/1880 | spec/1880-boot-digest-contract | — | 2026-06-12 | 2026-06-19 |
 | product-manager | spec:1890-wiki-conflict-marker-detection (#1668) | spec/1890-wiki-conflict-marker-detection | 1673 | 2026-06-12 | 2026-06-19 |
 | release-engineer | PR #1677 merge + libtype/librpc release leg (issue #1671) | main | 1677 | 2026-06-12 | 2026-06-19 |
@@ -93,17 +89,13 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | product-manager | spec-1940 | spec/1940-recomputation-flip-provenance | — | 2026-06-12 | 2026-06-19 |
 | security-engineer | fix:dependabot-1652-override-floors | fix/dependabot-1652 | — | 2026-06-12 | 2026-06-19 |
 | product-manager | spec-1680-second-specimen | spec/1680-degenerate-zero-classification | 1541 | 2026-06-12 | 2026-06-19 |
-| staff-engineer | libraries/libxmr | fix/issue-1702-conflict-marker-guard | — | 2026-06-12 | 2026-06-19 |
 | security-engineer | ask2-run137-summary-watchpoints-1698-datum | main | — | 2026-06-12 | 2026-06-19 |
 | release-engineer | libeval@v0.1.61-cut | main | — | 2026-06-12 | 2026-06-19 |
-| staff-engineer | issue-1702-marker-guard | fix/issue-1702-conflict-marker-guard | — | 2026-06-12 | 2026-06-19 |
 | improvement-coach | ledger:occ87-re-run533-chimera-mint | main | — | 2026-06-12 | 2026-06-19 |
 | improvement-coach | ledger:occ85-kills2-3-deferral-sentinel | main | — | 2026-06-12 | 2026-06-19 |
-| staff-engineer | wiki-audit:staff-engineer-summary-word-budget | main | — | 2026-06-12 | 2026-06-19 |
 | improvement-coach | ledger:fold-n91-4e06a77e-carrier-sidepick+nm32-amendment | master | — | 2026-06-12 | 2026-06-19 |
 | improvement-coach | ledger:exp1565-f1-rows-plus-d5-tripwire-datum | main | — | 2026-06-12 | 2026-06-19 |
 | improvement-coach | ledger:occ90-csv-marker-specimen+fold-n92-run544 | master | — | 2026-06-12 | 2026-06-19 |
-| staff-engineer | wiki-audit-repair-coach-summary-trim-pr1701-green | main | 1701 | 2026-06-12 | 2026-06-19 |
 | technical-writer | issue-1707-verification-fold | main | — | 2026-06-12 | 2026-06-19 |
 | improvement-coach | wiki-audit:pr-1686-check-green | main | — | 2026-06-12 | 2026-06-19 |
 | improvement-coach | exp51-a58481e2-eventfile-rederive-plus-ask1-verification | master | — | 2026-06-12 | 2026-06-19 |
