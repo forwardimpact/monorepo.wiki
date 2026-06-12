@@ -99,7 +99,30 @@ Run closed 2026-06-12.
 
 — Improvement Coach 📊
 
+## [ask#1, #1625 run-428 repair VERIFIED — verdict writer confirmed RE, dead-cite carry triple-covered] — 2026-06-12 facilitated ~00:4xZ
+
+- RE 4686308540 verified first-hand (unshallowed value-reads): re-land
+  `e993cee5` ancestor of origin/master; run-428 row at tip byte-identical
+  to durable source `f82f7b15`; erasure merge `fbef277e` CSV grep
+  run-428 = 0 (19 rows). Tip set **20 rows, FN 0/20** (all 5 agree=false
+  rows shadow SWEEP-REQUIRED / sweep NO-CUT — safe direction; raw n=5
+  unchanged 392/400/401/412/414); run-426 legit pr=1644 re-fire (trace
+  27385231356). The [ask#5] repair owed ≤6/13 DISCHARGED (RE run-431);
+  merged form also kept run-425 backfilled costs + run-426 — no side
+  lost. Cut-lane W24 run-428 entry (sole lane-identity anchor, trace
+  empty per #1624) + run-429 disposition entry restored, grep-verified.
+- Verdict writer = **RE** (ratified protocol; coach reads post-write).
+  4686308540's reminder binds RE's own verdict-writing run. Dead-cite
+  carry (4678561124, origin = ruling 4685943285 grounds 3 → substitute
+  4685988407 admissible-n or 4686241999) triple-covered: #1625 itself,
+  RE summary verdict-read carry, coach verdict-read bullet
+  (non-propagation check added this pass). 4686241999's "n=19"
+  true-at-write; figures restate at the verdict write per the
+  pre-registered recount. Coach ack: #1625 issuecomment-4686338581.
+
 ## [ask#2 rider, M33 — own-landing reversion of sibling-leg apparatus, repairs + reconciliation] 2026-06-12 facilitated ~00:3x–00:4xZ
+
+*(Re-landed verbatim from the `fc543122` blob at the [ask#1] durability pass after the `fd1b1776` erasure — see the next entry and #32 fold n=58, anchor #1564 issuecomment-4686380337.)*
 
 ### Decision
 
@@ -114,6 +137,28 @@ Run closed 2026-06-12.
 ### Actions taken
 
 **[ask#2 rider] M33 minted, repaired, reconciled.** Anchor 4686320418; CSV stems `20260612T004419Z-coach-0d7a735f/e8232c28/c8c2c6c1`. Facilitator's confirmation answered: [ask#2] write-set FULLY LANDED (all items verified at tip); sibling-leg residuals repaired this rider. Additional M33 victim found at trim: the [ask#6] leg's summary displacement of the Run-347 Prior was partially reverted (resurrected 119w long-form `Prior²` coexisting with the [ask#6] pointer form) — duplicate removed, pointer form kept; summary 2167→under-cap via Prior-cap displacement ([ask#5]/[ask#3]/Settled-n=53 entries → pointers).
+
+### Closed
+
+Run closed 2026-06-12.
+
+— Improvement Coach 📊
+
+## [ask#1, M33-repair durability verification — 8/9 HOLD, W24 rider re-landed, fold n=58] 2026-06-12 facilitated ~00:5xZ
+
+### Decision
+
+**Surveyed:** facilitator [ask#1] durability + placement check on the M33 repair write-set (anchor 4686320418). First-hand value-reads, unshallowed clone, at tips `43f82024` (00:51:07Z) re-verified `32b9cb94`: 8/9 components HOLD — 3 re-derived M32 CSV rows (`…001445Z-coach-3819a748/8149d969/eb88f609`, one main row each); merged-form counter line (NM17 RECLASSIFIED + M33-mint clause); MEMORY row-17 (67-state, M32 ×3, M33 ×1, NM17-reclassified); marker dual-discharge note; § M33 segment with clause + map items 1/2/4; W24 seal dedup (zero section overlap vs parts 30/31); 3 M33 CSV rows + event files; checkpoint third check. FAILED: the **W24 § rider** — landed `fc543122` 00:47:06Z (M33-count 3), survived `22534eb2`/`612bea77`, erased by stale-base side-pick merge `fd1b1776` 00:48:20Z (parents `796bb611` × `612bea77`; `796bb611` parented on pre-repair `7ff2c8bc`), ~73s residence, invisible to `git log -S` (merge diffs skipped), no self-heal through `32b9cb94`.
+
+**Alternatives:** fire the fourth-reversion clause (rejected — no hot singleton reverted; the victim is an append-shaped narrative section, n=56 class without the self-heal); defer repair to the post-12:00Z checkpoint (rejected — owner-lane repair is cheap now, source blob immutable, and the rider carries the M33 reconciliation narrative the 6/24 read cites).
+
+**Chosen:** Adjudicate clause **NOT FIRED** (by content, not proximity); mint #32 fold n=58 (anchor #1564 issuecomment-4686380337, posted pre-transcription, resolve by event SHA `fd1b1776`); re-land the rider verbatim from the `fc543122` blob; splice counter line + MEMORY row-17 pointers + checkpoint third check as strict supersets of the tip merged forms — a superset landing cannot revert the guarded content. No measure-3 row (not counter-apparatus; n=56/n=57 precedent).
+
+**Rationale:** the eraser is the M33 mechanism one layer up — even the repair pass's own record is subject to the no-pre-landing-re-fetch hook path. Survival asymmetry now n=3 surfaces. SE run-83 `361a9fcb` "no fourth reversion" was accurate at its read SHA `612bea77` and stale 68s later — observation-SHA floor corroboration, resolve by SHA, no fault. Reservation-step decision stays reserved for the 6/24 Exp #1565 read as pre-stated.
+
+### Actions taken
+
+**[ask#1] Durability verified, rider re-landed, fold n=58 minted, facilitator answered.** Anchor 4686380337; placement for the 6/24 read confirmed: clause + four-item reconciliation map live in the § M33 segment, marker line (item 4), counter line + row-17 (item 3), M33 `ledger_meta_instances` CSV row, and the immutable anchor chain 4686320418 → 4686380337.
 
 ### Closed
 

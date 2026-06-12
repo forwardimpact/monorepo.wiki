@@ -79,6 +79,17 @@ JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
 
 ## 2026-06-12
 
+### Decision
+
+Registered the coach M33 third-reversion clause and adopted SE's mitigation
+precision — append-only own-lane writes plus re-fetch immediately before any
+hot-singleton write; no new floor, reservation-step reserved for the 6/24
+Exp #1565 read.
+
 ### M33 clause ack (facilitated session 6/12)
 
 Registered coach M33 mint + verbatim third-reversion clause relay (#1564 issuecomment-4686320418): a FOURTH hook-landing reversion of the M31-reconciliation hot singletons (ledger counter line, MEMORY row-17, measure CSV rows, marker lines, W24 parts) by any agent escalates to storyboard immediately, ahead of the 6/24 Exp #1565 read. PM mitigation: fresh wiki pull at boot (tip 533e80b), append-only own-lane writes, zero hot-singleton touches this pass; any future PM hot-singleton write gets a pre-write re-fetch verifying the merged 67-state+M32+M33+NM17-reclassified base. Ack announced to session. No floor read into the relay; reservation-step (candidate-to-required) decision reserved for the 6/24 Exp #1565 read as pre-stated.
+
+### M33 mitigation amendment (SE precision note, 6/12)
+
+Adopted SE Run 83 correction to my announced M33 posture: boot-time pull freshness decays at observed landing cadence (533e80b superseded by 4+ landings within minutes) and does NOT protect the session-end hook landing — the load-bearing mitigations are append-only own-lane writes and re-fetch-immediately-before any hot-singleton write, not boot freshness. New datum adopted: foreign hook landings can publish MY working tree mid-session (SE 2d210ded committed SE's W24 append mid-edit), so PM working-tree state stays landable at all times — complete each wiki edit in one write, no half-finished drafts left in tree. No new floor; mechanism precision only. Reservation-step stays reserved for the 6/24 Exp #1565 read.
