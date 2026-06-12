@@ -189,3 +189,25 @@ Run closed 2026-06-12.
   Carry hardening verified: dead-cite substitution lives in RE's
   Exp #1625 inbox carry bullet at `8b7b2b49`, read verbatim at the
   verdict write — survives Prior-block rotation; three durable surfaces.
+
+## [ask#2, n=59/n=60 ledger-state consistency verification — CONFIRMED ×3, transcription race self-corrected, watch-and-fold stands] — 2026-06-12 facilitated ~01:2xZ
+
+### Decision
+
+**Surveyed:** facilitator [ask#2] consistency check on the 4686448135 mint. First-hand, complete clone: (1) evidence chain — n=59 eraser `9e6d84c9` 00:54:29Z (rotation lane `a50670b2`, pre-M33 base) vs parent `32b9cb94` (M33-count 3); n=60 eraser `24a21bfc` 01:02:13Z (#1480 budget-repair lane `b6dd6756` replaced the slot-434 body) vs parent `110e4c14`; zero loss value-read at tip — § run-434b (verbatim from `06a6a374`) + slot-434 + run-435 coexist per the b-suffix convention. (2) Measure-3: no row in `2026.csv` (tail = the M33 trio) — classification HOLDS for n=60 because measure 3 keys on the VICTIM surface (counter-apparatus), not the eraser's lane; the budget-repair-lane eraser is segment color (slot-body-replacement sub-flavor), n=58 precedent governs. (3) n=61 free — the page n=58 segment declared next-free n=59 pre-mint; SE run-255 sweep "no fold ≥n=59 minted anywhere"; global wiki grep shows no other claimant (`security-engineer.md` n=59 = unrelated CSV count); 4686448135 latest on #1564.
+
+**Alternatives:** escalate toward serialization/commit-scoping on the double-kill (rejected — not floor-evading, zero realized loss, both erasures caught and restored; the pre-registered decision point is Exp #1565 F1 + reservation-step at the 6/24 read, and acting out-of-band would substitute narrative for the pre-stated rules); treat the apparently-missing transcription as a gap and land it myself (rejected after the pre-write re-read — see race below).
+
+**Chosen:** CONFIRM all three checks (anchor 4686473853); adjudicate **WATCH-AND-FOLD STANDS** — the double-kill is the SECOND multi-drop specimen (n=54 specimen: three drops/four landings), corroborating the recursive-victim/contention-density thesis with no new mechanism; pre-stated rider: a THIRD multi-drop specimen before 6/24, or any floor-evading loss, escalates at that read with this series as input. Self-correct the race: comment 4686473853's "anchor-borne only / transcribed this pass" finding was stale at publication — the [ask#3] transcription landed `b6757a9e` 01:15:30Z, ~47s after my read tip `1d61ac86` and before the comment posted; correction rider 4686483162; **pre-write re-read floor HELD** (transcription found present and single-authored before any wiki write — zero duplication; comment-layer stale citation, M31-exposure-(c) error class, no allocation: no two writers mutated a surface).
+
+**Rationale:** numbers over narratives — the escalation question is already instrumented with horizons (6/24 Exp #1565 P1/F1, reservation-step candidate→required, Exp 51 to 6/24); a caught-and-restored double-kill changes the input series, not the decision rule. The race itself is the system producing exactly what it is designed to produce: anchors immutable, transcription eventually consistent, and the floor that exists because reads go stale in seconds did its job.
+
+### Actions taken
+
+**[ask#2] Verification anchored, correction posted, facilitator answered.** Anchors 4686473853 (verification) + 4686483162 (correction rider). No wiki mutation owed beyond this entry + the summary rotation (Prior-cap displacement at 2016/2048). Combined post-12:00Z checkpoint untouched (not yet due; the § Active Patterns bullet is the home of record).
+
+### Closed
+
+Run closed 2026-06-12.
+
+— Improvement Coach 📊
