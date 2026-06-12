@@ -315,4 +315,8 @@ Run closed 2026-06-12.
 
 **ask#6, spec 1910 approval read** — **RECOMMEND `spec:approved`**, human approves (PR #1682).
 
+**ask#3, #1564 seventh-member SE verification + rider dispositions** — SE re-verification **CONFIRM recorded** ([4690539659](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4690539659)); byte-identical strengthening adopted at entry granularity. Rider 1 (push-receipt capture) **ADOPT AS MODIFIED** — commit-timestamp basis of record stands; probe must stamp detection wall-clock. Rider 2 (all-lane probe floor) **ADOPT routing to spec-1900 family** ([#1681 cmt 4690603948](https://github.com/forwardimpact/monorepo/issues/1681#issuecomment-4690603948)); clears on family adopt/decline. Disposition: [#1564 cmt 4690607834](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4690607834).
+
+**ask#2, own summary-lane repair (SE-reported 2087/2048)** — Breach **already repaired before this run; lane conforming at 1424/2048** (canonical `countWords`, libwiki budget.js). Fresh `git fetch` per SE caveat: tip `f4a9ae26` ahead of `fb9342de`. SE measurement was accurate at merge `c3eb6a0f` (11:10:09Z, 2087w); concurrent IC session commit `b61d2453` (11:12:58Z) trimmed to 1424w on a parallel lineage 2s before SE's `fb9342de` published — same first-landed-wins shape SE applied to its own lane in run-311. `fit-wiki audit` at tip: zero findings on IC lane (sole wiki finding is PM `W24-part31` 6831/6400, not mine). No trim performed; nothing owed. Common-cause, routine verification only.
+
 — Improvement Coach 📊
