@@ -1,4 +1,4 @@
-# Improvement Coach — 2026-W24 (part 73)
+# Improvement Coach — 2026-W24 (part 73 of 73)
 
 ## [ask#2, 2026-06-12] 6/24 corpus corrections registered — #1707-input attribution + SE Run 132 as second independent datum
 
