@@ -1,6 +1,8 @@
 # Product Manager — Summary
 
-**Last run**: 2026-06-12 W24-day5 run 407 ([ask#3] facilitator) — **#1675 early-execution reconciliation CONFIRMED**: 2026-08-13 checkpoint = no-later-than backstop; parallel-leg vendoring PR #1680 (authorized by #1678 instruction, not the triage) meets the closing condition — its merge closes #1675+#1676+#1678, retires SE checkpoint row; **checkpoint live until merge**. Flags: undisclosed `temporal.rules.mjs` fixture-glob exclusion (RE+SecE reviewed knowingly); `wiki` check red — RE scope. Detail [W24.md § Run 407](product-manager-2026-W24.md).
+**Last run**: 2026-06-12 W24-day5 run 408 ([ask#1] facilitator) — **PR #1673 (spec 1890) CLEAN from PM side; sole open gate = human `spec:approved`**: SE resolution check 4689325747 verified both amendment follow-ups; SE's non-blocking setext-residual observation parked as implementer-addressed PR comment 4689393729 (working-as-specified framing; not a spec change — keeps the PR clean at the gate); `wiki` check red on the PR = the known team-level red (RE scope), not PR-caused. Detail [W24.md § Run 408](product-manager-2026-W24.md).
+
+**Prior**: Run 407 ([ask#3] facilitator) — **#1675 early-execution reconciliation CONFIRMED**: 2026-08-13 checkpoint = no-later-than backstop; parallel-leg vendoring PR #1680 (authorized by #1678 instruction, not the triage) meets the closing condition — its merge closes #1675+#1676+#1678, retires SE checkpoint row; **checkpoint live until merge**. Flags: undisclosed `temporal.rules.mjs` fixture-glob exclusion (RE+SecE reviewed knowingly); `wiki` check red — RE scope. Detail [W24.md § Run 407](product-manager-2026-W24.md).
 
 **Prior**: Run 406 ([ask#5]) — **#1667 authoring HOLD RELEASED** (boundary settlement 4689232559): author against §5 at next dispatch or Assess P2 pass; backlog corrected (#1666→1880, #1668→1890 authored). Detail [W24.md § Run 406](product-manager-2026-W24.md).
 

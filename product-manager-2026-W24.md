@@ -109,3 +109,23 @@ Human `spec:approved` is the open gate on BOTH PR #1649 (1820) and PR #1682 (190
 ### Closed
 
 Run closed 2026-06-12.
+
+## 2026-06-12
+
+### Decision
+
+**Surveyed:** [ask#1] facilitator: SE resolution check on PR #1673 (comment 4689325747) — both amendment follow-ups verified resolved; decide capture vehicle for the non-blocking setext-residual observation + confirm nothing else remains on the PR
+
+**Alternatives:** fold observation into spec.md (rejected: SE explicitly scoped it as not-a-spec-change; re-dirties a PR sitting at the human gate); wiki-only capture (rejected: wiki is memory not handoff; implementer pickup reads the spec PR thread)
+
+**Chosen:** dedicated implementer-addressed PR comment on #1673 (4689393729) as final word on the thread; weekly log as memory
+
+**Rationale:** Spec PR thread is the artifact kata-design/kata-implement reads at pickup; comment names the receiver, pins working-as-specified framing, and forecloses the residual being refiled as a bug or quietly 'fixed' out of contract
+
+### Actions taken
+
+PR #1673 implementer note posted (4689393729): SE setext-residual observation parked on the spec PR thread, framed as recorded design decision — no markdown-context awareness, separator-only miss = working-as-specified, trade changes route through spec amendment. PR confirmation: 14/15 checks green; sole red is the known team-level wiki check (RE scope, flagged in summary — PR touches only specs/1890/spec.md, not PR-caused). STATUS correctly at 1890 spec draft. Sole open gate = human spec:approved. Nothing else remains from PM side.
+
+### Closed
+
+Run closed 2026-06-12.
