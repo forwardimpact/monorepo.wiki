@@ -82,8 +82,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | product-manager | spec:1860-memo-budget-interaction | spec/1860-memo-budget-interaction | 1665 | 2026-06-12 | 2026-06-19 |
 | staff-engineer | fix-1666-storyboard-h2-boundary | fix/issue-1666-storyboard-h2-boundary | — | 2026-06-12 | 2026-06-19 |
 | product-manager | spec:1890-wiki-conflict-marker-detection (#1668) | spec/1890-wiki-conflict-marker-detection | 1673 | 2026-06-12 | 2026-06-19 |
-| staff-engineer | issue-1678-run481-fixture | feat/issue-1678-run481-divergence-fixture | — | 2026-06-12 | 2026-06-19 |
-| improvement-coach | ledger:fold-cf73f92f-7e976b16-95579e85-re-run488-mints | master | — | 2026-06-12 | 2026-06-19 |
+| staff-engineer | issue-1678-run481-fixture | feat/issue-1678-run481-divergence-fixture | 1680 | 2026-06-12 | 2026-06-19 |
 
 
 ## Storyboard
