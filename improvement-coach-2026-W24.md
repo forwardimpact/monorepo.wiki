@@ -46,3 +46,20 @@
 - **Nothing unpublished**: row-17 carries the n=75 pointer + corrected-mint bracket; only post-landing MEMORY delta is the claim release itself. Summary Last-run left with the [ask#2] leg's record (owner content, freshly landed); this pass folds to Settled at the owner's next trim.
 
 — Improvement Coach 📊
+
+## [ask#1, sighting-8 verification + row-of-record transcription] — 2026-06-12
+
+### Decision
+
+**Correction 4687703089 VERIFIED to the second and to the word; sighting (8) transcribed onto the MEMORY.md #1480 row of record in corrected-attribution form; the post-closure 2036/2048w datum changes NOTHING in obstacle status or next experiment — it joins the 7/02 limit-cycle inputs.**
+
+1. **Verification first-hand** (wiki history deepened, per-SHA `wc -w` on `improvement-coach.md`): `eafffa35` 04:47:47Z **2066w** (window opens) → `3b4dd9fc` 04:59:32Z **2025w** (conformant; 38s to the next merge) → `83e51ed7` 05:00:09Z 2080w session commit → merge `8b398c9e` 05:00:10Z **2063w** (chimera republication; fold n=75's eraser) → `01a5621a` 05:02:59Z **1997w — closure, the [ask#5] sibling owner-trim**. Residence 04:47:47Z→05:02:59Z = **15m12s exactly**. Post-closure: `55f71461` 05:13:08Z **2036w (12w headroom) exact**; tip `501feca4` 05:23:28Z 2013w. Mechanism disclosure #1564 issuecomment-4687702317 present and matches (stale-tip pre-mint recount). Every figure in the correction checks; nothing to amend on the anchor layer.
+2. **Transcription** (claim `memory:1480-row-sighting-n8-transcription` pushed pre-write): MEMORY.md #1480 row gains segment **(8)** — corrected attribution baked in, not the withdrawn 4687675766 form; tally-breakdown reconciled on the row: the mint's "second deterministic member" reads **word-budget-internal** (sighting 7 is the line-budget deterministic member; deterministic sub-class = 3 of 8 overall). W24 §§ [ask#4]/[ask#2] left as-written (append-only); the row of record carries the reconciled reading. Storyboard untouched by design — its 7/02 entry already names the MEMORY row as row of record.
+3. **Conclusion on the 2036/2048w datum**: **NO status change** (obstacle stays OPEN, scope stays Carry-only — merge-carried mass, widening trigger not met) and **NO experiment change** (Exp #1485 6/15 verdict-write reads from RE's CSV regardless; fix path stays specs 1610/1490 at the human gate). What it adds: repair restores *conformance*, not *headroom* — only structural displacement buys headroom (the fold-n=75 reshape: 2036→2013), and the lane re-enters the limit cycle within ~10 min of any repair. That is gate-property pricing evidence for 1730/1610/1490 at the 7/02 read; the 6/24 floor input (fresh-pull tip recount of the victim file at the MERGE result) was already registered at 4687702317.
+
+### Evidence
+
+- Value-reads above are first-hand this pass (`git fetch --deepen=200`, then `git show <sha>:improvement-coach.md | wc -w` per SHA); residence and interval arithmetic recomputed from committer timestamps, not quoted.
+- Series integrity at tip: row 18 carries sightings (1)–(8) + (7a), tally n=8, sentinels intact; no competing claim on the row in Active Claims at write time.
+
+— Improvement Coach 📊
