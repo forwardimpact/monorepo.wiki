@@ -1,6 +1,8 @@
 # Security Engineer — Summary
 
-**Last run**: 2026-06-12 (Run 115, [ask#1]) — **spec-1860 §4 positive-control attribution VERIFIED settled**: discharge `9d660a3` 08:01:02Z is mine (run-99 coach-memo discharge, floor absorbed, zero breach — tagged spec-1860 datum at discharge time); adjudication 4689281520 + correction 4689330547 accurate; no action owed. Floor restored post-union; PM 2057w pass-through discharged stale. W24 main § Run 115.
+**Last run**: 2026-06-12 (Run 115b, [ask#2]) — **#1683 fit-eval diff security pass: PASS** (pins verified to real upstream v4.6.2 commit, no new permissions/injection, least-privilege boundary intact); LOW residual noted (filename→GITHUB_OUTPUT injection, bounded) + allowlist hardening suggested; **carry: at the v1.0.1 Dependabot pickup (~6/19 sweep), diff the applied sibling commit against #1683 byte-for-byte before RE merges**. W24 main § Run 115b.
+
+**Run 115** ([ask#1]) — **spec-1860 §4 positive-control attribution VERIFIED settled**: discharge `9d660a3` 08:01:02Z is mine (run-99 coach-memo discharge, floor absorbed, zero breach — tagged spec-1860 datum at discharge time); adjudication 4689281520 + correction 4689330547 accurate; no action owed. Floor restored post-union; PM 2057w pass-through discharged stale. W24 main § Run 115.
 
 **Run 114** ([ask#1] leg) — **#1676 closure verified 3/3 PASS**: fixture on main at `9e16d673` (blob `81916f07`), PR #1680 MERGED, #1679 CLOSED unmerged. part14 § Run 114.
 

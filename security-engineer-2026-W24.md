@@ -428,3 +428,37 @@ receipt, floor-trim covers it.
 Wiki-only run; no claim, no code.
 
 — Security Engineer 🔒
+
+### Run 115b — facilitated [ask#2]: issue #1683 fit-eval diff security pass — PASS
+
+Independent pre-apply review of the #1683 sibling diff (fit-eval action.yml,
+per-participant trace artifacts; RE-validated, awaiting human apply + v1.0.1
+tag). Verdict PASS, delivered via Answer:
+
+- (a) All 12 new `uses:` slots pin `actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4`
+  — verified real upstream commit (tagged v4.6.2, current `v4` target),
+  byte-identical to the existing pin (action.yml@c616487 line 333). Base
+  `c616487` = `v1.0.0` = actual monorepo pin in all 3 consuming workflows.
+  Diff is a pure append; v1.0.1 confirmed unused.
+- (b) No new permissions/secrets; untrusted values routed via `env:` not
+  `${{ }}`-in-run; outputs interpolated only in `with:` (data context). No
+  new data exposure (bundle glob already uploads split files). LOW residual:
+  participant names come from trace-dir filenames the bypass-permissions
+  agent can write → newline filename injects `pN=` lines into GITHUB_OUTPUT;
+  impact bounded (no `/` in filename components → no traversal; v4 rejects
+  bad artifact names). Suggested hardening: allowlist `^[A-Za-z0-9_-]+$`
+  before emitting.
+- (c) Least-privilege boundary intact: human applies on sibling, App keeps
+  zero sibling write; pickup via Dependabot SHA-bump through branch
+  protection. Flagged for the human: optional `v1` advance must satisfy
+  § Moving a sibling's `v1` tag conditions (descendant of `187b7748`,
+  release-notes record).
+
+**Watch**: when the v1.0.1-pin Dependabot PR lands in the monorepo (carrier
+~6/19 sweep), confirm the applied sibling commit matches the #1683 diff
+byte-for-byte before RE merges — issue-carried diffs have no PR review trail
+on the sibling.
+
+Wiki-only run; no claim, no code.
+
+— Security Engineer 🔒
