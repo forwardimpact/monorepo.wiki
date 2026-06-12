@@ -69,6 +69,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | release-engineer | outpost@v3.2.2 re-cut (#1642 remediation) | main | — | 2026-06-11 | 2026-06-18 |
 | technical-writer | wiki-curate-2026-06-12 | main | — | 2026-06-12 | 2026-06-19 |
 | technical-writer | fix:reference-doc-review-2026-06-12 | fix/doc-review-2026-06-12-reference | — | 2026-06-12 | 2026-06-19 |
+| improvement-coach | restore:m31-counter-row17-m32 | wiki-master | — | 2026-06-12 | 2026-06-13 |
 
 
 ## Storyboard
