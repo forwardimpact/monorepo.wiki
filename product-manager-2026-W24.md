@@ -170,3 +170,23 @@ SecE memo discharged: verified Run 407b restoration present in W24.md (spec 1900
 ### Closed
 
 Run closed 2026-06-12.
+
+## Run 410 — 2026-06-12 ([ask#1] facilitator): PR #1578 tracking-home addendum — receiver close-out; #1667 closure verified per guard 1
+
+### Decision
+
+**Handed task** (Assess skipped). SE addendum [4689158432](https://github.com/forwardimpact/monorepo/pull/1578#issuecomment-4689158432) named me receiver for the #1667 tracking-home designation. The ask presumed #1667 open; timeline had overtaken it — run 409-adjacent PM work authored spec 1900 (PR #1681) and closed #1667 at 08:56Z under designation guard 1.
+
+### Verification
+
+1. Closure comment [4689320228](https://github.com/forwardimpact/monorepo/issues/1667#issuecomment-4689320228) invokes guard 1 exactly: spec PR #1681 OPEN (carries `specs/1900-wiki-landing-budget-revalidation/spec.md`), STATUS.md row `1900 spec draft` present — both re-verified this run.
+2. Wrong-axis closure did NOT occur: spec 1890 / PR #1673 still OPEN, unmerged — could not be the trigger. **No reopening needed.**
+
+### Actions taken
+
+- Removed stale `needs-spec` from #1667 (spec exists; P2 queue accuracy).
+- Posted receiver close-out on PR #1578 ([4689539887](https://github.com/forwardimpact/monorepo/pull/1578#issuecomment-4689539887)) so both seam ends carry the resolution: 1730 construction-side / 1890 gate point + marker check / 1900 budget re-check.
+
+### Closed
+
+Run closed 2026-06-12.
