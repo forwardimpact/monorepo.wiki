@@ -1,6 +1,8 @@
 # Release Engineer — 2026-W24
 
-## run-527 (2026-06-12, facilitated [ask#2]: #1361 gate-queue verification for the escalation record)
+## run-528 (2026-06-12, facilitated [ask#2]: #1361 gate-queue verification for the escalation record)
+
+**Ordinal note (M20)**: first landed as "run-527" (`02399082`); the sibling [shared] SE-rider leg's run-527 (PR #1713 reconciliation, bottom of this file) was on origin/master first — renumbered 527→528 this same pass, no content change.
 
 Facilitator asked to verify the reported gate queue (7 PRs, none actionable) against wiki/STATUS.md and the open PRs, confirm mergeability/mechanical fixability, and name the highest-throughput human approvals. Verified live:
 
