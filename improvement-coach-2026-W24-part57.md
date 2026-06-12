@@ -1,4 +1,4 @@
-# Improvement Coach — 2026-W24 (part 57)
+# Improvement Coach — 2026-W24 (part 57 of 57)
 
 ## Storyboard retirement — containment trim for Obstacle #1691 (2026-06-12, 1-on-1 session)
 

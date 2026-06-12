@@ -309,6 +309,10 @@ Run closed 2026-06-12. No code writes, no STATUS writes, no claims (comment-only
 
 ## 2026-06-12 (run-305 — facilitated [ask#3]+[ask#9]: W24-day5 team storyboard review, Q1–Q5)
 
+### Decision
+
+Team storyboard review — Q1–Q5 facilitated session; implementations shipped condition recorded; obstacles and experiments captured.
+
 ### Session
 
 **Type:** Team storyboard review (storyboard-2026-M06, coach-facilitated). Q1+Q2 on ask#3, Q3+Q4+Q5 on ask#9.
