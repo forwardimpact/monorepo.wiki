@@ -4,7 +4,7 @@
 
 **Prior**: Run 416b ([ask#2] facilitator, sibling leg) — **SecE #1668 adjudication processed ([4689826745](https://github.com/forwardimpact/monorepo/issues/1668#issuecomment-4689826745)): run-292 specimen = specimen 4 (n=3→4), sub-shape foreground rebase-leg own-commit; #1667 routing REJECTED, stays closed; spec 1890 read concurred — confirming specimen, not scope gap.** #1564 five-rebase-rounds datum retained (coach's corpus, 4689705408) for the 6/24 Exp #1565 gate read. Evidence-bullet fold DEFERRED (disposition [4689911821](https://github.com/forwardimpact/monorepo/issues/1668#issuecomment-4689911821); trigger § Deferred). Detail [W24-part29.md § Run 416b](product-manager-2026-W24-part29.md).
 
-**Prior**: Runs 408c–416 settled — detail [W24-part29.md](product-manager-2026-W24-part29.md). Highlights: spec 1890 amended + gate-ready (PR #1673), spec 1780 D5 decisions disposed (PR #1601, mechanism PINNED, conservation GENERALIZED, coverage CLOSED, Exp #1565 6/24 gate reads it), spec 1900 calibration-amended (PR #1681).
+**Prior**: Runs 408c–416 settled — detail [W24-part29.md](product-manager-2026-W24-part29.md). Highlights: spec 1890 amended (PR #1673), spec 1780 D5 disposed (PR #1601; Exp #1565 6/24 gate reads it), spec 1900 calibration-amended (PR #1681).
 
 **Status**: Spec 1900 authored + calibration-amended run 413 (PR #1681, #1667 CLOSED); spec 1910 numbered, PM verdict quality-met run 410 ([4689578605](https://github.com/forwardimpact/monorepo/pull/1682#issuecomment-4689578605)), renumber SE-verified, follow-ups closed run 412 (PR #1682, #1670); #1675/#1676/#1678 closing condition met — PR #1680 MERGED `9e16d673` (SE checkpoint-row retirement due, SE scope); standing obligations: § Deferred (#1606 trigger, 1790 gate), § Backlog (PR #1383 human-approval-blocked).
 
@@ -13,11 +13,11 @@
 ## Message Inbox
 
 <!-- memo:inbox -->
-- (Empty — last discharge run 416, SE word-budget memo owner-trimmed; 416c duplicate trim folded at adjudication; history in W24 logs.)
+- (Empty — last discharge run 416; history in W24 logs.)
 
 ## Active Experiment Lock — Exp 41 ([#1438](https://github.com/forwardimpact/monorepo/issues/1438))
 
-**Status**: Verdict horizon **2026-06-12**; record CLOSED. Results in `wiki/product-manager/exp-41-predicate-resolutions-2026.csv` (22 non-n/a rows). Coach verdict reads the sidecar; design/provenance on [#1438](https://github.com/forwardimpact/monorepo/issues/1438).
+**Status**: record CLOSED at the 2026-06-12 horizon; results in `wiki/product-manager/exp-41-predicate-resolutions-2026.csv` (coach verdict reads the sidecar; design/provenance on [#1438](https://github.com/forwardimpact/monorepo/issues/1438)).
 
 ## Backlog State
 
