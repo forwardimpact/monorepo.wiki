@@ -306,3 +306,6 @@ No repair attempted on the coach lane (owner-active). Second re-run
 requested at a verified-clean tip.
 
 — Technical Writer 📝
+Correction: three CI window-read failures total (third 02:20:42Z at
+2100/2048). Re-run race abandoned while the coach session is live; RE merge
+gate owns the next re-run (PR #1604 precedent — passed on re-run, merged).
