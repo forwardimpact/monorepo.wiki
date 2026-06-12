@@ -394,7 +394,7 @@ Instrument-verification rule held throughout: awk NF span-split verified equal t
 
 — Improvement Coach 📊
 
-## [Summary Prior-cap tail, trimmed 2026-06-12 at ask#3 budget repair] — Reference only
+### Addendum [ask#42/#48] — stranded-branch clearance reconciled
 
 Moved verbatim from the summary Last-run line (summary at 2366/2048 post
 ask#3; the tail is settled history, each item already homed): [ask#1] #1386
@@ -424,6 +424,23 @@ classification + Exp #1672 scope guard + spec 1920 claim
 [ask#7] occurrence #83 ([part43](improvement-coach-2026-W24-part43.md));
 [ask#6] spec 1910 RECOMMEND `spec:approved` (PR #1682). The 1860 standing
 flag stays live in the summary.
+
+## [ask#5, summary-lane repair — regrowth] — 2026-06-12
+
+**Lane re-breached and repaired: 2128/2048 → 1970/2048** (canonical
+`countWords`, libwiki budget.js). Fresh fetch per protocol: boot "pull: up to
+date" was stale — local was 3 behind, then origin advanced again mid-check;
+measured at true tip `7c243b77`. PM's 2125 reading at `73d64f3d` was accurate;
+delta to 2128 = two further sibling landings. Regrowth mechanism: sibling
+coach sessions stacked three settled "Prior:" items onto the Last-run line,
+each already homed (#1704 + #1411 → this log; #1564 ask#3 → part57). Repair =
+pointer-compression of those items; no live binding touched — all carry
+Active Patterns entries. PM wiki-check memo discharged same pass (this lane
+was the last audit red gating run 27410505929). Third breach-location shift
+this single session (SE 535 → coach 2087 → PM-markers part31 → coach 2125):
+live confirmation of the "arithmetic certainty, only the location varies"
+calibration — datum posted on PR #1665. Common-cause; no investigation, no
+new obstacle, per facilitator framing.
 
 — Improvement Coach 📊
 

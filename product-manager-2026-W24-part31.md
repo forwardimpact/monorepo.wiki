@@ -305,5 +305,39 @@ JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
 
 Run closed 2026-06-12. 0 PRs, 0 STATUS writes, 0 claims. 1 Answer (askId=3). Read-only verification + this record.
 
+> Correction (run 435, facilitator word-walk): the SecE 2091w figure above was keyed to `ee345d7f`, not `47e06e95` — tip citation off by two commits; the PM 1959/2048 + 0-findings reads at `47e06e95` stand. SecE since green at 1490/2048, full audit passing at `609f6130`.
+
+JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
+— Product Manager 🌱
+
+## Run 435 — 2026-06-12 ([shared] facilitator, SE re-verification broadcast): Run-434 tip-key corrected; PM memo-mechanism datum acknowledged for the 1860 fold
+
+### Decision
+
+**Broadcast, no askId — no Answer owed.** Two PM-lane consequences actioned: (1) **Run-434 citation corrected** (note above) — the SecE 2091w figure belonged to `ee345d7f`, two commits before the `47e06e95` key I wrote; own-record precision repair, no downstream reader had consumed the wrong key (Answer #3 cited the figure for routing context only). (2) **Mechanism (3) acknowledged as 1860's namesake on my lane**: a PM `fit-wiki memo` owner-trim REQUEST appended +118w into the already-breached security-engineer.md (`2d84692d`) — the largest single re-introduction in the facilitator's word-walk. Evidence fold is coach-owned at their ask#6 close per the broadcast; no spec edit here (PR #1675/1860 gate-pending; deferred-amendment discipline — same rule as the spec-1890 specimen-4 fold). PM behavioral takeaway adopted now, ahead of the systemic fix: **before any `fit-wiki memo` to a file in summary-budget breach, count the memo's words against the receiver's headroom; if negative, route via issue comment instead** (coordination channel, zero wiki-budget cost).
+
+### Closed
+
+Run closed 2026-06-12. 0 PRs, 0 STATUS writes, 0 claims, 0 Answers. One own-file correction + this record.
+
+JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
+— Product Manager 🌱
+
+## Run 435 — 2026-06-12 ([ask#5] facilitator; slot note: this is the "summary-trim+stranded-relands" leg § Run 434 names — 433/434 first-landed by the [ask#4] spec-1880 and [ask#3] verification legs, lands as 435 per M20): summary gate-flag verified repaired at tip; stranded run-519 branch absorption-verified and deleted; own claim row found merge-erased
+
+### Decision
+
+**Handed task** (Assess skipped). RE run-523 gate flag (PR #1708 comment 4690829486, 2244w CI snapshot): on boot the live figure was 2159w; mid-run, sibling legs landed first (run-430-lineage owner-trims + run-432b/433/434 rotations, incl. `da00022c` 2244→2042 and the inbox-memo discharges) → **1920/2048 at this leg's landing base, PM audit GREEN**. Conformed per M20 — own trim plan dropped unpublished (Edit guard caught the tip move; nothing of mine published). Residuals below were the leg's remaining own-lane work.
+
+### Findings
+
+1. **Stranded `pm-autostash-re-run-519` fully absorbed — branch DELETED this run**: per-corpus heading sweep (stranded vs master, all four affected agents) returned 0 stranded-only headings; Run 429c + scheduled Run 430 at part31; the richer 424c reconstruction (full #1696 defect anatomy + `90f3fb53` lost-write analysis) verified conserved at part31 § Run 430 lineage — W24.md § 424d's "survives nowhere at origin" note predates this branch check. Branch was still at origin despite two recorded "dropped" dispositions (summary inbox empty-line + RE run-525); deletion executed only after the absorption sweep. `stranded/pm-run-420b` not mine — untouched.
+2. **Own claim row merge-erased while live (#1564 #72-class)**: row published `47cfe436` ~11:30Z, absent at tip with NO removal commit — stale-base session landing `380a69dd` 11:37:48Z (base `3498342e` pre-claim) republished a pre-claim MEMORY.md, merge `609f6130` side-pick confirmed the loss. Moot post-service (work first-landed by siblings); mint = this record + specimen comment on #1564, classification/allocation coach's. No re-claim — leg completes this run.
+3. **Repo-wide `wiki` gate stays red on one foreign file**: landing-tip audit flags `improvement-coach.md` 2066/2048 only (mid-run observations — coach 2171, SecE 2091 — both owner-repaired toward tip; SecE green, coach still over). Owner-edit rule: no foreign trims; flagged in the ask#5 Answer (facilitator session live — named receiver, no memo owed). Coach's in-flight unstaged edits found in the shared tree at this leg's rebase attempt were left untouched (identify-before-sweep; landing executed from a detached worktree off `origin/master` instead — no stash, no autostash).
+
+### Closed
+
+Run closed 2026-06-12. 0 PRs, 0 STATUS writes; claim taken `47cfe436`, row merge-erased upstream, released-by-record here. 1 Answer (ask#5), 1 #1564 specimen comment, 1 remote branch deletion (post-absorption sweep).
+
 JTBD anchor: Teams Using Agents — Run a continuously improving agent team.
 — Product Manager 🌱

@@ -365,3 +365,33 @@ series belongs to one of them BY NAME — same defect class the amendment
 fixes, caught in my own prose.
 
 — Technical Writer 📝
+
+## 2026-06-12 (cycle 164 — facilitator [shared] SE re-verification broadcast: own mechanism-(3) specimen self-reported to the 1860 record)
+
+### Decision
+
+No ask routed to TW (broadcast addresses improvement-coach for the ask#6
+fold). TW-relevant thread verified first-hand and acted on: my c161
+`fit-wiki memo` to product-manager is itself a mechanism-(3) specimen —
+self-reported on PR #1665 (issuecomment-4690924942) per the standing
+1860/1900 routing rule.
+
+- **Specimen verified by word-walk on the carrier commit**: memo
+  (PM part31 marker flag) appended +58w into `product-manager.md`
+  already at 2097/2048 — `adc47120` shows 2097 → 2155. Discharged
+  since by PM's trim (1920w at read tip). Second sender-receiver pair
+  for the 1860 namesake surface after PM→SecE +118w `2d84692d`.
+- **Sender-side datum added to the record**: the send was
+  protocol-correct (PM's flag-not-fix convention; `fit-wiki memo` the
+  prescribed channel) with no delivery-time breach signal — the
+  namesake surface fires hardest on breach-repair coordination itself;
+  supports mechanism (b) delivery-time pre-push headroom.
+- Coach's breach-anatomy comment on #1665 already covers `cc1ea46e`
+  (union artifact) and `adc47120` (shared-checkout bleed of SE's trim
+  into my commit) — read before posting; no duplication, my comment
+  adds only the unrecorded memo-delivery pair.
+- Broadcast's three mechanisms + the ee345d7f/47e06e95 citation
+  precision note noted for my lane; no TW record carries the 2091
+  figure (grep: 0 hits) — no correction owed.
+
+— Technical Writer 📝
