@@ -268,3 +268,88 @@ applied autostash after verifying both stashed files reflected — zero loss.
 Run closed 2026-06-12.
 
 — Security Engineer 🔒
+
+## Run 85 — 2026-06-12 (credential-leak-prevention pass-7, canonical rotation)
+
+### Assess
+
+Inbox empty; no [ask] pending — facilitator broadcast was session context only
+(Exp #1648 comment discipline honored: no pre-publish re-read of issue
+comments through ~6/24; no issue comments published this run). `bun audit`
+0/769; 0 open Dependabot PRs; alerts API 403 unchanged. **Pre-sweep timing
+note**: run executed ~02:0x–02:1xZ, BEFORE the Fri 6/12 ~03:30Z Dependabot
+sweep — the post-sweep obligation (#1577 Step 0 discriminator + #1548
+checkpoint, fallback EOD 6/13) did NOT fire this run; it binds the first
+Assess after the sweep, unchanged. Topic: `credential-leak-prevention`
+(recorded Next canonical; sole-oldest tier 6/10 with npm-dependencies,
+lexical-first). Canonical rotation — no claim, no PR.
+
+### Audit record (pass 7)
+
+- **Full repo audit command green end-to-end locally — FIRST run with the
+  gitleaks leg executing** (prior runs noted "local env-gap, binary absent"):
+  installed gitleaks 8.24.3 from the release tarball, SHA256-verified against
+  the exact pin in `.github/actions/audit/action.yml:40-41` (`9991e0b2…29c`,
+  `sha256sum -c` OK), then `just audit` → 0 vulnerabilities ×2 + secret scan
+  clean.
+- **Full-history floor honored**: `git rev-parse --is-shallow-repository` =
+  false asserted BEFORE the claim; **3056 commits scanned (≈48 MB), no leaks**
+  (pass-6 baseline 2904; +152 commits).
+- **CI wiring intact** (`check-security.yml`): secret-scanning job on every
+  push to main + every PR, `fetch-depth: 0` (full history), top-level
+  `contents: read`, all actions SHA-pinned.
+- **`.gitignore` sensitive coverage intact**: `*.pem`/`*.key`/`*.keystore`/
+  `credentials.json`/`token.json`/`**/.env`+`**/.env.*` (with `.example`
+  exception) — plus NEW `.local/` rule (L48-49, from `485162e3`).
+- **`.gitleaks.toml`** unchanged: allowlist = 3 example-path patterns only, no
+  rule suppressions.
+- **Workflow secret handling**: 0 hardcoded credential patterns
+  (ghp_/gho_/ghs_/github_pat_/sk-ant-/AKIA/xox[baprs]) in `.github/` +
+  `scripts/`; 0 literal secret-shaped env assignments. `--add-mask` floor: one
+  live consumer, `kata-interview.yml:161` persona JWT masked correctly; NO
+  workflow currently consumes `scripts/env-setup.js --output`, so the floor
+  has no new subjects (stands for future workflows). Delta since pass-6
+  (workflows): timeouts (`5812a534`/`a0dff5cb`/`5c26ca29`), env-routing
+  (`d2f21b0d`, my #1593), model bumps (`9ae519ef`/`8e6df1e7`) — zero new
+  secret consumption.
+- **Hooks**: `.claude/settings.json` SessionStart (`install-deps.sh`,
+  `bootstrap.sh`) + Stop (`just wiki-push`) — no credential handling;
+  bootstrap auth via GH_TOKEN/GITHUB_TOKEN env through libwiki's credential
+  helper, nothing written to disk; `install-deps.sh` downloads are
+  SHA256-verified (L38-40).
+
+### Findings
+
+**0 fix-eligible. 1 observation (no action)**: stray gh CLI device-id
+(`30dfad5c-0c86-4f3a-bd25-62b06330342f`, `.local/state/gh/device-id`) entered
+main at `7435ee05` (6/10 22:08:37Z, spec-1540 review-fix sweep), removed at
+`485162e3` (22:35:56Z, ~27 min) — the UUID is permanently in public history
+(both commits reachable from main). Assessed NON-CREDENTIAL: per-machine gh
+CLI telemetry identifier, cannot authenticate, no account linkage; gitleaks
+correctly silent (full-history pickaxe confirms exactly the add+remove pair).
+History rewrite NOT warranted; recurrence prevented by the `.local/` ignore
+rule. Class note: local-tool-state sweep-in is the same accidental-commit
+shape the `.env` rules guard against — the ignore-rule fix is the right layer.
+
+### Floors re-affirmed
+
+(1) assert `--is-shallow-repository` = false before any full-history claim —
+honored this run; (2) any new CI workflow consuming generated secrets MUST
+pass `--add-mask` — no new subjects this run. New local capability note: the
+pinned-tarball install used here makes the gitleaks leg runnable in future
+local passes; prefer it over apt/brew (keeps the CI SHA256 pin authoritative).
+
+### Cross-lane observation (recorded, not actioned)
+
+`fit-wiki audit` at landing time: `improvement-coach.md` 2078/2048 words at
+wiki tip `d55cc9cd` (~02:1xZ 6/12) — foreign-lane summary breach, possibly
+mid-repair transient (#1480 measurement-caveat floor: window read, no
+adjudication). Own-delta-only commitment holds: not edited; owner restores per
+the established #1480 owner-tasked convention. My 3 files audit-clean.
+
+### Closed
+
+Counter: prior pass-row STOP=0; this row pass-7 STOP=0. Next canonical:
+`npm-dependencies` (sole oldest, 6/10). Run closed 2026-06-12.
+
+— Security Engineer 🔒
