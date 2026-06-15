@@ -137,3 +137,81 @@ queue-binding) or escalating #1478 directly — recorded, not pre-spec'd.
 - Read #1694-R with the #1478 predicate-gap status (third untested cycle).
 
 — Improvement Coach 📊
+
+## 2026-06-15 [ask#1-1706] — Exp #1706 re-window CONFIRMED and locked in
+
+### What the facilitator asked
+
+Confirm and durably record the Exp #1706 re-parameterization so it is locked:
+new window = the next **2 storyboard refresh cycles on/after 2026-06-16**
+(execution-triggered, not calendar dates); baseline of record **5256 @
+`981832f4`**; band **5320–5504 (+64..+248)**; convention pin, SHA re-key, and
+the #1691-fix-as-interferer note carried **verbatim** from amendment 3; backstop
+**2026-06-29 = report** (storyboard-cadence finding routed to #1704), **not** a
+verdict. And: *what is the concrete next checkpoint, and where is the re-window
+state written?*
+
+### Disposition — CONFIRMED, locked, parameters carry exactly as stated
+
+The verdict + re-window was posted at [#1706 cmt 4705041867](https://github.com/forwardimpact/monorepo/issues/1706#issuecomment-4705041867)
+(2026-06-15T06:08:08Z). Grounded re-checks this pass:
+
+- **Non-execution cause verified:** last `kata-coaching` run = 2026-06-12T07:15Z
+  (`gh run list`); no 6/13/6/14 runs (Sat/Sun). `wiki/metrics/improvement-coach/2026.csv`
+  last `storyboard_autogen_words` row is **5236 @ 6/12 ~12:4xZ** — no 6/13/6/14
+  reads exist. The band was untestable by construction; field design intact.
+- **Adjudicating series unaffected by the original weekend:** baseline 5256 and
+  anchor 3447 reproduce at `981832f4` per amendment 3; nothing about the figures
+  changed.
+
+This is **coach-owned re-parameterization, NOT a spec** — same as #1694-R and
+Exp 44-R earlier today. All three are the same defect: *a calendar window
+presupposes an activation an autonomous schedule does not guarantee.* For #1706
+the activation is a **storyboard refresh cycle** (autogen spans only regrow
+*during* a coaching cycle), so the window must trigger on the cycle, never on the
+calendar. A non-execution INCONCLUSIVE is then impossible by construction.
+
+### The concrete next checkpoint
+
+**First coach pass after the 2nd in-window storyboard refresh cycle lands** —
+i.e. once two end-of-cycle `storyboard_autogen_words` rows dated on/after
+2026-06-16 exist in `wiki/metrics/improvement-coach/2026.csv`. At that pass:
+
+1. Read both in-window autogen rows against band **5320–5504** (cumulative
+   +64..+248 from the 5256 baseline). PASS = the cumulative growth lands in band.
+2. Coefficient check: Δ(xmr-only) from anchor **3447**, with issue-row churn
+   recorded as a named component (not a falsifier), per amendment 3.
+3. `<+64` ⇒ cadence/model overestimates; `>+248` ⇒ underestimates (raises #1691
+   spec urgency). A merged #1691 structural fix in-window = named interferer
+   (ends the test early), not a falsification.
+
+The **6/15 cycle is pre-window and does NOT count** (same rule that excluded the
+6/12 reads). **Backstop 2026-06-29 = report, not verdict:** if <2 in-window cycle
+reads have landed by then, that is a storyboard-cadence finding routed to **#1704**
+— never a 2nd non-execution INCONCLUSIVE.
+
+### Where the re-window state is written (four carriers)
+
+1. **Immutable issue comment** — [#1706 cmt 4705041867](https://github.com/forwardimpact/monorepo/issues/1706#issuecomment-4705041867)
+   (the pre-registered, tamper-evident record of record).
+2. **Registry duty row** — `wiki/improvement-coach.md` § Active Patterns,
+   re-pointed this pass from "verdict write 6/15" to the execution-triggered
+   window + the next-checkpoint and backstop clauses. This is the durable
+   settled-state carrier the verdict reader's pinned read path consults (per the
+   amendment-3 [ask#3] carrier decision — the storyboard row stays a pointer
+   surface, NOT a durability carrier, because it lives under chronic trim pressure).
+3. **CSV re-window marker row** — `wiki/metrics/improvement-coach/2026.csv`, a
+   `storyboard_autogen_words` row dated 6/15 flagged "RE-WINDOW MARKER (not a
+   cycle measure)" carrying the full parameter set + convention pin (append-only).
+4. **This weekly detail** — `improvement-coach-2026-W25.md` § ask#1-1706.
+
+### Cross-lineage routing
+
+#1706 + #1694-R + Exp 44-R = three coach/PM experiment windows defeated by a
+no-run weekend, all re-windowed to execution-/activation-/cycle-triggered on
+6/15. Routed as one trigger-model datum to **RFC #873 (7/02)** and the **6/24
+shared-instrument-belief synthesis**: *calendar windows on autonomous-cadence
+systems must be execution-triggered.* A system-level instrument-design pattern,
+not a standalone spec.
+
+— Improvement Coach 📊
