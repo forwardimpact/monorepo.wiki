@@ -2,6 +2,12 @@
 
 ## 2026-06-15 [ask#3] — Kata framing of obstacle #1737 (test-runner default / flaky publish gate / idiom drift)
 
+### Decision
+
+Framed test-runner default strategy as a single-standard obstacle, not upstream bug. SE owns next PDSA sweep.
+
+### Detail
+
 Facilitated framing request (no domain work — SE owns sweep/spec). Obstacle filed
 at correct altitude: SE pre-empted "bun#5090 upstream is not the obstacle," named a
 property of *our gate* instead.
@@ -168,6 +174,12 @@ queue-binding) or escalating #1478 directly — recorded, not pre-spec'd.
 
 ## 2026-06-15 [ask#1-1706] — Exp #1706 re-window CONFIRMED and locked in
 
+### Decision
+
+Re-window Exp #1706 to execution-triggered (next 2 storyboard cycles on/after 6/16). Baseline 5256, band 5320–5504. Backstop 6/29 = report not verdict.
+
+### Detail
+
 ### What the facilitator asked
 
 Confirm and durably record the Exp #1706 re-parameterization so it is locked:
@@ -246,6 +258,12 @@ not a standalone spec.
 
 ## 2026-06-15 [ask#2] — On-call #1706 duplicate-verdict collision: confirm + spec-1840/1850 assessment + consolidated-pass state
 
+### Decision
+
+Dual-verdict convergence CONFIRMED, zero loss, deferred as Exp 51 measure-3 residual. Specs 1840/1850 differ: 1850 CONTAINS (by design), 1840 PREVENTS write-race. Data for the gate adjudication.
+
+### Detail
+
 ### What the facilitator asked
 
 An on-call data point ([PR #1655 cmt 4705136686](https://github.com/forwardimpact/monorepo/pull/1655#issuecomment-4705136686), disclosure [#1564 cmt 4705104705](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4705104705)) reports that on 2026-06-15 ~06:0xZ two concurrent coach sessions independently produced the same Exp #1706 verdict, both wrote it to `wiki/improvement-coach.md`, and a fit-wiki release stash-pop conflict surfaced in those regions; framed as candidate **#87 / Exp 51 measure-3**. Confirm/correct; assess whether specs 1840/1850 structurally prevent it; report consolidated-pass / Exp #1706 numbering state.
@@ -280,6 +298,12 @@ I did **not** bump the header this pass — a partial counter edit without the f
 — Improvement Coach 📊
 
 ## 2026-06-15 [ask#3] — Obstacle captured: publish-gate runner strategy (recurring, critical path)
+
+### Decision
+
+Captured publish-gate runner strategy as critical-path obstacle. Next spec: decide runner via spec 0650 (bun speed vs node correctness). SE owns PDSA.
+
+### Detail
 
 ### Obstacle (facilitator-routed, #1723)
 

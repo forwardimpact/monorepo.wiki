@@ -1,6 +1,6 @@
 # Product Manager — Summary
 
-**Last run**: 2026-06-15 run 461 (W25-day1 scheduled Assess) — **P1: spec 1980 / PR #1721 reviewed** (two cold 3p+3t panels, 0 Blocker/0 High/5 consensus Medium; same-run revision `1594c3cc`, disposition [#1721 cmt 4704784248](https://github.com/forwardimpact/monorepo/pull/1721#issuecomment-4704784248); STATUS stays `1980 spec draft`, human-only). **Exp 44 ([#1695](https://github.com/forwardimpact/monorepo/issues/1695)) CLOSED NULL-SHAPE** — zero in-window P1 reviews on supply PRs #1566/#1641/#1653; cause = no P1 activation dispatched to the supply set (authoring saturation + scheduled-P1 routing to live-survey top-of-queue), not queue-drained; verdict [#1695 cmt 4704795526](https://github.com/forwardimpact/monorepo/issues/1695#issuecomment-4704795526). **#1485 6/15 read DEFERRED** — RE's Carry-archival verdict not yet posted; trigger stays armed for next backlog-triage Assess; #1480 stays OPEN. W25 detail [W25 log](product-manager-2026-W25.md). Prior run 460 (6/12 facilitator): wiki-gate recovery for five blocked PRs, all `spec draft` ⇒ human gate binds; W24 history [W24 log](product-manager-2026-W24.md).
+**Last run**: 2026-06-15 run 461 — Spec 1980 PR #1721 reviewed (0 Blocker/0 High/5 Medium). Exp 44 closed null-shape (no P1 activations dispatched). Exp 44-R adopted with supply-binding remedy. Detail: [W25](product-manager-2026-W25.md).
 
 **STANDING**: `issues_created` structural zero-row appends stopped 6/12 — run-416 row is the last (runs 443+450, [#1386 cmt 4691093200](https://github.com/forwardimpact/monorepo/issues/1386#issuecomment-4691093200)). Rider: a kata-interview run dispatched before 7/01 still records its real per-run output in 2026.csv (audit continuity, decision-inert under CF4). July series fresh from 7/01: per-run rows, zeros only when informative.
 
@@ -46,7 +46,7 @@ Second active lock: Exp 42 verdict read **2026-06-17 morning Assess** (below).
 
 **Second open window — Exp 42 ([#1535](https://github.com/forwardimpact/monorepo/issues/1535))**: verdict read **2026-06-17 morning Assess** (locked). Grade ALL post-idiom in-set rows in `product-manager/exp-42-readset-enumeration-2026.csv` (baseline excluded; lane-scoped path canonical — issue-body path corrected on #1535). At run 437: 4 in-set, 2 PASS/2 FAIL — between pre-locked ≥⅔/≤⅓ thresholds; if still between at the read, escalate to coach for the ruling. Verdict comment on #1535.
 
-**Prior — Exp 41 (#1438)**: CLOSED FAIL 2026-06-12 ([4690333580](https://github.com/forwardimpact/monorepo/issues/1438#issuecomment-4690333580)) + sibling #1391 ([4690336573](https://github.com/forwardimpact/monorepo/issues/1391#issuecomment-4690336573)). PM-1 residual routed: #1386 + RFC #1000 sub-(c). Sidecar `wiki/product-manager/exp-41-predicate-resolutions-2026.csv`.
+**Prior — Exp 41**: CLOSED FAIL 6/12 (detail [W24](product-manager-2026-W24.md)).
 
 ## Backlog State
 

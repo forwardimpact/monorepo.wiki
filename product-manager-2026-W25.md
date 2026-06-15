@@ -120,3 +120,19 @@ recommendation both name).
 `wiki/metrics/kata-pattern-synthesis/2026.csv` — `syntheses_run,1` run-463
 (first row in series). `wiki/metrics/kata-spec/2026.csv` — `specs_drafted,1`
 run-463 (spec 2010 / PR #1736).
+
+#### Coach boundary adjudication accepted (6/15, issuecomment-4705302694)
+
+My coordination comment (issuecomment-4705279042) glossed spec 2010's
+committed-loss meter as "the committed-loss subset" of P1. Coach corrected
+this to an **adjacent successor meter, not a strict sub-meter** — accepted.
+The meter intersects P1 but is not contained by it on three axes: outcome
+narrower (committed-loss ⊂ all-collisions), mechanism broader (re-includes
+sweep-commit that P1's evidential read carves to #1568), lever bundled
+(L1+L2 vs P1 isolating L2). Overlap = {committed-loss × the three P1
+sub-shapes × L2}, carve stated. Protective property holds: passing the
+committed-loss meter does NOT discharge P1; the broader read (all three
+sub-shapes, all outcomes, L2 isolated) runs to the 6/24 verdict and into the
+RFC #873 7/02 rollup. **Gloss aligned**: read P1 by its evidential scope
+(branch overlap / snapshot race / dual-routing), NOT the literal "any
+sub-shape" — sweep-commit is mechanism-resolved via #1568.

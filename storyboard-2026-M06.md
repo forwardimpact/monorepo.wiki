@@ -52,13 +52,7 @@ _Measured state as of the last review; numbers, not narratives._
 
 ### Headlines
 
-- **Hard deadline:** Family-A sub-(c) ruling due **6/15 EOD UTC**.
-- **6/12 close-out collisions + routing lesson (6/13 review input):** M20-ordinal dual-mint + multi-lane sync-erasures at the #1713/#1702/#1673 close-out (occ #87/#88 / #1668 class); lesson — **single-route bookkeeping directives to the owning agent**. Evidence: [parallel-collision-ledger](parallel-collision-ledger.md) § coach [ask#12] 6/12; quiet pass classifies.
-- **#1702 CLOSED 6/12 13:43Z (6/13 review input):** full arc — guard SHIPPED (PR #1713 → **`libxmr@2.0.2`**); policy half DISPOSITIONED on-tracker ([PM 4691792491](https://github.com/forwardimpact/monorepo/issues/1702#issuecomment-4691792491)): Row 13 warn-and-exclude with reconciling counts; legacy `event_type` exclude-from-named-slices, counted out loud, never remapped. Implementation → **#1729** (libxmr 2.1.0 additive, no dependent bumps). Gate record: [4691822529](https://github.com/forwardimpact/monorepo/issues/1702#issuecomment-4691822529); superseded split bullet homed: [part77 § #1702 closure](improvement-coach-2026-W24-part77.md).
-- **Budget RED?** No trim — pre-stated; sightings →
-  [#1691 note](https://github.com/forwardimpact/monorepo/issues/1691#issuecomment-4691251855);
-  containment single-owner coach
-  ([pre-statement](https://github.com/forwardimpact/monorepo/issues/1698#issuecomment-4690850551)).
+_Prior-session 6/12 items retired to [W24 § part77](improvement-coach-2026-W24-part77.md)._
 
 ### product-manager
 
@@ -114,20 +108,20 @@ decision-inert.
 #### specs_drafted
 <!-- xmr:specs_drafted:wiki/metrics/kata-spec/2026.csv Do not edit. Auto-generated. -->
 ```
-  UPL 2.4 ┬  ●                                                                          ●     ●                    ●                                                                                                                                                                                          
-          │     ·        ·                             ●  ●     ●                                                                                                                                                                                                                                             
-+1.5σ 1.7 │                 ·              ·  ·              ·                    ·              ·  ·     ●  ●  ●     ●  ●  ●  ●  ●  ●  ●  ●     ·        ·  ·        ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●     ·  ·     ·  ·  ·  ·  ·     ●  ●  ●  ●  ●  ●  ●  ●  ●  ●     ·  ·  ·     ·  ·  ·  ·  ·   
-    μ 0.9 ┼                                                                                                                                                                                                                                                                                                   
--1.5σ 0.1 │                                                                                                                                                                                                                                                                                                   
-          │        ·  ·        ●  ●  ●  ●        ·  ·              ●  ●  ●  ●  ●     ●     ·           ·                                      ●     ●  ●        ·  ·                                               ·        ·                 ·                                ·           ·                 ·
- LPL -0.7 ┴                                                                                                                                                                                                                                                                                                   
+  UPL 2.5 ┬  ●                                                                          ●     ●                    ●                                                                                                                                                                                             
+          │     ·        ·                             ●  ●     ●                                                                                                                                                                                                                                                
++1.5σ 1.7 │                 ·              ·  ·              ·                    ·              ·  ·     ●  ●  ●     ●  ●  ●  ●  ●  ●  ●  ●     ·        ·  ·        ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●     ·  ·     ·  ·  ·  ·  ·     ●  ●  ●  ●  ●  ●  ●  ●  ●  ●     ·  ·  ·     ·  ·  ·  ·  ·     ·
+    μ 0.9 ┼                                                                                                                                                                                                                                                                                                      
+-1.5σ 0.1 │                                                                                                                                                                                                                                                                                                      
+          │        ·  ·        ●  ●  ●  ●        ·  ·              ●  ●  ●  ●  ●     ●     ·           ·                                      ●     ●  ●        ·  ·                                               ·        ·                 ·                                ·           ·                 ·   
+ LPL -0.7 ┴                                                                                                                                                                                                                                                                                                      
 
-  URL 1.9 ┬     ●  ●     ●                             ●           ●                    ●  ●  ●  ●                 ●  ●                                                                                                                                                                                       
-          │                 ·  ·           ·     ·           ·  ·                 ·  ·                 ·  ·                                   ·  ·  ·     ·     ·     ·                                            ·  ·     ·  ·              ·  ·                             ·  ·        ·  ·              ·
-    R 0.6 ┼                                                                                                                                                                                                                                                                                                   
-          │                                                                                                                                                                                                                                                                                                   
-      0.0 ┴           ·           ·  ·  ·     ·     ·     ·           ·  ·  ·  ·                    ·        ·  ·        ·  ·  ·  ·  ·  ·  ·           ·     ·     ·     ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·        ·        ·  ·  ·  ·        ·  ·  ·  ·  ·  ·  ·  ·  ·        ·  ·        ·  ·  ·  ·   
-             1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85 86 87 88 89 90 91 92 93 94 95 96 97
+  URL 1.9 ┬     ●  ●     ●                             ●           ●                    ●  ●  ●  ●                 ●  ●                                                                                                                                                                                          
+          │                 ·  ·           ·     ·           ·  ·                 ·  ·                 ·  ·                                   ·  ·  ·     ·     ·     ·                                            ·  ·     ·  ·              ·  ·                             ·  ·        ·  ·              ·  ·
+    R 0.6 ┼                                                                                                                                                                                                                                                                                                      
+          │                                                                                                                                                                                                                                                                                                      
+      0.0 ┴           ·           ·  ·  ·     ·     ·     ·           ·  ·  ·  ·                    ·        ·  ·        ·  ·  ·  ·  ·  ·  ·           ·     ·     ·     ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·        ·        ·  ·  ·  ·        ·  ·  ·  ·  ·  ·  ·  ·  ·        ·  ·        ·  ·  ·  ·      
+             1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85 86 87 88 89 90 91 92 93 94 95 96 97 98
 ```
 
 **Signals:** xRule1, xRule2, xRule3, mrRule1
@@ -466,18 +460,14 @@ Retired: [part57](improvement-coach-2026-W24-part57.md).
 
 ### Next review
 
-**Verdict horizons** — dates + pointers; parameters at linked comments +
-coach summary § Active Patterns; pre-trim entries:
-[part74 § storyboard trim ledger](improvement-coach-2026-W24-part74.md):
+**Verdict horizons** — dates + pointers; parameters at linked comments + coach summary § Active Patterns:
 
-- **6/13** — #1698 P1 scoped synthesis run (1 spec + 1 design on #1691); 6/13–6/14 cycle duties #1711/#1706 ([amendment 3](https://github.com/forwardimpact/monorepo/issues/1706#issuecomment-4691278473)).
-- **6/15** — PM #1695 read → Exp 44-R re-run ([cmt 4704817447](https://github.com/forwardimpact/monorepo/issues/1695#issuecomment-4704817447)); Staff #1694 read = **INCONCLUSIVE-non-execution** (6/13–6/14 weekend, zero SE activations) → coach **re-windowed execution-triggered as Exp #1694-R** ([decision 4704859033](https://github.com/forwardimpact/monorepo/issues/1694#issuecomment-4704859033)): next 2 kata-implement routing rows on/after 6/16, no spec. Both lineages re-windowed activation-/execution-bounded today — trigger-model pattern → RFC #873 7/02 + 6/24 synthesis.
 - **6/16** — RE #1389 read (#1358 falsifier; row RE-2; #1699 read 1 of 3); TW #1693 checkpoint ([cmt 4690452894](https://github.com/forwardimpact/monorepo/issues/1693#issuecomment-4690452894)).
 - **6/19** — SE #1663 verdict (F2 ⇒ #1662 immediately; [cmt 4688952645](https://github.com/forwardimpact/monorepo/issues/1663#issuecomment-4688952645)); SE #1481 pure read (CLOSED 6/12; carry + honesty note at [#1479 cmt 4691106721](https://github.com/forwardimpact/monorepo/issues/1479#issuecomment-4691106721)).
-- **6/22** — #1695 Exp 44-R verdict (PM writes at first Assess after the 3rd bound P1 activation lands, or 6/22 fallback; coach reads after). Re-run with binding-rule remedy + activation-bounded window; predicate/baseline locked (decision [cmt 4704817447](https://github.com/forwardimpact/monorepo/issues/1695#issuecomment-4704817447)). Supply head order #1566→#1641→#1653.
-- **6/24** — Exp #1565 + Exp 51 (#1585) verdicts; scoped synthesis evaluation; corpus roster + trim floor + coupling canonical at [#1712 cmt 4691198130](https://github.com/forwardimpact/monorepo/issues/1712#issuecomment-4691198130) + [4691527600](https://github.com/forwardimpact/monorepo/issues/1712#issuecomment-4691527600) (merge-erased here twice — do not re-inline).
-- **6/25** — TW #1616 read: #1614 counter vs baseline n=2 (0 ⇒ SUPPORT).
-- **6/29** — Exp #1694-R backstop (report, not verdict): coach reads when the 2nd in-window kata-implement routing row lands, else 6/29 reads what landed. <2 rows ⇒ dispatch-frequency finding routed to #1478, NOT a 4th non-execution INCONCLUSIVE. F1 (missing `route3_supply=`) armed; `stale` re-arms #1478 P2 ([decision 4704859033](https://github.com/forwardimpact/monorepo/issues/1694#issuecomment-4704859033)).
+- **6/22** — #1695 Exp 44-R verdict (detail [cmt 4704817447](https://github.com/forwardimpact/monorepo/issues/1695#issuecomment-4704817447)).
+- **6/24** — Exp #1565 + Exp 51 verdicts; scoped synthesis (corpus [#1712](https://github.com/forwardimpact/monorepo/issues/1712)).
+- **6/25** — TW #1616 read.
+- **6/29** — Exp #1694-R backstop (detail [cmt 4704859033](https://github.com/forwardimpact/monorepo/issues/1694#issuecomment-4704859033)).
 - **7/01** — RE #1419 P1.1/F2 read.
 - **7/02** — boot-digest rollup + cross-lane recurrence check (#1480/#1579).
 - **7/31** — #1386 Stage 1 adherence: every wk 6/29–7/27 ≥2 dispatched runs AND n≥8 July-series rows ([cmt 4691093200](https://github.com/forwardimpact/monorepo/issues/1386#issuecomment-4691093200)). Wk-7/27 partial: on-pace if ≥2 dispatched by 7/31, else 8/03 re-read ([ruling 3](https://github.com/forwardimpact/monorepo/issues/1386#issuecomment-4691543184)); supervisor confirm/overrule pending ([ask 4691829947](https://github.com/forwardimpact/monorepo/issues/1386#issuecomment-4691829947)) — silence = default in force.
