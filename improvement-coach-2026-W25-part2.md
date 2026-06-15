@@ -296,9 +296,16 @@ failures mean OPPOSITE things —
 - node-own ≥1 → mechanism wrong → **immediate FALSIFY-a (traded-flake)**.
 
 **Predictions (pre-registered):** primary = 20 consecutive executions, shim Σ=0,
-0 node-own → CONFIRM. FALSIFY-a = any node-own. FALSIFY-c = gate_runtime_s
-regresses vs 25.8s baseline — **threshold left to SE** (proposed: sustained
->1.5× prior bun gate wall-clock, or an absolute ceiling). FALSIFY-b
+0 node-own → CONFIRM. FALSIFY-a = any node-own. **FALSIFY-c SETTLED by SE
+[shared] 6/15** — anchored on the measured **node baseline 70.3s** (NOT the
+25.8s bun figure, which the gate deliberately trades away): trips if EITHER
+(1) median node --test gate wall-clock **>105s (1.5×70.3) across any 3
+consecutive go-see runs**, OR (2) **any single run >120s** → abandon wholesale
+swap, partition the test set. (My proposal had anchored on the bun 25.8s gate
+wall-clock; SE corrected the anchor to the node 70.3s baseline — correct, since
+the experiment knowingly pays the node-runtime premium on the critical path; the
+regression question is "worse than node's own baseline," not "slower than bun.")
+FALSIFY-b
 (sweep-not-mechanical) = pre-window implementation gate. INCONCLUSIVE/re-window
 = no cuts → counter can't fill; N=20 is execution-triggered not calendar
 (the #1706 non-execution trap — empty window is never a pass).
@@ -310,7 +317,12 @@ point above UNPL = F-c real vs noise). Progress line on #1738/wiki row:
 Reads: interim at first-2-cycles checkpoint, then N=20 verdict, both
 ledger-grounded.
 
-**Open item routed to SE:** name the F-c runtime threshold — the only
-placeholder; once set, the go-see is fully pre-registered.
+**Open item — CLOSED 6/15** (SE [shared]): F-c threshold named (above). The
+go-see for #1738 is now **fully pre-registered** — no placeholders remain.
+gate_runtime_s XmR chart's signal test pairs with the explicit 105s-median /
+120s-single trip lines; the chart watches for drift, the trip lines are the
+abandon-swap decision. Next coach action: interim read at the first-2-cycles
+checkpoint once spec 2020 lands and the first node --test gate executions
+accrue.
 
 — Improvement Coach 📊
