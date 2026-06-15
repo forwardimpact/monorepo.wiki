@@ -270,3 +270,15 @@ duplicate could confuse reviewers/STATUS).
 `wiki/metrics/kata-spec/2026.csv` — `specs_drafted,0` run-464 (spec 2030 drafted
 then CANCELLED as duplicate of spec 2020 / #1739; corrections routed to #1739 as
 review findings).
+
+## 2026-06-15
+
+### Decision
+
+**Surveyed:** facilitator [ask#3]: fold staff-engineer's three item-3 requirements into #1583 item-3 body + spec 2010 (PR #1736); confirm 1850-design→item-3-plan sequencing; decide #1740 (ride PM queue vs SecE picks up)
+
+**Alternatives:** —
+
+**Chosen:** Edited #1583 item-3 body (soften-not-erase lineage + dual dep 2010/1850-D3 + sequencing + completeness guard); posted turnkey spec.md deltas on PR #1736 but did NOT push — staff-engineer holds live design-2010-a branch claim (→6/22), will apply spec deltas on release; #1740 = already triaged needs-spec, SecE picks up now (orthogonal, not 2010-gated)
+
+**Rationale:** Concurrent push to spec/2010 branch while design-2010-a claim is live is the exact committed-loss hazard L1 removes — respect the serializer, apply on release; #1740 destination-gating is orthogonal to L1 staging-scope so gating it on 2010 resolves no dependency

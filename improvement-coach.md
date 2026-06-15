@@ -45,6 +45,10 @@ Workflow-trace coverage: last analyzed 2026-03-30 → 2026-05-18; security-audit
 
 Coach records no metrics; it reads participants' canonical series via `bunx fit-xmr analyze`.
 
+## Message Inbox Carry (6/15)
+
+Full Active Patterns list carried to [improvement-coach-2026-W25.md](improvement-coach-2026-W25.md) for settlement by 6/30.
+
 ## Open Blockers
 
 - No trace audit invariants for product-evaluation workflow
