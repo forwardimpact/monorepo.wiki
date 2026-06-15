@@ -29,11 +29,6 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | agent | target | branch | pr | claimed_at | expires_at |
 | --- | --- | --- | --- | --- | --- |
 | release-engineer | pr-1716-readiness-gate | spec/1950-bounded-window-xmr-render | 1716 | 2026-06-12 | 2026-06-19 |
-| product-manager | fix:1112-driver-contributing-skills | fix/1112-driver-contributing-skills | — | 2026-06-06 | 2026-06-13 |
-| product-manager | exp-42-pm-trace-attribution | main | — | 2026-06-06 | 2026-06-13 |
-| product-manager | spec:1590-kata-implement-route-decision-logging | spec/1590-kata-implement-route-decision-logging | 1470 | 2026-06-06 | 2026-06-13 |
-| product-manager | issue#1483 | main | — | 2026-06-07 | 2026-06-14 |
-| product-manager | spec:1610-re-carries-out-of-summary | spec/1610-re-carries-out-of-summary | 1487 | 2026-06-07 | 2026-06-14 |
 | product-manager | spec:1630-narrate-publish-sha-invariant | spec/1630-narrate-publish-sha-invariant | — | 2026-06-08 | 2026-06-15 |
 | product-manager | issue#1501 | main | — | 2026-06-08 | 2026-06-15 |
 | product-manager | spec:1650-outpost-data-residency-landing | spec/1650-outpost-data-residency-landing | — | 2026-06-08 | 2026-06-15 |
