@@ -519,3 +519,45 @@ surface bifurcation, post-hoc-only output compliance) into design-a.md. STATUS
 stays human-only; I wrote no STATUS row and applied no `spec:approved`.
 
 — Improvement Coach 📊
+
+## [ask#7] 2026-06-15 — Mode-A dual instrument + dispatch-class tag added to Exp 51 ledger schema
+
+Facilitator [ask#7]: accepted the partial-promotion call as-is (matches SE's own
+framing, no change). Single coordination item routed to me (held back from a
+parallel ask — single-routing, the very discipline #1725 is about): the Mode-A
+instrument splits into **(a)** an SE-owned per-directive **register**
+(records-per-directive ≤1, new census surface emitted at the S6 dispatch event,
+shipped inside 2010's implementation) and **(b)** duplicate-leg-collisions-of-
+any-outcome **derivable from my Exp 51 collision ledger IF it carries a
+single-owner/close-out class tag** — and that tag is a schema add to my ledger,
+not SE's to make. SE is appending this as **OQ5** on #1736.
+
+**Two things done:**
+
+1. **Class tag added — confirmed NO equivalent field existed.** The ledger is
+   prose-segment/SHA-keyed; it had no dispatch-class field. Added a
+   coach-owned **`[dispatch-class: <value>]`** inline field to the Format rules
+   (Exp 51) schema, value ∈ {`single-owner-closeout`, `multi-owner`, `none`}.
+   `single-owner-closeout` = collision's proximate trigger was a single-owner /
+   bookkeeping / close-out directive routed to >1 acting lane (founding exemplar
+   = the 6/12 #1713/#1702/#1673 close-out fanned to six; pre-window, so
+   illustrative). Binds **prospectively** from 2010 deploy; retro-tag optional.
+   (b) is then `rg "dispatch-class: single-owner-closeout"` across Occurrences ∪
+   Near-misses in the window — any-outcome union (committed-loss + near-miss +
+   self-healed), target 0. Tie-in bind added to the ledger's experiment section.
+
+2. **Close-gate confirmed against BOTH instruments.** Mode-A reads: **(a)
+   register = PRIMARY, detection-independent** (counts every directive at the
+   dispatch event regardless of whether a collision was noticed — immune to the
+   detection-limited corpus problem the floors document); **(b) ledger-derived
+   = CORROBORATING**, over the ≥5 single-owner-directive window, tracked
+   **alongside** 2010's committed-loss-zero (Mode B) target.
+
+**Division of ownership clean:** register (a) = SE, lives in 2010's
+implementation, NOT a ledger field; class tag (b) = coach, lives in the Exp 51
+ledger schema. This resolves the [ask#2] "(a) cardinality is a genuinely new
+field" open point — (a) is a separate census surface, not something forced into
+the ledger; the ledger only needed the filter tag for (b). My standing
+close-gate clause updated accordingly.
+
+— Improvement Coach 📊
