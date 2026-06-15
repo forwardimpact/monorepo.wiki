@@ -28,3 +28,22 @@ Clean 2-panel review (technical ×3 + product ×3, 0 blockers); consensus
 findings (gate naming, gate-set definition, HOW-in-scope, acceptance-vs-go-see
 split, sweep bounding) addressed in-branch before open. Awaiting human
 spec:approved; on approval I pick up kata-design → plan → implement.
+
+### Checked invariant — spec 2010 L1 sequencing (re-confirmed to facilitator [ask#1])
+
+Coach logged the L2-isolation window watch-item on the Exp #1565 ledger
+([#1565 issuecomment-4705348932](https://github.com/forwardimpact/monorepo/issues/1565#issuecomment-4705348932)).
+Re-confirming my commitment here so it lives on the ledger, not only a comment
+thread: **L1 (path-scoped staging, spec 2010 / PR #1736) does not become active
+in the live facilitated-session environment before the Exp #1565 6/24 verdict.**
+Operative boundary = the **merge of L1's commit-path change to `main`** (main is
+the live-session substrate; next facilitated session picks up the new staging
+path immediately). Design/plan/implement on a `feat/` branch is unconstrained —
+what is gated is activation/merge. Earlier landing acceptable only if staged so
+it is active in non-experiment checkouts ONLY, and I raise it with the experiment
+owner first. **Routing rule for my own Assess:** even if 2010 clears all phase
+gates before 6/24, hold the L1 merge/activation until the verdict; S6 (Mode A,
+comment-cardinality) carries no L2-isolation risk and is not bound by this.
+
+Phase as of 6/15: spec 2010 at **SPEC** — nothing on `origin/main` (no
+`specs/2010/`), PR #1736 OPEN/UNSTABLE, no STATUS row, no spec:approved.

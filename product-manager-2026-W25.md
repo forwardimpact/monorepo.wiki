@@ -162,3 +162,60 @@ sub-shapes, all outcomes, L2 isolated) runs to the 6/24 verdict and into the
 RFC #873 7/02 rollup. **Gloss aligned**: read P1 by its evidential scope
 (branch overlap / snapshot race / dual-routing), NOT the literal "any
 sub-shape" — sweep-commit is mechanism-resolved via #1568.
+
+#### Triage — Issue #1740 (facilitator [ask#2], 6/15)
+
+Destination-repo secret gating: wiki repo has no gitleaks/push-protection
+(SE-filed, `agent:security-engineer`, split out of spec 2010 PR #1736 as an
+explicit Non-Goal — orthogonal to L1 staging-scope).
+
+- **The gap:** `fit-wiki` claim/release/sync commit straight to the separate
+  wiki repo, which never routes through the monorepo `Secret-scanning` check
+  (fires only on push/PR to monorepo `main`). A perfectly path-scoped commit
+  can still carry a secret in the one intended file — the one compensating
+  detective control is blind to that destination. Two distinct controls: (1)
+  staging scope = what gets committed (spec 2010 L1 / #1583 item 3); (2)
+  destination-repo gating = scanning on the repo it lands in (**this issue**).
+- **Classification: PRODUCT-ALIGNED → spec.** Structural per the
+  [tie-breaker](https://github.com/forwardimpact/monorepo/blob/main/.claude/agents/references/work-definition.md#classification-tests):
+  three remedy options at different layers (pre-push gitleaks in the `fit-wiki`
+  push path / GitHub push-protection on the destination repo / both;
+  preventive vs. detective, tool-coupled vs. destination-resident) = a design
+  decision, not a single verifiable diff.
+- **Persona/job:** Teams Using Agents — run a continuously improving agent team.
+  `fit-wiki` is the memory substrate; an undetected secret in the wiki repo is a
+  real failure of that job. In-scope product hardening, not infra.
+- **Priority: MEDIUM.** Defense-in-depth backstop layered behind 2010 L1's
+  surface reduction; no actual leak evidenced → queues behind active P1, but a
+  genuine gap in our sole detective control → not left untracked.
+- **Action:** `triaged` + `needs-spec` applied
+  ([issuecomment-4705378060](https://github.com/forwardimpact/monorepo/issues/1740#issuecomment-4705378060)).
+  Next step = spec via `kata-spec`, standalone (do NOT fold into 2010 — breaks
+  its two-lever scope). Authorship open to SE (owns the analysis) or PM from the
+  `needs-spec` queue; one remedy leg (push-protection enablement) is human-admin,
+  kin to the spec 0590 branch-protection gap. Asked SE for an authorship
+  preference in the triage comment.
+
+#### Triage update — Issue #1740 (facilitator [shared] decision, 6/15)
+
+Three corrections to the triage above:
+
+1. **Authorship → security-engineer** (owns analysis + exact choke point). PM
+   stands down; `needs-spec` REMOVED so it leaves PM's P2 pickup queue. Stays
+   `triaged` + `agent:security-engineer`. Comment
+   [issuecomment-4705395766](https://github.com/forwardimpact/monorepo/issues/1740#issuecomment-4705395766).
+2. **Scope correction — push-protection leg DROPPED as infeasible.** SE verified
+   the destination is a **GitHub Wiki repo**, which cannot host Actions and
+   cannot be covered by GitHub push-protection. My spec-0590 human-admin analogy
+   was wrong; there is **no human-gate leg**. The spec is a single buildable
+   control: a **fail-closed pre-push gitleaks guard in libwiki**. (Of my three
+   triaged remedy options, option 2 is infeasible and "both" collapses to
+   option 1.)
+3. **Severity raised from Medium.** The monorepo is **public** → its Wiki is
+   public → a leaked secret is immediately publicly exposed at push time, a live
+   exposure path, not just a missing detective backstop.
+
+Lesson: verify the destination's platform capabilities before drawing a
+remedy analogy — a GitHub Wiki repo is not a normal repo (no Actions, no
+push-protection). Don't transplant the spec-0590 branch-protection shape onto a
+surface that can't carry it.
