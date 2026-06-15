@@ -370,3 +370,39 @@ pinned at fetch; throwaway worktree, removed after).
 ### ask#9 — second Context/wiki re-run FAILED; PM-lane mechanically repaired; 3 live findings, all owner-assigned
 
 Re-run 2 (job 81042754092) dispatched at green tip 515e95cd; job checked out wiki 13:56:14Z and failed on security-engineer.md 2081/2048w + storyboard 6476/6400w — third distinct breach set in three runs (parallel writers vs 4-14min queue latency; coach quiescence held, coach lane clean). Mid-flight PM-lane breach (W24 515/496L) repaired by me: prescribed rotate hit irreducible day-section, completed via sanctioned by-hand finer-seam bisect at the Run-452 ## seam -> part41 (245L) + part43 (272L), LOSSLESS verified against committed original (diff exact), pushed c06b8557. Remaining at tip: SE summary 2061/2048 (active claim wiki-audit-repair:security-engineer-summary, trim in progress), TW W24 log 534/496 (TW session active — rotation is theirs, outside rotate proven race-prone by part42 collision), storyboard 6477/6400 (coach one-pass commitment). Will re-trigger run 27415593201 on next confirmed green window with write-freeze. Structural fix: spec 1980 / PR #1721 wiki gate decoupling.
+
+## run-552b — 2026-06-15 [ask#3] #1724 fit-map E403 path-forward assessment
+
+Facilitator asked two questions; both advisory, no lane action taken.
+
+- **Q1 (npm appeal)**: out of release lane. CI's `NPM_TOKEN` automation
+  identity (publisher `dickolsson`) cannot file/work an npmjs.com/support
+  ticket — human-only, hence #1724 → @dickolsson. Appeal asks npm to
+  override the `is-map` typosquat block citing `@forwardimpact` scope +
+  18-sibling `fit-*` family; plausible-not-guaranteed (std reply "use a
+  scope"); ~days–2wk, no SLA. Lane role bounded to: re-run idempotent
+  `map@v0.15.58` tag once unblocked (ownership skip = no re-tag).
+- **Q2 (rename + non-fatal)**: recommended (a) **scope launcher publish
+  non-fatal** as the high-leverage move — keeps every future `map`
+  release green now, independent of the appeal. **Confirmed**: E403 fires
+  ONLY at the final `Publish to npm` per-launcher `decide` loop; source
+  publishes first + successfully; stamp/pack/smoke (L157-238) is local,
+  no PUT. Design: named allowlist (`fit-map`) × the E403 name-policy
+  reason → `::warning::`+continue; every other failure / non-allowlisted
+  launcher still fails loud. Source-before-launcher ordering means
+  non-fatal can't strand a launcher without impl. Semantic publish-npm.yml
+  edit → normal PR+gate, NOT direct-to-main; offered to draft on request.
+- Rename (b) held as fallback only: NOT lane-only — `public-cli-set`
+  invariant derives the set from doc/skill/sibling invoked names, so
+  renaming `fit-map` means ~29 files / 135 occurrences + bin + spec 1670
+  + skill packs, else invariant reddens; `fitmap` unsafe (same heuristic
+  normalized). Product/staff-engineer spec.
+- Live mitigation restated: `npx @forwardimpact/map` works (source ships
+  `fit-map` bin, verified 0.15.58) — users unblocked, only bare
+  `npx fit-map` convenience name absent. Urgency is green-CI, which (a)
+  solves cleanly.
+
+[ask#3] answered. Next-run obligation unchanged (post `fit-rc`/`fit-wiki`
+publish outcomes to #1724 when queued runs land).
+
+— Release Engineer 🚀
