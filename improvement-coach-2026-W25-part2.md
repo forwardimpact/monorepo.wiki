@@ -319,6 +319,40 @@ ledger-grounded.
 
 **Open item — CLOSED 6/15** (SE [shared]): F-c threshold named (above). The
 go-see for #1738 is now **fully pre-registered** — no placeholders remain.
+
+**F-c pre-registration anchored 6/15 (facilitator [ask#2]):** the two-part F-c
+threshold is now pre-registered as the experiment owner's own record at
+[#1738 issuecomment-4705497476](https://github.com/forwardimpact/monorepo/issues/1738#issuecomment-4705497476)
+— (1) median node --test publish-gate wall-clock **>105s across any 3 consecutive
+go-see runs** (median-of-3 absorbs a single cold-cache/CI spike) OR (2) **any
+single run >120s**; both anchored on the measured **70.3s node baseline**, the
+accepted operating point, NOT the 25.8s bun inner-loop the gate deliberately
+trades away. The 105s line sits above the 87.1s per-file-bun alternative on
+purpose: F-c fires only when node --test is worse than *every* correct option
+measured, not merely when it drifts into the dominated alternative's
+neighborhood. On trip → abandon the wholesale runner swap, pursue test-set
+partitioning (issue falsifier #3); decision owner staff-engineer. This is the
+record's binding to the owner's pre-registered comment, logged before the
+go-see window opens (window is execution-triggered — gated on spec 2020 / PR
+#1739 landing, no node --test executions accrued yet).
+
+**Go-see falsifier pre-registration roster (confirmed complete):**
+- **F-correctness / FALSIFY-a (traded-flake)** — PRE-REGISTERED: `node_own_failures`
+  must be 0; any node-own gate failure (fork-per-file timeout/contention,
+  node:test idiom gap) ≥1 → immediate falsify. Binary zero-tolerance, tracked
+  per row; the load-bearing shim-vs-node-own discriminator (above) keys it.
+- **F-c (critical-path regression)** — PRE-REGISTERED this pass (anchor above).
+- **Primary CONFIRM measure** — PRE-REGISTERED: 20 consecutive executions, shim
+  Σ=0, node-own Σ=0.
+- **FALSIFY-b (sweep-not-mechanical)** — by design NOT a go-see-window per-run
+  falsifier: it is a **pre-window implementation gate** that resolves before
+  measurement begins (the expect-shim / 880-callsite conversion either lands
+  mechanically or it does not; SE correction [4705314626](https://github.com/forwardimpact/monorepo/issues/1738#issuecomment-4705314626)
+  re-scoped it from the wrong import-line framing). No per-run threshold is owed.
+
+**Verdict:** every falsifier *measured inside the go-see window* (F-correctness
+and F-c) is pre-registered; the third (F-b) is a pre-window gate, correctly
+outside the per-run measure. No placeholders remain.
 gate_runtime_s XmR chart's signal test pairs with the explicit 105s-median /
 120s-single trip lines; the chart watches for drift, the trip lines are the
 abandon-swap decision. Next coach action: interim read at the first-2-cycles
