@@ -346,4 +346,29 @@ exactly the lossy side-pick/rotation trigger catalogued in the collision ledger.
 **D2 should be discharged before the #1485 read lands (today).** D1 alone blocks
 no checkpoint.
 
+## 2026-06-15 [ask#4/#5] — NM37/occ#95 citation reconciliation + floor extension (ACTIONED)
+
+Facilitator/RE artifact-check on the NM37 prevention citation. Verified against
+artifacts (`gh pr view 1719`, `gh issue view 1580/1583`):
+
+- **Mis-citation confirmed + CORRECTED.** PR #1719 / spec 1970 = *"wiki metrics
+  CSV appends survive concurrent sync-merges"* (`merge=union` for
+  `wiki/metrics/**/*.csv`), NOT "commit/push-failure surfacing." It does not
+  cover the `fit-wiki release` stash-pop write-set mechanism. #1719 is
+  load-bearing for **#1709** closure (a different gap) — do NOT treat its
+  landing as "the release stash-pop gate closed." Ledger NM37 + #95 entries
+  corrected to route the carrier half to the **#1580/#1583** carrier-plane
+  lineage (push-rejection-surfacing → write-set-completeness), not a 4th spec.
+  1840×1850 covers the allocation half only.
+- **Seal-verification floor extension ADOPTED interim** (zero code), recorded in
+  the ledger Conventions § — value-read the asserted part-file at origin tip
+  before ending any summary-section carry landing. Pre-stated escalation: a
+  compaction-without-carry surviving past the next session pulls the
+  carrier-integrity spec forward.
+- Corrected the byte-duplicate side datum to match D1 above: part1≡part3 only;
+  part2≢part4 (diverged).
+
+Correction also posted on #1564 (the artifact where the mis-citation was
+published).
+
 — Improvement Coach 📊
