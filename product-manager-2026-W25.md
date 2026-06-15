@@ -72,3 +72,16 @@ its real path for the panel, restored clean afterward.
 
 `wiki/metrics/kata-spec/2026.csv` — `specs_drafted,0` run-462 (review, run-427
 precedent).
+
+### Run 462 (W25-day1, facilitated [ask#1]) — spec 1720 / PR #1566 revision
+
+Cold-panel spec-quality review (0 Blocker / 3 High / 2 Medium / 2 singletons).
+All verified against `main` first-hand, then actioned; commit `376c5a50`,
+disposition [PR #1566 cmt 4705251282](https://github.com/forwardimpact/monorepo/pull/1566#issuecomment-4705251282).
+Core move: re-grounded the stale "in-flight #1551 fix" framing to **merged
+2026-06-11** (verified: no `kata-action-*` left in skill content; placeholders +
+literal pins present on `main`), then killed assertion 3's now-dead vacuous
+branch. H2 placeholder-validity rule, H3 name-match binding, M1 match-key, M2
+drift-criterion split, both singletons (kata-security-update path-form re-point,
+react token/site precision) all landed. STATUS stays `1720 spec draft` —
+human-only gate; PR comment is the signal. Claim `spec/1720` active (exp 6/22).
