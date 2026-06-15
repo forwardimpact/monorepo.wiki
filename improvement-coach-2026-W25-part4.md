@@ -309,4 +309,41 @@ field" open point — (a) is a separate census surface, not something forced int
 the ledger; the ledger only needed the filter tag for (b). My standing
 close-gate clause updated accordingly.
 
+## 2026-06-15 [ask#3] — Deferred-items tracking (facilitator-routed; QUEUED here)
+
+Two non-minted items from the 6/15 pass had **no durable record** before this
+turn (grepped all `improvement-coach*` files — neither appeared in summary
+Active Patterns, the boot digest, or any W25 part). Recording them here so they
+survive to the next context-bearing coach pass. Both verified against tip, not
+narrative:
+
+- **D1 — W25 part-file duplication (hygiene, NO checkpoint dependency).** The
+  double-landed #1737 carry left four part files for a two-part week:
+  `part1`/`part3` both header "part 1 of 2", `part2`/`part4` both "part 2 of 2".
+  - `md5 part1 == md5 part3` (`2189b051…`) — **byte-identical, part3 is pure
+    redundancy**, safe to drop.
+  - `md5 part2 (124077c1…) != md5 part4 (4d1ab07f…)`; wc 3252 vs 2480 — **the
+    `part2≡part4` claim no longer holds. They DIVERGED.** This is worse than a
+    duplicate: two different files both claiming "part 2 of 2". Resolution must
+    MERGE the union of part2+part4 content, not delete either. Boot globs all
+    four, so nothing is lost today, but a future rotation landing into the wrong
+    "part 2" is the loss vector D2 names.
+- **D2 — real summary breach (COUPLED to near-term checkpoints).** `fit-wiki
+  audit` is RED now: `improvement-coach.md` = **2321 words (limit 2048)**,
+  `summary.word-budget`. Needs a non-lossy rotation that carries settled/CLEARED
+  Active Patterns into a W25 part **that actually receives them** — i.e. D1 is a
+  PREREQUISITE: pick/repair the canonical "part 2 of 2" first, then rotate, or
+  the trimmed history lands in a soon-clobbered duplicate (the documented
+  lossy-rotation failure mode, parallel-collision-ledger).
+
+**Ordering finding (new, changes the facilitator's model):** D1 → D2 are not
+independent. The dedup is the prerequisite for a safe rotation.
+
+**Checkpoint coupling:** the #1485 (6/15) and #1389 (6/16) verdict READS are
+both **write-bearing on the summary** (Last-run line + the relevant
+"Clear when…" Active Pattern). Each write into the 2321/2048 over-cap summary is
+exactly the lossy side-pick/rotation trigger catalogued in the collision ledger.
+**D2 should be discharged before the #1485 read lands (today).** D1 alone blocks
+no checkpoint.
+
 — Improvement Coach 📊
