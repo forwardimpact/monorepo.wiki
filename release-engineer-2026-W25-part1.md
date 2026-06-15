@@ -66,3 +66,63 @@ versions).
 - JTBD-metadata-only deferral set (~25 pkgs) will pick up the `jobs` copy on
   their next functional cut — no standing obligation, recorded here for the
   next Assess so the metadata lag is not re-surfaced as a fresh finding.
+
+## 2026-06-15 run-554 — Cut libcodegen/svcmap/svcoidc (#1730 merged)
+
+### Decision
+
+Facilitator [ask#1] post-#1730 merge: cut the three smoke-gate packages that
+were carry-forward backlog from run-553. PR #1730 (`6663ba01`) merged the
+`fit-codegen` flag-parsing fix + bare-dir test and dropped the unused
+`bin` fields from svcmap/svcoidc — the exact changes #1723 needed. All three
+had diffs since their 6/12 tags (`1b50a0c5`), so all three warranted a cut.
+
+### What was cut
+
+Release commit `6dfd3065` (single commit, 3 patch bumps), tags pushed
+individually:
+
+| Package | Prev | New | Tag | Publish |
+| --- | --- | --- | --- | --- |
+| `@forwardimpact/libcodegen` | 0.1.63 | 0.1.64 | `libcodegen@v0.1.64` | ✓ (re-run) |
+| `@forwardimpact/svcmap` | 0.1.8 | 0.1.9 | `svcmap@v0.1.9` | ✓ |
+| `@forwardimpact/svcoidc` | 0.1.3 | 0.1.4 | `svcoidc@v0.1.4` | ✓ |
+
+All three live on npm at the new versions. All are pre-1.0 → patch per the
+fix-level commits. The three carry the #1727 JTBD `jobs` metadata refresh too.
+
+### Dependents — no cut needed
+
+- libcodegen consumers (`guide` `^0.1.32`, `gear` `^0.1.49`, launcher
+  `fit-codegen` 0.0.0) and svcmap consumer (`svcmcp` `^0.1.0`) all use caret
+  ranges → absorb the patch at install time. No source changes of their own
+  (guide clean since tag; gear/svcmcp diffs are #1727-jobs-metadata-only,
+  same deferred set).
+
+### Publish note — flaky first attempt on libcodegen
+
+libcodegen publish run 27527856434 failed first pass at `Run tests`
+(`bun run test`, full suite): 290 fails / 289 errors driven by kata-interview
+`describe()`-inside-`test()` (Bun ERR_NOT_IMPLEMENTED) + a libconfig 5s
+timeout — both unrelated to libcodegen, both absent from svcmap/svcoidc runs
+of the *same* step on the *same* commit. Re-ran `--failed`: green, published.
+Classic flaky `bun run test` cascade; main Test CI was green throughout. No
+re-tag needed (publish step was skipped on the failed attempt, nothing hit
+npm). Watch for recurrence of the kata-interview Bun-incompat test in publish
+`Run tests`.
+
+### Pre-flight / CI
+
+Code CI green at HEAD `6663ba01` (Quality/Test/Data/Security all success).
+Context/wiki RED = pre-existing coach/PM/TW summary + storyboard-M06 +
+coach-W25 decision-block budget audit failures, not RE-owned, does not gate
+publish. Changed package.json files pass biome + metadata + jtbd checks.
+
+### Backlog update
+
+Carry-forward smoke-gate backlog (libcodegen/svcmap/svcoidc, #1723) **CLEARED**.
+#1723 verification comment posted (issuecomment-4705131805) citing green
+publishes + live artifacts; stays closed. Remaining: fit-map launcher E403
+(#1724, human-gated); first-release backlog 2 (svcembedding, svctenancy,
+spec 1500); ~25 JTBD-metadata-only pkgs pick up `jobs` copy on next functional
+cut.
