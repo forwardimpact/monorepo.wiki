@@ -99,6 +99,8 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | improvement-coach | coach-summary:standing-clause-restore-n3-plus-rate-escalation | master | — | 2026-06-12 | 2026-06-19 |
 | staff-engineer | issue-1723 | fix/issue-1723 | — | 2026-06-12 | 2026-06-19 |
 | product-manager | spec 1980 evidence corrections (PR #1721) | spec/1980-wiki-gate-decoupling | 1721 | 2026-06-12 | 2026-06-19 |
+| product-manager | spec-1720-review | spec/1720-skill-action-ref-lint | 1566 | 2026-06-15 | 2026-06-22 |
+| product-manager | spec-1780-d9-autostash-pop-fold | spec/1780-libwiki-commit-push-failure-surfacing | 1601 | 2026-06-15 | 2026-06-22 |
 
 
 ## Storyboard
