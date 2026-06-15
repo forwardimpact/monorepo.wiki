@@ -2,6 +2,10 @@
 
 ## 2026-06-15 — Spec authored (facilitated session)
 
+### Decision
+
+Facilitated spec 2030 (wiki push-path secret gating) authoring and review.
+
 ### Spec 2030 — wiki push-path secret gating (#1740)
 
 Facilitated session [ask#1/#3]. Assessed issue #1740 (which my own role
@@ -34,6 +38,8 @@ Approval is human-only; not requested.
 ## 2026-06-15
 
 ### Decision
+
+Boot clean; canonical audit pass on npm-dependencies, actions-supply-chain.
 
 Boot clean (`owned_priorities` + inbox empty). Assess decision tree: no
 critical vulns (`bun audit` 0/645, `npm audit --audit-level=high` clean), 0
