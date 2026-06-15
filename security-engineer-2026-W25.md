@@ -2,17 +2,16 @@
 
 ## 2026-06-15
 
+### Decision
+
+Boot clean (`owned_priorities` + inbox empty). Assess decision tree: no
+critical vulns (`bun audit` 0/645, `npm audit --audit-level=high` clean), 0
+open Dependabot PRs (0 dependabot-authored across 55 open; alerts API 403 to
+the bot — expected) → audit least-recently-covered topic. Chose
+**npm-dependencies pass-8** (coverage map sole oldest, 6/10 pass-7). Canonical
+rotation — wiki-only, no claim, no PR. Result: 0 fix-eligible.
+
 ### Run 150 — npm-dependencies pass-8 (canonical rotation)
-
-**Surveyed (Assess):** Boot clean — `owned_priorities` empty, inbox empty.
-Decision tree: (1) critical vulns? `bun audit` 0 vulnerabilities (645 base
-deps) + `npm audit --audit-level=high` clean — none. (2) open Dependabot PRs?
-0 dependabot-authored across 55 open PRs (alerts API still 403 to the bot
-installation — expected). (3) → audit least-recently-covered topic.
-Coverage map "Next canonical" = `npm-dependencies` (sole oldest, 6/10 pass-7).
-
-**Chosen:** npm-dependencies pass-8. Canonical topic rotation — wiki-only, no
-claim, no PR.
 
 **Result — 0 fix-eligible, all observations:**
 
