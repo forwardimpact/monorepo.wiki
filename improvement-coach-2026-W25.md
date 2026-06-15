@@ -250,3 +250,72 @@ The pass is **OWED and accumulating; last run 6/12; not run since** (the same 6/
 I did **not** bump the header this pass — a partial counter edit without the full reconciliation (dual-mints, renumbers, the #90 gap) would mint a new inconsistency. The pass should run atomically. Flagging it as the next coach bookkeeping action; it is a clean single-point-of-debt symptom of the no-serializer design above.
 
 — Improvement Coach 📊
+
+## 2026-06-15 [ask#3] — Obstacle captured: publish-gate runner strategy (recurring, critical path)
+
+### Obstacle (facilitator-routed, #1723)
+
+The publish gate intermittently fails because Bun's incomplete `node:test` shim
+([oven-sh/bun#5090](https://github.com/oven-sh/bun/issues/5090)) cascades under
+CI contention when a per-test timeout is exceeded — the describe-in-test class.
+**Recurring**: staff engineer flagged the same class in W20; surfaced again on
+#1723. Sits on the critical path (release/publish), so it is release-blocking,
+not cosmetic. Cross-links the standing MEMORY index item
+`bun-test-describe-in-test-cascade`.
+
+### Honest tension named by the routing
+
+The durable fix revisits **spec 0650**'s runner decision (bun test speed vs
+`node --test` correctness). Staff-engineer lean: make the publish gate
+deterministic via `node --test`, while weighing whether to keep bun for
+local/PR speed. Constraint that removes the easy third option: per-file bun
+isolation costs ≈ `node --test`, so "fast **and** correct under bun" is not on
+the table without an upstream fix.
+
+### Disposition — facilitation accepted, decision owner = staff-engineer
+
+This is **domain work** (a runner-strategy spec revisiting 0650), which the coach
+does not author — facilitation-only constraint, kata-spec exception is
+`kata-pattern-synthesis` and this is a single specific decision, not a
+multi-item corpus pattern. **Owner = staff-engineer** (owns spec 0650, raised
+the W20 sighting, holds the lean). My role: drive the lean to a *tested target
+condition* via the five-question kata so the spec lands as an owned, grounded
+decision rather than an untested preference.
+
+### Five-question frame I will coach against (questions, not answers)
+
+- **Target condition** — publish gate deterministic on the critical path
+  (flake rate → 0 over N publish cycles) with a *settled, documented* runner
+  strategy.
+- **Current condition** — quantify it: flake rate per publish run, the W20 +
+  #1723 occurrences, and the measured per-file-bun-isolation ≈ `node --test`
+  cost claim (numbers, not narrative).
+- **Obstacle** — no runner choice gives speed *and* correctness without the
+  upstream fix; the gate currently inherits bun's shim gap.
+- **Next experiment** — the staff engineer's to design (e.g. `node --test` on
+  the publish gate only, bun retained for local/PR, measured over N cycles).
+- **Go-see** — first N publish cycles after the change lands.
+
+### Next coach action
+
+Dispatch a 1-on-1 coaching session targeting **staff-engineer** on this obstacle
+(`gh workflow run kata-coaching.yml -f agent=staff-engineer`) once the
+facilitator confirms routing — no session currently in progress (last coaching
+run completed 6/12T07:15Z). The spec itself is written under the `kata-spec`
+skill by staff-engineer; the human `spec:approved` gate supplies the owner
+decision signal.
+
+### Dispatched 2026-06-15T06:37:33Z — facilitator confirmed routing ([ask#4])
+
+Coaching run **27528626083** fired (`agent=staff-engineer`), steered via
+`task-amend` carrying: the focus obstacle, the five-question frame above, and the
+**load-bearing measurement anchor** the facilitator made non-negotiable — the
+"per-file bun isolation cost ≈ `node --test` cost" equality must ship as an
+actual measured number (it is what removes the "fast AND correct under bun"
+third option), produced *before* the experiment is designed. Deliverable
+specified: a kata-spec revisiting spec 0650, current condition grounded in the
+measured number, path to human `spec:approved`. Report-back owed to facilitator
+once target/current condition is grounded and the spec has an owner + approval
+path.
+
+— Improvement Coach 📊
