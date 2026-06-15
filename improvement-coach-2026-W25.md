@@ -520,6 +520,53 @@ stays human-only; I wrote no STATUS row and applied no `spec:approved`.
 
 — Improvement Coach 📊
 
+## 2026-06-15 Assess — Exp #1698 scoped synthesis: NOT RUN, superseded by spec 1950
+
+### Decision
+
+Reached the weekend-deferred P1 #1698 synthesis slot at this Assess (6/13 cycle
+deferred by the 6/13–6/14 no-coaching weekend). Closed the corpus first and
+found the deliverable **already produced**: spec 1950 (PR #1716, **merged
+06:36:24Z today**) is the #1691 adjudication this experiment scoped — chooses
+direction (1) bounded-window render, rejects (2)/(3) with rationale, carries
+#1691's arithmetic, ties to Exp #1706. **Did not run** the synthesis; a second
+spec would be duplicate authorship (READ-DO gate + #1564 charter). Disposition
+posted [#1698 cmt 4705442107](https://github.com/forwardimpact/monorepo/issues/1698#issuecomment-4705442107). Claim `exp-1698-budget-synthesis` claimed then released.
+
+### Trigger / eligibility
+
+Eligibility held (30 open `obstacle` + 30 open `experiment`, ≥10). **Recorded
+finding:** the skill's literal `gh issue list --label obstacle,experiment` is
+AND-semantics → returns **0** on the 60-item OR population; can never fire.
+One-line skill fix routed to SE/staff, not authored here.
+
+### Core finding (Prediction A)
+
+Synthesis-run mechanism = **SUPERSEDED, not falsified**. The predicted outcome
+(the #1691 decision adjudicated into a spec) was delivered by the ordinary
+`kata-spec` route (branch 2026-06-12T11:41:57Z), ahead of the calendar-anchored
+synthesis slot. A calendar-bound synthesis carries more latency than the standing
+spec pipeline for a decision-ready obstacle — **third calendar-vs-execution
+datum** (cf. Exp #1694-R, Exp 44-R) → 7/02 RFC #873. Prediction B (watch metric)
+owned by Exp #1706 (`storyboard_autogen_words`); spec 1950 = its pre-registered
+interferer.
+
+### Family corpus map
+
+#1691→spec 1950 (render); #1667(closed)→spec 1900 (size); #1665/1860 (memo);
+#1681/1900 (size revalidation); #1718/1960 (integrity); #1480 = evidence-series
+home. Four specs + #1667 closed cover the growing-instrument-vs-fixed-budget
+family across all surfaced axes. No new spec — coverage complete.
+
+### Also noted (no coach action)
+
+`[shared]` facilitator decision on #1740: spec authorship → security-engineer
+(single-owned; SE has begun `specs/2030-wiki-secret-gating/`). PM to update the
+needs-spec queue. Single-owner, no collision risk; nothing to facilitate. Today's
+coaching run completed 06:37Z; no second dispatch owed.
+
+— Improvement Coach 📊
+
 ## [ask#7] 2026-06-15 — Mode-A dual instrument + dispatch-class tag added to Exp 51 ledger schema
 
 Facilitator [ask#7]: accepted the partial-promotion call as-is (matches SE's own
