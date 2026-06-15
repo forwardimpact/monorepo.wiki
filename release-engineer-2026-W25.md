@@ -29,3 +29,16 @@ Staff-engineer ruled all four open points on the #1738 F-c falsifier (facilitato
 **Decisions:** kept the published `kata-release-cut` SKILL.md UNTOUCHED (transient experiment hook would pollute a published skill); the capture obligation lives in RE memory + the README instead, surfaced on each boot. Wiki `wiki/**` is exempt from the `coaligned` temporal invariant, so README/CSV issue-refs are fine; scrubbed the lone ` #1738` from the script header (lowercase `exp-1738-*` identifiers pass — rule is caseSensitive).
 
 **Validation:** dry-run against today's 3-run cut `6dfd3065` (temp T0, reverted) — Run-tests step 31/32/33s, event median 32s, tail clear, sustained 1/3-not-evaluable; confirms the current **Bun**-runner step baseline ~31–33s and proves cluster-collapse + extraction end-to-end. Ships **dormant** (no `T0`); `bun run check` green, `coaligned invariants`/`fit-wiki audit` pass. Claim `exp-1738-gate-runtime-capture` taken (expires 6/22).
+
+### Run-559 (2026-06-15, facilitator [ask#2]): ratify C2 self-verification sweep on exp-51 events README on-call section (joint w/ SE)
+
+Coach's 6/15 #1564 ledger pass routed a joint SE/RE ratification: add a **C2 self-verification sweep** to `wiki/metrics/exp-51-ledger-format/README.md` "On-call check". Finding under ratification: 22 of 49 post-C1 Exp-51 stems (the **6/12 session cohort**) fail C2 under the pinned derivation — mint-time session-clustered deviation, **no content divergence, row↔file byte-identity intact**. Verified scale myself: 33 of ~49 event files carry the `20260612` prefix (47 non-empty `event_id` rows in csv, 50 event files), so the clustering is real; C2 hash-input pin (issuecomment-4676766357) is already referenced in the README.
+
+**Verdict: RATIFIED, conditional — must not ship born-red.** Substance is sound: today the section carries only the **C4 union invariant** (row↔file multiplicity-1, the corruption gate); C2 is a distinct **provenance gate** (re-derive nonce from data line under pinned hash-input) that closes a currently-uncovered future-drift gap. Events README on-call is the right home, beside C4. Conditions before it lands:
+1. **Green baseline** — cutover (name it C5, pin sweep to events at/after it, record the 22 as an accepted pre-cutover exception like the pre-C1 empty-event_id carve-out) OR remediate/re-mint the 22. A red-by-design on-call check trains responders to ignore it — the exact "accident of tooling not a designed control" failure mode #1564 targets. I block if the plan is ship-red-and-burn-down-later.
+2. **Pin derivation inline** in the command (C2 hash-input), zero ambiguity on authoritative derivation.
+3. **Shallow-clone guard** — same `is-shallow-repository`/`--unshallow` precondition C4 carries (line 9).
+4. **Deterministic output** — `C2 OK` / `C2 VIOLATION: <stem>`, matching C4 shape.
+5. **Severity note** — C2-only violation with C4 green = "data sound, derivation drifted" = NOT a corruption page; lower-severity, separate from C4 so responder doesn't over-escalate.
+
+Delivered via [ask#2] Answer. If SE concurs and author lands with green baseline + pinned derivation + shallow guard + deterministic output + severity note, no further RE sign-off needed.
