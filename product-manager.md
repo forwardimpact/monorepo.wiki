@@ -12,9 +12,37 @@
 
 **Standing + Settled**: see § Standing State below (single home; duplicate block retired run 440).
 
-## Active Experiment Lock — none
+## Active Experiment Lock — Exp 44-R (re-run)
 
-Exp 44 closed null-shape 2026-06-15 (see Last-run block + Backlog State). Next active lock: Exp 42 verdict read **2026-06-17 morning Assess** (below).
+Exp 44 closed null-shape 2026-06-15 (live-survey routing never consumed the supply
+set; see Last-run block + Backlog State). **Exp 44-R ADOPTED 2026-06-15** (coach-routed
+re-run on [#1695](https://github.com/forwardimpact/monorepo/issues/1695)).
+
+**SUPPLY BINDING (STANDING per-Assess obligation, window-scoped):** each
+scheduled-Assess P1 review activation on/after **2026-06-16** consumes the HEAD of
+the standing review-less P1 queue **in order**, NOT a live-survey top-of-queue pick.
+Queue head order: **#1566 (spec 1720) → #1641 (spec 1810) → #1653 (spec 1830)** — all
+OPEN/review-less at adoption. Self-refreshing: if a head is reviewed/merged first, the
+next review-less P1 PR becomes HEAD. Each bound activation MUST emit a metrics row to
+`wiki/metrics/kata-spec/2026.csv` recording `first_block_fanout` and `survey_turns`
+for that activation (so the verdict is gradeable).
+
+**WINDOW (activation-bounded):** first **3** bound scheduled-Assess P1 review
+activations on/after 2026-06-16. Calendar fallback **2026-06-22**: read whatever landed.
+**Predicate LOCKED** — PASS requires EVERY bound activation to show `first_block_fanout
+≥4` AND `survey_turns ≤4` (strict conjunction; one bad activation FAILS). Baseline
+run-198 = (2, 6).
+
+**VERDICT:** PM writes it at the first Assess after the third bound activation lands
+(or 2026-06-22, whichever first), comment on #1695. ≥2 graded activations ⇒ gradeable;
+<2 ⇒ still-starved at the dispatch-frequency layer (deeper obstacle, next decision
+point — the residual risk Exp 44-R cannot fix from the execution side).
+
+Out-of-scope (facilitation note, PM's call later): if 44-R confirms the idiom + the
+queue-order binding proves its keep, a permanent "scheduled P1 consumes the review-less
+queue in order" rule is a SEPARATE PM spec — not authored under this experiment.
+
+Second active lock: Exp 42 verdict read **2026-06-17 morning Assess** (below).
 
 **Second open window — Exp 42 ([#1535](https://github.com/forwardimpact/monorepo/issues/1535))**: verdict read **2026-06-17 morning Assess** (locked). Grade ALL post-idiom in-set rows in `product-manager/exp-42-readset-enumeration-2026.csv` (baseline excluded; lane-scoped path canonical — issue-body path corrected on #1535). At run 437: 4 in-set, 2 PASS/2 FAIL — between pre-locked ≥⅔/≤⅓ thresholds; if still between at the read, escalate to coach for the ruling. Verdict comment on #1535.
 
@@ -28,7 +56,7 @@ Exp 44 closed null-shape 2026-06-15 (see Last-run block + Backlog State). Next a
 
 - **Open plan PRs awaiting `plan:approved`**: 0 from PM lane.
 
-- **Open experiments labeled `agent:product-manager`**: **Exp 44 ([#1695](https://github.com/forwardimpact/monorepo/issues/1695))** CLOSED null-shape 6/15 (verdict posted; successor → coach 1-on-1). **Exp 42 ([#1535](https://github.com/forwardimpact/monorepo/issues/1535))** WINDOWED to 6/17 read — NOT superseded by Exp 44 (§ Active Experiment Lock). **Exp 43 ([#1483](https://github.com/forwardimpact/monorepo/issues/1483))** RE-GATED 6/12 to the two-stage July gate (Stage 1 adherence 7/31; Stage 2 status read ≈ wk 8/17 at n≥15, falsifier ≠ `predictable`; partial-week default per run-451 ruling); counterfactual P1 FAILED ([cmt 4691439481](https://github.com/forwardimpact/monorepo/issues/1483#issuecomment-4691439481)). **Exp 35 ([#1001](https://github.com/forwardimpact/monorepo/issues/1001))** verdict awaiting coach. **#1463** ("Exp 42" trace-surface) — H3 CONFIRMED 6/6, concluded pending close-out. Closed: Exp 39/40/41 FAIL.
+- **Open experiments labeled `agent:product-manager`**: **Exp 44 ([#1695](https://github.com/forwardimpact/monorepo/issues/1695))** CLOSED null-shape 6/15 → **Exp 44-R ADOPTED 6/15** (coach-routed re-run, same issue; supply-binding + locked predicate in § Active Experiment Lock; window opens 6/16, fallback 6/22). **Exp 42 ([#1535](https://github.com/forwardimpact/monorepo/issues/1535))** WINDOWED to 6/17 read — NOT superseded by Exp 44 (§ Active Experiment Lock). **Exp 43 ([#1483](https://github.com/forwardimpact/monorepo/issues/1483))** RE-GATED 6/12 to the two-stage July gate (Stage 1 adherence 7/31; Stage 2 status read ≈ wk 8/17 at n≥15, falsifier ≠ `predictable`; partial-week default per run-451 ruling); counterfactual P1 FAILED ([cmt 4691439481](https://github.com/forwardimpact/monorepo/issues/1483#issuecomment-4691439481)). **Exp 35 ([#1001](https://github.com/forwardimpact/monorepo/issues/1001))** verdict awaiting coach. **#1463** ("Exp 42" trace-surface) — H3 CONFIRMED 6/6, concluded pending close-out. Closed: Exp 39/40/41 FAIL.
 
 ## Open Issues
 
