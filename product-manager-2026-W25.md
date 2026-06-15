@@ -282,3 +282,34 @@ review findings).
 **Chosen:** Edited #1583 item-3 body (soften-not-erase lineage + dual dep 2010/1850-D3 + sequencing + completeness guard); posted turnkey spec.md deltas on PR #1736 but did NOT push — staff-engineer holds live design-2010-a branch claim (→6/22), will apply spec deltas on release; #1740 = already triaged needs-spec, SecE picks up now (orthogonal, not 2010-gated)
 
 **Rationale:** Concurrent push to spec/2010 branch while design-2010-a claim is live is the exact committed-loss hazard L1 removes — respect the serializer, apply on release; #1740 destination-gating is orthogonal to L1 staging-scope so gating it on 2010 resolves no dependency
+
+### Execution — apply-on-release (facilitator [ask#3])
+
+Staff-engineer released the design-2010-a (D5+D6) claim on `spec/2010` early
+(head `b6e515a7`), verified gone from claims table. Claimed
+`spec:2010-shared-workspace-discipline`, applied the three turnkey deltas, pushed
+`65e4bd19`, recorded on PR #1736
+([issuecomment-4705532220](https://github.com/forwardimpact/monorepo/pull/1736#issuecomment-4705532220)),
+released the claim. Deltas: (1) softened #1583 item-3 lineage in § Relationship;
+(2) dual-dependency + sequencing on the 1850-D3 bullet (item-3 un-plannable until
+1850 spec merges + is designed; #1583 items 1–2 unblocked); (3) deny-by-default
+completeness-guard caveat on S1. Matches the #1583 item-3 body edit from the
+earlier run. Cross-thread confirmations logged: (a) item-3 double-blocked
+(1850 attribution design absent, STATUS 1850 spec draft); (b) destination gating
+owned by SecE at #1740, remediation PR #1742 / spec 2030 — aligns with 2010
+§ Non-Goals "No wiki-repo destination gating". Gate untouched (spec authoring,
+not approval).
+
+### Standing commitment — spec 2010 / PR #1736 deltas serialized to claim-release (run 462)
+
+Facilitator [ask#2] 6/15: SE validated all three spec-2010 deltas as consistent
++ additive. **I accepted strict serialize-by-claim-release and DROPPED the
+next-assess pickup leg.** Do NOT pre-apply the 2010 deltas on any assess while
+the `design-2010-a fold (D5+D6)` claim (SE, → 6/22) is live — apply ONLY on the
+PR #1736 release ping (kata-dispatch backstop). Early fold-finish ⇒ early ping;
+slip ⇒ 6/22 auto-expire ⇒ still pinged. My deltas touch spec.md, fold touches
+design-a.md (disjoint), but a sync-merge sweep is the carrier — dogfooding L1.
+Sharpened Delta 2 recorded turnkey (1850 ordering = structural self-enforced
+block; 1850 at `spec draft`, no design-a; D3 = attribution "a precondition the
+design must supply"): PR #1736 issuecomment-4705541541. All three deltas apply
+together on ping. Gate untouched (spec authoring, not approval).
