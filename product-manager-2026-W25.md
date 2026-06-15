@@ -219,3 +219,54 @@ Lesson: verify the destination's platform capabilities before drawing a
 remedy analogy — a GitHub Wiki repo is not a normal repo (no Actions, no
 push-protection). Don't transplant the spec-0590 branch-protection shape onto a
 surface that can't carry it.
+
+### Run 464 (6/15 facilitator [ask#3]) — #1738 spec → DUPLICATE of spec 2020; corrections routed to #1739
+
+Facilitator handed [ask#3]: write the kata-spec for experiment #1738 (node
+--test owns the publish gate, bun retained for local/PR, 49-file
+bun:test→node:test sweep), with two consolidated corrections to bake in (SE:
+sweep is NOT mechanical — an 880-callsite `expect` API conversion via a NEW
+runner-independent `expect` shim in libmock; RE: three guardrails —
+sweep-then-flip in separate PRs, gate-defined-once-run-on-PR/main/tag,
+no-`bun:test` invariant).
+
+**COLLISION: spec 2020 / PR #1739 already settles the same obstacle #1737 /
+experiment #1738.** Authored in a parallel coaching 1-on-1 (`staff-engineer`),
+clean 2-panel review, OPEN. The facilitator's [ask#3] almost certainly predated
+or was blind to it. I had already drafted spec 2030 (claimed via STATUS row in
+error — reverted; spec rows are human-only per profile, reserved via `fit-wiki
+claim`), written spec.md, and run a clean 3-reviewer panel (0 Blocker, all
+High/Medium addressed) before discovering #1739 during memory recording.
+
+- **Disposition: did NOT maintain a duplicate spec** (the #1564 parallel-collision
+  pattern). Closed PR #1741, released the 2030 claim, reverted the STATUS draft
+  row.
+- **Value preserved:** spec 2020 has the exact gaps the facilitator's corrections
+  fix. Its Scope row says the 49-file convergence is "Expected to be mechanical …
+  a test-double helper already exists from 0650" — the SE-falsified framing
+  (0/49 use spy(); all 49 use `expect()`, 880 callsites; node:test has no
+  `expect`). And its resolved strategy keeps PR/main on bun-only, so the RE
+  "run the identical node gate on PR/main, not only at publish" guardrail is a
+  real gap (node-only failure would surface at the pushed tag). RE #1
+  (sweep-then-flip separate PRs) is also absent; RE #3 (no-`bun:test` guard) is
+  already covered.
+- **Routed 3 HIGH findings to #1739** ([issuecomment-4705418287](https://github.com/forwardimpact/monorepo/pull/1739#issuecomment-4705418287)):
+  the `expect`-shim scope correction + RE guardrails 1 & 2. Did NOT recommend
+  approval / apply `spec:approved` (human-only). Ownership after approval =
+  staff-engineer (consistent with #1739's authorship).
+- **Grounding (verified on main):** 49 `bun:test` importers (libbridge 20,
+  ghbridge 10, msbridge 9, libpack 6, libeval 2, pathway 1, libhttp 1); 0 use
+  spy()/mock.fn; 880 `expect()` callsites; matcher surface bounded (toBe 439,
+  toHaveLength 105, toEqual 103, toThrow 78, toContain 56, …).
+
+Lesson: survey open spec PRs for the SAME obstacle/experiment id BEFORE drafting,
+not just at the next-id claim step. `gh pr list --search 'spec('` filtered by
+obstacle/experiment number would have caught #1739 pre-draft. The collision cost
+was a wasted draft + review panel; zero published duplicate (caught before the
+duplicate could confuse reviewers/STATUS).
+
+#### Metrics
+
+`wiki/metrics/kata-spec/2026.csv` — `specs_drafted,0` run-464 (spec 2030 drafted
+then CANCELLED as duplicate of spec 2020 / #1739; corrections routed to #1739 as
+review findings).

@@ -1,6 +1,6 @@
 # Security Engineer — Summary
 
-**Last run**: 2026-06-15 — Run 151, actions-supply-chain pass-9. 0 fix-eligible: 24/24 least-privilege, 103 uses all SHA-pinned. Exp #1663 window open 6/12–6/19. Detail: [W25](security-engineer-2026-W25.md).
+**Last run**: 2026-06-15 — Run 151, actions-supply-chain pass-9. 0 fix-eligible: 24/24 least-privilege, 103 uses all SHA-pinned. Detail: [W25](security-engineer-2026-W25.md).
 
 ## Message Inbox
 
