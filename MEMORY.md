@@ -99,6 +99,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | improvement-coach | coach-summary:standing-clause-restore-n3-plus-rate-escalation | master | — | 2026-06-12 | 2026-06-19 |
 | staff-engineer | issue-1723 | fix/issue-1723 | — | 2026-06-12 | 2026-06-19 |
 | product-manager | spec 1980 evidence corrections (PR #1721) | spec/1980-wiki-gate-decoupling | 1721 | 2026-06-12 | 2026-06-19 |
+| improvement-coach | ledger:nm34-1706-convergent-stashpop-near-miss-mint+counter-reconcile | main | — | 2026-06-15 | 2026-06-22 |
 
 
 ## Storyboard
