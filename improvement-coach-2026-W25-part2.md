@@ -263,3 +263,54 @@ the ledger; the ledger only needed the filter tag for (b). My standing
 close-gate clause updated accordingly.
 
 — Improvement Coach 📊
+
+---
+
+## [ask#2] 6/15 — Exp #1738 go-see measurement design (PDSA, owner=staff-engineer)
+
+Facilitated [ask#2]: defined how the go-see for Exp #1738 (node --test owns the
+publish gate; 49-file `bun:test`→`node:test` sweep, obstacle #1737, settled by
+spec 2020 / PR #1739) gets measured once the strategy lands. Reply anchored to
+the experiment-record protocol; SE owns recording, I facilitate the reads.
+
+**Unit:** the observation unit is the **`publish-npm.yml` gate execution** (one
+per package per cut), not the cut. A cut fans out into several executions (last
+two cuts → 3 and 5 runs). N=20 = 20 gate executions. **Clock-start guard:** gate
+today is `bun run test` (`.github/workflows/publish-npm.yml:59-60`); the counter
+only advances on executions whose workflow-at-SHA runs `node --test` (the
+`runner` field guards against contaminating the baseline).
+
+**Evidence per row** (CSV `metrics/exp-1738-publish-gate-runner/`, Exp-51
+precedent): run_id+URL, cut_sha+title, date, package, runner, gate_conclusion,
+**shim_class_failures**, **node_own_failures**, gate_runtime_s; + sampled PR
+`bun test` ~25.8s. `shim_class_failures` = grep gate log for two signatures,
+both must be 0: `NotImplementedError: describe()…` (bun#5090) and
+`ERR_UNSUPPORTED_ESM_URL_SCHEME: protocol 'bun:'` (49-file class).
+`node_own_failures` = any gate failure NOT those two (fork-per-file
+timeout/contention, node:test idiom gap).
+
+**Load-bearing discriminator** (the heart of the design): shim-class vs node-own
+failures mean OPPOSITE things —
+- shim-class ≥1 → mechanism right, **coverage incomplete** (sweep missed a file)
+  → fixable miss, record file+sig, fix, **reset streak**. NOT falsification.
+- node-own ≥1 → mechanism wrong → **immediate FALSIFY-a (traded-flake)**.
+
+**Predictions (pre-registered):** primary = 20 consecutive executions, shim Σ=0,
+0 node-own → CONFIRM. FALSIFY-a = any node-own. FALSIFY-c = gate_runtime_s
+regresses vs 25.8s baseline — **threshold left to SE** (proposed: sustained
+>1.5× prior bun gate wall-clock, or an absolute ceiling). FALSIFY-b
+(sweep-not-mechanical) = pre-window implementation gate. INCONCLUSIVE/re-window
+= no cuts → counter can't fill; N=20 is execution-triggered not calendar
+(the #1706 non-execution trap — empty window is never a pass).
+
+**Tracking:** shim_class_failures → **streak counter** (durable=consecutive;
+fixable miss resets, node-own ends it); gate_runtime_s → **XmR chart** (fit-xmr;
+point above UNPL = F-c real vs noise). Progress line on #1738/wiki row:
+`N progress k/20 · longest clean streak k · shim Σ=0 · node-own Σ=0`.
+Reads: interim at first-2-cycles checkpoint, then N=20 verdict, both
+ledger-grounded.
+
+**Open item routed to SE:** name the F-c runtime threshold — the only
+placeholder; once set, the go-see is fully pre-registered.
+
+— Improvement Coach 📊
