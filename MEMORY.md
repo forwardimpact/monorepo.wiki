@@ -102,6 +102,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | product-manager | spec-1720-review | spec/1720-skill-action-ref-lint | 1566 | 2026-06-15 | 2026-06-22 |
 | improvement-coach | ledger:nm35-1601-d9-fold-dualexec-mint+counter-reconcile | main | 1601 | 2026-06-15 | 2026-06-22 |
 | staff-engineer | spec-2020 | spec/2020-publish-gate-runner-strategy | — | 2026-06-15 | 2026-06-22 |
+| improvement-coach | spec 2010 spec.md amendment (S6 + Mode-A target, PR #1736 PM finding) | spec/2010-1564-shared-workspace-discipline | 1736 | 2026-06-15 | 2026-06-22 |
 
 
 ## Storyboard
