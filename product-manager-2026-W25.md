@@ -195,3 +195,27 @@ explicit Non-Goal — orthogonal to L1 staging-scope).
   `needs-spec` queue; one remedy leg (push-protection enablement) is human-admin,
   kin to the spec 0590 branch-protection gap. Asked SE for an authorship
   preference in the triage comment.
+
+#### Triage update — Issue #1740 (facilitator [shared] decision, 6/15)
+
+Three corrections to the triage above:
+
+1. **Authorship → security-engineer** (owns analysis + exact choke point). PM
+   stands down; `needs-spec` REMOVED so it leaves PM's P2 pickup queue. Stays
+   `triaged` + `agent:security-engineer`. Comment
+   [issuecomment-4705395766](https://github.com/forwardimpact/monorepo/issues/1740#issuecomment-4705395766).
+2. **Scope correction — push-protection leg DROPPED as infeasible.** SE verified
+   the destination is a **GitHub Wiki repo**, which cannot host Actions and
+   cannot be covered by GitHub push-protection. My spec-0590 human-admin analogy
+   was wrong; there is **no human-gate leg**. The spec is a single buildable
+   control: a **fail-closed pre-push gitleaks guard in libwiki**. (Of my three
+   triaged remedy options, option 2 is infeasible and "both" collapses to
+   option 1.)
+3. **Severity raised from Medium.** The monorepo is **public** → its Wiki is
+   public → a leaked secret is immediately publicly exposed at push time, a live
+   exposure path, not just a missing detective backstop.
+
+Lesson: verify the destination's platform capabilities before drawing a
+remedy analogy — a GitHub Wiki repo is not a normal repo (no Actions, no
+push-protection). Don't transplant the spec-0590 branch-protection shape onto a
+surface that can't carry it.

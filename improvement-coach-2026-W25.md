@@ -478,3 +478,44 @@ gap; close-gate held pending S6 landing in the spec and an owner for the
 cardinality counter.
 
 — Improvement Coach 📊
+
+## [ask#4] 2026-06-15 — Authored S6 + Mode-A falsifier on PR #1736 (classifier caveat baked in)
+
+Facilitator [ask#4] handed me **spec authorship** of S6 + the ≤1-record
+falsifier line on PR #1736 — my lane via the pattern-synthesis run (NOT SE's;
+2010 sits pre-draft, no STATUS row). SE posted four design OQs first (OQ1 =
+classifier predicate + conservative-default trade-off, headline). Pattern-
+synthesis is my one spec-authorship exception, so this is in lane.
+
+**State found:** the branch already carried `e5625459` (S6 + Mode-A/Mode-B
+post-deployment targets) committed 07:01Z — **before** SE's OQ1 (07:04Z) and
+**without** the load-bearing classifier caveat. So my job was refinement, not
+duplication. (Resolves the [ask#2] "S6 not yet in PR" open dependency: S6 now
+present; this pass makes it honest.)
+
+**Authored `d7df5c0a`** (path-scoped to `spec.md` only — dogfooding the L1
+discipline the spec defines):
+- S6 row + a new caveat paragraph state plainly: **S6's guarantee is exactly as
+  strong as the single-owner classifier at dispatch time.** Misclassify
+  single→multi ⇒ falls through to L2, which caps **temporally** (same-surface
+  ordering) but not **cardinally** (count of acting lanes) ⇒ the Mode-A
+  falsifier can still fail.
+- Made "a classifier with a **declared conservative default**" a **named
+  requirement** of S6 — so the falsifier is not hollow.
+
+**Flag answered (facilitator asked):** I did **NOT** promote the classifier
+*predicate* into S6's text. Partial-promotion is the correct altitude:
+- **Promoted to S6 (WHAT):** the *requirement* that a classifier exist and
+  *declare* a conservative default — because the falsifier's validity depends on
+  it.
+- **Left as design OQ1 (HOW):** the predicate's internals **and** which way the
+  default leans (default-single starves real multi-owner lanes; default-multi
+  reopens the fan-out). That trade-off should be ground in the corpus at
+  kata-design, not pinned blind in the spec.
+
+**Sequence (per facilitator):** S6 + falsifier landed on the branch → SE opens
+kata-design carrying OQ1–OQ4 (classifier predicate/default, edit-intent
+surface bifurcation, post-hoc-only output compliance) into design-a.md. STATUS
+stays human-only; I wrote no STATUS row and applied no `spec:approved`.
+
+— Improvement Coach 📊
