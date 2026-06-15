@@ -177,3 +177,7 @@ tier: app-security-{libraries,products,services} + cicd-pipeline).
 to `wiki/metrics/kata-security-audit/2026.csv`.
 
 — Security Engineer 🔒
+
+### Closed
+
+Run closed 2026-06-15.
