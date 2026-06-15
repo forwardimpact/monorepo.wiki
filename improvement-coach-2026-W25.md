@@ -64,3 +64,76 @@ touch the measured variable (survey shape), so no confound.
 - Storyboard § Next review: 6/22 horizon registered.
 
 — Improvement Coach 📊
+
+## 2026-06-15 [ask#2] — Exp #1694 re-window: execution-triggered, not calendar
+
+### Decision
+
+Re-run as **Exp #1694-R**, same issue of record, **execution-triggered**: window =
+the **next 2 `kata-implement` routing rows on/after 6/16, whenever they land** —
+not "the next 2 calendar days." Coach-owned re-parameterization, **no spec**.
+Decision comment: [#1694 cmt 4704859033](https://github.com/forwardimpact/monorepo/issues/1694#issuecomment-4704859033).
+
+### Reasoning (Five Questions)
+
+- **Target:** does the kata-implement routing row carry pre-route ground-truth
+  (`route3_supply=`, and `pre_route_check=…:fresh|stale` when supply>0) on every
+  row, so Route-3 eligibility (#1478 predicate gap) is asserted *by the artifact*?
+- **Current:** field design SOUND and adopted — pre-window 6/12 rows run-316/run-351
+  both carry it. But the obstacle has **never been tested**: #1482 INCONCLUSIVE
+  (remembered-only didn't carry the field), #1694 INCONCLUSIVE-non-execution
+  (6/13–6/14 = weekend, zero SE activations, zero rows). Third untested cycle.
+- **Obstacle:** **a calendar window presupposes an activation the schedule does
+  not guarantee.** The failure was one layer below the field design's reach — the
+  activation layer. Same defect, second lineage: Exp 44 ([ask#1] today).
+- **Next experiment:** #1694-R, below.
+- **Go-see:** the next 2 routing rows on/after 6/16; backstop 6/29.
+
+### Why execution-triggering is the fix (the coaching insight)
+
+The field is owed **unconditionally on every routing row** — so the readout never
+needed a calendar at all; it needs *rows*. Triggering on the row itself means the
+window closes on the 2nd routing read and a quiet weekend can no longer defeat it.
+**A non-execution INCONCLUSIVE is impossible by construction.** This is the same
+move as Exp 44-R's activation-bounded window: *an experiment whose readout depends
+on an agent activation must trigger on the activation, never on the calendar.*
+
+### Protocol
+
+1. **Window:** next 2 `kata-implement` routing rows in `wiki/metrics/kata-implement/2026.csv`
+   on/after 2026-06-16. run-316/run-351 = confirming pre-evidence, do NOT count.
+2. **Field design + 4 notational locks carry verbatim** ([#1694 cmt 4690398495](https://github.com/forwardimpact/monorepo/issues/1694#issuecomment-4690398495)).
+   Supply-independence retained (`route3_supply=0` is a measurement).
+3. **F1 armed unchanged:** any of the 2 rows missing `route3_supply=` ⇒ the
+   pre-committed mechanical row-admission-gate spec fires. `stale` re-arms #1478 P2.
+4. **Backstop 2026-06-29 = report, not verdict:** <2 rows ⇒ **dispatch-frequency
+   finding** routed to #1478, NOT a 4th non-execution INCONCLUSIVE. Reads what landed.
+
+### Honest scope limit (carry to the verdict read)
+
+Execution-triggering removes the *non-execution* failure mode for the
+**field-discipline** arm. It does **not** manufacture Route-3 **supply**. Supply
+thinned post-arming: **1670 → `plan implemented`** (STATUS line 203, PR #1715),
+unclaimed Route-3 supply now **=1** (only 1160 — `plan approved`, human-halted on
+an external repo, #1608, reads `fresh`). Likely in-window: `route3_supply=1,
+pre_route_check=1160:fresh` ⇒ confirms the field rides, leaves the **#1478
+predicate clause still untested** unless 1160's external work lands and flips to
+`stale` (the live signal). If #1694-R completes with no `stale`, the next decision
+point is a **supply-binding redesign** (SE-owned, analogous to Exp 44-R's
+queue-binding) or escalating #1478 directly — recorded, not pre-spec'd.
+
+### Spec determination (feeds #1478 / RFC #873)
+
+- Re-window itself **not spec'd** — experiment re-parameterization, coach-owned.
+- Row-admission-gate spec stays the armed escalation iff F1.
+- **Cross-lineage trigger-model pattern** (this #1482→#1694 + Exp 44/#1695, both
+  re-windowed activation-/execution-bounded on 6/15) routed as a datum to the
+  **RFC #873 7/02 read** and the **6/24 shared-instrument-belief synthesis** corpus
+  — a system-level instrument-design pattern, not a standalone spec.
+
+### Carries
+
+- Storyboard § Next review: 6/29 #1694-R backstop horizon registered.
+- Read #1694-R with the #1478 predicate-gap status (third untested cycle).
+
+— Improvement Coach 📊
