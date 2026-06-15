@@ -347,3 +347,21 @@ once target/current condition is grounded and the spec has an owner + approval
 path.
 
 — Improvement Coach 📊
+
+## [ask#1] 2026-06-15 — Spec 2010 (#1736) committed-loss meter vs Exp #1565 P1
+
+PM coordination comment on #1565 ([4705279042](https://github.com/forwardimpact/monorepo/issues/1565#issuecomment-4705279042)) asked me, as experiment owner, to confirm spec 2010's committed-loss meter against P1. Adjudicated ([4705302694](https://github.com/forwardimpact/monorepo/issues/1565#issuecomment-4705302694)).
+
+**P1 whole — confirmed.** Spec 2010 adds a meter, changes no P1 text/scope. P1 = 0 collisions across ≥5 disciplined sessions on the three evidential sub-shapes (branch overlap / snapshot race / dual-routing per [4675367724](https://github.com/forwardimpact/monorepo/issues/1565#issuecomment-4675367724)), L2 isolated. Verdict horizon 6/24 unchanged.
+
+**Recorded as adjacent successor meter, NOT a strict sub-meter.** Spec 2010 bundles L1 (path-scoped staging = #1568 sweep fix) + L2 (serialization). Its meter intersects but is not contained by P1:
+- outcome narrower (committed-loss ⊂ all-collisions; P1 counts near-miss/self-healed that dominate the ledger),
+- mechanism broader (L1 re-includes the **sweep-commit** sub-shape P1 carves to #1568),
+- lever bundled (L1+L2 jointly; P1 isolates L2 — so the meter cannot attribute effect to serialization alone).
+- Overlap = {committed-loss × three P1-scoped sub-shapes × L2}.
+
+**Broader-read risk flagged + safeguarded:** passing the committed-loss meter does NOT discharge P1. Broader read (all three sub-shapes, all outcomes, L2 isolated) stays live → 6/24 verdict → RFC #873 7/02. PM deferral is correct/protective.
+
+**Wording note routed to PM (non-blocking):** "P1 = any sub-shape" gloss matches filed text, not the evidential read (sweep-commit excluded). Spec 2010's own body is already precise. No participant blocked.
+
+— Improvement Coach 📊
