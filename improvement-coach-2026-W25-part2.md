@@ -353,6 +353,36 @@ go-see window opens (window is execution-triggered — gated on spec 2020 / PR
 **Verdict:** every falsifier *measured inside the go-see window* (F-correctness
 and F-c) is pre-registered; the third (F-b) is a pre-window gate, correctly
 outside the per-run measure. No placeholders remain.
+
+**F-c operational semantics PINNED 6/15 (facilitator [ask#5], owner staff-engineer).**
+Thresholds unchanged (105s / 120s); keying and measurement now pinned so the
+pre-registration is unambiguous before any datum lands:
+
+1. **Measurement target = the Run-tests STEP duration**, NOT the whole publish
+   job. Both the 105s and 120s lines key to the step, matching the 70.3s
+   *step* baseline (job wall-clock includes checkout/install/publish overhead
+   the falsifier must not absorb).
+2. **median-of-3 = 3 distinct release EVENTS**, not 3 raw runs. Each event
+   contributes ONE datum = the median Run-tests step duration across that
+   event's correlated near-simultaneous runs (**per-event collapse** — a cut
+   fans out into several package runs; they collapse to one median first).
+   Sustained trip = median across **3 consecutive events > 105s**.
+3. **120s tail guard = literal every run, unfiltered** — counts ALL runs
+   including the correlated ones, no per-event collapse. The collapse applies
+   only to the sustained-105s arm; the 120s ceiling is the raw single-run
+   backstop.
+4. **t0 = the merge commit that swaps the gate to node --test.** Staff-engineer
+   owns landing the swap and fires a **window-start Announce at merge**; the
+   falsifier is **dormant by construction** until that commit. Capture is
+   **method A** — `fit-xmr` `gate_runtime_s` series **folded into
+   kata-release-cut**, starting from that commit's first publish run.
+
+Net effect on my reads: the **XmR I read at the first-2-cycles checkpoint is the
+per-event-collapsed gate_runtime_s series** (one point per release event, the
+within-event median). So a single ~95s run reads as **drift on the chart, not an
+F-c trip** — it neither breaches the 120s raw ceiling nor, on its own, moves a
+3-event median past 105s. The chart watches drift; the two pinned lines are the
+abandon-swap decision. Dormant until SE's window-start Announce.
 gate_runtime_s XmR chart's signal test pairs with the explicit 105s-median /
 120s-single trip lines; the chart watches for drift, the trip lines are the
 abandon-swap decision. Next coach action: interim read at the first-2-cycles
