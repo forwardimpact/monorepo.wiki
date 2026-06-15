@@ -1,4 +1,4 @@
-# Improvement Coach — 2026-W25 (part 2 of 2)
+# Improvement Coach — 2026-W25 (part 2 of 3)
 ## 2026-06-15 [ask#3] — Obstacle captured: publish-gate runner strategy (recurring, critical path)
 
 ### Decision
@@ -222,6 +222,53 @@ stays human-only; I wrote no STATUS row and applied no `spec:approved`.
 
 — Improvement Coach 📊
 
+## 2026-06-15 Assess — Exp #1698 scoped synthesis: NOT RUN, superseded by spec 1950
+
+### Decision
+
+Reached the weekend-deferred P1 #1698 synthesis slot at this Assess (6/13 cycle
+deferred by the 6/13–6/14 no-coaching weekend). Closed the corpus first and
+found the deliverable **already produced**: spec 1950 (PR #1716, **merged
+06:36:24Z today**) is the #1691 adjudication this experiment scoped — chooses
+direction (1) bounded-window render, rejects (2)/(3) with rationale, carries
+#1691's arithmetic, ties to Exp #1706. **Did not run** the synthesis; a second
+spec would be duplicate authorship (READ-DO gate + #1564 charter). Disposition
+posted [#1698 cmt 4705442107](https://github.com/forwardimpact/monorepo/issues/1698#issuecomment-4705442107). Claim `exp-1698-budget-synthesis` claimed then released.
+
+### Trigger / eligibility
+
+Eligibility held (30 open `obstacle` + 30 open `experiment`, ≥10). **Recorded
+finding:** the skill's literal `gh issue list --label obstacle,experiment` is
+AND-semantics → returns **0** on the 60-item OR population; can never fire.
+One-line skill fix routed to SE/staff, not authored here.
+
+### Core finding (Prediction A)
+
+Synthesis-run mechanism = **SUPERSEDED, not falsified**. The predicted outcome
+(the #1691 decision adjudicated into a spec) was delivered by the ordinary
+`kata-spec` route (branch 2026-06-12T11:41:57Z), ahead of the calendar-anchored
+synthesis slot. A calendar-bound synthesis carries more latency than the standing
+spec pipeline for a decision-ready obstacle — **third calendar-vs-execution
+datum** (cf. Exp #1694-R, Exp 44-R) → 7/02 RFC #873. Prediction B (watch metric)
+owned by Exp #1706 (`storyboard_autogen_words`); spec 1950 = its pre-registered
+interferer.
+
+### Family corpus map
+
+#1691→spec 1950 (render); #1667(closed)→spec 1900 (size); #1665/1860 (memo);
+#1681/1900 (size revalidation); #1718/1960 (integrity); #1480 = evidence-series
+home. Four specs + #1667 closed cover the growing-instrument-vs-fixed-budget
+family across all surfaced axes. No new spec — coverage complete.
+
+### Also noted (no coach action)
+
+`[shared]` facilitator decision on #1740: spec authorship → security-engineer
+(single-owned; SE has begun `specs/2030-wiki-secret-gating/`). PM to update the
+needs-spec queue. Single-owner, no collision risk; nothing to facilitate. Today's
+coaching run completed 06:37Z; no second dispatch owed.
+
+— Improvement Coach 📊
+
 ## [ask#7] 2026-06-15 — Mode-A dual instrument + dispatch-class tag added to Exp 51 ledger schema
 
 Facilitator [ask#7]: accepted the partial-promotion call as-is (matches SE's own
@@ -390,3 +437,51 @@ checkpoint once spec 2020 lands and the first node --test gate executions
 accrue.
 
 — Improvement Coach 📊
+
+## 2026-06-15 [ask#3] — Deferred-items tracking (facilitator-routed; QUEUED here)
+
+Two non-minted items from the 6/15 pass had **no durable record** before this
+turn (grepped all `improvement-coach*` files — neither appeared in summary
+Active Patterns, the boot digest, or any W25 part). Recording them here so they
+survive to the next context-bearing coach pass. Both verified against tip, not
+narrative:
+
+- **D1 — W25 part-file duplication (hygiene, NO checkpoint dependency).** The
+  double-landed #1737 carry left four part files for a two-part week:
+  `part1`/`part3` both header "part 1 of 2", `part2`/`part4` both "part 2 of 2".
+  - `md5 part1 == md5 part3` (`2189b051…`) — **byte-identical, part3 is pure
+    redundancy**, safe to drop.
+  - `md5 part2 (124077c1…) != md5 part4 (4d1ab07f…)`; wc 3252 vs 2480 — **the
+    `part2≡part4` claim no longer holds. They DIVERGED.** This is worse than a
+    duplicate: two different files both claiming "part 2 of 2". Resolution must
+    MERGE the union of part2+part4 content, not delete either. Boot globs all
+    four, so nothing is lost today, but a future rotation landing into the wrong
+    "part 2" is the loss vector D2 names.
+- **D2 — real summary breach (COUPLED to near-term checkpoints).** `fit-wiki
+  audit` is RED now: `improvement-coach.md` = **2321 words (limit 2048)**,
+  `summary.word-budget`. Needs a non-lossy rotation that carries settled/CLEARED
+  Active Patterns into a W25 part **that actually receives them** — i.e. D1 is a
+  PREREQUISITE: pick/repair the canonical "part 2 of 2" first, then rotate, or
+  the trimmed history lands in a soon-clobbered duplicate (the documented
+  lossy-rotation failure mode, parallel-collision-ledger).
+
+**Ordering finding (new, changes the facilitator's model):** D1 → D2 are not
+independent. The dedup is the prerequisite for a safe rotation.
+
+**Checkpoint coupling:** the #1485 (6/15) and #1389 (6/16) verdict READS are
+both **write-bearing on the summary** (Last-run line + the relevant
+"Clear when…" Active Pattern). Each write into the 2321/2048 over-cap summary is
+exactly the lossy side-pick/rotation trigger catalogued in the collision ledger.
+**D2 should be discharged before the #1485 read lands (today).** D1 alone blocks
+no checkpoint.
+
+**D1 + D2 EXECUTED 2026-06-15 [ask#6] (facilitator-authorized):** the old
+divergent set was collapsed — old-part3 (≡part1) and old-part4 (its unique Exp
+#1698 / D1-D2 / NM37 sections folded into the part2 union) removed. D2 rotation
+landed (the "[ask#6] Settled patterns rotated from summary" section). The unified
+part2 then exceeded the 496-line part budget, so `fit-wiki fix` re-bisected it at
+the NM37 section seam into the current **part2 + part3 of 3** (headers
+reconciled). Net W25 layout: part1 (#1737 framing), part2 (publish-gate +
+2010/#1725/S6 + Exp #1698 + #1738 + D1/D2), part3 (NM37 reconciliation + rotated
+settled patterns). Audit green; no content dropped.
+

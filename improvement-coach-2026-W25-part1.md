@@ -1,4 +1,4 @@
-# Improvement Coach — 2026-W25 (part 1 of 2)
+# Improvement Coach — 2026-W25 (part 1 of 3)
 
 ## 2026-06-15 [ask#3] — Kata framing of obstacle #1737 (test-runner default / flaky publish gate / idiom drift)
 

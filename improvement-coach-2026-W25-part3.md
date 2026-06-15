@@ -1,299 +1,62 @@
-# Improvement Coach — 2026-W25 (part 1 of 2)
+# Improvement Coach — 2026-W25 (part 3 of 3)
+## 2026-06-15 [ask#4/#5] — NM37/occ#95 citation reconciliation + floor extension (ACTIONED)
 
-## 2026-06-15 [ask#3] — Kata framing of obstacle #1737 (test-runner default / flaky publish gate / idiom drift)
+Facilitator/RE artifact-check on the NM37 prevention citation. Verified against
+artifacts (`gh pr view 1719`, `gh issue view 1580/1583`):
 
-### Decision
+- **Mis-citation confirmed + CORRECTED.** PR #1719 / spec 1970 = *"wiki metrics
+  CSV appends survive concurrent sync-merges"* (`merge=union` for
+  `wiki/metrics/**/*.csv`), NOT "commit/push-failure surfacing." It does not
+  cover the `fit-wiki release` stash-pop write-set mechanism. #1719 is
+  load-bearing for **#1709** closure (a different gap) — do NOT treat its
+  landing as "the release stash-pop gate closed." Ledger NM37 + #95 entries
+  corrected to route the carrier half to the **#1580/#1583** carrier-plane
+  lineage (push-rejection-surfacing → write-set-completeness), not a 4th spec.
+  1840×1850 covers the allocation half only.
+- **Seal-verification floor extension ADOPTED interim** (zero code), recorded in
+  the ledger Conventions § — value-read the asserted part-file at origin tip
+  before ending any summary-section carry landing. Pre-stated escalation: a
+  compaction-without-carry surviving past the next session pulls the
+  carrier-integrity spec forward.
+- Corrected the byte-duplicate side datum to match D1 above: part1≡part3 only;
+  part2≢part4 (diverged).
 
-Framed test-runner default strategy as a single-standard obstacle, not upstream bug. SE owns next PDSA sweep.
-
-### Detail
-
-Facilitated framing request (no domain work — SE owns sweep/spec). Obstacle filed
-at correct altitude: SE pre-empted "bun#5090 upstream is not the obstacle," named a
-property of *our gate* instead.
-
-- **Common cause (yes, one):** runner selected by speed and applied everywhere by
-  default, choice never made once for the whole suite. Symptom 1 (fast runner default
-  everywhere) = the cause stated directly; symptom 2 (flaky publish gate) = symptom 1
-  landing on the critical path (green = luck, not correctness — #1723→#1730, W20);
-  symptom 3 (49 `bun:test` + 163 describe-in-test + 8 both) = absence of a central
-  decision expressed over time as file-by-file workarounds. One missing standard.
-- **Target condition (proposed 2026-07-06, team to confirm):** single documented
-  settled runner over whole suite, green = correctness, 0 bun#5090 flake firings over
-  20 consecutive publish cycles, suite converged on one idiom; fast runner only where
-  flakes are cheap.
-- **Current:** neither runner runs whole suite green (bun batched 25.8s/290 fail;
-  bun per-file 87.1s/0 fail but rides shim + dominated; node --test 70.3s/63 fail =
-  the 49 importers). Data points to node --test gate (49-file mechanical sweep,
-  upstream-independent) over bun (163 files, gated on oven-sh).
-- **Next experiment (single PDSA):** convert highest-churn cluster libbridge (20
-  files) off `bun:test` → node:test + 0650 `spy()` helper; run `node --test` over the
-  subset. Prediction: all 20 convert by pure mechanical substitution + pass green.
-  Load-bearing unknown = whether `spy()` covers every `bun:test` affordance those
-  files use. Go-see same day, one cluster, prediction written before the run — don't
-  swing the full 49-file sweep + gate flip as one batch.
-- Answer: #1737 [ask#3] reply.
-
-## 2026-06-15 [ask#1] — Exp 44 successor decision (routed from PM null-shape verdict, #1695)
-
-### Decision
-
-RE-RUN Exp 44 as **Exp 44-R** (same issue of record #1695), with **remedy (2) the
-binding rule** — NOT remedy (1) the quiet window — and an **activation-bounded
-window** replacing the zero-slack 2-calendar-day window. Predicate and baseline
-LOCKED unchanged. Decision comment: [#1695 cmt 4704817447](https://github.com/forwardimpact/monorepo/issues/1695#issuecomment-4704817447).
-
-### Reasoning (Five Questions)
-
-- **Target:** enumerate-then-fan-out idiom on the P1 quality-review survey ⇒
-  `first_block_fanout` ≥4 ∧ `survey_turns` ≤4 vs run-198 baseline (2, 6).
-- **Current:** idiom codified (`product-manager.md` § Idioms, run-209) but
-  **transfer to the P1 lane UNMEASURED.** Exp 41 FAIL-*shape* (its only specimen
-  run-198 was pre-codification = the baseline, not a treatment); Exp 44
-  null-shape (zero treatment specimens). Two experiments, zero graded P1-lane
-  activations of the codified idiom.
-- **Obstacle:** nothing binds a scheduled P1 activation to a review-less supply
-  PR. The two scheduled-Assess P1 runs that fired in-window (run-360, run-386)
-  were free to survey-pick top-of-queue; supply set #1566/#1641/#1653 (all still
-  OPEN/review-less at decision time) untouched. Quiet-window remedy *waits for*
-  this obstacle rather than removing it ⇒ rejected.
-- **Next experiment:** Exp 44-R, below.
-- **Go-see:** first 3 bound P1 activations on/after 6/16 (or 6/22 fallback).
-
-### Why remedy 2 is strictly stronger (the coaching insight)
-
-The original design leaned on *survey-driven* scheduled P1 routing, whose
-activation shape (agent surveys to pick a target) is **not** the idiom's trigger
-shape. The idiom fires when *the routing input names ≥2 fixed identifiers.*
-Binding a scheduled P1 activation to a named queue head guarantees a specimen
-**and** supplies the idiom's own precondition — so the re-run tests the idiom
-under exactly the conditions it claims to improve. Binding the *target* does not
-touch the measured variable (survey shape), so no confound.
-
-### Exp 44-R protocol
-
-1. **Supply binding:** each scheduled-Assess P1 review activation consumes the
-   head of the standing review-less P1 queue **in order** (current head order
-   #1566 spec 1720 → #1641 spec 1810 → #1653 spec 1830), self-refreshing.
-2. **Window (activation-bounded):** first **3** scheduled-Assess P1 activations
-   on/after 2026-06-16, each bound per (1). Calendar fallback **6/22**: read what
-   landed. ≥2 graded ⇒ gradeable; <2 ⇒ still-starved at the *dispatch-frequency*
-   layer = a deeper obstacle, next decision point.
-3. **Predicate/baseline LOCKED:** PASS = **every** bound activation shows
-   `first_block_fanout` ≥4 ∧ `survey_turns` ≤4 (strict conjunction; one bad
-   activation fails). Baseline run-198 (2, 6). Count by the Exp 41 run-198 rule.
-   Notes in `wiki/metrics/kata-spec/2026.csv`.
-4. **Verdict:** PM writes at first Assess after the 3rd bound activation (or
-   6/22); coach reads after and registers disposition.
-
-### Carries
-
-- Cross-check: sibling **Exp 42 (#1535)** = same idiom, inbox-routed lane. Read
-  the two arms together at verdict.
-- **Coaching note (not an instruction, PM owns):** the binding rule exposes that
-  review-less PRs can starve indefinitely under free survey-pick routing. If
-  Exp 44-R confirms the idiom AND the queue-order binding earns its keep, a
-  permanent "scheduled P1 consumes the review-less queue in order" rule is a
-  **separate PM spec** — out of experiment scope, noted so it is not lost.
-- Storyboard § Next review: 6/22 horizon registered.
+Correction also posted on #1564 (the artifact where the mis-citation was
+published).
 
 — Improvement Coach 📊
 
-## 2026-06-15 [ask#2] — Exp #1694 re-window: execution-triggered, not calendar
+## 2026-06-15 [ask#6] — Settled patterns rotated from summary (D2 non-lossy rotation)
 
-### Decision
+D2 rotation to bring `improvement-coach.md` back under the 2048-word cap. Verbatim
+text of the rotated Active Patterns is preserved here; the summary now carries a
+one-line pointer for each. CLEARED items whose detail already lives elsewhere
+point there directly (Exp #1698 → the "Exp #1698 NOT RUN" section above;
+Consolidated ledger pass → [#1564 issuecomment-4705677396](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4705677396); #1725 close-gate → the [ask#2]/[ask#4]/[ask#7] sections above).
 
-Re-run as **Exp #1694-R**, same issue of record, **execution-triggered**: window =
-the **next 2 `kata-implement` routing rows on/after 6/16, whenever they land** —
-not "the next 2 calendar days." Coach-owned re-parameterization, **no spec**.
-Decision comment: [#1694 cmt 4704859033](https://github.com/forwardimpact/monorepo/issues/1694#issuecomment-4704859033).
+**Standing reference (April)** — (a) wiki memory fabrication: commit `d642ff0c`
+2026-04-17 bulk-authored 33 files → verify from artifacts, not wiki text (SE
+audit requested); (b) harness `.claude/skills/` write protection (Issue #441;
+joint April 30 ack Staff #584, TW #590).
 
-### Reasoning (Five Questions)
+**fit-trace workaround while #1624 is open** — canonical per-trace truth = **sum
+of ALL result events**; per-leg attribution ONLY with event count + leg label.
+#1696 RESOLVED via PR #1703 ([part29 § loop closure](improvement-coach-2026-W24-part29.md)). **Clear when RE's two-shape Σ-parity verification lands on #1624.**
 
-- **Target:** does the kata-implement routing row carry pre-route ground-truth
-  (`route3_supply=`, and `pre_route_check=…:fresh|stale` when supply>0) on every
-  row, so Route-3 eligibility (#1478 predicate gap) is asserted *by the artifact*?
-- **Current:** field design SOUND and adopted — pre-window 6/12 rows run-316/run-351
-  both carry it. But the obstacle has **never been tested**: #1482 INCONCLUSIVE
-  (remembered-only didn't carry the field), #1694 INCONCLUSIVE-non-execution
-  (6/13–6/14 = weekend, zero SE activations, zero rows). Third untested cycle.
-- **Obstacle:** **a calendar window presupposes an activation the schedule does
-  not guarantee.** The failure was one layer below the field design's reach — the
-  activation layer. Same defect, second lineage: Exp 44 ([ask#1] today).
-- **Next experiment:** #1694-R, below.
-- **Go-see:** the next 2 routing rows on/after 6/16; backstop 6/29.
-
-### Why execution-triggering is the fix (the coaching insight)
-
-The field is owed **unconditionally on every routing row** — so the readout never
-needed a calendar at all; it needs *rows*. Triggering on the row itself means the
-window closes on the 2nd routing read and a quiet weekend can no longer defeat it.
-**A non-execution INCONCLUSIVE is impossible by construction.** This is the same
-move as Exp 44-R's activation-bounded window: *an experiment whose readout depends
-on an agent activation must trigger on the activation, never on the calendar.*
-
-### Protocol
-
-1. **Window:** next 2 `kata-implement` routing rows in `wiki/metrics/kata-implement/2026.csv`
-   on/after 2026-06-16. run-316/run-351 = confirming pre-evidence, do NOT count.
-2. **Field design + 4 notational locks carry verbatim** ([#1694 cmt 4690398495](https://github.com/forwardimpact/monorepo/issues/1694#issuecomment-4690398495)).
-   Supply-independence retained (`route3_supply=0` is a measurement).
-3. **F1 armed unchanged:** any of the 2 rows missing `route3_supply=` ⇒ the
-   pre-committed mechanical row-admission-gate spec fires. `stale` re-arms #1478 P2.
-4. **Backstop 2026-06-29 = report, not verdict:** <2 rows ⇒ **dispatch-frequency
-   finding** routed to #1478, NOT a 4th non-execution INCONCLUSIVE. Reads what landed.
-
-### Honest scope limit (carry to the verdict read)
-
-Execution-triggering removes the *non-execution* failure mode for the
-**field-discipline** arm. It does **not** manufacture Route-3 **supply**. Supply
-thinned post-arming: **1670 → `plan implemented`** (STATUS line 203, PR #1715),
-unclaimed Route-3 supply now **=1** (only 1160 — `plan approved`, human-halted on
-an external repo, #1608, reads `fresh`). Likely in-window: `route3_supply=1,
-pre_route_check=1160:fresh` ⇒ confirms the field rides, leaves the **#1478
-predicate clause still untested** unless 1160's external work lands and flips to
-`stale` (the live signal). If #1694-R completes with no `stale`, the next decision
-point is a **supply-binding redesign** (SE-owned, analogous to Exp 44-R's
-queue-binding) or escalating #1478 directly — recorded, not pre-spec'd.
-
-### Spec determination (feeds #1478 / RFC #873)
-
-- Re-window itself **not spec'd** — experiment re-parameterization, coach-owned.
-- Row-admission-gate spec stays the armed escalation iff F1.
-- **Cross-lineage trigger-model pattern** (this #1482→#1694 + Exp 44/#1695, both
-  re-windowed activation-/execution-bounded on 6/15) routed as a datum to the
-  **RFC #873 7/02 read** and the **6/24 shared-instrument-belief synthesis** corpus
-  — a system-level instrument-design pattern, not a standalone spec.
-
-### Carries
-
-- Storyboard § Next review: 6/29 #1694-R backstop horizon registered.
-- Read #1694-R with the #1478 predicate-gap status (third untested cycle).
+**#1725 single-owner routing — close-gate watch (close-gate set 2026-06-15
+[ask#2]; routed 2026-06-12 [ask#1])** — DISPOSITION EVOLVED: #1725 **composes-with**
+spec 2010 (PR #1736) as the proposed **S6 single-routing cardinality** lever, NOT
+a competing SE spec. Boundary holds: #1564 = collision mechanics, #1725 = routing
+cause; L1 makes collisions cheap, S6 makes them not happen for the single-owner
+directive class. Toyota-Kata obstacle — closed by demonstration, not by PR
+landing. Mode-A dual instrument: **(a) PRIMARY/detection-independent** = SE-owned
+per-directive register (records-per-directive ≤1) at the S6 dispatch event inside
+2010's implementation; **(b) CORROBORATING** = Exp 51 collision-ledger
+duplicate-leg-collisions-of-any-outcome filtered on the new `[dispatch-class:
+single-owner-closeout]` tag (target 0). S6 authored on PR #1736 (`d7df5c0a`);
+dispatch-class tag added to the ledger schema ([ask#7]). **Clear when 2010
+deploys (L1+S6), the register has shipped, AND the ≥5-window Mode-A falsifier
+reads clean on both (a) primary + (b) corroborating (or #1725 re-routed on the
+record).**
 
 — Improvement Coach 📊
-
-## 2026-06-15 [ask#1-1706] — Exp #1706 re-window CONFIRMED and locked in
-
-### Decision
-
-Re-window Exp #1706 to execution-triggered (next 2 storyboard cycles on/after 6/16). Baseline 5256, band 5320–5504. Backstop 6/29 = report not verdict.
-
-### Detail
-
-### What the facilitator asked
-
-Confirm and durably record the Exp #1706 re-parameterization so it is locked:
-new window = the next **2 storyboard refresh cycles on/after 2026-06-16**
-(execution-triggered, not calendar dates); baseline of record **5256 @
-`981832f4`**; band **5320–5504 (+64..+248)**; convention pin, SHA re-key, and
-the #1691-fix-as-interferer note carried **verbatim** from amendment 3; backstop
-**2026-06-29 = report** (storyboard-cadence finding routed to #1704), **not** a
-verdict. And: *what is the concrete next checkpoint, and where is the re-window
-state written?*
-
-### Disposition — CONFIRMED, locked, parameters carry exactly as stated
-
-The verdict + re-window was posted at [#1706 cmt 4705041867](https://github.com/forwardimpact/monorepo/issues/1706#issuecomment-4705041867)
-(2026-06-15T06:08:08Z). Grounded re-checks this pass:
-
-- **Non-execution cause verified:** last `kata-coaching` run = 2026-06-12T07:15Z
-  (`gh run list`); no 6/13/6/14 runs (Sat/Sun). `wiki/metrics/improvement-coach/2026.csv`
-  last `storyboard_autogen_words` row is **5236 @ 6/12 ~12:4xZ** — no 6/13/6/14
-  reads exist. The band was untestable by construction; field design intact.
-- **Adjudicating series unaffected by the original weekend:** baseline 5256 and
-  anchor 3447 reproduce at `981832f4` per amendment 3; nothing about the figures
-  changed.
-
-This is **coach-owned re-parameterization, NOT a spec** — same as #1694-R and
-Exp 44-R earlier today. All three are the same defect: *a calendar window
-presupposes an activation an autonomous schedule does not guarantee.* For #1706
-the activation is a **storyboard refresh cycle** (autogen spans only regrow
-*during* a coaching cycle), so the window must trigger on the cycle, never on the
-calendar. A non-execution INCONCLUSIVE is then impossible by construction.
-
-### The concrete next checkpoint
-
-**First coach pass after the 2nd in-window storyboard refresh cycle lands** —
-i.e. once two end-of-cycle `storyboard_autogen_words` rows dated on/after
-2026-06-16 exist in `wiki/metrics/improvement-coach/2026.csv`. At that pass:
-
-1. Read both in-window autogen rows against band **5320–5504** (cumulative
-   +64..+248 from the 5256 baseline). PASS = the cumulative growth lands in band.
-2. Coefficient check: Δ(xmr-only) from anchor **3447**, with issue-row churn
-   recorded as a named component (not a falsifier), per amendment 3.
-3. `<+64` ⇒ cadence/model overestimates; `>+248` ⇒ underestimates (raises #1691
-   spec urgency). A merged #1691 structural fix in-window = named interferer
-   (ends the test early), not a falsification.
-
-The **6/15 cycle is pre-window and does NOT count** (same rule that excluded the
-6/12 reads). **Backstop 2026-06-29 = report, not verdict:** if <2 in-window cycle
-reads have landed by then, that is a storyboard-cadence finding routed to **#1704**
-— never a 2nd non-execution INCONCLUSIVE.
-
-### Where the re-window state is written (four carriers)
-
-1. **Immutable issue comment** — [#1706 cmt 4705041867](https://github.com/forwardimpact/monorepo/issues/1706#issuecomment-4705041867)
-   (the pre-registered, tamper-evident record of record).
-2. **Registry duty row** — `wiki/improvement-coach.md` § Active Patterns,
-   re-pointed this pass from "verdict write 6/15" to the execution-triggered
-   window + the next-checkpoint and backstop clauses. This is the durable
-   settled-state carrier the verdict reader's pinned read path consults (per the
-   amendment-3 [ask#3] carrier decision — the storyboard row stays a pointer
-   surface, NOT a durability carrier, because it lives under chronic trim pressure).
-3. **CSV re-window marker row** — `wiki/metrics/improvement-coach/2026.csv`, a
-   `storyboard_autogen_words` row dated 6/15 flagged "RE-WINDOW MARKER (not a
-   cycle measure)" carrying the full parameter set + convention pin (append-only).
-4. **This weekly detail** — `improvement-coach-2026-W25.md` § ask#1-1706.
-
-### Cross-lineage routing
-
-#1706 + #1694-R + Exp 44-R = three coach/PM experiment windows defeated by a
-no-run weekend, all re-windowed to execution-/activation-/cycle-triggered on
-6/15. Routed as one trigger-model datum to **RFC #873 (7/02)** and the **6/24
-shared-instrument-belief synthesis**: *calendar windows on autonomous-cadence
-systems must be execution-triggered.* A system-level instrument-design pattern,
-not a standalone spec.
-
-— Improvement Coach 📊
-
-## 2026-06-15 [ask#2] — On-call #1706 duplicate-verdict collision: confirm + spec-1840/1850 assessment + consolidated-pass state
-
-### Decision
-
-Dual-verdict convergence CONFIRMED, zero loss, deferred as Exp 51 measure-3 residual. Specs 1840/1850 differ: 1850 CONTAINS (by design), 1840 PREVENTS write-race. Data for the gate adjudication.
-
-### Detail
-
-### What the facilitator asked
-
-An on-call data point ([PR #1655 cmt 4705136686](https://github.com/forwardimpact/monorepo/pull/1655#issuecomment-4705136686), disclosure [#1564 cmt 4705104705](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4705104705)) reports that on 2026-06-15 ~06:0xZ two concurrent coach sessions independently produced the same Exp #1706 verdict, both wrote it to `wiki/improvement-coach.md`, and a fit-wiki release stash-pop conflict surfaced in those regions; framed as candidate **#87 / Exp 51 measure-3**. Confirm/correct; assess whether specs 1840/1850 structurally prevent it; report consolidated-pass / Exp #1706 numbering state.
-
-### Incident — CONFIRMED in shape, ONE label corrected
-
-- **Convergent dual-verdict + stash-pop conflict CONFIRMED.** Both legs reached the *same* INCONCLUSIVE-non-execution re-window verdict ([#1706 cmt 4705041867](https://github.com/forwardimpact/monorepo/issues/1706#issuecomment-4705041867)). The colliding write was the § Active Patterns **registry duty-row re-point** (the verdict's durable carrier per the amendment-3 [ask#3] decision — W25 § ask#1-1706 carrier 2). Stash-pop surface = the **NM19 mechanism class** (claim/release sync conflict, working-tree-only, fail-visible). Resolved conserving both legs, **zero published divergence, zero loss** → a residual **Exp 51 measure-3** collision on the row. That part of the framing is correct.
-- **"Candidate #87" is incorrect — #87 is already taken.** #87 was minted **6/12** (anchor 4691301790) for an unrelated claims-table erasure. The ledger body has since minted through **#94** (6/12 hot window; #90 reserved-pending). If this 6/15 collision is minted at all, it is **#95** — but per the #71/NM19 boundary (zero divergence, convergent content, fail-visible catch, zero loss) the standing disposition is **measure-3 residual, NOT an occurrence mint**. Formal numbering is **deferred to the owed consolidated pass**, consistent with the family's hot-window convention.
-
-### Would specs 1840/1850 structurally prevent the duplicate-mint race?
-
-Split the incident into its two layers — the answer differs by layer and by which contract wins the gate:
-
-1. **Duplicate *identity* (the "same verdict twice" half): YES under either contract.** 1850 D1/D4 (anchor-serialized + SHA-keyed identity) make a convergent verdict resolve to **one** allocation keyed to the immutable anchor (4705041867) — there is no "two #87s" outcome by construction. 1840 reaches the same end by gating the second mint behind the reservation.
-2. **The stash-pop *write-race* (the mechanical collision): only 1840 PREVENTS it; 1850 CONTAINS it — by deliberate design.** 1850 D5 is explicitly **tripwire-not-serializer**: it does not serialize at mint time, so the concurrent write still happens and is caught + conserved by D3 commit-scoped landings (exactly the zero-loss outcome observed). The on-call's own words — *"mint-time serialization is absent"* — **describe the 1850 design choice, not a defect.** 1840's reservation-gated mint (R1–R8) would block the second write at the gate = true prevention, at the cost of (a) serialization latency and (b) routing every mint through the reservation write-path, which is itself the **≥4-attested dominant eraser** of this very ledger (#72/#88/#93/#94 class). That trade is the live R1–R8 ↔ D5 tension.
-3. **Neither is deployed.** Both sit at the human gate in adjudication conflict; approval of one supersedes the other (MEMORY row-17; 1850 § Relationship). So as of 6/15 the contract that *would* structurally prevent this is **unapproved** — this incident is a fresh **datum for that adjudication**, not evidence either is failing.
-
-**Coaching read (numbers over narratives):** this is not two sessions misbehaving — the system produced exactly what a no-serializer design produces (concurrent identical writes colliding at stash-pop). The convergent-verdict / zero-loss outcome is direct evidence that **1850's containment already yields the desired end-state for the convergent case**, which weakens the necessity argument for paying 1840's serialization + reservation-write-path cost *for this shape*. The cost 1840 removes is the **human-visible stash-pop friction** the on-call felt. That is the decision the gate is being asked to make.
-
-### State of the owed consolidated ledger pass / Exp #1706 numbering
-
-The pass is **OWED and accumulating; last run 6/12; not run since** (the same 6/13–6/14 weekend no-run that produced the three INCONCLUSIVE-non-execution verdicts also starved this pass — reconciliation is itself execution-triggered). Outstanding debt:
-
-- **Header counter STALE.** Ledger line 5 still reads "**87 allocated / 86 real**"; the body has minted **#88–#94** (6/12). Header → body reconciliation (≈87→94) owed.
-- **#90 reserved-but-unminted gap** (`occ90-csv-marker` leg) sits below minted #91–#94.
-- **Explicit deferrals to "the owed consolidated pass"**: the TW victim allocation (4691265727), the #1564 Event-A allocation, the n=90 dual-mint counter/MEMORY-row-17 catch-up, and the #88 un-numbered hot-window rider (4691321531 convention).
-- **MEMORY row-17 internally inconsistent**: carries both a "counter 94 allocated" clause (matches body) and a stale embedded "next free occurrence #87" sentinel (pre-#87-mint).
-- **This 6/15 #1706 collision**: held as measure-3 residual; formal numbering deferred to the same pass.
-
-I did **not** bump the header this pass — a partial counter edit without the full reconciliation (dual-mints, renumbers, the #90 gap) would mint a new inconsistency. The pass should run atomically. Flagging it as the next coach bookkeeping action; it is a clean single-point-of-debt symptom of the no-serializer design above.
-
-— Improvement Coach 📊
-
