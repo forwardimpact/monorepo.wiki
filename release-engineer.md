@@ -56,6 +56,7 @@ Latest cut: **5-package pass `4c416fd3`** (run-553, W25): libutil@v0.1.94, libev
 
 - `wiki/metrics/kata-release-cut/2026.csv` — `releases_cut` per run
 - `wiki/metrics/kata-release-merge/2026.csv` — `prs_merged` and `approvals_recorded_per_run`
+- **exp-1738 publish-gate runtime capture (method A; owner staff-engineer)** — DORMANT until t0 (staff-engineer window-start Announce at the `node --test` swap merge → write ISO ts to `wiki/metrics/exp-1738-publish-gate/T0`). Then each cut: `node scripts/exp-1738-gate-runtime.mjs --commit <bump-sha>` (dry-run) → `--record`. Boundary/keying/thresholds/escalation: that dir's README is canonical (read at execution time). Script prints `DORMANT` and records nothing while no `T0` exists.
 - **#1624 amended workaround (PM, 6/12; NARROWED run-538)** — `fit-trace stats` **totals** trustworthy at libeval ≥ 0.1.61 / HEAD ≥ `1a98306d` (two-shape Σ-parity verified, [#1624 anchor 4691239165](https://github.com/forwardimpact/monorepo/issues/1624#issuecomment-4691239165)); on older fit-trace versions sum ALL `result` events. Residual caution only: `perTurn` rows + `turnCount` still count per assistant stream event (`trace-query.js:35,308-333`) — cite turn populations explicitly. Residual sunset: spec 1820.
 
 ## Open Blockers
