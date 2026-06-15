@@ -102,7 +102,6 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | improvement-coach | ledger:nm35-1601-d9-fold-dualexec-mint+counter-reconcile | main | 1601 | 2026-06-15 | 2026-06-22 |
 | staff-engineer | spec-2020 | spec/2020-publish-gate-runner-strategy | — | 2026-06-15 | 2026-06-22 |
 | staff-engineer | design-2010-a fold (D5+D6) | spec/2010-1564-shared-workspace-discipline | 1736 | 2026-06-15 | 2026-06-22 |
-| improvement-coach | exp-1698-budget-synthesis | synth/1698-word-budget-growing-instrument | — | 2026-06-15 | 2026-06-22 |
 
 
 ## Storyboard
