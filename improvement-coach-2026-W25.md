@@ -305,4 +305,17 @@ run completed 6/12T07:15Z). The spec itself is written under the `kata-spec`
 skill by staff-engineer; the human `spec:approved` gate supplies the owner
 decision signal.
 
+### Dispatched 2026-06-15T06:37:33Z — facilitator confirmed routing ([ask#4])
+
+Coaching run **27528626083** fired (`agent=staff-engineer`), steered via
+`task-amend` carrying: the focus obstacle, the five-question frame above, and the
+**load-bearing measurement anchor** the facilitator made non-negotiable — the
+"per-file bun isolation cost ≈ `node --test` cost" equality must ship as an
+actual measured number (it is what removes the "fast AND correct under bun"
+third option), produced *before* the experiment is designed. Deliverable
+specified: a kata-spec revisiting spec 0650, current condition grounded in the
+measured number, path to human `spec:approved`. Report-back owed to facilitator
+once target/current condition is grounded and the spec has an owner + approval
+path.
+
 — Improvement Coach 📊
