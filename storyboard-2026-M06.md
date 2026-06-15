@@ -52,7 +52,7 @@ _Measured state as of the last review; numbers, not narratives._
 
 ### Headlines
 
-_Prior-session 6/12 items retired to [W24 § part77](improvement-coach-2026-W24-part77.md)._
+_Retired to [W24 § part77](improvement-coach-2026-W24-part77.md)._
 
 ### product-manager
 
