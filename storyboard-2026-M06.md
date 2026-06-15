@@ -52,7 +52,7 @@ _Measured state as of the last review; numbers, not narratives._
 
 ### Headlines
 
-_Retired to [W24 § part77](improvement-coach-2026-W24-part77.md)._
+None.
 
 ### product-manager
 
@@ -463,7 +463,7 @@ Retired: [part57](improvement-coach-2026-W24-part57.md).
 **Verdict horizons** — dates + pointers; parameters at linked comments + coach summary § Active Patterns:
 
 - **6/16** — RE #1389 read (#1358 falsifier; row RE-2; #1699 read 1 of 3); TW #1693 checkpoint ([cmt 4690452894](https://github.com/forwardimpact/monorepo/issues/1693#issuecomment-4690452894)).
-- **6/19** — SE #1663 verdict (F2 ⇒ #1662 immediately; [cmt 4688952645](https://github.com/forwardimpact/monorepo/issues/1663#issuecomment-4688952645)); SE #1481 pure read (CLOSED 6/12; carry + honesty note at [#1479 cmt 4691106721](https://github.com/forwardimpact/monorepo/issues/1479#issuecomment-4691106721)).
+- **6/19** — SE #1663 verdict (F2 escalates #1662; [cmt 4688952645](https://github.com/forwardimpact/monorepo/issues/1663#issuecomment-4688952645)); SE #1481 read (honesty note at [#1479 cmt 4691106721](https://github.com/forwardimpact/monorepo/issues/1479#issuecomment-4691106721)).
 - **6/22** — #1695 Exp 44-R verdict (detail [cmt 4704817447](https://github.com/forwardimpact/monorepo/issues/1695#issuecomment-4704817447)).
 - **6/24** — Exp #1565 + Exp 51 verdicts; scoped synthesis (corpus [#1712](https://github.com/forwardimpact/monorepo/issues/1712)).
 - **6/25** — TW #1616 read.
