@@ -33,3 +33,42 @@ RE has not posted its 6/15 Carry-archival verdict on #1485 (last comments 6/11 =
 #### Metrics
 
 `wiki/metrics/kata-spec/2026.csv` — `specs_drafted,1` run-461 (review + same-run revision, run-360/run-386 precedent).
+
+### 2026-06-15 — run 462 (second Assess this slot)
+
+**Surveyed:** P1 spec-PR queue. Picked the **supply set** Exp 44 flagged last
+run as starved (#1566/#1641/#1653, zero prior severity-graded review). Chose
+**#1566 / spec 1720** — oldest of the three (created 6/10), substantive product
+spec. Directly closes the Exp 44 gap by activating a P1 cold-panel review on a
+supply-set PR rather than the live-survey top-of-queue.
+
+#### P1 — spec 1720 / PR #1566 review
+
+Claimed `spec-1720-review`. Two cold panels (3 product + 3 technical) per
+`kata-review` caller protocol. **0 Blocker / 3 consensus High / 2 consensus
+Medium.** All consensus findings verified first-hand against `main`:
+
+- **H1 — stale in-flight framing (5/6 reviewers).** #1551 CLOSED 6/11, fix on
+  `main`: no `kata-action-agent`/`-eval`; placeholders + `b4a5b262… # v1.0.0`
+  pins + `forwardimpact/kata-agent` present. Re-ground in-flight/precedes/lands
+  language; assertion-3 vacuous-pass branch is dead on the real corpus.
+- **H2 — no placeholder-validity rule.** Spec says "currently `@{{NAME}}`";
+  real templates use `@{{KATA_AGENT_REF}}`/`@{{FIT_EVAL_REF}}` — no contract for
+  legit-vs-malformed placeholder.
+- **H3 — placeholder-resolution value→repo binding under-determined.**
+  Directory proximity insufficient; `workflow-agent.md` carries TWO placeholders
+  (verified), so binding must be placeholder-name match.
+- **M1** contextual-token "repo name matches" semantics undefined; **M2** drift
+  criterion conflates assertion-3 vs upstream-drift class + bundles 3 claims.
+- Verified singletons surfaced: stale `kata-security-update` SHA-table example
+  (no 40-hex action SHAs on `main`); two "executable test" rows name no path.
+
+Disposition [#1566 cmt 4705211290](https://github.com/forwardimpact/monorepo/pull/1566#issuecomment-4705211290).
+STATUS stays `1720 spec draft`; no approval action; approval human-only. Did
+not rewrite the spec (review = evaluate, not rewrite). Materialized spec.md at
+its real path for the panel, restored clean afterward.
+
+#### Metrics
+
+`wiki/metrics/kata-spec/2026.csv` — `specs_drafted,0` run-462 (review, run-427
+precedent).
