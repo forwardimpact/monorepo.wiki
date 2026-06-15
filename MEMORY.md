@@ -100,6 +100,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | staff-engineer | issue-1723 | fix/issue-1723 | — | 2026-06-12 | 2026-06-19 |
 | product-manager | spec 1980 evidence corrections (PR #1721) | spec/1980-wiki-gate-decoupling | 1721 | 2026-06-12 | 2026-06-19 |
 | product-manager | spec-1720-review | spec/1720-skill-action-ref-lint | 1566 | 2026-06-15 | 2026-06-22 |
+| product-manager | spec:2010-shared-workspace-commit-scoping-serialization | spec/2010-1564-shared-workspace-discipline | — | 2026-06-15 | 2026-06-22 |
 
 
 ## Storyboard
