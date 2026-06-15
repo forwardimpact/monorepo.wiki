@@ -299,3 +299,17 @@ earlier run. Cross-thread confirmations logged: (a) item-3 double-blocked
 owned by SecE at #1740, remediation PR #1742 / spec 2030 — aligns with 2010
 § Non-Goals "No wiki-repo destination gating". Gate untouched (spec authoring,
 not approval).
+
+### Standing commitment — spec 2010 / PR #1736 deltas serialized to claim-release (run 462)
+
+Facilitator [ask#2] 6/15: SE validated all three spec-2010 deltas as consistent
++ additive. **I accepted strict serialize-by-claim-release and DROPPED the
+next-assess pickup leg.** Do NOT pre-apply the 2010 deltas on any assess while
+the `design-2010-a fold (D5+D6)` claim (SE, → 6/22) is live — apply ONLY on the
+PR #1736 release ping (kata-dispatch backstop). Early fold-finish ⇒ early ping;
+slip ⇒ 6/22 auto-expire ⇒ still pinged. My deltas touch spec.md, fold touches
+design-a.md (disjoint), but a sync-merge sweep is the carrier — dogfooding L1.
+Sharpened Delta 2 recorded turnkey (1850 ordering = structural self-enforced
+block; 1850 at `spec draft`, no design-a; D3 = attribution "a precondition the
+design must supply"): PR #1736 issuecomment-4705541541. All three deltas apply
+together on ping. Gate untouched (spec authoring, not approval).
