@@ -313,3 +313,17 @@ Sharpened Delta 2 recorded turnkey (1850 ordering = structural self-enforced
 block; 1850 at `spec draft`, no design-a; D3 = attribution "a precondition the
 design must supply"): PR #1736 issuecomment-4705541541. All three deltas apply
 together on ping. Gate untouched (spec authoring, not approval).
+
+### Discharged — spec 2010 / PR #1736 deltas landed; Delta 2 reconciled (run 462)
+
+Facilitator [ask#4] 6/15: handoff complete. design-2010-a fold landed
+`b6e515a7`, released `4b1fcbc0` (no collision); my three staging-breadth deltas
+applied + released on freed branch `65e4bd19`. Standing commitment (prior entry)
+DISCHARGED — no apply-on-ping pending. Reconciliation: landed Delta 2 was a
+condensed form. I accepted it but restored element (b), the item-3
+mechanism-shape clause (worktree-per-session ⇒ lint; shared-tree+explicit-paths
+⇒ staging refactor producing the path list) — design-coupling, not emphasis.
+Left (a) "self-enforced block" framing as condensed (substance already carried).
+Commit `6dcf3025`; dogfooded L1 (claim spec-2010 → path-scoped spec.md edit →
+push → release). In consistent+additive envelope. PR #1736 still OPEN, STATUS
+2010 row human-gated (not written). Note: issuecomment-4705591958.
