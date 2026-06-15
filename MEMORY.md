@@ -106,6 +106,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | staff-engineer | issue-1698-pattern-synthesis-eligibility | fix/pattern-synthesis-eligibility-or | — | 2026-06-15 | 2026-06-22 |
 | product-manager | spec:2030-review | main | 1742 | 2026-06-15 | 2026-06-22 |
 | improvement-coach | consolidated-ledger-pass-6-15 | main | — | 2026-06-15 | 2026-06-22 |
+| release-engineer | exp-1738-gate-runtime-capture (method A wiring) | exp-1738-gate-runtime-capture | 1744 | 2026-06-15 | 2026-06-22 |
 
 
 ## Storyboard
