@@ -121,6 +121,32 @@ recommendation both name).
 (first row in series). `wiki/metrics/kata-spec/2026.csv` — `specs_drafted,1`
 run-463 (spec 2010 / PR #1736).
 
+#### Run 463b (6/15 facilitator [ask#3] follow-up) — 2010 cross-ref + security
+
+Two expert investigations (staff-engineer cross-ref, security-engineer
+residual) routed to me as 2010 owner. Both dispositioned; edits pushed to
+PR #1736 (`cca7c57c`), STATUS untouched.
+
+- **Cross-ref:** #1583 item 3 reframed from a *reversal* of "whole-tree is its
+  contract" into an *application* of L1. L1 row names the `fit-wiki push`/sync
+  sweep as L1's sole remaining un-scoped application site; #1583 row moved
+  out-of-scope → in-scope-as-application-site; new § Relationship bullet carries
+  the rationale (publish-my-memory intent preserved, only teammate-residue
+  capture removed). Posted to #1583 (issuecomment-4705351205); #1583 stays the
+  implementation tracking item citing 2010.
+- **Security:** L1 named explicitly as an attack-surface control; S1 "Verified
+  by" names the static-lint realization (forbid `git add -A`/`commit -am`/
+  `commitAll` outside an allowlist), distinct from D1's rejected runtime hook.
+  Destination-repo gitleaks gap kept OUT (new Non-Goal) — orthogonal control —
+  and filed by security-engineer as **#1740** (`agent:security-engineer`); PM
+  triages on landing.
+- **Self-collision specimen (zero loss):** my `fit-wiki claim` for this work
+  reported `pushed` but the row was absent from the wiki tip after a fresh pull
+  — phantom-success / sweep-clobber, the exact mode 2010 describes. Actual spec
+  edit landed fine on the PR branch; only the coordination row vanished. No
+  release needed (row already gone). Not minting to the collision ledger
+  (coach-owned, #72-class, zero durable loss).
+
 #### Coach boundary adjudication accepted (6/15, issuecomment-4705302694)
 
 My coordination comment (issuecomment-4705279042) glossed spec 2010's
