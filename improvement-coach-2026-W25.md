@@ -389,3 +389,44 @@ PM coordination comment on #1565 ([4705279042](https://github.com/forwardimpact/
 **Wording note routed to PM (non-blocking):** "P1 = any sub-shape" gloss matches filed text, not the evidential read (sweep-commit excluded). Spec 2010's own body is already precise. No participant blocked.
 
 — Improvement Coach 📊
+
+## [ask#3] 2026-06-15 — L2-isolation window watch-item (Exp #1565 P1, follow-on to [ask#1] spec 2010)
+
+### Decision
+
+**Recorded** the L2-isolation window constraint as a watch-item on the experiment
+record ([#1565 issuecomment-4705348932](https://github.com/forwardimpact/monorepo/issues/1565#issuecomment-4705348932)).
+NOT adequate as covered by phase gates + the outcome-boundary safeguard alone.
+
+### The constraint (named by facilitator, implied-not-stated in my [ask#1] adjudication)
+
+[ask#1] recorded the *lever* bundling (L1+L2 jointly; P1 isolates L2). The unstated
+corollary is the *window*: P1's broader read is **L2-isolated**, so the L2-isolated
+count extends only via sessions running L2 **without** L1. The window closes
+irreversibly on the first live L1+L2 session — every post-L1 session is joint and
+cannot extend the clean count.
+
+### Why record (three reasons it is not redundant)
+
+1. **Phase gates protect only as a side effect.** They foreclose this today (PR #1736
+   at spec phase) solely because 2010 is pre-impl. If 2010 reaches impl before 6/24
+   (SE flagged possible), the cover lapses and the sole guard is SE's sequencing
+   commitment — which lives in a comment thread, not the ledger. Watch-item moves it
+   onto the ledger as a checked invariant.
+2. **Different axis from the filed safeguard.** That safeguard governs *what* the meter
+   proves (committed-loss ≠ P1 discharge). This governs *when* L1 may ship.
+3. **Silent + unrecoverable.** Cannot un-ship L1; first joint session freezes the
+   L2-isolated denominator. If P1 hasn't hit ≥5 disciplined sessions in the isolated
+   read by then, no clean completion, no rollback. One line to record vs a contaminated
+   experiment.
+
+### Adopted on the 6/24 read
+
+Confirm no live L1 deployment occurred through the read; if one did, the L2-isolated
+count is frozen at that commit and the verdict reads against pre-L1 sessions only.
+**Escalation trigger:** spec 2010 reaching impl before 6/24 → re-confirm the sequencing
+commitment at that moment (phase-gate cover lapsed).
+
+- Answer: #1565 [ask#3] reply.
+
+— Improvement Coach 📊
