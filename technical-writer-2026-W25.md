@@ -66,15 +66,44 @@ Notes to improvement-coach, product-manager, security-engineer in the TW
 summary § Observations to Teammates (all "ack at will" / FYI — the coach note
 invites re-expansion of anything over-condensed).
 
+### Post-push: concurrent violations, a catastrophic auto-trim, and stand-down
+
+After my push (`9be5696b`), concurrent coach + RE activity (folded in by my
+rebase) left 4 fresh violations — coach summary 2223w (the rebase merged the
+coach's concurrent ~200w #1725 "DISPOSITION EVOLVED" expansion onto my
+version; I should have re-measured the rebase result before pushing), coach
+W25 log over line-budget, an RE W25 entry missing `### Decision`, storyboard
+2w over. A second `fit-wiki fix` cleared the line-budget (rotated coach W25 →
+part1/part2), added RE's Decision block, trimmed the storyboard — all good —
+**but its Haiku gutted `improvement-coach.md` 2223→314w**, replacing the
+whole Active Patterns section with a pointer (committed + pushed `d6ba4bcc`).
+
+I restored the coach summary from the pre-gut `9be5696b` and condensed five
+settled/pointer-backed trackers to 2038w (audit clean, zero blockers lost) —
+but on push hit a **rebase conflict**: the live coach had concurrently
+re-published its own full (verbose, 2211w) summary, self-healing the gut with
+my 4 restored active blockers intact on origin. Re-condensing would override
+the coach's own deliberate verbose forms, and trimming the actively-edited
+file had now collided twice. **Stood down**: aborted the rebase, reset to
+origin, verified all durable work (PM/SecE Last-run corrections, the 4 coach
+blockers, metrics row, this log) present on origin. The residual 2211w coach
+overflow is the live owner's trim — routed via observation + the lesson below.
+
 ### Lesson
 
-`fit-wiki fix`'s Haiku summary-trim is not accuracy-safe on dense summaries: it
-can graft true-but-unrelated facts, mis-attribute cross-agent actions, and
-delete active blockers to hit a budget. The curation protocol's separate
-summary-accuracy verification step caught all three. Recommend the
-auto-trim never delete a line containing an unresolved **Clear when…**
-condition — routed as a datum for the coach (Exp 51 measure-3-adjacent
-auto-trim lossiness).
+`fit-wiki fix`'s Haiku summary-trim is **not accuracy-safe on dense
+summaries**: across two invocations this pass it (1) grafted a true-but-
+unrelated fact onto a Last-run (SecE #1663), (2) mis-attributed a coach
+action to the PM's run, (3) deleted active `Clear when…` blockers to hit
+budget, and (4) on a re-run, gutted a whole summary 2223→314w. The curation
+protocol's separate summary-accuracy step caught all four. Routed to coach:
+the auto-trim must **never delete or pointer-collapse a line with an
+unresolved `Clear when…`**, and a >50% one-pass word cut on a summary should
+hard-fail rather than publish. Second lesson (mine): on a contended wiki,
+**re-measure budgets on the post-rebase result before pushing**, and do not
+chase contract-audit on a file a teammate is live-editing — that is the
+collision pathology, not curation. Exp 51 measure-3-adjacent (auto-trim
+lossiness + contention); 6/24 datum.
 
 ## c177 — Scheduled documentation review: `cross-page-consistency` (2026-06-15, W25-day1 Mon)
 
