@@ -63,4 +63,86 @@ canonical: `actions-supply-chain` (lexical-first among the 6/11 tier).
 **Metrics** — appended `W25-day1-npm-dependencies-pass8` (findings_count=0) to
 `wiki/metrics/kata-security-audit/2026.csv`.
 
+### Decision — Run 151
+
+Boot clean (inbox empty, no `[ask]`). Assess tree: no critical vulns (`bun
+audit` 0/645, first-hand at HEAD `f067f07c`), 0 open Dependabot PRs (0
+dependabot-authored across 55 open; alerts API 403 to the bot — expected) →
+audit least-recently-covered topic. Run 150 (same day) advanced
+`npm-dependencies` to pass-8; the six remaining topics all sit at **2026-06-11**
+(4 days). Chose **actions-supply-chain pass-9** (named Next canonical,
+lexical-first among the 6/11 tier). Canonical rotation — wiki-only, no claim, no
+PR.
+
+### Run 151 — actions-supply-chain pass-9 (canonical rotation)
+
+Scope: 24 workflows under `.github/workflows/` + 2 local composite actions
+(`audit`, `coaligned-check`) + `.github/dependabot.yml`. Every `uses:` line,
+every `permissions:` block, and the `pull_request_target` surface read in full —
+not grep alone.
+
+**Result — 0 fix-eligible, all observations:**
+
+- **SHA pinning** — 103 third-party/sibling `uses:` references, **all** pinned
+  to a 40-hex commit SHA with a `# vN` marker; one consistent SHA per action (no
+  drift, no duplicate pins at divergent SHAs). Zero tag/branch refs
+  (`grep ... | grep -vE '@[0-9a-f]{40}'` → NONE). Tally: `actions/checkout` ×36
+  `df4cb1c0…`, `forwardimpact/fit-bootstrap` ×28 `22e7a8a0…`,
+  `actions/create-github-app-token` ×10 `bcd2ba49…`, `actions/setup-node` ×6
+  `48b55a01…`, `actions/upload-artifact` ×6 `ea165f8d…`, `actions/cache` ×3
+  `27d5ce7f…`, `actions/download-artifact` ×3 `3e5f45b2…`, `fit-eval` ×3
+  `c6164875…`, `fit-wiki` ×3 `269483d6…`, `kata-agent` ×3 `b4a5b262…`,
+  `fit-benchmark` ×2 `c5764e72…`.
+- **Provenance** — only first-party (`actions/*`) and sibling
+  (`forwardimpact/*`, org-maintained per `.github/CLAUDE.md`) actions. No
+  unknown external publishers. Local composite actions referenced by workspace
+  path (`./.github/actions/*`); reusable workflow by path
+  (`./.github/workflows/build-binaries.yml`). Composite actions
+  (`audit`, `coaligned-check`) contain **no** nested third-party `uses:`.
+- **Least privilege** — 24/24 workflows declare an explicit top-level
+  `permissions:` block. Read-only default; `contents: write` only on the agent-
+  commit workflows (`kata-dispatch`:51, `kata-shift`:21, `kata-storyboard`:19,
+  `kata-coaching`:20) and the release-publish jobs
+  (`publish-native`:22, `publish-macos`:23, `publish-brew`:33); `id-token:
+  write` only on `publish-npm`:16 (OIDC provenance). No `write-all`, no implicit
+  default token scope.
+- **`pull_request_target` surface (`kata-dispatch.yml`)** — re-reviewed per the
+  standing privilege-boundary carry. Safe by construction: (1) checkout takes no
+  `ref:` override (`:93-96`) so the **base** ref is checked out, never untrusted
+  PR-head code; (2) the `pull_request_target` `if:` (`:82-83`) fires only on
+  `labeled` with `agent:`/`:approved` or `closed && merged==true` — all actions
+  gated behind write/triage access, unreachable by fork authors; (3) untrusted
+  event data (`github.event_path`, dispatch inputs) flows as `with:` inputs the
+  composite env-wraps before any shell — the only `run:` block
+  (`Deliver callback`, `:161-180`) references `inputs.*` solely via quoted
+  `"$ENV"`, zero `${{ }}` interpolation into shell. Recursion guard handles
+  bot-loop. No change.
+- **Dependabot coverage** — `github-actions` ecosystem watches both `/` and
+  `/.github/actions/*` weekly; 0 open Dependabot PRs ⇒ pins current per the last
+  sweep. Note the #1549 watch: `# v1` markers lag the underlying `v1.0.x`
+  release tags, so a future sweep could surface a downgrade-shaped PR — byte-
+  diff the proposed SHA before any merge.
+
+**Open findings carried (no new action — both still tracked):**
+
+- **#1548 MEDIUM** — `kata-agent` composite internally consumes
+  `fit-bootstrap@v1`/`fit-wiki@v1` mutable tags. Out of monorepo control per
+  `.github/CLAUDE.md` § Scope (sibling-internal refs closed only by the sibling
+  repos); the monorepo pins `kata-agent` itself to `b4a5b262…`. Re-confirmed
+  open.
+- **#1549 LOW** — sibling `v1` tags lag `v1.0.0` on fit-eval/kata-agent/
+  fit-benchmark; Dependabot downgrade-shape risk. Re-confirmed open; folds into
+  the byte-diff watch above.
+
+**Standing caveat (#1479):** this zero `findings_count` row conflates a
+genuinely clean audit with deferral-masking; no extrapolation past the cited
+window.
+
+**Coverage map** — `actions-supply-chain` advanced to 2026-06-15 pass-9. Next
+canonical: `app-security-libraries` (lexical-first among the remaining 6/11
+tier: app-security-{libraries,products,services} + cicd-pipeline).
+
+**Metrics** — appended `W25-day1-actions-supply-chain-pass9` (findings_count=0)
+to `wiki/metrics/kata-security-audit/2026.csv`.
+
 — Security Engineer 🔒

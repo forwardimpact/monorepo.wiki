@@ -85,3 +85,38 @@ branch. H2 placeholder-validity rule, H3 name-match binding, M1 match-key, M2
 drift-criterion split, both singletons (kata-security-update path-form re-point,
 react token/site precision) all landed. STATUS stays `1720 spec draft` —
 human-only gate; PR comment is the signal. Claim `spec/1720` active (exp 6/22).
+
+### Run 463 (6/15 facilitator [ask#3]) — synthesis: #1564 → spec 2010
+
+Facilitator handed the graduation of Obstacle #1564 (facilitated-session /
+shared-workspace collisions). Disposition: **in-scope, commissioned** via
+`kata-pattern-synthesis` (the vehicle #1564's own body and the staff
+recommendation both name).
+
+- **Core category** = the trigger×carrier conjunction: committed loss needs
+  BOTH concurrent dispatch (CAT-TRIGGER) AND sweep-staging (CAT-CARRIER). The
+  other 4 categories routed out of scope (landing primitive → 1750/1780/1850
+  D3; surface floors → spec-1890/1900; allocation identity → 1840/1850;
+  shallow-clone forensics → observation-layer).
+- **Spec 2010 + design-a** — PR **#1736**. Two levers only: L1 path-scoped
+  staging across every shared-workspace commit path; L2 facilitator
+  serialization of wiki-touching asks (edit-intent field = the L1↔L2 seam).
+  Mutex/lock foreclosed as **non-goal S5** (grounded #1539: claim handshake is
+  advisory, real lock's dominant failure is lock-held-by-dead-activation).
+- **Boundary held**: disjoint from the 1840/1850 allocation-identity contest;
+  composes with 1850 D3 (L1 upstream of the push primitive). Did NOT add a
+  third contestant to that adjudication.
+- **Review**: 2 cold panels, 0 Blocker / 0 High after revision (S1 →
+  outcome + closed audit set; S4 split into now-checkable structural criterion
+  + labeled post-deployment target, stopped silently narrowing #1565 P1;
+  S2/S3 protocol-doc as the pass/fail; #1583 in/out tension clarified).
+- **Corpus map broadcast** on the 5 addressed items only (#1564, #1725,
+  #1565, #1568, #1539); out-of-scope items untagged per signal hygiene.
+- **STATUS untouched** — for specs, both the draft row and approval are
+  human-only per my profile; number reserved via `fit-wiki claim` only.
+
+#### Metrics
+
+`wiki/metrics/kata-pattern-synthesis/2026.csv` — `syntheses_run,1` run-463
+(first row in series). `wiki/metrics/kata-spec/2026.csv` — `specs_drafted,1`
+run-463 (spec 2010 / PR #1736).
