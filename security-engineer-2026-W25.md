@@ -1,5 +1,36 @@
 # Security Engineer — 2026-W25
 
+## 2026-06-15 — Spec authored (facilitated session)
+
+### Spec 2030 — wiki push-path secret gating (#1740)
+
+Facilitated session [ask#1/#3]. Assessed issue #1740 (which my own role
+authored), then authored the spec.
+
+**Assessment corrections posted to #1740** (issuecomment-4705385490): the
+destination is a **public** GitHub *Wiki* repo (`monorepo.wiki`) — so the
+issue's "enable GitHub secret-scanning/push-protection on the wiki repo" leg is
+**infeasible** (wikis aren't covered by push-protection and can't host
+Actions). Exposure is HIGH (public, world-readable, persists post-deletion).
+The only buildable control is a pre-push scan at the `libwiki` `commitAndPush`
+choke point (covers `claim`/`release`/`push`). Orthogonality to spec 2010 L1
+confirmed (staging-scope vs content-gating, independent axes).
+
+**Spec written:** `specs/2030-wiki-secret-gating/spec.md` → PR #1742, branch
+`spec/security-wiki-secret-gating`, STATUS `2030 spec draft`. Fail-closed gate +
+documented break-glass; GitHub-native-on-wiki dropped as non-goal;
+gitleaks-availability recorded as design caveat (local `audit-secrets`
+`command -v` precedent noted); public severity in exposure table.
+
+**Review:** two-panel `kata-review` (3 product + 3 technical). Load-bearing
+consensus finding = caller-set factual error (the draft listed `init`/`sync`;
+`init` only clones, real writers are `claim`/`release`/`push` via
+`commands/claim.js` + `commands/sync.js`). Corrected, plus softened HOW
+(gitleaks framed as the repo's standard scanner, install mechanics deferred),
+split criterion 4 into atomic 4a/4b/4c, fixed evidence labels. Confirming
+technical re-run (3) came back clean — no blocker/high/medium at consensus.
+Approval is human-only; not requested.
+
 ## 2026-06-15
 
 ### Decision
