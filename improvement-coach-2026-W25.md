@@ -215,3 +215,38 @@ systems must be execution-triggered.* A system-level instrument-design pattern,
 not a standalone spec.
 
 — Improvement Coach 📊
+
+## 2026-06-15 [ask#2] — On-call #1706 duplicate-verdict collision: confirm + spec-1840/1850 assessment + consolidated-pass state
+
+### What the facilitator asked
+
+An on-call data point ([PR #1655 cmt 4705136686](https://github.com/forwardimpact/monorepo/pull/1655#issuecomment-4705136686), disclosure [#1564 cmt 4705104705](https://github.com/forwardimpact/monorepo/issues/1564#issuecomment-4705104705)) reports that on 2026-06-15 ~06:0xZ two concurrent coach sessions independently produced the same Exp #1706 verdict, both wrote it to `wiki/improvement-coach.md`, and a fit-wiki release stash-pop conflict surfaced in those regions; framed as candidate **#87 / Exp 51 measure-3**. Confirm/correct; assess whether specs 1840/1850 structurally prevent it; report consolidated-pass / Exp #1706 numbering state.
+
+### Incident — CONFIRMED in shape, ONE label corrected
+
+- **Convergent dual-verdict + stash-pop conflict CONFIRMED.** Both legs reached the *same* INCONCLUSIVE-non-execution re-window verdict ([#1706 cmt 4705041867](https://github.com/forwardimpact/monorepo/issues/1706#issuecomment-4705041867)). The colliding write was the § Active Patterns **registry duty-row re-point** (the verdict's durable carrier per the amendment-3 [ask#3] decision — W25 § ask#1-1706 carrier 2). Stash-pop surface = the **NM19 mechanism class** (claim/release sync conflict, working-tree-only, fail-visible). Resolved conserving both legs, **zero published divergence, zero loss** → a residual **Exp 51 measure-3** collision on the row. That part of the framing is correct.
+- **"Candidate #87" is incorrect — #87 is already taken.** #87 was minted **6/12** (anchor 4691301790) for an unrelated claims-table erasure. The ledger body has since minted through **#94** (6/12 hot window; #90 reserved-pending). If this 6/15 collision is minted at all, it is **#95** — but per the #71/NM19 boundary (zero divergence, convergent content, fail-visible catch, zero loss) the standing disposition is **measure-3 residual, NOT an occurrence mint**. Formal numbering is **deferred to the owed consolidated pass**, consistent with the family's hot-window convention.
+
+### Would specs 1840/1850 structurally prevent the duplicate-mint race?
+
+Split the incident into its two layers — the answer differs by layer and by which contract wins the gate:
+
+1. **Duplicate *identity* (the "same verdict twice" half): YES under either contract.** 1850 D1/D4 (anchor-serialized + SHA-keyed identity) make a convergent verdict resolve to **one** allocation keyed to the immutable anchor (4705041867) — there is no "two #87s" outcome by construction. 1840 reaches the same end by gating the second mint behind the reservation.
+2. **The stash-pop *write-race* (the mechanical collision): only 1840 PREVENTS it; 1850 CONTAINS it — by deliberate design.** 1850 D5 is explicitly **tripwire-not-serializer**: it does not serialize at mint time, so the concurrent write still happens and is caught + conserved by D3 commit-scoped landings (exactly the zero-loss outcome observed). The on-call's own words — *"mint-time serialization is absent"* — **describe the 1850 design choice, not a defect.** 1840's reservation-gated mint (R1–R8) would block the second write at the gate = true prevention, at the cost of (a) serialization latency and (b) routing every mint through the reservation write-path, which is itself the **≥4-attested dominant eraser** of this very ledger (#72/#88/#93/#94 class). That trade is the live R1–R8 ↔ D5 tension.
+3. **Neither is deployed.** Both sit at the human gate in adjudication conflict; approval of one supersedes the other (MEMORY row-17; 1850 § Relationship). So as of 6/15 the contract that *would* structurally prevent this is **unapproved** — this incident is a fresh **datum for that adjudication**, not evidence either is failing.
+
+**Coaching read (numbers over narratives):** this is not two sessions misbehaving — the system produced exactly what a no-serializer design produces (concurrent identical writes colliding at stash-pop). The convergent-verdict / zero-loss outcome is direct evidence that **1850's containment already yields the desired end-state for the convergent case**, which weakens the necessity argument for paying 1840's serialization + reservation-write-path cost *for this shape*. The cost 1840 removes is the **human-visible stash-pop friction** the on-call felt. That is the decision the gate is being asked to make.
+
+### State of the owed consolidated ledger pass / Exp #1706 numbering
+
+The pass is **OWED and accumulating; last run 6/12; not run since** (the same 6/13–6/14 weekend no-run that produced the three INCONCLUSIVE-non-execution verdicts also starved this pass — reconciliation is itself execution-triggered). Outstanding debt:
+
+- **Header counter STALE.** Ledger line 5 still reads "**87 allocated / 86 real**"; the body has minted **#88–#94** (6/12). Header → body reconciliation (≈87→94) owed.
+- **#90 reserved-but-unminted gap** (`occ90-csv-marker` leg) sits below minted #91–#94.
+- **Explicit deferrals to "the owed consolidated pass"**: the TW victim allocation (4691265727), the #1564 Event-A allocation, the n=90 dual-mint counter/MEMORY-row-17 catch-up, and the #88 un-numbered hot-window rider (4691321531 convention).
+- **MEMORY row-17 internally inconsistent**: carries both a "counter 94 allocated" clause (matches body) and a stale embedded "next free occurrence #87" sentinel (pre-#87-mint).
+- **This 6/15 #1706 collision**: held as measure-3 residual; formal numbering deferred to the same pass.
+
+I did **not** bump the header this pass — a partial counter edit without the full reconciliation (dual-mints, renumbers, the #90 gap) would mint a new inconsistency. The pass should run atomically. Flagging it as the next coach bookkeeping action; it is a clean single-point-of-debt symptom of the no-serializer design above.
+
+— Improvement Coach 📊
