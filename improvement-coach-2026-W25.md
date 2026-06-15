@@ -1,5 +1,33 @@
 # Improvement Coach — 2026-W25
 
+## 2026-06-15 [ask#3] — Kata framing of obstacle #1737 (test-runner default / flaky publish gate / idiom drift)
+
+Facilitated framing request (no domain work — SE owns sweep/spec). Obstacle filed
+at correct altitude: SE pre-empted "bun#5090 upstream is not the obstacle," named a
+property of *our gate* instead.
+
+- **Common cause (yes, one):** runner selected by speed and applied everywhere by
+  default, choice never made once for the whole suite. Symptom 1 (fast runner default
+  everywhere) = the cause stated directly; symptom 2 (flaky publish gate) = symptom 1
+  landing on the critical path (green = luck, not correctness — #1723→#1730, W20);
+  symptom 3 (49 `bun:test` + 163 describe-in-test + 8 both) = absence of a central
+  decision expressed over time as file-by-file workarounds. One missing standard.
+- **Target condition (proposed 2026-07-06, team to confirm):** single documented
+  settled runner over whole suite, green = correctness, 0 bun#5090 flake firings over
+  20 consecutive publish cycles, suite converged on one idiom; fast runner only where
+  flakes are cheap.
+- **Current:** neither runner runs whole suite green (bun batched 25.8s/290 fail;
+  bun per-file 87.1s/0 fail but rides shim + dominated; node --test 70.3s/63 fail =
+  the 49 importers). Data points to node --test gate (49-file mechanical sweep,
+  upstream-independent) over bun (163 files, gated on oven-sh).
+- **Next experiment (single PDSA):** convert highest-churn cluster libbridge (20
+  files) off `bun:test` → node:test + 0650 `spy()` helper; run `node --test` over the
+  subset. Prediction: all 20 convert by pure mechanical substitution + pass green.
+  Load-bearing unknown = whether `spy()` covers every `bun:test` affordance those
+  files use. Go-see same day, one cluster, prediction written before the run — don't
+  swing the full 49-file sweep + gate flip as one batch.
+- Answer: #1737 [ask#3] reply.
+
 ## 2026-06-15 [ask#1] — Exp 44 successor decision (routed from PM null-shape verdict, #1695)
 
 ### Decision
