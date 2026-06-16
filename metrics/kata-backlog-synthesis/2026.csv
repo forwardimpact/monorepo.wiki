@@ -1,0 +1,6 @@
+date,metric,value,unit,run,note,event_type
+2026-06-16,corpus_items,15,count,W25-clusterA,"Cluster A frozen before coding: 11 obstacles + 4 experiments",kata-backlog-synthesis
+2026-06-16,obstacles_closed,9,count,W25-clusterA,"#1564 #1725 #1583 #1580 #1668 #1732 #1714 #1539 #570 closed as duplicate, each pointing at owning open spec PR",kata-backlog-synthesis
+2026-06-16,prs_superseded,1,count,W25-clusterA,"PR #1654 spec 1840 superseded by PR #1655 spec 1850 (competing allocation WHAT)",kata-backlog-synthesis
+2026-06-16,items_out_of_scope,2,count,W25-clusterA,"#1490 claim recipe drift n=1; #1427 rotation/line-budget = Cluster E. Left open, no comment",kata-backlog-synthesis
+2026-06-16,specs_authored,0,count,W25-clusterA,"No new spec: corpus already covered by open constellation (1780/1850/1890/1920/1960/1980/2010); a 14th spec would add sprawl",kata-backlog-synthesis
