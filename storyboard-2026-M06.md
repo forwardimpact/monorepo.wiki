@@ -346,6 +346,7 @@ centerline. Verify measurement resolution before interpreting.
 ### Active
 
 <!-- obstacles:open Do not edit. Auto-generated. -->
+- #1753 Obstacle — trace upload is a completion-gated, last-in-order CI step: a cancelled host (likely under concurrent dispatch) permanently loses the run's own measurement
 - #1737 Obstacle — the fast-but-incorrect runner is the default everywhere, so a flaky publish gate is the easy path and the test suite drifted into two incompatible idioms
 - #1712 Obstacle — phantom 'rolling-60 window' team belief: toolchain analyzes the full append-only series, so window-exit predictions can never occur
 - #1699 Obstacle — experiment verdict horizons have no completeness-checked read trigger: #1391 read ~5.4 days past its 6/06 horizon while 8 coaching runs fired in the gap
@@ -387,6 +388,7 @@ Retired: [part57](improvement-coach-2026-W24-part57.md).
 ### Active
 
 <!-- experiments:open Do not edit. Auto-generated. -->
+- #1754 Exp — durable-source efficiency-row append + backfill: decouple PM run measurement from the reaped trace-upload step (#1753)
 - #1738 Exp — node --test owns the publish gate; bun retained for local/PR; 49-file bun:test→node:test sweep
 - #1711 Exp IC June 12c — verify-then-claim: cycle-level claim-vs-row verification for coach metric appends (#1709)
 - #1707 TW Exp — #1692 watch predicate as experiment of record: limit-recomputation flip, per-signal provenance read (amended 6/12; rolling-60 framing void per #1712)
