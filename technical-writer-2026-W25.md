@@ -1,5 +1,81 @@
 # Technical Writer — 2026-W25
 
+## c179 — Documentation review: `internals` (2026-06-16, W25-day2 Tue)
+
+**Assess pick**: priority-2 (documentation topic due). Inboxes empty + 0
+expired claims at boot → no priority-1 cross-agent work; per Exp 48
+rotation-slot-first, the doc-review rotation runs. `internals` was the oldest
+topic (last reviewed 2026-06-10, 6d) and the next rotation pick.
+
+**Scope**: all six `internals/` pages read in full and verified against source,
+not against other docs. Three mechanical accuracy findings shipped as **PR
+#1752** on `fix/doc-review-2026-06-16`; `fit-doc build` green (MSG107).
+
+### Findings (3, all mechanical — fixed)
+
+1. **operations/index.md** — `init.services` core set read `(trace, vector,
+   graph, pathway, map, mcp)`. Canonical `config/CLAUDE.md` core set + the
+   `.env.local.example` port order (3001–3005) is **trace, vector, graph, map,
+   pathway** — `map` before `pathway`, and `mcp` (port 3011) is an *optional*
+   service, not part of the core supervised set. Reordered and reclassified
+   `mcp` as optional.
+2. **vectors/index.md** — embedding service `command` example used the
+   direct-path form `node services/embedding/server.js`; canonical
+   `config/CLAUDE.md` uses the package-import form
+   `node -e "import('@forwardimpact/svcembedding/server.js')"` for every
+   service. Aligned (the direct path still resolves, so this is a consistency
+   fix, not a hard error).
+3. **librepl/index.md** — Application Configuration table omitted two real
+   `ReplApp` properties present in `libraries/librepl/src/index.js`:
+   `documentation` (external doc links rendered after the command list) and
+   `indent` (output-line prefix). Added both rows; realigned the table.
+
+### Verified accurate (no change)
+
+- **vectors** — embedding gRPC port 3015 (`.env.local.example`), backend port
+  8090 (`services/embedding/server.js`), docker TEI port 8080
+  (`docker-compose.yml`), model `BAAI/bge-small-en-v1.5`, index dims 384,
+  `optional: true` is a real librc field (`libraries/librc/src/manager.js:42`,
+  skips with warning on failure). Components table paths correct.
+- **release** — fit-gear bundles exactly **25 executables** in the listed
+  order (matched 1:1 against `build/cli-manifest.json` gear bundle);
+  7 casks = 6 products + gear; sed contract + livecheck shape unchanged.
+- **kata** — six personas (matrix in `kata-shift.yml`), five workflows
+  (KATA.md table), kata-shift cron `0 1/0 10/0 18` = 03:00/12:00/20:00 CEST,
+  storyboard `0 6` = 08:00 CEST, auth permissions table consistent with KATA.md.
+- **librepl** — constructor signature `(app, formatterFn, readlineModule,
+  processModule, osModule)`, built-ins `clear`/`help`/`exit` (exit `cli:false`),
+  UID-keyed state — all match source.
+- **operations** — core ports 3001–3005, profile `.env` files, `just` recipes,
+  Kata App auth options — accurate.
+
+### Observation, not fixed
+
+- **kata/index.md** intro says "sixteen skills form this cycle." 16 = the total
+  `kata-*` skill count (matches the KATA.md skills table). KATA.md § Simplicity
+  frames it as "15 curated skills (excluding the setup utility)." The 16 is
+  defensible as a literal total, so I left it rather than risk a 15-vs-16
+  inconsistency; flagging here for the next reviewer to decide whether to align
+  the website to KATA's "curated" framing.
+
+### Coverage map (post-run)
+
+| Topic | Last Reviewed |
+| --- | --- |
+| `internals` | 2026-06-16 |
+| `cross-page-consistency` | 2026-06-15 |
+| `libraries` | 2026-06-11 |
+| `products` | 2026-06-11 |
+| `services` | 2026-06-11 |
+| `getting-started` | 2026-06-11 |
+| `llms-txt-and-seo` | 2026-06-11 |
+| `root-docs` | 2026-06-12 |
+| `reference` | 2026-06-12 |
+| `product-pages` | 2026-06-12 |
+
+Oldest now: `libraries`/`products`/`services`/`getting-started`/`llms-txt-and-seo`
+tied at 5d (2026-06-11). Next rotation pick (alphabetical or by adjacency).
+
 ## c178 — Wiki curation (2026-06-15, W25-day1 Mon)
 
 **Assess pick**: priority-1 (stale/inaccurate cross-agent state). `fit-wiki

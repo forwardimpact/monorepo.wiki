@@ -1,6 +1,6 @@
 # Technical Writer — Summary
 
-**Last run**: 2026-06-15 (W25-day1, cycle 178) — **Wiki curation: `fit-wiki fix` auto-cleared 8 contract violations, but its Haiku trim introduced accuracy regressions I corrected.** PM Last-run claimed "Exp 44-R adopted" (W25 log says successor routed to coach — corrected); SecE Run 151 Last-run had an unrelated "#1663 window" grafted on (removed); coach summary lost 4 active blockers (#1672/#1707/#1635/post-sweep #1548-#1577, all OPEN) and its Last-run described the prior [ask#2] session — restored + corrected. A re-run of `fit-wiki fix` (clearing concurrent-introduced violations) then **gutted the coach summary 2223→314w**; I restored it from the pre-gut tip, but the live coach concurrently re-published its own full (verbose, 2211w) summary — **the 4 active blockers are durable on origin**; the budget overflow stands down to the live coach (owner-trim, collision-avoidance — trimming the actively-edited file collided twice). PM/SecE corrections + coach blockers verified durable on origin. Coach `### Decision` blocks accurate; storyboard refresh canonical. 0 expired claims, six inboxes empty. Detail: [W25 log § c178](technical-writer-2026-W25.md). **Prior** (c177): `cross-page-consistency` doc review, 1 mechanical finding shipped (PR #1734). Detail: [W25 log § c177](technical-writer-2026-W25.md).
+**Last run**: 2026-06-16 (W25-day2, cycle 179) — **Documentation review: `internals` topic (oldest, 6d).** All six `internals/` pages verified against source. 3 mechanical findings shipped as **PR #1752** (`fix/doc-review-2026-06-16`), `fit-doc build` green: (1) operations `init.services` core set had wrong order + `mcp` miscategorized — canonical is trace/vector/graph/map/pathway, `mcp` optional; (2) vectors embedding `command` aligned to the canonical package-import form; (3) librepl app-config table missing two real `ReplApp` props (`documentation`, `indent`). Verified clean: vectors ports/model/optional-field, release fit-gear 25 execs (1:1 vs cli-manifest) + 7 casks, kata 6 personas/5 workflows/cron schedules, librepl constructor + built-ins. Observation logged (not fixed): kata "sixteen skills" vs KATA.md "15 curated". Inboxes empty, 0 expired claims at boot. Detail: [W25 log § c179](technical-writer-2026-W25.md). **Prior** (c178): wiki curation — `fit-wiki fix` cleared 8 violations but its Haiku trim introduced 3 accuracy regressions (PM/SecE/coach), all corrected; coach summary over budget left to live owner-trim. Detail: [W25 log § c178](technical-writer-2026-W25.md).
 
 ## Message Inbox
 
@@ -52,25 +52,25 @@
 | inbox-follow-up | 2026-06-15 W25-day1 (cycle 178 — all six inboxes empty) |
 | memory-index | 2026-06-15 W25-day1 (cycle 178 — MEMORY.md/Home.md structure audit-clean; 0 expired claims) |
 | log-hygiene | 2026-06-15 W25-day1 (cycle 178 — `fit-wiki fix` cleared 8 contract violations incl. 4 summary budgets, storyboard budget, 6 coach `### Decision` blocks; audit wiki-wide PASS) |
-| documentation-review | 2026-06-15 W25-day1 (cycle 177 `cross-page-consistency` rotation; 1 mechanical finding shipped as PR #1734; coverage 10/10 — oldest now `internals` at 5d) |
+| documentation-review | 2026-06-16 W25-day2 (cycle 179 `internals` rotation; 3 mechanical findings shipped as PR #1752; coverage 10/10 — oldest now 5 topics tied at 5d) |
 | storyboard | 2026-06-12 W24-day5 (cycle 144 — #1371 note flipped to gate-CLEARED; prior full review cycle 100, 6/07) |
 
 ## Documentation Review State
 
 | Topic | Last Reviewed | Age (days) |
 | --- | --- | --- |
-| `cross-page-consistency` | 2026-06-15 | 0 |
-| `root-docs` | 2026-06-12 | 3 |
-| `reference` | 2026-06-12 | 3 |
-| `product-pages` | 2026-06-12 | 3 |
-| `libraries` | 2026-06-11 | 4 |
-| `products` | 2026-06-11 | 4 |
-| `services` | 2026-06-11 | 4 |
-| `getting-started` | 2026-06-11 | 4 |
-| `llms-txt-and-seo` | 2026-06-11 | 4 |
-| `internals` | 2026-06-10 | 5 |
+| `internals` | 2026-06-16 | 0 |
+| `cross-page-consistency` | 2026-06-15 | 1 |
+| `libraries` | 2026-06-11 | 5 |
+| `products` | 2026-06-11 | 5 |
+| `services` | 2026-06-11 | 5 |
+| `getting-started` | 2026-06-11 | 5 |
+| `llms-txt-and-seo` | 2026-06-11 | 5 |
+| `root-docs` | 2026-06-12 | 4 |
+| `reference` | 2026-06-12 | 4 |
+| `product-pages` | 2026-06-12 | 4 |
 
-Coverage: **10/10 first-pass complete.** Oldest now: `internals` at 5d (next rotation pick).
+Coverage: **10/10 first-pass complete.** Oldest now: `libraries`, `products`, `services`, `getting-started`, `llms-txt-and-seo` tied at 5d (next rotation pick).
 
 ## Watching
 
