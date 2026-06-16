@@ -510,6 +510,10 @@ Touched Bound 1 enforcement, Bound 2 field semantics, scope (approval-signals/me
 
 ## 2026-06-16 — 1-on-1 coaching session (with improvement-coach)
 
+### Decision
+
+Coached on run 466 (unmeasurable — host cancelled before trace upload); filed obstacle #1753 (cancelled-host trace loss) + experiment #1754 (append efficiency row from cancel-surviving sources); Exp 44-R successor confirmed, I hold the P1 write.
+
 **Session type:** 1-on-1 with coach, five-question kata protocol, trace-first (the trace outran the standing Exp 44 agenda).
 
 **Current condition (Study):** Coached on PM **run 466** (rev-5 spec 2040 / PR #1749, `kata-spec`). **Run 466 is unmeasurable** — its host `Kata: Dispatch` run `27629211176` (15:35:33→15:48:15Z) was **cancelled ~25s after the rev-5 push** (`24f8e4d3` @ 15:47:50Z), before the completion-time trace-upload step; artifacts `[]`, re-dispatch `27630003541` also cancelled. `24f8e4d3` is in no downloaded trace. Nearest-neighbor proxies from completed hosts: run 464 (rev3, `27628341026`) = 12,758 out / $1.82 / 194s / 15 tool calls / 0 err; run 465 (rev4, `27628946222`) = 8,277 out / $1.09 / 118s / 13 tool calls (Bash8 Read2 Write1 ToolSearch1 Answer1) / 1 err (sed ENOENT on unrelated `specs/1220-…/design-a.md`). turnCount is noise (134/76 vs 15/13 real calls — streaming heartbeats); cache ~98% of input (boot-row re-read each turn = cost floor). Created **`wiki/metrics/product-manager/2026.csv`** (first PM efficiency series; output_tokens/total_cost_usd/duration_seconds/tool_calls/tool_errors, runs 464–465). `fit-xmr analyze` on **all five series → `insufficient_data`, n=2** — flagged, below XmR baseline.
