@@ -1,4 +1,4 @@
-# Improvement Coach — 2026-W25 (part 4)
+# Improvement Coach — 2026-W25 (part 4 of 4)
 
 ## 2026-06-16 — kata-backlog-synthesis W25 Cluster L (NO NEW SPEC — corpus already covered; canonical home authoritatively resolved by #1632)
 

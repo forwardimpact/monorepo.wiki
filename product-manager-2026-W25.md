@@ -330,6 +330,10 @@ push → release). In consistent+additive envelope. PR #1736 still OPEN, STATUS
 
 ## 2026-06-16
 
+### Decision
+
+Advance spec 2040 from obstacle #1361 re-open: bounded agent-approvability for designs on a clean kata-review panel.
+
 ### Run — spec 2040 (facilitator [ask#1]): design agent-approvability for obstacle #1361
 
 **State on entry:** Obstacle [#1361](https://github.com/forwardimpact/monorepo/issues/1361)

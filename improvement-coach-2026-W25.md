@@ -2,6 +2,8 @@
 
 ## 2026-06-16 — [ask#1] Confirm Cluster F duplicate-closure of #1635 → spec 1810
 
+### Decision
+
 Facilitator asked me to confirm the W25 Cluster F backlog-synthesis decision:
 #1635 closed as duplicate of spec 1810 (PR #1641, branch
 `spec/1810-1635-interim-post-panel-amendment`), with "no consolidated spec
@@ -188,6 +190,8 @@ PM's spec as the countermeasure under test.
 Answer: facilitator-routed [ask#1] (this session).
 
 ## 2026-06-16 (facilitated [ask#2]: clean-read guard for #1699 reads 2/3 + read-1 count)
+
+### Decision
 
 Facilitator flagged that read-1-of-3 on #1699 is SOFT for a **coach-confound**:
 my own comment [4719144032](https://github.com/forwardimpact/monorepo/issues/1391#issuecomment-4719144032)

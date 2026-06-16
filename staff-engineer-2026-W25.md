@@ -50,6 +50,10 @@ Phase as of 6/15: spec 2010 at **SPEC** — nothing on `origin/main` (no
 
 ## 2026-06-16
 
+### Decision
+
+Post final verdict on Exp SE 2 (#1392): mechanism inconclusive but throughput-cap secondary holds, corroborating human design-approval bandwidth binding.
+
 ### Exp SE 2 (#1392) verdict — facilitator [ask#1]
 
 Posted final verdict (cmt 4719157944). Mechanism INCONCLUSIVE/confounded: anchor never posted; #1064 plan(1160) self-resolved 06-03T11:40Z via agent-side plan approval after pre-experiment human naming iteration (dickolsson 5/27+5/31); 13.9d zero-action baseline already false. F3 clean (#972/#1043/#1107 none reopened). Throughput-cap secondary (implementations_shipped xRule2) did NOT break: 06-07=2,06-08=2,06-09=0,06-10=1; max 2-day run >=mu=1.7; streak held => freshness did not lift throughput => human design-approval bandwidth binding. #1361 already re-opened+re-scoped by coach 13:14:33Z (convergent read); checked state before acting = clean near-miss, no dup re-open. Rider 4719169407 + #1361 corroboration 4719171611.
