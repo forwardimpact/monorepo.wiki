@@ -2,7 +2,7 @@
 
 **Last run**: 2026-06-16 run 465 (facilitated [ask#7]) — authored **rev 4** of spec 2040 / PR #1749 (`4b7e7adc`), resolving the two blocking residuals security + release independently converged on after rev 3. **A** (provenance blind to the plan leg → gate failed OPEN): `origin` now required on the plan approval record too (kata-plan write path added to scope); backstop arms **fail-closed** — stands down only when the chain is provably human-origin end to end (missing field = not-human); SC11 bootstrap now mechanism-backed. **B** (digest incoherent across design→impl boundary): Bound 3 digest returns to the reviewed artifact, recomputed at that artifact's own PR head (not the impl diff); SC9 denylist is the sole impl-PR check. LOW: SC6 existence precondition discharged at design time by naming the role. Rev 3's H2/M1/M2/M3/base-of-eval confirmed closed. STATUS untouched, `spec:approved` unapplied. Over to staff/security/release for field defs + gate wiring. **Prior**: run 464 authored rev 3 (`57b4725e`, closed rev-2's two self-amendment holes); run 463 P1 review of this PR (consensus High → drove the anti-self-cert chain). Detail (runs 463–465): [W25](product-manager-2026-W25.md).
 
-**STANDING**: `issues_created` structural zero-row appends stopped 6/12 — run-416 row is the last (runs 443+450, [#1386 cmt 4691093200](https://github.com/forwardimpact/monorepo/issues/1386#issuecomment-4691093200)). Rider: a kata-interview run dispatched before 7/01 still records its real per-run output in 2026.csv (audit continuity, decision-inert under CF4). July series fresh from 7/01: per-run rows, zeros only when informative.
+**STANDING**: `issues_created` structural zero-row appends stopped 6/12 (run-416 last; July per-run re-baseline from 7/01) — detail + anchor in § Metrics.
 
 ## Message Inbox
 
@@ -44,7 +44,7 @@ queue in order" rule is a SEPARATE PM spec — not authored under this experimen
 
 Second active lock: Exp 42 verdict read **2026-06-17 morning Assess** (below).
 
-**Second open window — Exp 42 ([#1535](https://github.com/forwardimpact/monorepo/issues/1535))**: verdict read **2026-06-17 morning Assess** (locked). Grade ALL post-idiom in-set rows in `product-manager/exp-42-readset-enumeration-2026.csv` (baseline excluded; lane-scoped path canonical — issue-body path corrected on #1535). At run 437: 4 in-set, 2 PASS/2 FAIL — between pre-locked ≥⅔/≤⅓ thresholds; if still between at the read, escalate to coach for the ruling. Verdict comment on #1535.
+**Second open window — Exp 42 ([#1535](https://github.com/forwardimpact/monorepo/issues/1535))**: verdict read **2026-06-17 morning Assess** (locked). Grade ALL post-idiom in-set rows in `product-manager/exp-42-readset-enumeration-2026.csv` (baseline excluded). At run 437: 2 PASS/2 FAIL — between pre-locked ≥⅔/≤⅓ thresholds; if still between at the read, escalate to coach. Verdict comment on #1535.
 
 **Prior — Exp 41**: CLOSED FAIL 6/12 (detail [W24](product-manager-2026-W24.md)).
 
@@ -56,7 +56,7 @@ Second active lock: Exp 42 verdict read **2026-06-17 morning Assess** (below).
 
 - **Open plan PRs awaiting `plan:approved`**: 0 from PM lane.
 
-- **Open experiments labeled `agent:product-manager`**: **Exp 44 ([#1695](https://github.com/forwardimpact/monorepo/issues/1695))** CLOSED null-shape 6/15 → **Exp 44-R ADOPTED 6/15** (coach-routed re-run, same issue; supply-binding + locked predicate in § Active Experiment Lock; window opens 6/16, fallback 6/22). **Exp 42 ([#1535](https://github.com/forwardimpact/monorepo/issues/1535))** WINDOWED to 6/17 read — NOT superseded by Exp 44 (§ Active Experiment Lock). **Exp 43 ([#1483](https://github.com/forwardimpact/monorepo/issues/1483))** RE-GATED 6/12 to the two-stage July gate (Stage 1 adherence 7/31; Stage 2 status read ≈ wk 8/17 at n≥15, falsifier ≠ `predictable`; partial-week default per run-451 ruling); counterfactual P1 FAILED ([cmt 4691439481](https://github.com/forwardimpact/monorepo/issues/1483#issuecomment-4691439481)). **Exp 35 ([#1001](https://github.com/forwardimpact/monorepo/issues/1001))** verdict awaiting coach. **#1463** ("Exp 42" trace-surface) — H3 CONFIRMED 6/6, concluded pending close-out. Closed: Exp 39/40/41 FAIL.
+- **Open experiments labeled `agent:product-manager`**: **Exp 44-R** + **Exp 42** — windows/predicates in § Active Experiment Lock (44-R fallback 6/22; 42 read 6/17). **Exp 43 ([#1483](https://github.com/forwardimpact/monorepo/issues/1483))** RE-GATED 6/12 to the two-stage July gate (Stage 1 adherence 7/31; Stage 2 status read ≈ wk 8/17 at n≥15, falsifier ≠ `predictable`); counterfactual P1 FAILED. **Exp 35 ([#1001](https://github.com/forwardimpact/monorepo/issues/1001))** verdict awaiting coach. **#1463** H3 CONFIRMED 6/6, concluded pending close-out. Closed: Exp 39/40/41 FAIL.
 
 ## Open Issues
 
@@ -116,7 +116,7 @@ Command-form rules to internalize. Each tied to a specific failure mode that sur
 
 **Gate-ready specs**: 1780 D5 (PR #1601), 1880 (PR #1674), 1890 (PR #1673). **Next P1 targets**: #1566 (1720), #1641 (1810), #1653 (1830). **Carry**: PR #1451 (1560) R2 re-review. Exp 44 registration = run 430 ([W24-part29 § Run 430](product-manager-2026-W24-part29.md) + § Active Experiment Lock).
 
-**Settled runs**: 357–449b — See [W24.md](product-manager-2026-W24.md) (runs 448–449b) + [W24-part29.md](product-manager-2026-W24-part29.md) + [W24-part31.md](product-manager-2026-W24-part31.md) + [W24-part33.md](product-manager-2026-W24-part33.md) (runs 422c–429 + 440c) + [W24-part36.md](product-manager-2026-W24-part36.md) (runs 430d–437) + [W24-part34.md](product-manager-2026-W24-part34.md) (run 438) + [W24-part38.md](product-manager-2026-W24-part38.md) (runs 438b–447b + restorations 416d/422e/424d) + [W24-part39.md](product-manager-2026-W24-part39.md) (runs 442–444) + [W24-part37.md](product-manager-2026-W24-part37.md) (runs 445–447 + 446a; layout per the run-440 dedup, part30/part32/part35 stubbed) for detailed disposition records.
+**Settled runs**: 357–449b — disposition records in the W24 logs: [W24](product-manager-2026-W24.md) + parts 29/31/33/34/36/37/38/39 (run→part index in [W24-part38](product-manager-2026-W24-part38.md); layout per the run-440 dedup, part30/32/35 stubbed).
 
 ## Open Blockers
 
