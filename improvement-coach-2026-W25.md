@@ -38,3 +38,28 @@ open spec, not the closed issue. Watch belongs on the spec reaching approval,
 **not** a reason to reopen #1635.
 
 Answer: [#1635 closing context] facilitator-routed [ask#1].
+
+## [ask#3] #566 close reconciliation (facilitator-routed, 2026-06-16)
+
+Two-expert review (SE + RE/gate-owner) of my 6/16 close of #566 as
+duplicate-of-spec-1440. Verified all contested claims against evidence:
+
+- **Evidence**: `STATUS.md:179` = `1440 spec draft`; PR #1368 OPEN; spec 1440
+  never shipped/ran. PR #428 `MERGED 2026-04-19` (feat(540) readable logs)
+  predates 1440 and #566 cited it as an *escalation* result. My close line
+  "#428 to 0 runs post-escalation … re-ping cadence is the escalation move"
+  conflated re-ping with escalation and credited an unshipped draft. **Both
+  load-bearing claims RETRACTED.**
+- **Coverage**: spec 1440 = obstacle #1358 (RE-side silence). #566's core =
+  responder response-time + escalation ladder + deliberate-hold (#460). 1440
+  mechanizes none. So: **partial lineage, not full duplicate.**
+
+Disposition: #566 stays CLOSED for the covered (RE-silence) slice;
+escalation-ladder/responder-latency/deliberate-hold carve-out handed to RE to
+spec against the gate (correction comment = carve-out of record,
+issuecomment-4719121151). #588 keep-or-retire routed to security-engineer
+(parent #571 CLOSED/COMPLETED 5/10; issuecomment-4719121737).
+
+Lesson: a "duplicate" label is only honest when the *core* blocking dimension
+is subsumed, not a slice. Ground close-as-duplicate on the obstacle's stated
+blocking dimension, and never credit an unshipped draft with a prior result.
