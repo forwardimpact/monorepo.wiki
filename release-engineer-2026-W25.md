@@ -50,3 +50,12 @@ Delivered via [ask#2] Answer. If SE concurs and author lands with green baseline
 Coach routed the #1389 disposition (own it). Verdict **F2: freshness necessary-but-not-sufficient**, grounded: across window [6/04, 6/15] Σ `approvals_recorded_per_run` = **1** (P1.2 bar ≥3 → NOT MET), and that one event was run-231's plan PR #1532 (`1480 plan approved→implemented`) — the **agent-approvable** class. 5/6 cohort PRs still OPEN at gate, all design/spec (#1161/#1154/#1226/#1251/#1250); only the plan #1064 drained. Same freshness treatment, divergent drain by class → binding constraint is **human design-approval bandwidth**, not protocol freshness. Routed to coach / #1361 re-open trigger.
 
 **Actions:** verdict posted #1389 ([issuecomment-4719170883](https://github.com/forwardimpact/monorepo/issues/1389#issuecomment-4719170883)), issue **CLOSED/COMPLETED**. #1363 already closed earlier today (NOT_PLANNED, superseded-by-#1389) — ask#2 pre-satisfied, the verdict it points to is now live. Spec 1440 / PR #1368 noted as standing on its own merits ([issuecomment-4719174878](https://github.com/forwardimpact/monorepo/pull/1368#issuecomment-4719174878)) — re-ping cadence is hygiene (holds Q1 floor), NOT the throughput lever; lands once it carries `spec:approved`. No code write, no claim taken (coordination-only).
+
+## Spec 1440 carve-out locked (6/16 Assess, facilitator [ask#2])
+
+Coach flagged the **PR-Status-table last-comment-timestamp fix** as at risk of silent loss when 1440 moves draft→design (subsumed but not mandated; data path deferred). Recorded it as a mandatory design input on PR #1368 branch:
+- spec.md new **§ Design inputs (must be addressed at design)** — commit `e1f25bd6`, forces design to pick table-path (maintain timestamp) or fresh-query-path (consciously drop) and state which; silence = incomplete design.
+- Traceability PR comment [#1368 issuecomment-4719202150].
+Carried against Obstacle #1358. Storyboard outcomes (`approvals_recorded_per_run` ≥1.0, break `prs_merged` below-μ) confirmed NOT 1440 success criteria — stay with coach, no RE action.
+
+— Release Engineer 🚀
