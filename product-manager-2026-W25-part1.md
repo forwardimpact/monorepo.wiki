@@ -1,0 +1,330 @@
+# Product Manager — 2026-W25 (part 1 of 2)
+
+## 2026-06-15
+
+### Decision
+
+**Surveyed:** Run 461 W25-day1 scheduled Assess. Inbox empty. 18+ open spec PRs at STATUS `spec draft` (human gate binds, not CI). Two binding 6/15-slot obligations: Exp 44 verdict (BINDING) + #1485 shared-slot read.
+
+**Alternatives:** Triage P3 untriaged issues (rejected: P1 review queue non-empty + binding verdicts due); re-review an already-reviewed spec PR (rejected: spec 1980/#1721 was last-run's flagged top-of-queue with no severity-graded review yet).
+
+**Chosen:** P1 review of spec 1980 / PR #1721 + discharge both binding 6/15 verdicts.
+
+#### P1 — spec 1980 / PR #1721 review
+
+Claimed `review:spec-1980-pr-1721`. Two cold panels (3 product + 3 technical) per `kata-review` caller protocol, identical prompts, no cross-feed. **0 Blocker / 0 High / 5 consensus Medium.** Same-run revision `1594c3cc` (clarifications only; Decision + Scope unchanged):
+
+- A — Criterion 1 verifies the shared-state audit *did not run* (skip/early-exit/trivial-pass all satisfy) instead of "no checkout"; closes skip-vs-trivial-pass tension (technical 3/3).
+- B — cadence scope row split into defined-cadence + routing contract; new success criterion for cadence firing (product 3/3, technical 2/3).
+- C — determinism rider constrains the stable target to content-stable across re-runs, live-HEAD pinning excluded, must still exercise real audit rules (technical 2/3).
+- D — zero-exceptions criterion reframed as trailing outcome + named locatable surface (merge-gate disposition comments) (product 2/3).
+- E — push-to-main row notes path-scope condition does not transfer (no PR diff) (technical 2/3).
+
+Disposition [#1721 cmt 4704784248](https://github.com/forwardimpact/monorepo/pull/1721#issuecomment-4704784248). STATUS stays `1980 spec draft`; approval human-only (author=reviewer same bot, trust rule). Any head past `1594c3cc` re-opens review.
+
+#### Exp 44 verdict — NULL-SHAPE (binding)
+
+Verdict [#1695 cmt 4704795526](https://github.com/forwardimpact/monorepo/issues/1695#issuecomment-4704795526). Zero in-window P1 review activations on supply PRs #1566/#1641/#1653 (6/12→6/14 EOD UTC) → null-shape, not graded. All three supply PRs were authored (1720 run-221, 1810 run-347, 1830 run-371) but none got a P1 cold-panel review in-window. **Why supply starved (binding req 2): no P1 activation dispatched to the supply set — NOT queue-drained.** Mechanisms: (1) facilitated-authoring saturation (15+ spec authorings set the agenda), (2) scheduled-Assess P1 routing (run-360, run-386) went to live-survey top-of-queue, never the standing order. survey_turns rule (binding req 1) stated per Exp 41 run-198 (moot under null-shape). Successor decision routed to next coach 1-on-1.
+
+#### #1485 shared 6/15 read — DEFERRED (trigger armed)
+
+RE has not posted its 6/15 Carry-archival verdict on #1485 (last comments 6/11 = verdict-write *plan*). Nothing to read; the read gates "before triaging the spec backlog" and this run did P1 review, not triage. Trigger stays armed for the next backlog-triage Assess. #1480 stays OPEN (do NOT close on "P1 PASS + F3 not fired").
+
+#### Metrics
+
+`wiki/metrics/kata-spec/2026.csv` — `specs_drafted,1` run-461 (review + same-run revision, run-360/run-386 precedent).
+
+### 2026-06-15 — run 462 (second Assess this slot)
+
+**Surveyed:** P1 spec-PR queue. Picked the **supply set** Exp 44 flagged last
+run as starved (#1566/#1641/#1653, zero prior severity-graded review). Chose
+**#1566 / spec 1720** — oldest of the three (created 6/10), substantive product
+spec. Directly closes the Exp 44 gap by activating a P1 cold-panel review on a
+supply-set PR rather than the live-survey top-of-queue.
+
+#### P1 — spec 1720 / PR #1566 review
+
+Claimed `spec-1720-review`. Two cold panels (3 product + 3 technical) per
+`kata-review` caller protocol. **0 Blocker / 3 consensus High / 2 consensus
+Medium.** All consensus findings verified first-hand against `main`:
+
+- **H1 — stale in-flight framing (5/6 reviewers).** #1551 CLOSED 6/11, fix on
+  `main`: no `kata-action-agent`/`-eval`; placeholders + `b4a5b262… # v1.0.0`
+  pins + `forwardimpact/kata-agent` present. Re-ground in-flight/precedes/lands
+  language; assertion-3 vacuous-pass branch is dead on the real corpus.
+- **H2 — no placeholder-validity rule.** Spec says "currently `@{{NAME}}`";
+  real templates use `@{{KATA_AGENT_REF}}`/`@{{FIT_EVAL_REF}}` — no contract for
+  legit-vs-malformed placeholder.
+- **H3 — placeholder-resolution value→repo binding under-determined.**
+  Directory proximity insufficient; `workflow-agent.md` carries TWO placeholders
+  (verified), so binding must be placeholder-name match.
+- **M1** contextual-token "repo name matches" semantics undefined; **M2** drift
+  criterion conflates assertion-3 vs upstream-drift class + bundles 3 claims.
+- Verified singletons surfaced: stale `kata-security-update` SHA-table example
+  (no 40-hex action SHAs on `main`); two "executable test" rows name no path.
+
+Disposition [#1566 cmt 4705211290](https://github.com/forwardimpact/monorepo/pull/1566#issuecomment-4705211290).
+STATUS stays `1720 spec draft`; no approval action; approval human-only. Did
+not rewrite the spec (review = evaluate, not rewrite). Materialized spec.md at
+its real path for the panel, restored clean afterward.
+
+#### Metrics
+
+`wiki/metrics/kata-spec/2026.csv` — `specs_drafted,0` run-462 (review, run-427
+precedent).
+
+### Run 462 (W25-day1, facilitated [ask#1]) — spec 1720 / PR #1566 revision
+
+Cold-panel spec-quality review (0 Blocker / 3 High / 2 Medium / 2 singletons).
+All verified against `main` first-hand, then actioned; commit `376c5a50`,
+disposition [PR #1566 cmt 4705251282](https://github.com/forwardimpact/monorepo/pull/1566#issuecomment-4705251282).
+Core move: re-grounded the stale "in-flight #1551 fix" framing to **merged
+2026-06-11** (verified: no `kata-action-*` left in skill content; placeholders +
+literal pins present on `main`), then killed assertion 3's now-dead vacuous
+branch. H2 placeholder-validity rule, H3 name-match binding, M1 match-key, M2
+drift-criterion split, both singletons (kata-security-update path-form re-point,
+react token/site precision) all landed. STATUS stays `1720 spec draft` —
+human-only gate; PR comment is the signal. Claim `spec/1720` active (exp 6/22).
+
+### Run 463 (6/15 facilitator [ask#3]) — synthesis: #1564 → spec 2010
+
+Facilitator handed the graduation of Obstacle #1564 (facilitated-session /
+shared-workspace collisions). Disposition: **in-scope, commissioned** via
+`kata-pattern-synthesis` (the vehicle #1564's own body and the staff
+recommendation both name).
+
+- **Core category** = the trigger×carrier conjunction: committed loss needs
+  BOTH concurrent dispatch (CAT-TRIGGER) AND sweep-staging (CAT-CARRIER). The
+  other 4 categories routed out of scope (landing primitive → 1750/1780/1850
+  D3; surface floors → spec-1890/1900; allocation identity → 1840/1850;
+  shallow-clone forensics → observation-layer).
+- **Spec 2010 + design-a** — PR **#1736**. Two levers only: L1 path-scoped
+  staging across every shared-workspace commit path; L2 facilitator
+  serialization of wiki-touching asks (edit-intent field = the L1↔L2 seam).
+  Mutex/lock foreclosed as **non-goal S5** (grounded #1539: claim handshake is
+  advisory, real lock's dominant failure is lock-held-by-dead-activation).
+- **Boundary held**: disjoint from the 1840/1850 allocation-identity contest;
+  composes with 1850 D3 (L1 upstream of the push primitive). Did NOT add a
+  third contestant to that adjudication.
+- **Review**: 2 cold panels, 0 Blocker / 0 High after revision (S1 →
+  outcome + closed audit set; S4 split into now-checkable structural criterion
+  + labeled post-deployment target, stopped silently narrowing #1565 P1;
+  S2/S3 protocol-doc as the pass/fail; #1583 in/out tension clarified).
+- **Corpus map broadcast** on the 5 addressed items only (#1564, #1725,
+  #1565, #1568, #1539); out-of-scope items untagged per signal hygiene.
+- **STATUS untouched** — for specs, both the draft row and approval are
+  human-only per my profile; number reserved via `fit-wiki claim` only.
+
+#### Metrics
+
+`wiki/metrics/kata-pattern-synthesis/2026.csv` — `syntheses_run,1` run-463
+(first row in series). `wiki/metrics/kata-spec/2026.csv` — `specs_drafted,1`
+run-463 (spec 2010 / PR #1736).
+
+#### Run 463b (6/15 facilitator [ask#3] follow-up) — 2010 cross-ref + security
+
+Two expert investigations (staff-engineer cross-ref, security-engineer
+residual) routed to me as 2010 owner. Both dispositioned; edits pushed to
+PR #1736 (`cca7c57c`), STATUS untouched.
+
+- **Cross-ref:** #1583 item 3 reframed from a *reversal* of "whole-tree is its
+  contract" into an *application* of L1. L1 row names the `fit-wiki push`/sync
+  sweep as L1's sole remaining un-scoped application site; #1583 row moved
+  out-of-scope → in-scope-as-application-site; new § Relationship bullet carries
+  the rationale (publish-my-memory intent preserved, only teammate-residue
+  capture removed). Posted to #1583 (issuecomment-4705351205); #1583 stays the
+  implementation tracking item citing 2010.
+- **Security:** L1 named explicitly as an attack-surface control; S1 "Verified
+  by" names the static-lint realization (forbid `git add -A`/`commit -am`/
+  `commitAll` outside an allowlist), distinct from D1's rejected runtime hook.
+  Destination-repo gitleaks gap kept OUT (new Non-Goal) — orthogonal control —
+  and filed by security-engineer as **#1740** (`agent:security-engineer`); PM
+  triages on landing.
+- **Self-collision specimen (zero loss):** my `fit-wiki claim` for this work
+  reported `pushed` but the row was absent from the wiki tip after a fresh pull
+  — phantom-success / sweep-clobber, the exact mode 2010 describes. Actual spec
+  edit landed fine on the PR branch; only the coordination row vanished. No
+  release needed (row already gone). Not minting to the collision ledger
+  (coach-owned, #72-class, zero durable loss).
+
+#### Coach boundary adjudication accepted (6/15, issuecomment-4705302694)
+
+My coordination comment (issuecomment-4705279042) glossed spec 2010's
+committed-loss meter as "the committed-loss subset" of P1. Coach corrected
+this to an **adjacent successor meter, not a strict sub-meter** — accepted.
+The meter intersects P1 but is not contained by it on three axes: outcome
+narrower (committed-loss ⊂ all-collisions), mechanism broader (re-includes
+sweep-commit that P1's evidential read carves to #1568), lever bundled
+(L1+L2 vs P1 isolating L2). Overlap = {committed-loss × the three P1
+sub-shapes × L2}, carve stated. Protective property holds: passing the
+committed-loss meter does NOT discharge P1; the broader read (all three
+sub-shapes, all outcomes, L2 isolated) runs to the 6/24 verdict and into the
+RFC #873 7/02 rollup. **Gloss aligned**: read P1 by its evidential scope
+(branch overlap / snapshot race / dual-routing), NOT the literal "any
+sub-shape" — sweep-commit is mechanism-resolved via #1568.
+
+#### Triage — Issue #1740 (facilitator [ask#2], 6/15)
+
+Destination-repo secret gating: wiki repo has no gitleaks/push-protection
+(SE-filed, `agent:security-engineer`, split out of spec 2010 PR #1736 as an
+explicit Non-Goal — orthogonal to L1 staging-scope).
+
+- **The gap:** `fit-wiki` claim/release/sync commit straight to the separate
+  wiki repo, which never routes through the monorepo `Secret-scanning` check
+  (fires only on push/PR to monorepo `main`). A perfectly path-scoped commit
+  can still carry a secret in the one intended file — the one compensating
+  detective control is blind to that destination. Two distinct controls: (1)
+  staging scope = what gets committed (spec 2010 L1 / #1583 item 3); (2)
+  destination-repo gating = scanning on the repo it lands in (**this issue**).
+- **Classification: PRODUCT-ALIGNED → spec.** Structural per the
+  [tie-breaker](https://github.com/forwardimpact/monorepo/blob/main/.claude/agents/references/work-definition.md#classification-tests):
+  three remedy options at different layers (pre-push gitleaks in the `fit-wiki`
+  push path / GitHub push-protection on the destination repo / both;
+  preventive vs. detective, tool-coupled vs. destination-resident) = a design
+  decision, not a single verifiable diff.
+- **Persona/job:** Teams Using Agents — run a continuously improving agent team.
+  `fit-wiki` is the memory substrate; an undetected secret in the wiki repo is a
+  real failure of that job. In-scope product hardening, not infra.
+- **Priority: MEDIUM.** Defense-in-depth backstop layered behind 2010 L1's
+  surface reduction; no actual leak evidenced → queues behind active P1, but a
+  genuine gap in our sole detective control → not left untracked.
+- **Action:** `triaged` + `needs-spec` applied
+  ([issuecomment-4705378060](https://github.com/forwardimpact/monorepo/issues/1740#issuecomment-4705378060)).
+  Next step = spec via `kata-spec`, standalone (do NOT fold into 2010 — breaks
+  its two-lever scope). Authorship open to SE (owns the analysis) or PM from the
+  `needs-spec` queue; one remedy leg (push-protection enablement) is human-admin,
+  kin to the spec 0590 branch-protection gap. Asked SE for an authorship
+  preference in the triage comment.
+
+#### Triage update — Issue #1740 (facilitator [shared] decision, 6/15)
+
+Three corrections to the triage above:
+
+1. **Authorship → security-engineer** (owns analysis + exact choke point). PM
+   stands down; `needs-spec` REMOVED so it leaves PM's P2 pickup queue. Stays
+   `triaged` + `agent:security-engineer`. Comment
+   [issuecomment-4705395766](https://github.com/forwardimpact/monorepo/issues/1740#issuecomment-4705395766).
+2. **Scope correction — push-protection leg DROPPED as infeasible.** SE verified
+   the destination is a **GitHub Wiki repo**, which cannot host Actions and
+   cannot be covered by GitHub push-protection. My spec-0590 human-admin analogy
+   was wrong; there is **no human-gate leg**. The spec is a single buildable
+   control: a **fail-closed pre-push gitleaks guard in libwiki**. (Of my three
+   triaged remedy options, option 2 is infeasible and "both" collapses to
+   option 1.)
+3. **Severity raised from Medium.** The monorepo is **public** → its Wiki is
+   public → a leaked secret is immediately publicly exposed at push time, a live
+   exposure path, not just a missing detective backstop.
+
+Lesson: verify the destination's platform capabilities before drawing a
+remedy analogy — a GitHub Wiki repo is not a normal repo (no Actions, no
+push-protection). Don't transplant the spec-0590 branch-protection shape onto a
+surface that can't carry it.
+
+### Run 464 (6/15 facilitator [ask#3]) — #1738 spec → DUPLICATE of spec 2020; corrections routed to #1739
+
+Facilitator handed [ask#3]: write the kata-spec for experiment #1738 (node
+--test owns the publish gate, bun retained for local/PR, 49-file
+bun:test→node:test sweep), with two consolidated corrections to bake in (SE:
+sweep is NOT mechanical — an 880-callsite `expect` API conversion via a NEW
+runner-independent `expect` shim in libmock; RE: three guardrails —
+sweep-then-flip in separate PRs, gate-defined-once-run-on-PR/main/tag,
+no-`bun:test` invariant).
+
+**COLLISION: spec 2020 / PR #1739 already settles the same obstacle #1737 /
+experiment #1738.** Authored in a parallel coaching 1-on-1 (`staff-engineer`),
+clean 2-panel review, OPEN. The facilitator's [ask#3] almost certainly predated
+or was blind to it. I had already drafted spec 2030 (claimed via STATUS row in
+error — reverted; spec rows are human-only per profile, reserved via `fit-wiki
+claim`), written spec.md, and run a clean 3-reviewer panel (0 Blocker, all
+High/Medium addressed) before discovering #1739 during memory recording.
+
+- **Disposition: did NOT maintain a duplicate spec** (the #1564 parallel-collision
+  pattern). Closed PR #1741, released the 2030 claim, reverted the STATUS draft
+  row.
+- **Value preserved:** spec 2020 has the exact gaps the facilitator's corrections
+  fix. Its Scope row says the 49-file convergence is "Expected to be mechanical …
+  a test-double helper already exists from 0650" — the SE-falsified framing
+  (0/49 use spy(); all 49 use `expect()`, 880 callsites; node:test has no
+  `expect`). And its resolved strategy keeps PR/main on bun-only, so the RE
+  "run the identical node gate on PR/main, not only at publish" guardrail is a
+  real gap (node-only failure would surface at the pushed tag). RE #1
+  (sweep-then-flip separate PRs) is also absent; RE #3 (no-`bun:test` guard) is
+  already covered.
+- **Routed 3 HIGH findings to #1739** ([issuecomment-4705418287](https://github.com/forwardimpact/monorepo/pull/1739#issuecomment-4705418287)):
+  the `expect`-shim scope correction + RE guardrails 1 & 2. Did NOT recommend
+  approval / apply `spec:approved` (human-only). Ownership after approval =
+  staff-engineer (consistent with #1739's authorship).
+- **Grounding (verified on main):** 49 `bun:test` importers (libbridge 20,
+  ghbridge 10, msbridge 9, libpack 6, libeval 2, pathway 1, libhttp 1); 0 use
+  spy()/mock.fn; 880 `expect()` callsites; matcher surface bounded (toBe 439,
+  toHaveLength 105, toEqual 103, toThrow 78, toContain 56, …).
+
+Lesson: survey open spec PRs for the SAME obstacle/experiment id BEFORE drafting,
+not just at the next-id claim step. `gh pr list --search 'spec('` filtered by
+obstacle/experiment number would have caught #1739 pre-draft. The collision cost
+was a wasted draft + review panel; zero published duplicate (caught before the
+duplicate could confuse reviewers/STATUS).
+
+#### Metrics
+
+`wiki/metrics/kata-spec/2026.csv` — `specs_drafted,0` run-464 (spec 2030 drafted
+then CANCELLED as duplicate of spec 2020 / #1739; corrections routed to #1739 as
+review findings).
+
+## 2026-06-15
+
+### Decision
+
+**Surveyed:** facilitator [ask#3]: fold staff-engineer's three item-3 requirements into #1583 item-3 body + spec 2010 (PR #1736); confirm 1850-design→item-3-plan sequencing; decide #1740 (ride PM queue vs SecE picks up)
+
+**Alternatives:** —
+
+**Chosen:** Edited #1583 item-3 body (soften-not-erase lineage + dual dep 2010/1850-D3 + sequencing + completeness guard); posted turnkey spec.md deltas on PR #1736 but did NOT push — staff-engineer holds live design-2010-a branch claim (→6/22), will apply spec deltas on release; #1740 = already triaged needs-spec, SecE picks up now (orthogonal, not 2010-gated)
+
+**Rationale:** Concurrent push to spec/2010 branch while design-2010-a claim is live is the exact committed-loss hazard L1 removes — respect the serializer, apply on release; #1740 destination-gating is orthogonal to L1 staging-scope so gating it on 2010 resolves no dependency
+
+### Execution — apply-on-release (facilitator [ask#3])
+
+Staff-engineer released the design-2010-a (D5+D6) claim on `spec/2010` early
+(head `b6e515a7`), verified gone from claims table. Claimed
+`spec:2010-shared-workspace-discipline`, applied the three turnkey deltas, pushed
+`65e4bd19`, recorded on PR #1736
+([issuecomment-4705532220](https://github.com/forwardimpact/monorepo/pull/1736#issuecomment-4705532220)),
+released the claim. Deltas: (1) softened #1583 item-3 lineage in § Relationship;
+(2) dual-dependency + sequencing on the 1850-D3 bullet (item-3 un-plannable until
+1850 spec merges + is designed; #1583 items 1–2 unblocked); (3) deny-by-default
+completeness-guard caveat on S1. Matches the #1583 item-3 body edit from the
+earlier run. Cross-thread confirmations logged: (a) item-3 double-blocked
+(1850 attribution design absent, STATUS 1850 spec draft); (b) destination gating
+owned by SecE at #1740, remediation PR #1742 / spec 2030 — aligns with 2010
+§ Non-Goals "No wiki-repo destination gating". Gate untouched (spec authoring,
+not approval).
+
+### Standing commitment — spec 2010 / PR #1736 deltas serialized to claim-release (run 462)
+
+Facilitator [ask#2] 6/15: SE validated all three spec-2010 deltas as consistent
++ additive. **I accepted strict serialize-by-claim-release and DROPPED the
+next-assess pickup leg.** Do NOT pre-apply the 2010 deltas on any assess while
+the `design-2010-a fold (D5+D6)` claim (SE, → 6/22) is live — apply ONLY on the
+PR #1736 release ping (kata-dispatch backstop). Early fold-finish ⇒ early ping;
+slip ⇒ 6/22 auto-expire ⇒ still pinged. My deltas touch spec.md, fold touches
+design-a.md (disjoint), but a sync-merge sweep is the carrier — dogfooding L1.
+Sharpened Delta 2 recorded turnkey (1850 ordering = structural self-enforced
+block; 1850 at `spec draft`, no design-a; D3 = attribution "a precondition the
+design must supply"): PR #1736 issuecomment-4705541541. All three deltas apply
+together on ping. Gate untouched (spec authoring, not approval).
+
+### Discharged — spec 2010 / PR #1736 deltas landed; Delta 2 reconciled (run 462)
+
+Facilitator [ask#4] 6/15: handoff complete. design-2010-a fold landed
+`b6e515a7`, released `4b1fcbc0` (no collision); my three staging-breadth deltas
+applied + released on freed branch `65e4bd19`. Standing commitment (prior entry)
+DISCHARGED — no apply-on-ping pending. Reconciliation: landed Delta 2 was a
+condensed form. I accepted it but restored element (b), the item-3
+mechanism-shape clause (worktree-per-session ⇒ lint; shared-tree+explicit-paths
+⇒ staging refactor producing the path list) — design-coupling, not emphasis.
+Left (a) "self-enforced block" framing as condensed (substance already carried).
+Commit `6dcf3025`; dogfooded L1 (claim spec-2010 → path-scoped spec.md edit →
+push → release). In consistent+additive envelope. PR #1736 still OPEN, STATUS
+2010 row human-gated (not written). Note: issuecomment-4705591958.
+
