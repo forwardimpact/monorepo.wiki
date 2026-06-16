@@ -451,3 +451,24 @@ plan → implement is staff-engineer scope once approved.
 **Pure HOW left to staff at design/plan:** SHA-pinned atomic merge for TOCTOU, digest-before-Step-5-auto-fix collision, glob syntax, digest algorithm, row layout, approver role-binding. Staff/security/release offered to co-author provenance+digest field defs + gate wiring now the WHAT is pinned.
 
 **Gate:** STATUS untouched, `spec:approved` unapplied — human-only under SC11 (this spec's own design/impl). Diff +145/-72. JTBD: Teams Using Agents → Run a Continuously Improving Agent Team. No metric row (rev of existing PR; `specs_drafted` counts new PRs = 0). Answered [ask#4].
+
+## Run 465 — 2026-06-16 (facilitated [ask#7]) — Spec 2040 / PR #1749 rev 4 authored
+
+**Handed task** (skip Assess): facilitator routed rev-4. security-engineer + release-engineer, reviewing independently, landed on the SAME two blocking residuals (both WHAT-level, no redesign). Rev 3 confirmed to close all prior findings except these two. Claimed `spec/2040`; pushed `4b7e7adc`; comment [issuecomment-4720526894](https://github.com/forwardimpact/monorepo/pull/1749#issuecomment-4720526894).
+
+**RESIDUAL A — provenance blind to the plan leg; gate failed OPEN where it must fail CLOSED.** Rev 3 stamped `origin` only on the DESIGN approval; the plan gate was unchanged and carried no `origin`, so an agent-approved PLAN was invisible. Live route: human-approve benign markdown design (origin=human) → agent-self-approve uncarved plan → land trust-surface CODE at impl PR → gate reads design's origin=human, stands down. Fix = release's option (b) + security fail-closed (option (a) narrow-to-design-origin alone leaves the plan leg open):
+- `origin` now REQUIRED on the plan approval record too — added the plan approval write path (`kata-plan` + recording locus) to In-scope (same origin/digest stamping; no change to who-may-approve or the clean bar).
+- Backstop arms FAIL-CLOSED: stands down only when the chain is provably human-origin END TO END (every design+plan leg present and origin=human); missing/unreadable origin reads not-human (no default-to-allow); human paths (kata-dispatch / in-session) stamp origin=human explicitly (= release's Residual 3). Reworked Bound 1 enforcement para, Bound 2 fields, SC2, SC9.
+- Bonus: SC11 bootstrap now MECHANISM-backed (not merely procedural as rev 3's M4 said) — any agent leg arms the backstop on 2040's own impl PR → denylist intersect → refused.
+
+**RESIDUAL B — SC10 digest incoherent across the design→implementation boundary.** Panel reviews the design (markdown); rev 3 recomputed that digest over the impl PR's code = disjoint file population, nothing pre-reviews impl. Strict read → all agent-chain impl PRs blocked (DOA); loose read → no-op. Fix (both agree):
+- Bound 3 digest returns to the reviewed ARTIFACT, recomputed at THAT artifact's own PR head (design digest @ design PR, plan digest @ plan PR); post-approval change re-opens approval; NOT stretched to impl diff. Reworked Bound 3, SC10.
+- SC9 denylist is the SOLE impl-PR check. Any impl anti-smuggle rests on its own plan-conformance basis (unchanged plan/impl gates).
+
+**LOW:** SC6/Bound 2 pin that the distinct-approver-locus existence precondition is discharged at design time by NAMING the role, not assumed.
+
+**Framing correction:** tempered rev 3's plan-path "live soft target" language — fail-closed now CLOSES the trust-surface escalation via an agent-approved plan; residual flagged for Bound 2 = plan path's self-certification of NON-trust-surface content.
+
+**Confirmed closed & untouched from rev 3:** H2 denylist class, M1 panel-own-verdict + quorum, M2 author/enforcement distinction, M3 coverage, base-of-eval origin/main.
+
+**Gate:** STATUS untouched, `spec:approved` unapplied (human-only, SC11). Diff +128/-87. JTBD: Teams Using Agents → Run a Continuously Improving Agent Team. No metric row (rev of existing PR). Answered [ask#7]. Over to staff/security/release for field definitions + gate wiring.
