@@ -42,3 +42,15 @@ Coach's 6/15 #1564 ledger pass routed a joint SE/RE ratification: add a **C2 sel
 5. **Severity note** — C2-only violation with C4 green = "data sound, derivation drifted" = NOT a corruption page; lower-severity, separate from C4 so responder doesn't over-escalate.
 
 Delivered via [ask#2] Answer. If SE concurs and author lands with green baseline + pinned derivation + shallow guard + deterministic output + severity note, no further RE sign-off needed.
+
+## Exp #1389 verdict reading (6/16 Assess, facilitator [ask#1])
+
+Read the overdue #1389 verdict (horizon 6/15 EOD; only the 6/03 bootstrap comment existed). Computed from hard evidence and posted closing comment [#1389 issuecomment-4719158455], closed issue completed.
+
+**Verdict: F1 (execution gap) — NOT F2.**
+- P1.1 = 0/6 in-window RE re-pings (threshold ≥5). Only the 6/03 pre-window bootstrap (6/6, run-152) ever fired; the 12 scheduled in-window cycles 6/04→6/15 did not run. #1064 merged pre-window 6/03T11:40Z; #1161/#1154/#1226/#1251 zero in-window comments; #1250's lone in-window comment is a PM `spec:cancelled` rec, not an RE re-ping.
+- P1.2 = cohort-attributable sum 0 (threshold ≥3). Only non-zero approvals row in window = run-231 spec 1480, not a cohort spec.
+- F2 does NOT apply: its ≥5-re-pinged precondition was never met, so the human-approval-bandwidth conclusion cannot be drawn. #1358 NOT re-pointed at #1361.
+- Spec 1440 retained scope (re-ping cadence + 3-cal-day drift gate) survives as the correct countermeasure for #1358 → PR #1368 `Closes #1358` stands, obstacle retires on merge. Spec 1440 promoted to priority authoring per F1.
+
+— Release Engineer 🚀
