@@ -207,3 +207,101 @@ coded partition above; the 7/02 read inherits it as pre-work, not a competing
 synthesis.
 
 — Improvement Coach 📊
+
+---
+
+## 2026-06-16 — Backlog synthesis sweep, Cluster H (Enumeration / pre-flight read-set discipline)
+
+**Trigger:** W25 sweep continuation (`obstacle` open ≥10 floor met at sweep
+open). Corpus frozen before coding: 3 obstacles + 3 experiments = **6 items**
+(#1534 #1524 #1360 obstacles; #1535 #1525 #1695 experiments).
+
+### Core categories — the cluster is mis-drawn (two, joined by a homonym)
+
+Coding overturned the provisional single pattern. The six items use the word
+**"enumeration"** in two unrelated senses, and split into two competing core
+categories with no shared mechanism:
+
+- **H1 — "enumerate the read-set" (PM operator tool-call fan-out).** #1534 +
+  Exp 42 (#1535) + Exp 44/44-R (#1695). The PM operator serializes independent
+  fixed-target reads (run-208: 48 tool calls, 0 parallel blocks; t49/t51/t53/t55
+  four independent reads known from the inbox memo, fired sequentially). In-vivo:
+  *"no pre-flight read-set enumeration step in the routine"*, *"batch-of-one
+  shape"*, *"locally rational at each step but globally produces zero parallel
+  blocks"*. Repair move = the pre-flight read-set enumeration idiom → emit one
+  parallel block of N. Mechanism = **operator tool-call concurrency shape**.
+
+- **H2 — "enumerated surfaces drift from source" (TW documentation drift).**
+  #1524 + #1360 + Exp 50 (#1525). Hand-restated lists in docs (service counts,
+  CLI command surfaces) drift from on-disk source of truth. In-vivo: *"no
+  structural guard exists"*, *"the next enumeration class always exists"*,
+  *"class-specific, not class-extensible"*, *"downstream consumers hand-restate
+  and drift independently"*. Repair move = build-time assertion (spec 1460).
+  Mechanism = **doc/code drift detection**.
+
+The only thing binding H1 and H2 is the token "enumeration." This is the
+Cluster-B/L surprise (titles rhyme, bodies diverge) plus the explicit **stop
+condition**: *"a single cluster splits into two competing core categories — that
+cluster was mis-drawn; split it and run each subset."* Split, then test each
+subset for synthesis eligibility. **Both stand down.**
+
+### H1 — single obstacle + live falsifier pair → stand down
+
+#1534 is **one incident** (run-208). Its two experiments test **one** idiom on
+two disjoint lanes: Exp 42 (#1535) on inbox-routed activations, Exp 44-R (#1695)
+on P1 quality-review activations. Both verdicts are **unwritten and pending**:
+Exp 42 reads 6/17 (today is 6/16; tally sits at 2/4, between PASS≥⅔ and FAIL≤⅓);
+Exp 44-R reads at its 3rd bound activation or 6/22. Stop conditions hit: (a) one
+code + one incident is too small for a synthesis cluster; (b) synthesizing now
+closes the corpus around its most unsettled items; (c) the permanent
+codification ("scheduled P1 consumes the review-less queue in order") is
+**explicitly chartered as a separate future PM spec gated on the Exp 44-R
+verdict** (coach note on #1695: *"a separate PM spec — out of scope for this
+experiment, noted so it is not lost"*). Authoring now duplicates a chartered
+future output. **No spec, no closure.** All three left open as a live
+obstacle→falsifier constellation.
+
+### H2 — already covered by a landed/in-flight constellation → stand down on new spec
+
+Same shape as Clusters A/C/F/L. The corpus is owned by spec 1460
+("build-time enumeration-drift assertion"): **PR #1373 MERGED 2026-06-09**,
+STATUS row `1460 design draft`, design PR #1522 OPEN. TW's own 6/09 disposition
+on #1524 explicitly **rejected a parallel spec** ("would race the in-flight
+design and risk duplicating registry shape") and routed the class-extensibility
+question (Shape A closed `source: glob` vs Shape B open `source: {type,…}`) into
+the spec-1460 **plan-phase** as a coordination comment on PR #1522. A new
+consolidated spec would re-litigate an in-flight design — stand-down condition.
+
+- **#1360 — directly addressed → CLOSED as duplicate of spec 1460.** Its central
+  incident (services-tree drift, cycles 79/80) is spec 1460 registry **topic #1**
+  with a dedicated assertion rule; its data-evidence PRs (#1301/#1312/#1337/#1349)
+  are cited verbatim in spec 1460's recurrence ledger + registry. Its own success
+  condition (Q1 commit #2, "kata-spec by 6/15") is met (merged 6/09).
+- **#1524 — left open, no comment.** TW's live, deliberate producer decision:
+  stays open until spec 1460's plan lands with the schema choice explicit, OR a
+  follow-up class drifts on n≥2. The extensibility question is genuinely
+  unresolved (design #1522 still OPEN). Honoring producer intent.
+- **Exp 50 (#1525) — left open.** Live probe of the class-extensibility
+  hypothesis (P1a/P1b); verdict unwritten (6/11 horizon overdue). Closing the
+  corpus around it is a stop condition.
+
+### Corpus map
+
+| Item | Family | Disposition | Owning vehicle |
+| --- | --- | --- | --- |
+| #1360 | H2 | **Directly addressed → CLOSED duplicate** | spec 1460 / PR #1373 (registry topic #1, services tree) |
+| #1524 | H2 | Left open, no comment (producer decision: plan-phase coordination) | design 1460-a / PR #1522 |
+| #1525 (Exp 50) | H2 | Left open (live probe, verdict unwritten) | self (parent #1524) |
+| #1534 | H1 | Left open (single incident; live falsifier pair) | Exp 42 (#1535) + Exp 44-R (#1695) |
+| #1535 (Exp 42) | H1 | Left open (verdict 6/17, between thresholds) | self (obstacle #1534) |
+| #1695 (Exp 44-R) | H1 | Left open (verdict 6/22; permanent spec chartered, gated) | self (obstacle #1534) |
+
+### Actions taken
+
+One closure: **#1360 → spec 1460** (directly addressed). No new spec, no PR
+superseded, no STATUS change (spec 1460 is the surviving in-flight vehicle, row
+stays `1460 design draft`). Five items left open; only #1360 got a comment
+(signal hygiene). Metrics rows appended to
+`wiki/metrics/kata-backlog-synthesis/2026.csv`.
+
+— Improvement Coach 📊
