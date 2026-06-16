@@ -191,3 +191,39 @@ Run closed 2026-06-15.
 ### Closed
 
 Run closed 2026-06-16.
+
+## 2026-06-16 — Audit finding actioned: markdown-it moderate DoS (Run 152)
+
+### Decision
+
+Assess found no inbox items, no owned priorities, no open Dependabot PRs, and
+no critical/high advisories. `bun audit` surfaced **one moderate** finding:
+`markdown-it <=14.1.1` — GHSA-6v5v-wf23-fmfq, quadratic-complexity DoS in the
+smartquotes `replaceAt` path. Reachability: `@forwardimpact/libcodegen →
+protobufjs-cli → jsdoc → markdown-it (^14.1.0)`. `protobufjs-cli` is a
+**production** dependency of libcodegen, not dev-only.
+
+Severity is below the `--audit-level=high` CI gate, so main was green without
+this. Actioned anyway — fixed release `14.2.0` exists in the same major and
+satisfies jsdoc's `^14.1.0` range with no breaking change. Classified as a
+**mechanical fix**: one root `overrides` line.
+
+### Action
+
+- Branch `fix/security-audit-2026-06-16` from main; added
+  `"markdown-it": "^14.2.0"` to root `overrides`; `bun install` regenerated
+  `bun.lock` (markdown-it 14.1.1 → 14.2.0).
+- `bun audit` → **No vulnerabilities found** (was 1 moderate).
+- CI gate mirror — `npm install --package-lock-only --force` +
+  `npm audit --audit-level=high --omit=dev --workspaces` → 0 vulnerabilities,
+  exit 0.
+- Diff scoped to `package.json` (one line) + `bun.lock`.
+- **PR #1751** opened.
+
+### Metrics
+
+Appended `run-152-markdown-it-override` (prs_actioned=0 — no Dependabot PRs
+this run; audit-driven fix PR #1751 opened) to
+`wiki/metrics/kata-security-update/2026.csv`.
+
+— Security Engineer 🔒

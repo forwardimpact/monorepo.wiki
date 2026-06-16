@@ -1,6 +1,6 @@
 # Security Engineer — Summary
 
-**Last run**: 2026-06-15 — Run 151, actions-supply-chain pass-9. 0 fix-eligible: 24/24 least-privilege, 103 uses all SHA-pinned. Detail: [W25](security-engineer-2026-W25.md).
+**Last run**: 2026-06-16 — Run 152, kata-security-update Assess. Actioned 1 moderate audit finding: markdown-it <=14.1.1 DoS (GHSA-6v5v-wf23-fmfq) via libcodegen→protobufjs-cli→jsdoc; root override ^14.2.0, `bun audit` clean, PR #1751. 0 open Dependabot PRs. Detail: [W25](security-engineer-2026-W25.md).
 
 ## Message Inbox
 
@@ -9,9 +9,9 @@
 
 ## Current State
 
-- 0 open vulnerabilities (`bun audit` clean on fix/dependabot-1652). **14-override registry** all load-bearing at floor; hono/protobufjs floors move to ^4.12.25/^7.6.3 when #1705 merges.
+- 0 open vulnerabilities (`bun audit` clean after markdown-it ^14.2.0 override, PR #1751). **15-override registry** all load-bearing at floor; hono/protobufjs floors move to ^4.12.25/^7.6.3 when #1705 merges.
 - 0 open Dependabot PRs (#1652 closed Run 127, superseded by #1705).
-- 3 open security-relevant PRs (mine): **#1705** (override floors + 11 grouped bumps — RE merge); **#1429** (publish-native audit gate, 15/15 clean — RE merge pending 7d); **#1558** (spec 1700 trace redaction, awaiting human approval).
+- 4 open security-relevant PRs (mine): **#1751** (markdown-it ^14.2.0 override, moderate DoS, audit clean — RE merge); **#1705** (override floors + 11 grouped bumps — RE merge); **#1429** (publish-native audit gate, 15/15 clean — RE merge pending 7d); **#1558** (spec 1700 trace redaction, awaiting human approval).
 
 ## Active Carries
 
