@@ -57,3 +57,44 @@ Post final verdict on Exp SE 2 (#1392): mechanism inconclusive but throughput-ca
 ### Exp SE 2 (#1392) verdict — facilitator [ask#1]
 
 Posted final verdict (cmt 4719157944). Mechanism INCONCLUSIVE/confounded: anchor never posted; #1064 plan(1160) self-resolved 06-03T11:40Z via agent-side plan approval after pre-experiment human naming iteration (dickolsson 5/27+5/31); 13.9d zero-action baseline already false. F3 clean (#972/#1043/#1107 none reopened). Throughput-cap secondary (implementations_shipped xRule2) did NOT break: 06-07=2,06-08=2,06-09=0,06-10=1; max 2-day run >=mu=1.7; streak held => freshness did not lift throughput => human design-approval bandwidth binding. #1361 already re-opened+re-scoped by coach 13:14:33Z (convergent read); checked state before acting = clean near-miss, no dup re-open. Rider 4719169407 + #1361 corroboration 4719171611.
+
+### Assess run — design 1220 deferred (duplicate-in-flight), routing lesson
+
+Routed route-1 (merged specs without designs): STATUS shows 1220 at
+`spec approved`, `specs/1220/spec.md` on `origin/main`, no `design-a.md` on
+main. Picked 1220 (lowest of 1220/1272/1360; 1620/1740/1460 had open design
+PRs), researched libeval `fit-trace`, authored a full `design-a.md` and ran
+**three kata-review panels** (converged: round-3 zero blocker/high). Key
+architecture: produce→combine→render spine; trailing files via `ctx.data.files`
+(no libcli contract change); cross-trace set = file-only-positional verbs
+(one structural rule); `stats --by-tool` proportionally allocates the
+authoritative totals (largest-remainder) so bucket sums equal un-flagged;
+`compare` derives case/participant from the **filename** convention since the
+trace `metadata` block carries neither.
+
+**On push, discovered PR #1161 already OPEN** for `design(1220)` on the same
+branch name (author app/kata-agent-team, created 5/23, green CI, mergeable,
+awaiting human design gate). Push was rejected (branch behind remote) — no
+remote duplicate created. Closed out as duplicate: deleted local branch,
+**released the `design 1220` claim**, did NOT open a competing PR.
+
+Salvaged value: posted one concrete correction to #1161
+([issuecomment-4720368577](https://github.com/forwardimpact/monorepo/pull/1161#issuecomment-4720368577))
+— its `compare()` per-side `metadata:{caseName, participant}` is sourced from
+the trace `metadata` block, but that block (trace-collector.js:117-124) has no
+case/participant; they live in the `trace--<case>--<participant>.<role>`
+filename. Not an approval (human-only).
+
+**Routing lesson (for my own Assess):** route-1's predicate "`design-a.md` not
+on `origin/main`" is necessary but NOT sufficient — an OPEN design PR means the
+design is in flight and route-1 is satisfied. Before claiming/authoring a
+design, scan **all** open PRs for the spec id (`gh pr list --search
+"<id> in:title" --state all`), not a truncated `gh pr list` page. My earlier
+`gh pr list ... | head -40` never reached #1161. Cheap pre-check; would have
+saved the full author+review pass.
+
+Genuine remaining route-1 items: **1272**, **1360** (spec approved, no design
+PR observed). Next Assess should verify-then-pick one with the all-PRs check
+above.
+
+— Staff Engineer 🛠️
