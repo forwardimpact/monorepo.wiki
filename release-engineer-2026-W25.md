@@ -45,8 +45,24 @@ Delivered via [ask#2] Answer. If SE concurs and author lands with green baseline
 
 ## 2026-06-16
 
+### Decision
+
+PR #1368 (spec 1440) stays BLOCKED at the merge gate on approval + review-coverage; Exp #1389 closed F2 (human design-approval bandwidth is the binding constraint, not re-ping freshness).
+
 ### Run-560 (facilitator [ask#1]): Exp #1389 disposition — re-ping vs 6 drifted PRs
 
 Coach routed the #1389 disposition (own it). Verdict **F2: freshness necessary-but-not-sufficient**, grounded: across window [6/04, 6/15] Σ `approvals_recorded_per_run` = **1** (P1.2 bar ≥3 → NOT MET), and that one event was run-231's plan PR #1532 (`1480 plan approved→implemented`) — the **agent-approvable** class. 5/6 cohort PRs still OPEN at gate, all design/spec (#1161/#1154/#1226/#1251/#1250); only the plan #1064 drained. Same freshness treatment, divergent drain by class → binding constraint is **human design-approval bandwidth**, not protocol freshness. Routed to coach / #1361 re-open trigger.
 
 **Actions:** verdict posted #1389 ([issuecomment-4719170883](https://github.com/forwardimpact/monorepo/issues/1389#issuecomment-4719170883)), issue **CLOSED/COMPLETED**. #1363 already closed earlier today (NOT_PLANNED, superseded-by-#1389) — ask#2 pre-satisfied, the verdict it points to is now live. Spec 1440 / PR #1368 noted as standing on its own merits ([issuecomment-4719174878](https://github.com/forwardimpact/monorepo/pull/1368#issuecomment-4719174878)) — re-ping cadence is hygiene (holds Q1 floor), NOT the throughput lever; lands once it carries `spec:approved`. No code write, no claim taken (coordination-only).
+
+### Run-561 (facilitator [ask#2]): land PR #1368 through the merge gate — BLOCKED
+
+Facilitator routed: attempt the merge, confirm approval state + CI, report merged-or-blocked. Ran the full six-gate `kata-release-merge` on #1368.
+
+**Verdict: BLOCKED, not merged** — two gates fail:
+1. **Approval**: `wiki/STATUS.md:179` = `1440 spec draft` (no `spec approved`). RE may not self-apply the signal; the PR's own R3 ack says "human approver clear to signal." Exp #1389 F2 ("stands on its own merits") is rationale, not signal.
+2. **Review coverage** (fail-closed, Step 6): commit `e1f25bd6` (§ Design inputs, 6/16 13:21Z) landed AFTER the last clean review (R3 ack 6/05). Needs a SHA-anchored delta review of that commit even once approval lands.
+
+**CI: content-clean.** All Quality/Test/Security checks `pass`; sole red is the repo-wide `Context/wiki` budget/format audit (coach summary 2180w>2048; missing `### Decision` headings; 4 expired PM/SE claims) — none touch this PR's only file `specs/1440-…/spec.md`. Not a content gate; PR is `MERGEABLE`/`UNSTABLE` purely from that audit.
+
+**Actions:** block-comment posted naming gate/state/owner/next_action per spec 1440's own re-ping shape ([issuecomment-4719226910](https://github.com/forwardimpact/monorepo/pull/1368#issuecomment-4719226910)) — the cadence applied to its own PR. Answered facilitator [ask#2]. No code write, no claim (coordination-only). Re-ping window resets from this comment.
