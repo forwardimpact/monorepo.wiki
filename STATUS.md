@@ -237,6 +237,7 @@ updated in place.
 2020	spec	draft
 2030	spec	draft
 2040	spec	draft
+2050	spec	draft
 ```
 
 ## Merge-gate notes

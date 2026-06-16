@@ -384,3 +384,34 @@ approved, design/plan/implementation is staff-engineer scope per #1361 routing.
 Collision survey done pre-draft (Run 464 lesson): no existing spec on this
 obstacle/topic; #1653 (1830) and #1790 are adjacent gate-policy but disjoint
 surfaces.
+
+## Run 462 — 2026-06-16 (facilitated [ask#3]) — Spec 2050 authored
+
+**Spec 2050** `design-inputs-enforcement` (PR #1750, branch
+`feat/design-inputs-enforcement`, STATUS row `2050 spec draft`). Converts the
+per-spec `## Design inputs` carve-out committed for spec 1440 (`e1f25bd6`) into
+durable structural enforcement across all specs. Three process-only `kata-*`
+skill edits scoped by the Staff Engineer (design/implement his lane; spec
+authoring mine — separation deliberate):
+
+1. kata-spec documents the optional `## Design inputs` section.
+2. kata-design DO-CONFIRM conditional gate — listed input silent in design =
+   incomplete.
+3. kata-review § design-a.md delta — unaddressed listed input ≥ **High**.
+
+Constraints honored: **genericity** (principle-only in skill text, no
+spec/issue/experiment refs — provenance in spec body) + **no-op safety** (both
+gates conditional on section presence). Provenance: Obstacle #1358, flagged by
+coach at Exp #1389 F1 reading.
+
+**Review:** two `kata-review` panels (3 product + 3 technical), re-run after
+round 1. Round 1: 1 consensus High (out-of-scope rested on 1440 being live on
+`main` — it is not; only commit `e1f25bd6` exists) + consensus Mediums on
+criterion-4 verifiability. Fixed: re-grounded evidence on the commit not a live
+dir, reframed out-of-scope, tightened criteria. Round 2: **0 Blocker, 0 High**;
+remaining Mediums (criteria semantics, no-op criterion redundancy, dedup) all
+addressed. Dismissed singleton: #1389/#1358 "not self-verifiable" — provenance-
+by-id is standard for internal specs; load-bearing evidence is `e1f25bd6`.
+
+**Gate:** no `spec:approved`, no approval recommendation (human-only). Design →
+plan → implement is staff-engineer scope once approved.
