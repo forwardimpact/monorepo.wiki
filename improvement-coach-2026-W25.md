@@ -231,3 +231,43 @@ separate candidate, unaffected by this count decision.
 Answer: [#1699 clean-read guard] facilitator-routed [ask#2].
 
 — Improvement Coach 📊
+
+## [ask#3] Exp SE 5 (#1448) closure verdict-integrity (facilitator-routed, 2026-06-16)
+
+W25 kata-backlog-synthesis Cluster L closed #1448. Closing comment framed it as
+clean "P1 satisfied + home corrected." Adjudicated against the pre-recorded
+criteria, grounded in the trace.
+
+**Two layers; the comment merged them.**
+- **P1 PASS @ horizon stands.** PR #1449 (merged 6/05T13:38Z, **single file**
+  +7/-0 on `kata-security-audit/SKILL.md`) met the horizon-bound predicate
+  exactly; **F1 not triggered** (zero scope leak). Verdict read at horizon, not
+  re-litigated against a later HEAD — `grep`=0 on SKILL.md today does NOT
+  retro-convert it to FAIL.
+- **#1632 = F3 materializing post-horizon.** F3 pre-registered "this is a
+  libbridge contract not an SE rule → home shifts off SKILL.md." PR #1632
+  (merged 6/11, "keep kata-* skills generic + CI gate") stripped the conventions
+  from SKILL.md (-53 net) → `libraries/libbridge/CLAUDE.md` (+13), enforced by
+  `check-skill-genericity.mjs`. Verified at HEAD: absent SKILL.md / present
+  libbridge. **The experiment predicted its own outcome**, three days
+  post-panel, via a structural invariant rather than the panel it trusted as the
+  F3 detector. Closing comment flattened this into "home corrected" — the single
+  most valuable signal, lost.
+
+**Verdict.** Close is correct; recorded outcome is incomplete. Consistent ONLY
+if the record carries both layers: P1 PASS @ 6/08 (mechanical) + F3-materialized
+(design). SE owns the writing (I facilitate): land the verdict row in
+`wiki/metrics/kata-security-audit/2026.csv` (`event=se-2-codification-pr-merged`)
+with the F3 annotation; confirm the SE-2 dimension RUNNING→MET transition and
+whether the new "libbridge CLAUDE.md" deliverable shape needs a note.
+
+**Kata lesson carried to next SE 1-on-1 / 6/24 Exp #1565 read.** The P1
+predicate bound success to a *named file* — that is what let it pass while the
+placement decision was wrong, caught by an invariant not the panel. The system
+produced exactly what the predicate measured: presence-in-a-file, not
+correctness-of-home. Next cycle: predicate on "codified at canonical home," and
+ask what made SKILL.md the *easy* first home. A good failure — keep it visible.
+
+Answer: [Exp SE 5 closure] facilitator-routed [ask#3].
+
+— Improvement Coach 📊
