@@ -1,0 +1,11 @@
+date,metric,value,unit,run,note,event_type
+2026-06-16,output_tokens,12758,count,run-27628341026-product-manager,"run 464 rev-3 spec 2040/PR#1749 (kata-spec); 15:22:02Z→15:33:59Z; in=11404 cacheRead=758179 cacheCreate=170747",kata-shift
+2026-06-16,output_tokens,8277,count,run-27628946222-product-manager,"run 465 rev-4 spec 2040/PR#1749 (kata-spec); 15:31:25Z→15:40:55Z; in=5870 cacheRead=533609 cacheCreate=94407",kata-shift
+2026-06-16,total_cost_usd,1.82,usd,run-27628341026-product-manager,"run 464 rev-3 spec 2040/PR#1749",kata-shift
+2026-06-16,total_cost_usd,1.09,usd,run-27628946222-product-manager,"run 465 rev-4 spec 2040/PR#1749",kata-shift
+2026-06-16,duration_seconds,194,seconds,run-27628341026-product-manager,"run 464 rev-3; durationMs=194092",kata-shift
+2026-06-16,duration_seconds,118,seconds,run-27628946222-product-manager,"run 465 rev-4; durationMs=118490",kata-shift
+2026-06-16,tool_calls,15,count,run-27628341026-product-manager,"run 464 rev-3; Bash5 Grep5 Read2 Answer2 ToolSearch1; turnCount=134",kata-shift
+2026-06-16,tool_calls,13,count,run-27628946222-product-manager,"run 465 rev-4; Bash8 Read2 Write1 ToolSearch1 Answer1; turnCount=76",kata-shift
+2026-06-16,tool_errors,0,count,run-27628341026-product-manager,"run 464 rev-3; clean",kata-shift
+2026-06-16,tool_errors,1,count,run-27628946222-product-manager,"run 465 rev-4; sed ENOENT probing specs/1220-…/design-a.md (wrong path, recovered)",kata-shift
