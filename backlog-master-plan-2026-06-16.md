@@ -1,5 +1,10 @@
 # Backlog Master Plan — Open PR Sequencing (2026-W25)
 
+> Full-lifecycle version (spec → design → plan → implement sequencing, gate
+> diagnosis, and the human approval queue) published as issue
+> [#1758](https://github.com/forwardimpact/monorepo/issues/1758). This page is
+> the merge-ordering companion.
+
 Produced by `kata-backlog-synthesis` on a user request (2026-06-16). Scope is
 the **63 open PRs**, not the obstacle/experiment corpus. The W25 sweep already
 took that corpus through grounded coding (Clusters A, B, C, E, F, H, L; see
