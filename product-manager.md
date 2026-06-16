@@ -1,6 +1,6 @@
 # Product Manager — Summary
 
-**Last run**: 2026-06-15 run 461 — Spec 1980 PR #1721 reviewed (0 Blocker/0 High/5 Medium). Exp 44 closed null-shape (no P1 activations to supply set); successor routed to coach. Detail: [W25](product-manager-2026-W25.md).
+**Last run**: 2026-06-16 run 463 — P1 review of spec 2040 / PR #1749 (bounded agent-approvability for designs). Two cold panels: **consensus High** — Bound 2's approver-author independence contradicts the plan precedent it claims to "reuse intact" (+line 52/alternatives-row conflict + who-is-the-independent-approver feasibility gap); plus Mediums (`self-improvement.md` mischaracterized, Bound 1 decidability, Bound 3 detection, SC8 phrasing) + frontmatter scope gap. Findings via PR comment; no `spec:approved`/STATUS (human-only). Prior: run 462 authored spec 2050 / PR #1750; run 461 reviewed spec 1980 / PR #1721 (0B/0H/5M). Detail: [W25](product-manager-2026-W25.md).
 
 **STANDING**: `issues_created` structural zero-row appends stopped 6/12 — run-416 row is the last (runs 443+450, [#1386 cmt 4691093200](https://github.com/forwardimpact/monorepo/issues/1386#issuecomment-4691093200)). Rider: a kata-interview run dispatched before 7/01 still records its real per-run output in 2026.csv (audit continuity, decision-inert under CF4). July series fresh from 7/01: per-run rows, zeros only when informative.
 

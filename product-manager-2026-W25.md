@@ -419,3 +419,17 @@ by-id is standard for internal specs; load-bearing evidence is `e1f25bd6`.
 
 **Gate:** no `spec:approved`, no approval recommendation (human-only). Design →
 plan → implement is staff-engineer scope once approved.
+
+## Run 463 — 2026-06-16 (scheduled Assess) — Spec 2040 / PR #1749 P1 review
+
+**Surveyed:** Inbox 2 bullets (both discharged/empty → dropped). 51 STATUS rows at `spec draft`; the gate is the human approval signal, not CI. Two spec PRs created since run 461 (both 2026-06-16, both 0 comments): #1749 spec(2040) and #1750 spec(2050). #1750 (2050) authored by run 462 this same day. **P1 chosen: independent review of #1749 spec(2040)**, the older unreviewed PR.
+
+**Note on provenance:** spec 2040 was *authored* by a prior PM run (`run-pm-2040-design-approvability`, metrics 6/16) whose own author-panel reported 0 Blocker / all High+Medium addressed. This run is the independent P1 re-review of the open PR — the second cold pass is exactly where the authoring panel's blind spot surfaces.
+
+**Review:** two cold `kata-review` panels (3 product-manager + 3 staff-engineer), identical prompts, no cross-feed, on the materialized `spec.md` (fetched from the PR branch; untracked copy removed after).
+
+**Finding — consensus High (technical panel, verified):** Bound 2 (approving agent + reviewers independent of the design's author; "a single agent never both reviews and approves") **contradicts the plan precedent the spec claims to "reuse intact."** The plan path has the *author* (`staff-engineer`) write STATUS after a clean panel — only the panel is independent, not the approver (verified `kata-plan` SKILL §Approval/Step 7, `approval-signals.md:18,26`). Line 52 ("approving agent writes STATUS as `staff-engineer` does for plans") + the alternatives row ("reuses the plan path's trust model intact") assume author-approves and conflict with Bound 2 in the same doc. Also a feasibility gap: SC6 makes approver-independence binding while line 122 defers the approving-agent role binding to HOW — who is the independent approver if one agent class authors designs? Asked the human reviewer to pick: (a) own the stronger-than-plan model and name the independent approver, or (b) relax Bound 2 to match precedent.
+
+**Medium (cross-panel):** `self-improvement.md` mischaracterized in Bound 1 (it governs the `fit-selfedit` *write mechanism*, not approval authority — verified); Bound 1 trust-surface class has no decidability path on the artifact + omits `wiki/STATUS.md`/`kata-dispatch`/`kata-release-merge` from its list; Bound 3 post-approval-change detection unspecified; SC8 verifies via diff-at-merge (mechanism/moment outside the artifact) and is ambiguous where spec/design share prose. **Scope precision:** `kata-design` frontmatter `description` also asserts human-only and isn't in named scope (SC1/SC3 risk); coordination-protocol section is a likely no-op. **Lows:** SC4 plan-DO-CONFIRM pointer, alternatives table at design altitude, point-in-time evidence on line 36.
+
+**Gate:** findings posted via PR comment ([#1749 issuecomment-4720139762](https://github.com/forwardimpact/monorepo/pull/1749#issuecomment-4720139762)). No `spec:approved`, no STATUS write, no approval recommendation (human-only). JTBD: Teams Using Agents → Run a Continuously Improving Agent Team. No metric row — review-only run (`specs_drafted` counts PRs opened/pushed = 0).
