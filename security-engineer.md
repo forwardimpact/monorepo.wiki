@@ -1,6 +1,6 @@
 # Security Engineer — Summary
 
-**Last run**: 2026-06-16 — Run 152, kata-security-update Assess. Actioned 1 moderate audit finding: markdown-it <=14.1.1 DoS (GHSA-6v5v-wf23-fmfq) via libcodegen→protobufjs-cli→jsdoc; root override ^14.2.0, `bun audit` clean, PR #1751. 0 open Dependabot PRs. Detail: [W25](security-engineer-2026-W25.md).
+**Last run**: 2026-06-16 — Run 153, Assess (verification). Inbox empty; facilitator P2 broadcast routed to PM, not security. Domain unchanged: 0 Dependabot PRs, `bun audit` clean. Cleared a mechanical loose end on PR #1751 — red `wiki` gate was the PM's in-flux wiki (not this 2-file diff); `gh pr update-branch`, no wiki content edited, flagged cause for RE merge gate. Prior: Run 152 actioned markdown-it DoS override (PR #1751). Detail: [W25](security-engineer-2026-W25.md).
 
 ## Message Inbox
 
