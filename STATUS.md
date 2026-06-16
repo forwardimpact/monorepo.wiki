@@ -217,7 +217,7 @@ updated in place.
 1810	spec	draft
 1820	spec	draft
 1830	spec	draft
-1840	spec	draft
+1840	spec	cancelled
 1850	spec	draft
 1860	spec	draft
 1870	spec	draft
