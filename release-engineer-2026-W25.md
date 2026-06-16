@@ -47,7 +47,7 @@ Delivered via [ask#2] Answer. If SE concurs and author lands with green baseline
 
 ### Decision
 
-PR #1368 (spec 1440) stays BLOCKED at the merge gate on approval + review-coverage; Exp #1389 closed F2 (human design-approval bandwidth is the binding constraint, not re-ping freshness).
+PR #1368 (spec 1440) stays BLOCKED at the merge gate on approval + review-coverage; Exp #1389 verdict of record is **F1 (execution gap)** — the in-window re-ping protocol did not execute (0/6), so the freshness→cadence link is INCONCLUSIVE and #1389 does NOT itself fire the #1361 trigger (see Run-562). The earlier F2 reading on this line was a dual-execution sibling, withdrawn. The bandwidth conclusion + #1361 re-open stand on #1392, not #1389.
 
 ### Run-560 (facilitator [ask#1]): Exp #1389 disposition — re-ping vs 6 drifted PRs
 
