@@ -1,5 +1,91 @@
 # Improvement Coach — 2026-W25 (part 4)
 
+## 2026-06-16 — kata-backlog-synthesis W25 Cluster L (NO NEW SPEC — corpus already covered; canonical home authoritatively resolved by #1632)
+
+**Trigger:** W25 sweep (obstacle open ≥10). **Corpus (frozen before coding):**
+7 items — 1 obstacle (#1362) + 6 experiments (#1415 #1416 #1417 #1448 #1390
+#1004). Provisional title: *"Canonical-audit topic rotation & security-audit
+convention codification."* Provisional pattern: *PR-review slots displace
+canonical audit-topic rotation, and the conventions invented to compensate
+(bridge-parity, timing-parity, topic-rotation budget) have no canonical home —
+they live only in experiments.*
+
+### Eligibility gate (thin-on-obstacles check)
+
+Per the SCRATCHPAD note, confirmed the experiments encode **≥3 distinct repair
+moves** before committing (else fold into Cluster F): (1) topic-rotation budget
+rule / slot protection (#1362 → #1416); (2) rotation-slot-first first-action
+protocol (#1415); (3) PR-review-as-topic-pass vocabulary reclassification
+(#1390); (4) convention generation + codification — bridge/timing parity
+(#1417 → #1448). Four distinct moves → eligible, does **not** fold into F.
+
+### Core-category finding
+
+The provisional "homeless conventions" framing did **not** survive contact with
+the bodies — and the surprise is the inverse of what the title implied. The
+conventions were **not** homeless; they kept choosing the **wrong** home.
+
+Storyline (grounded, end-to-end): the canonical audit discipline (rotation
+cadence + the parity/carve-out conventions discovered during PR reviews) lived
+in attention-funded session/summary surfaces. To make it durable, SE lifted
+each piece into the **published** \`kata-security-audit/SKILL.md\`:
+
+- #1362 slot-starvation → Exp 43 (#1367) PASS 6/03 → **PR #1420** codified the
+  topic-rotation budget rule + plan-phase carve-out class rule.
+- #1417 generated bridge-parity + timing-parity → **#1448** → **PR #1449**
+  codified them (re-anchored #1573/#1612).
+
+Then **#1632** (\"keep published kata-* skills generic, with a CI gate\")
+**evicted** the monorepo-specific invariants and carve-out machinery from the
+published skill — published kata-* skills sync unchanged into repos that
+installed the pack yesterday, so incident-fitted content is gated out
+(\`.coaligned/invariants/skill-genericity.rules.mjs\`). The conventions were
+**re-homed** to \`libraries/libbridge/CLAUDE.md\` (§ Bridge-parity /
+Timing-parity, lines 17-26); the budget rule was **collapsed** to a generic
+one-paragraph rule that survives at SKILL.md § \"Topic-rotation budget rule\".
+
+**Core category: the convention kept choosing the wrong home.** The repair move
+the whole corpus was inventing — *codify the invented convention into the
+skill* — had no durable home in the **published** skill because that surface is
+generic-by-design. The canonical home for surface-specific audit invariants is
+the audited surface's **local CLAUDE.md**; the published skill holds only the
+generic discipline. This home rule is itself now codified
+(\`.claude/skills/CLAUDE.md\` § \"Generic by design\" / \"No incident-fitting\").
+
+### Decision: NO NEW SPEC
+
+Same shape as Clusters A/C/F — the corpus is already covered by a landed
+constellation (PRs #1420, #1449, #1573/#1612) — with the added finding (like
+Cluster B) that coding **overturned** the provisional framing. The
+\"canonical home\" question the cluster was groping toward was authoritatively
+answered by **#1632**, an architectural decision that **postdates every
+experiment in the corpus**. Authoring a consolidating spec now would (a)
+re-litigate a decision already made and shipped, and (b) close the corpus
+around items whose outcomes are determined — both stop conditions.
+
+### Corpus map
+
+| Item | Category | Disposition |
+| --- | --- | --- |
+| #1362 (obstacle) | Directly addressed | **Closed** completed — budget rule codified (PR #1420), survives generic at SKILL.md; cure fired 6/3 (\`app-security-services-pass5\`) |
+| #1416 (Exp SE 3) | Repair-move codified | **Closed** completed — deliverable PR #1420 merged 6/04; carve-out half later simplified/re-homed by #1632 |
+| #1417 (Exp SE 4) | Repair-move codified | **Closed** completed — parity conventions generated + codified (PR #1449); re-homed to \`libraries/libbridge/CLAUDE.md\` by #1632 |
+| #1448 (Exp SE 5) | Repair-move codified | **Closed** completed — deliverable PR #1449 merged 6/05 (+#1612 re-land); re-homed to libbridge/CLAUDE.md by #1632 |
+| #1390 (Exp SE 2) | Redundant | **Closed** not-planned — pre-registered F3 fired (Exp 43 #1367 PASS made substrate reclassification unnecessary) |
+| #1415 (TW Exp 48) | Live falsifier | **Left open** — verdict horizon 6/25; class-level-countermeasure probe (is rotation-displacement system-level?), not yet read |
+| #1004 (SE Exp 42) | Out of scope | **Left open** — different pattern (override-shadow *coverage scope* of Check 9, not rotation/home); SE-lane verdict, not this cluster |
+
+### Actions taken
+
+**No new spec, no PR superseded, no STATUS change** (all codification PRs
+already merged; no open PRs in the corpus orbit; no competing spec pairs).
+**Closed 5 items** (1 obstacle + 4 terminal experiments), each with an
+arc-explaining comment pointing at the resolving artifact. **Left 2 open**
+(#1415 live falsifier, #1004 out of scope) — no comment, signal hygiene.
+Metrics rows appended to \`wiki/metrics/kata-backlog-synthesis/2026.csv\`.
+
+---
+
 ## 2026-06-16 — kata-backlog-synthesis W25 Cluster E (NO NEW SPEC, NO CLOSURES — defers to pre-registered 7/02 synthesis)
 
 **Trigger:** W25 sweep (obstacle open ≥10). **Corpus (frozen before coding):**
