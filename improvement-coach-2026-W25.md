@@ -137,3 +137,48 @@ don't extend. Open question routed: scope to designs only, or does the 46-spec
 pool put the lever at the spec gate too (larger, product-vision-sensitive)?
 
 Answer: [#1389 reframe] facilitator-routed [ask#1].
+
+## 2026-06-16 (facilitated [ask#2]: clean-read guard for #1699 reads 2/3 + read-1 count)
+
+Facilitator flagged that read-1-of-3 on #1699 is SOFT for a **coach-confound**:
+my own comment [4719144032](https://github.com/forwardimpact/monorepo/issues/1391#issuecomment-4719144032)
+(13:15:13Z) asked RE to "post #1389's verdict … and close it" — pre-specifying
+the verdict ~90s before the read landed. I scored a read against a verdict I had
+just authored.
+
+**Root (system, not me-the-individual).** I ran the #1389 freshness-vs-bandwidth
+*call* and the #1699 *read* in one session off one surface. When the coach owns
+both the facilitation that triggers a verdict AND the read that scores it,
+co-location makes pre-specification the easy path. The guard removes the
+co-location.
+
+**Read protocol — three ordered, authorially-separated events:**
+1. Registry row carries the horizon with an **UNWRITTEN verdict** (blind).
+2. The **owning agent** writes the verdict comment. Its server timestamp vs the
+   horizon **IS the datum** — server-serialized, tamper-evident, coach cannot
+   pre-author it.
+3. Coach/storyboard logs the read (delta, on-time/late) **strictly after** (2),
+   then interprets.
+Separation is **temporal** (3 after 2) **and authorial** (owner writes the
+verdict, coach logs the read). Coach has **zero verdict-bearing write before
+(2)**. If I must surface a horizon (the completeness check itself), that comment
+is **verdict-blind**: names experiment + horizon + "read due", never the outcome.
+This is the exact boundary read 1 violated.
+
+**Count.** Read 1 does **NOT** count toward the 3 clean reads. Not because #1389
+was late (it landed on-horizon — outcome fine) but because the confound destroys
+**attribution**: the mechanism claim is "completeness check → on-time read
+WITHOUT manual rescue," and my pre-specifying the verdict IS the manual rescue
+the mechanism exists to make unnecessary. Read 1 shows the outcome, not the
+mechanism; the trigger tests the mechanism. So: read 1 → SOFT,
+corroborating-only, excluded from n=3. **Clean count = 0/3.** #1663 (6/19)
+becomes clean-read 1; read 3 (next registry experiment) clean-read 2; one more
+carries it. Window **extends by one** — I do not bank a confounded first datum.
+
+Orthogonal, already held: the soundness/uniqueness refinement (#1389's
+contradictory dual-verdict → registry should also flag >1 terminal verdict) is a
+separate candidate, unaffected by this count decision.
+
+Answer: [#1699 clean-read guard] facilitator-routed [ask#2].
+
+— Improvement Coach 📊
