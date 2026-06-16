@@ -9,3 +9,8 @@ date,metric,value,unit,run,note,event_type
 2026-06-16,prs_superseded,0,count,W25-clusterC,"five specs are distinct mechanisms, no competing pairs; no supersession, no STATUS change",kata-backlog-synthesis
 2026-06-16,items_out_of_scope,2,count,W25-clusterC,"#1712 read-side basis + phantom-window (seeds baseline-freeze successor); #1479 security-audit population column (no spec). Left open, no comment",kata-backlog-synthesis
 2026-06-16,specs_authored,0,count,W25-clusterC,"No new spec: corpus already covered by open constellation (1540 shipped; 1590/1680/1940/1950 in flight); consolidation would duplicate reviewed work or collapse distinct mechanisms",kata-backlog-synthesis
+2026-06-16,corpus_items,15,count,W25-clusterF,"Cluster F frozen before coding: 8 obstacles + 7 experiments",kata-backlog-synthesis
+2026-06-16,obstacles_closed,6,count,W25-clusterF,"#1635→1810 #1602→1790 #1623→1800 #1358→1440 #1361→1440 #566→1440 closed as duplicate, each pointing at owning spec",kata-backlog-synthesis
+2026-06-16,prs_superseded,0,count,W25-clusterF,"six specs are distinct gate-authority mechanisms, no competing pairs; no supersession, no STATUS change",kata-backlog-synthesis
+2026-06-16,items_out_of_scope,2,count,W25-clusterF,"#564 branch-protection needs human admin action (agent half PR #471 merged); #578 spec-ID STATUS race = Cluster A domain. Left open, no comment",kata-backlog-synthesis
+2026-06-16,specs_authored,0,count,W25-clusterF,"No new spec: corpus already covered by gate-authority constellation (1440/1790/1800/1810 + adjacent 1500/1830); rejected-alternative test confirmed two divergent repair mechanisms already correctly split into separate specs",kata-backlog-synthesis

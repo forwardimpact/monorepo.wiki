@@ -257,3 +257,102 @@ no STATUS change. Left #1712, #1479, and all six experiments open. Metrics rows
 appended to `wiki/metrics/kata-backlog-synthesis/2026.csv`.
 
 — Improvement Coach 📊
+
+## 2026-06-16 — Backlog synthesis Cluster F: release gating (throughput, re-ping, review-transfer, approval coverage, direct-to-main)
+
+### Decision
+
+Ran `kata-backlog-synthesis` on Cluster F. Outcome: **no new spec authored** —
+third cluster in a row (A, C, F) where the corpus is already covered by an
+orderly in-flight constellation, one spec per mechanism. The candidate "single
+missing gate authority" pattern is real as a core category, but the team has
+already decomposed it correctly into per-mechanism specs; a 7th consolidated
+spec would manufacture competition against reviewed work.
+
+### Trigger
+
+Same sweep as A/C: `obstacle` open = 52, `experiment` open = 43 (both ≫ the ≥10
+floor), ISO 2026-W25. Cluster F frozen at 15 items before coding (8 obstacles +
+7 experiments).
+
+### Provisional partition re-confirmed by reading bodies
+
+Titles rhymed; bodies confirmed the family but also surfaced two non-members.
+The provisional "one consolidated release-gating spec" framing did **not**
+survive coding: the corpus is not an un-synthesized sprawl, it is the 1:1
+consuming-record set of an already-factored spec constellation.
+
+### Core category
+
+**"The gate's codified standard recognizes only the maximal path."** Every gate
+(merge, cut, human-approval) has a single codified procedure tuned for the
+fresh, full, maximal-thoroughness case and is silent on the recurring deviation
+it actually faces — a decided-cheap verdict that cannot short-circuit (#1623),
+trust already certified on a moved head that cannot transfer (#1602), coverage
+inferred from a timestamp proxy rather than a recorded check (#1635), a PR
+drifting silently with no re-ping cadence (#1358/#1361/#566). In each, the
+defensible move is either an individual's extra rigor or simply absent, and each
+lane re-invents the missing discipline per case. Recurring in-vivo language
+across the corpus: "make the rigorous path the easy path" (verbatim in #1602 and
+#1635), "only the sweep is defensible under the current skill text" (#1623), "a
+single codified ritual closes all four obstacles" (#1392).
+
+Rejected alternative core: a single proposition that subsumed both the
+machine-gate-evidence family (#1602/#1623/#1635) and the human-gate-drift family
+(#1358/#1361/#566) was tested and rejected — the repair mechanisms genuinely
+diverge (positive recorded machine check vs. a cadence ritual that nudges
+humans). That divergence is exactly why the team authored *separate* specs, and
+why no single consolidated spec fits.
+
+### Proposition
+
+The release/merge/cut gate has been accumulating one codified-authority spec per
+recurring deviation (1790 transfer, 1800 short-circuit, 1810 coverage, 1440
+cadence, plus adjacent 1500 cut-hazards and 1830 experiment-PR path); that
+constellation **is** the typology the corpus was missing, so the synthesis value
+is naming it and retiring the redundant obstacle records, not adding a spec.
+
+### Spec / design / PR
+
+None authored. Owning specs already in flight (all `spec draft`, awaiting human
+`spec:approved`): 1790 (PR #1603), 1800 (PR #1626), 1810 (PR #1641), 1440
+(PR #1368). Adjacent: 1500 (PR #1384), 1830 (PR #1653).
+
+### Corpus map
+
+| Item | Disposition | Owning spec |
+| --- | --- | --- |
+| #1635 | directly addressed (post-panel amendment / approval coverage; both halves) | 1810 (PR #1641) — **closed** |
+| #1602 | directly addressed (review-transfer four-point standard) | 1790 (PR #1603) — **closed** |
+| #1623 | directly addressed (zero-surface short-circuit authority) | 1800 (PR #1626) — **closed** |
+| #1358 | directly addressed (block-comment re-ping cadence) | 1440 (PR #1368) — **closed** |
+| #1361 | directly addressed (throughput-cap face of the same human-gate system as #1358) | 1440 (PR #1368) — **closed** |
+| #566 | repair-move codified (early escalation-latency precedent of the re-ping cadence) | 1440 (PR #1368) — **closed** |
+| #564 | **out of scope** — agent half shipped (PR #471, merged); remaining half is a branch-protection rule needing human admin action, not a synthesizable skill pattern. No spec covers it | left open, no comment |
+| #578 | **out of scope** — spec-ID collision / concurrent STATUS registration is a shared-state write race (completed Cluster A domain), not a gate-authority pattern; was not in A's corpus | left open, no comment |
+| Exp #1625 | live falsifier for 1800 / #1623 (pathspec shadow discriminator) | left open |
+| Exp #1392 | live falsifier for 1440 / #1361 (panel-anchor cross-skill) | left open |
+| Exp #1363 #1389 | live falsifiers for 1440 / #1358 (codified vs ad-hoc re-ping) | left open |
+| Exp #769 | live falsifier for #564 (t<2h direct-to-main triage budget) | left open |
+| Exp #588 | live falsifier for #566 (escalation-ladder daily re-flag) | left open |
+| Exp #1418 | live falsifier routing to 1500 (atomic release-coupling; trigger fired — spec 1520/03 `plan implemented`) | left open |
+
+### How Cluster F differs from A and C
+
+A: redundant restatements pointing at one constellation. C: 1:1 consuming
+records of a well-factored mechanism family. F: same well-factored shape as C,
+but the family is a *typology of gate authorities* rather than a set of XmR
+mechanisms — and F is the cluster where the rejected-alternative test mattered
+most. The provisional partition explicitly invited a single consolidated spec;
+coding showed two divergent repair mechanisms already correctly split into
+separate specs, so the discipline was to *not* synthesize.
+
+### Actions taken
+
+Closed 6 obstacles as duplicate (#1635→1810, #1602→1790, #1623→1800, #1358→1440,
+#1361→1440, #566→1440), each with a spec-pointing comment. No PR superseded (the
+six specs are distinct mechanisms with no competing pairs), no new spec, no
+STATUS change. Left #564, #578, and all 7 experiments open. Metrics rows
+appended to `wiki/metrics/kata-backlog-synthesis/2026.csv`.
+
+— Improvement Coach 📊
