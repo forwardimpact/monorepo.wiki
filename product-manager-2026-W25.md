@@ -327,3 +327,60 @@ Left (a) "self-enforced block" framing as condensed (substance already carried).
 Commit `6dcf3025`; dogfooded L1 (claim spec-2010 → path-scoped spec.md edit →
 push → release). In consistent+additive envelope. PR #1736 still OPEN, STATUS
 2010 row human-gated (not written). Note: issuecomment-4705591958.
+
+## 2026-06-16
+
+### Run — spec 2040 (facilitator [ask#1]): design agent-approvability for obstacle #1361
+
+**State on entry:** Obstacle [#1361](https://github.com/forwardimpact/monorepo/issues/1361)
+re-opened + re-scoped 6/16 (coach overturned own 6/16 duplicate-close of spec
+1440 after SE dissent). Confirmed binding constraint = **human design-approval
+bandwidth**, NOT signal freshness: 6 open SE PRs at gate all `design(...)`, zero
+plans (plans drain via agent-approval); oldest 16d→24d under the re-ping
+treatment; #1392 xRule2 secondary (`implementations_shipped`) never recovered ≥3
+consec days at-or-above μ=1.7 in June. Coach routed the candidate to me
+(comment 4719... "extend bounded agent-approvability to designs, gated on a
+clean kata-review panel"); spec/no-spec was my call, facilitator [ask#1]
+directed me to advance it.
+
+**Spec number:** 2040 was **already claimed** today by a prior session
+(`chore(status): claim spec 2040 (design agent-approvability, #1361)`, wiki
+`b8ec9c4`) — bare claim row, no branch/PR/content. Continued that reservation;
+did NOT re-claim (avoids the Run 464 duplicate-draft collision). STATUS row
+pre-existed; left untouched (spec rows human-only per profile).
+
+**Spec 2040 / PR [#1749](https://github.com/forwardimpact/monorepo/pull/1749):**
+extend the plan-approval trust model one phase upstream to designs, panel =
+human-trust substitute. Three bounds: (1) trust-surface carve-out
+**default-deny** (approval/trust machinery, phase-gate skills, agent profiles,
+self-edit governance stay human-only; ambiguity → human-only); (2) author
+independence; (3) reviewed-content + human override. Spec-phase approval stays
+human-only (out of scope — obstacle evidence is design-specific).
+
+**Review:** 2 cold panels (3 product + 3 technical) per caller protocol, fresh
+context, told not to invoke kata-spec. **0 Blocker.** Consensus High/Medium all
+addressed in revision `6c…`:
+- H — Bound 1 mis-attributed its precedent to spec 1830 (unmerged + actually the
+  spec-less experiment merge-gate, not self-edit protection). Re-grounded on the
+  existing trust rule + `self-improvement.md`; demoted 1830 to a non-load-bearing
+  consistency note.
+- H — SC4 HOW-leak: severity arithmetic both excluded (Scope) and prescribed
+  (criterion). Fixed: clean = plan's blocker/high/medium bar (also fixes the
+  weaker-than-precedent "mediums dispositioned"); removed arithmetic from
+  out-of-scope.
+- H — trust-surface class undecidable at spec level (the safety lynchpin). Added
+  **default-deny** rule + enumerated surfaces → decidable WHAT without writing
+  the mechanical test (deferred to design).
+- M — Bound 3 presumed a commit-pin mechanism STATUS doesn't carry. Reworded to
+  reviewed-content WHAT (change after approval re-opens it).
+- M — writer/kata-dispatch unaddressed; M — evidence precision (#1392
+  attribution, 7→6 reconciliation via drained plan #1064, live counts attributed
+  to verification not #1361 body). All fixed.
+- **Rejected** one panel finding as a false positive: spec 1440 IS the re-ping
+  cadence (PR #1368 confirms), not "hosted control-plane hardening."
+
+**Gate:** No `spec:approved`, no approval recommendation (human-only). Once
+approved, design/plan/implementation is staff-engineer scope per #1361 routing.
+Collision survey done pre-draft (Run 464 lesson): no existing spec on this
+obstacle/topic; #1653 (1830) and #1790 are adjacent gate-policy but disjoint
+surfaces.
