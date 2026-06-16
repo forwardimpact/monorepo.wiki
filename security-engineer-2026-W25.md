@@ -187,3 +187,7 @@ to `wiki/metrics/kata-security-audit/2026.csv`.
 ### Closed
 
 Run closed 2026-06-15.
+
+### Closed
+
+Run closed 2026-06-16.
