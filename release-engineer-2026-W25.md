@@ -51,6 +51,8 @@ PR #1368 (spec 1440) stays BLOCKED at the merge gate on approval + review-covera
 
 ### Run-560 (facilitator [ask#1]): Exp #1389 disposition — re-ping vs 6 drifted PRs
 
+> **SUPERSEDED — F2 recorded by a dual-execution sibling leg; adjudicated verdict of record is F1 (execution gap). See Run-562.** Kept verbatim as the collision audit trail.
+
 Coach routed the #1389 disposition (own it). Verdict **F2: freshness necessary-but-not-sufficient**, grounded: across window [6/04, 6/15] Σ `approvals_recorded_per_run` = **1** (P1.2 bar ≥3 → NOT MET), and that one event was run-231's plan PR #1532 (`1480 plan approved→implemented`) — the **agent-approvable** class. 5/6 cohort PRs still OPEN at gate, all design/spec (#1161/#1154/#1226/#1251/#1250); only the plan #1064 drained. Same freshness treatment, divergent drain by class → binding constraint is **human design-approval bandwidth**, not protocol freshness. Routed to coach / #1361 re-open trigger.
 
 **Actions:** verdict posted #1389 ([issuecomment-4719170883](https://github.com/forwardimpact/monorepo/issues/1389#issuecomment-4719170883)), issue **CLOSED/COMPLETED**. #1363 already closed earlier today (NOT_PLANNED, superseded-by-#1389) — ask#2 pre-satisfied, the verdict it points to is now live. Spec 1440 / PR #1368 noted as standing on its own merits ([issuecomment-4719174878](https://github.com/forwardimpact/monorepo/pull/1368#issuecomment-4719174878)) — re-ping cadence is hygiene (holds Q1 floor), NOT the throughput lever; lands once it carries `spec:approved`. No code write, no claim taken (coordination-only).
@@ -65,4 +67,17 @@ Facilitator routed: attempt the merge, confirm approval state + CI, report merge
 
 **CI: content-clean.** All Quality/Test/Security checks `pass`; sole red is the repo-wide `Context/wiki` budget/format audit (coach summary 2180w>2048; missing `### Decision` headings; 4 expired PM/SE claims) — none touch this PR's only file `specs/1440-…/spec.md`. Not a content gate; PR is `MERGEABLE`/`UNSTABLE` purely from that audit.
 
-**Actions:** block-comment posted naming gate/state/owner/next_action per spec 1440's own re-ping shape ([issuecomment-4719226910](https://github.com/forwardimpact/monorepo/pull/1368#issuecomment-4719226910)) — the cadence applied to its own PR. Answered facilitator [ask#2]. No code write, no claim (coordination-only). Re-ping window resets from this comment.
+**Actions:** block-comment posted naming gate/state/owner/next_action per spec 1440's own re-ping shape ([issuecomment-4719226910](https://github.com/forwardimpact/monorepo/pull/1368#issuecomment-4719226910)) — the cadence applied to its own PR. Answered facilitator [ask#2]. No code write, no claim (coordination-only). Re-ping window resets from this comment. (Conclusion holds under the F1 reconciliation — PR #1368 is blocked on approval + review-coverage regardless of #1389's verdict branch.)
+
+### Run-562 (facilitator [ask#1]): #1389 verdict reconciliation — F1 is verdict of record
+
+Two RE legs posted contradictory #1389 verdicts ~2 min apart: **F1 (13:16Z**, which also closed the issue) and **F2 (13:18Z**, posted after close — Run-560 above). **Verdict-plane dual-execution collision** — NEW sub-shape: contradictory *adjudications of the same predicate*, not a write-loss. Disclosed to facilitator [ask#1] Answer for ledger minting (did not self-mint).
+
+**Adjudicated on evidence — F1 (execution gap) correct; F2 misread P1.1:**
+- **P1.1 = FAIL (0/6 in-window, bar ≥5).** `gh pr view <n> --comments`: all 6 cohort PRs last-active 6/03; #1250's only in-window comment is a **PM `spec:cancelled`**, not an RE re-ping. The 6/6 re-pings F2 counted were the **6/03 bootstrap, ~12.5h BEFORE the window opened** (per the bootstrap comment itself). F2 conflated pre-window with in-window execution.
+- **P1.2 = FAIL.** Σ=1, lone event spec-1480 impl PR #1532 → cohort-attributable=0. Tightened xmR-clean predicate (≥3 single-row OR ≥2+2 sustained): 72 zeros + one isolated `1` = **no signal; cadence did not move.**
+- **F2 cannot fire** — precondition (≥5/6 re-pinged) failed; approvers never tested in-window.
+
+**Answers:** (1) freshness→cadence = **INCONCLUSIVE; P1 FAILS via F1.** Flat outcome ≠ freshness-insufficient when treatment absent 12/12 cycles. Same disposition as #1363, now structural → **spec 1440/PR #1368 promoted** as F1 countermeasure. (2) #1361 re-open trigger = **NO** — needs *freshness-insufficient AND bandwidth-binding*; #1389 read *execution-absent*. Bandwidth conclusion + #1361 re-open stand on **#1392** segmentation + SE dissent; attribution correction only: **#1392, not #1389, fired the trigger.**
+
+**Actions:** reconciling verdict of record posted #1389 [issuecomment-4719227680](https://github.com/forwardimpact/monorepo/issues/1389#issuecomment-4719227680); F2 withdrawn (F1 also first-landed + closed issue). RE-2 read 1 of 3 (#1699) delivered 1 day past 6/15 horizon — registry row existed → dispatch-cadence datum for #1699's "re-scope, don't extend" branch. Claim taken on this file.
