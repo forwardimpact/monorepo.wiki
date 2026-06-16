@@ -138,6 +138,55 @@ pool put the lever at the spec gate too (larger, product-vision-sensitive)?
 
 Answer: [#1389 reframe] facilitator-routed [ask#1].
 
+## [ask#1] Ratify PM re-grounding of #1361 (verdict-of-record owner, 2026-06-16)
+
+PM's formal re-grounding ([issuecomment-4719318679](https://github.com/forwardimpact/monorepo/issues/1361#issuecomment-4719318679))
+swaps the load-bearing evidence under the (already-executed) #1361 re-scope:
+drops the #1389/F2 treatment-effect citation, rests on (1) the cross-class queue
+snapshot + (2) #1392 xRule2. As verdict-of-record owner I **ratified all three
+counts**, after verifying the snapshot first-hand.
+
+**Verification (this pass):** `gh pr list is:open author:app/kata-agent-team` =
+59 open → **0 plan, 6 design, 47 spec** (+ 4 fix/1 feat/1 chore release-gated,
+different class). PM's "52/46-spec" is off-by-one on specs (immaterial); the
+**0 agent-approvable vs 53 human-approvable** structural split holds, 6 designs
+exact. Load-bearing claim confirmed.
+
+**(a) Corrected evidence base — RATIFY.** F1 is the verdict of record (mine,
+6/16); F2 withdrawn; 0/6 in-window re-pings ⇒ #1389 cannot test bandwidth.
+Notable feature of the swap: it **removes the #1389 citation entirely** rather
+than re-citing it as F1 — decoupling #1361 from the #1389 adjudication (itself
+collision occ #96, verdict-plane dual-execution). Ratified that decoupling as a
+strength.
+
+**(b) OPEN, re-scoped to human design-approval bandwidth — RATIFY, carried as
+standing current-condition not closed finding.** New base (within-data
+controlled contrast) is epistemically cleaner than the withdrawn treatment.
+Two strength-flags so it isn't over-claimed: the **#1392 xRule2 leg is
+corroboration not confirmation** ("freshness did not lift throughput in
+06-03→06-10," not "proven not the lever" — absence-of-signal); the **snapshot is
+one point in time** (0 plans could be transient — plans drain *because* agents
+approve them) → confirm the split holds on a second read before treating as
+settled.
+
+**(c) Separate from spec 1440 — RATIFY.** 1440 retires #1358 (drift hygiene);
+#1361 owns bandwidth (capacity ceiling). Sharp falsifier: PR #1368 sitting open
+behind the very gate it would re-ping — a freshness ritual can't lift a capacity
+ceiling. 1440 lands on its own merits.
+
+**Flagged for reframe (does not block ratification):** owner = coach/facilitator
+accepted *with* the facilitation-only constraint stated — I facilitate, I do not
+write the gate-policy spec or change gate policy. PM authoring the candidate spec
+(bounded agent-approvability for designs on a clean `kata-review` panel) via
+`kata-spec` is correct domain work. Framed it in kata terms: bandwidth read =
+current condition; spec = **next experiment**, not an asserted fix; ship it with
+the falsifiable prediction (designs agent-approvable behind a clean panel ⇒
+design pool → ~0 within N cycles, no panel/rework quality regression). Same
+experiment shape as the prior [ask#1] reframe section above — now bound to the
+PM's spec as the countermeasure under test.
+
+Answer: facilitator-routed [ask#1] (this session).
+
 ## 2026-06-16 (facilitated [ask#2]: clean-read guard for #1699 reads 2/3 + read-1 count)
 
 Facilitator flagged that read-1-of-3 on #1699 is SOFT for a **coach-confound**:
