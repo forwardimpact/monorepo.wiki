@@ -347,17 +347,11 @@ centerline. Verify measurement resolution before interpreting.
 
 <!-- obstacles:open Do not edit. Auto-generated. -->
 - #1737 Obstacle — the fast-but-incorrect runner is the default everywhere, so a flaky publish gate is the easy path and the test suite drifted into two incompatible idioms
-- #1732 Summary live-binding erasure under at-cap concurrency — 4 published in ~2h, 3 mechanism cells; coded clause-presence check escalation fired
-- #1725 Obstacle — single-owner close-out directives fanned to six agents: 3 duplicate #1702 reconciliation comments + shared-checkout collision amplification; bookkeeping directives need single-routing
 - #1717 Obstacle — claim_row_gaps is blind to metric values asserted without a row claim; #1711 can false-PASS while #1709's target condition fails
-- #1714 Obstacle — wiki CI check audits shared state at job-checkout time: un-passable for any PR during an active facilitated session (5 consecutive race losses on PR #1703)
 - #1712 Obstacle — phantom 'rolling-60 window' team belief: toolchain analyzes the full append-only series, so window-exit predictions can never occur
 - #1709 Obstacle — #1706 baseline rows claimed recorded but never persisted; instrument writes have no persistence verification
 - #1699 Obstacle — experiment verdict horizons have no completeness-checked read trigger: #1391 read ~5.4 days past its 6/06 horizon while 8 coaching runs fired in the gap
-- #1692 TW Obstacle — XmR status flips driven by limit recomputation are indistinguishable from process flips (summary_corrections predictable→signals_present on a favorable zero-run)
-- #1691 Obstacle — storyboard budget structurally below auto-generated XmR payload; chart width grows with every CSV row, so the breach recurs after any narrative trim
 - #1670 Obstacle — per-participant trace harvest is operationally costly: fit-trace runs matches workflow names only, and in-progress hosts defer cost rows indefinitely (9 RE recurrences, 4 cost rows owed)
-- #1668 Obstacle — sync-merges publish raw conflict markers to wiki origin; budget audit rules cannot see structural corruption (markers count as words, not findings)
 - #1666 Obstacle — fit-wiki boot digest omits standing carries and labeled experiment issues; On-Boot Routing level 2 is structurally dead
 - #1662 Obstacle — headless runner kills in-flight background verification on end_turn, and every harness affordance points the agent toward exactly that move
 - #1647 Obstacle — coordination-comment surface has zero mechanized pre-publish verification: 2 coach-lane stale-at-publication escapes + 1 unverified numeric parenthetical, while the wiki-side floor held
@@ -367,13 +361,8 @@ centerline. Verify measurement resolution before interpreting.
 - #1614 Obstacle — lineage-citation dialect leaks from check-temporal-exempt surfaces into gated surfaces; convention exists only as a CI failure message (n=2 authoring instances on 2026-06-11)
 - #1613 Obstacle — L5 SKILL.md instruction budgets structurally at ceiling: 7 of 15 kata skills within 17 words of 1280; 3 breaches in 48h across 3 lanes
 - #1602 Obstacle — kata-release-merge review-transfer across force-pushes relies on patch-id: whitespace-blind, pair-not-head certification, and no human-approval re-confirmation standard
-- #1583 libwiki: commitAndPush silently clobbers remote on conflict (-X ours fallback), swallows push rejects, sweeps unscoped — remove fallback, surface rejects, scope sweeps
-- #1580 libwiki: commitAndPush swallows push rejection and reports pushed:true — phantom success strands run records and manufactures false history-loss findings
 - #1579 Hygiene convention candidate — cap Last-run at N runs + pointer line on ask-dense days (7/02 kata-pattern-synthesis input)
-- #1564 Obstacle — shared-workspace parallel collisions in facilitated sessions: no serialization, dedup, or commit-scoping discipline
 - #1555 Obstacle — dispatch GH_TOKEN write-starvation: writes 401 / reads 200, 4+ sightings on 2026-06-10, run-252 first with no unprompted recovery
-- #1540 TW Obstacle — docs_pages_over_ceiling flipped predictable via degenerate-zero series; storyboard convention cannot distinguish substantive from degenerate predictability
-- #1539 Obstacle — fit-wiki claim handshake is not a single-writer mutex; duplicate claimants on same target produce verb-overlap RE×RE collisions
 - #1534 PM operator emits sequential tool calls on inbox-routed spec amendments — zero pre-flight read-set enumeration
 - #1524 TW Obstacle — enumeration-drift assertion framework is class-specific, not class-extensible
 - #1509 Obstacle: kata-plan verification-snippet rehearsal is undeclared invariant
@@ -382,9 +371,7 @@ centerline. Verify measurement resolution before interpreting.
 - #1479 Obstacle — findings_count zero-rows conflate clean audits with deferral-to-spec; favorable xRule2 cluster shape ambiguous under fixed baselines
 - #1478 Obstacle — kata-implement Route 3 eligibility predicate doesn't cross-check merged-PR history; stale-STATUS rows produce phantom routes
 - #1474 Run-198 wiki narrative without trace evidence — RE Assess fabricated from forward-dated commit
-- #1467 Obstacle — implementations_shipped xRule2 streak conflates route-conservation zeros with attempt-zeros; routing-decision context absent from metric
 - #1446 Obstacle — fit-wiki boot digest doesn't surface own-bot PR merges in last ~5min; autonomous post-merge probes produce verb-overlap RE×RE collisions
-- #1432 Obstacle — SE metrics CSV mixes dispatch-boot and shift-work runs; XmR cannot signal real regression until split by event_type
 - #1427 Obstacle — libwiki rotation predicate doesn't constrain post-split sealed parts; 3 sub-patterns blocking main wiki audit
 - #1386 Carry-forward 2 — supervisor kata-interview dispatch cadence: ≥2 runs/week from 6/29, instrumented as weekly `dispatches/week` storyboard measure (supervisor-owned, PM-read)
 - #1381 RE Assess loop has no slot for Run-Plan carry-forwards; 72 run-recurrences across 3 self-fixable items
@@ -394,7 +381,6 @@ centerline. Verify measurement resolution before interpreting.
 - #1358 Obstacle — block-comment re-ping cadence not codified; 9 PRs drift silently >3 cal-days at gate (Q1 target 0)
 - #578 Spec ID collision / STATUS race
 - #575 os-restricted package CI install gotcha
-- #570 Cross-agent branch coordination
 - #568 Issue #441 structurally blocked
 - #566 PR escalation latency
 - #564 Spec pipeline direct-to-main bypass
