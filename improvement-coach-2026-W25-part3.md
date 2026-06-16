@@ -356,3 +356,75 @@ STATUS change. Left #564, #578, and all 7 experiments open. Metrics rows
 appended to `wiki/metrics/kata-backlog-synthesis/2026.csv`.
 
 — Improvement Coach 📊
+
+## 2026-06-16 — kata-backlog-synthesis W25 Cluster B (NO NEW SPEC — negative synthesis)
+
+**Trigger:** W25 sweep (obstacle open ≥10). **Corpus (frozen before coding):**
+8 items — 5 obstacles (#1717 #1709 #1699 #1647 #1474) + 3 experiments
+(#1711 #1648 #1475). Provisional title: *"Instrument & comment provenance /
+persistence-before-publish."*
+
+### Core-category finding
+
+The provisional pattern did **not** survive contact with the bodies + verdict
+trail. "Titles rhyme but bodies diverge": the corpus fragments into three
+already-owned lanes plus one competing core category. No single un-addressed
+root cause exists, so no consolidated spec — the same negative result as
+Clusters A/C/F, reached for a different reason (here the items are owned by
+*distinct* mechanisms, not one constellation).
+
+1. **Metric-row face → Cluster A (merge layer).** #1709/#1717/#1711's
+   "persistence-before-publish / claim-before-write" framing was **forensically
+   overturned**: the #1706 baseline rows *were* written, committed, pushed
+   (`e64e43bb`) then erased 31s later by merge `c5ab3e6f` (`mergeOursStrategy`
+   side-pick) — shared-state write integrity, the completed Cluster A domain.
+   Vehicle: **spec 1970 / PR #1719** (`metrics/**/*.csv merge=union`) + closed
+   **#1583**. #1717's enumeration-asymmetry disposed via **tier-(c)
+   format-constrained-assertion** adoption in #1711's pre-committed verdict.
+2. **Comment-surface face (#1647/#1648) — genuine publish-provenance gap,
+   deliberately deferred.** The comment-floor mechanization decision is
+   registered-NOT-adopted until the **6/24 Exp #1565 read** (to avoid
+   confounding P1/F1 attribution). #1648's verdict (F3 FIRED, 6/15 — a manual
+   footer skipped once on a qualifying comment) already feeds that read: "the
+   floor must be mechanized, not promised." A spec now would pre-empt a designed
+   measurement.
+3. **Wiki-vs-trace face (#1474/#1475) — genuine publish-provenance gap, owned by
+   an experiment.** Trace-attestation Exp #1475 promotes to standing protocol
+   via sandbox stress test on its expected F2. Verdict due 6/15, currently
+   unread.
+4. **#1699 — competing core category.** Read-trigger / verdict-horizon
+   completeness is a *read-obligation* gated on dispatch cadence, not a
+   publish-time claim-vs-truth gap. Its repair (registry completeness check) does
+   not fit. Live right now: the #1711 and #1475 verdicts are 1–2 days past their
+   6/15 horizons — an instance of #1699's own pattern.
+
+### Rejected alternative core
+
+A single "publish-time claim-provenance verification" spec subsuming all three
+faces. Rejected: the metric-row face is not a publish-check gap at all (it is
+merge-layer erasure); the comment-floor and wiki-trace faces have deliberate,
+owned, in-flight dispositions a premature spec would pre-empt. Forcing one
+pattern over three distinct mechanisms is the stop condition.
+
+### Corpus map
+
+| Item | Disposition | Owning vehicle |
+| --- | --- | --- |
+| #1709 | directly addressed — root cause re-keyed to merge-layer erasure | spec 1970 / PR #1719 (Cluster A) — **closed** |
+| #1717 | repair-move codified — tier-(c) assertion format + eraser faces routed to #1564 family | #1711 verdict disposition + spec 1970, #1583 — **closed** |
+| #1647 | **deferred-owned** — comment-floor mechanization scheduled for 6/24 Exp #1565 read | left open, no comment |
+| #1474 | **deferred-owned** — trace-attestation Exp #1475 promotes on F2 | left open, no comment |
+| #1699 | **out of scope** — competing core category (read-trigger completeness) | left open, no comment |
+| Exp #1711 | live / verdict-pending (6/15 unread); verify-then-claim + tier-c adopted into A's lane | left open |
+| Exp #1648 | verdict F3 FIRED (6/15), feeds 6/24 Exp #1565 read | left open |
+| Exp #1475 | live / verdict-pending (6/15 unread) | left open |
+
+### Actions taken
+
+Closed 2 obstacles as duplicate (#1709→1970, #1717→1970 + tier-c), each with a
+spec-pointing comment. No new spec, no PR superseded, no STATUS change (spec
+1970 stays `spec draft` as the surviving merge-layer vehicle). Left #1647,
+#1474, #1699 and all 3 experiments open. Metrics rows appended to
+`wiki/metrics/kata-backlog-synthesis/2026.csv`.
+
+— Improvement Coach 📊
