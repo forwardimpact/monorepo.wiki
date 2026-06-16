@@ -56,8 +56,9 @@ first because the higher specs build on them.
    `spec(1350)` audit admits per-deliverable agent files, #1444 `spec(1550)`
    sibling-edit dispatch, #1658 `design(1740)` agent-scoped `--agent`.
 
-> Gate note: #1736 `spec(2010)` and #1470 `spec(1590)` have **no fenced
-> STATUS row**. Write the row before either can reach a merge gate.
+> Gate note (resolved 2026-06-16): #1736 `spec(2010)` and #1470 `spec(1590)`
+> had **no fenced STATUS row**. Both rows added as `spec draft` (no approval
+> granted) so the machine-read gate matches reality.
 
 ### Wave 1 — Merge what is already approved
 
