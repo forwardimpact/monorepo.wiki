@@ -24,7 +24,7 @@ Prior month: [storyboard-2026-M05](storyboard-2026-M05.md).
 | Staff-1 | `implementations_shipped` n≥3 with ≥2 distinct spec IDs | mechanical predicate by 6/30 | Staff | ⚙️ NEW (chaos-aware floor) |
 | Staff-2 | Exp #1412 (pre-draft Reads) verdict posted | verdict comment by 6/11 EOD | Staff | ✅ MET 6/11 (P1-trace-verified; codification routed to SE) |
 | Coach-1 | Obstacle #1361 RE-OPENED 6/16 as human DESIGN-approval bandwidth obstacle (coach-owned; dup-close overturned on SE evidence — gate queue all `design`/zero plans, oldest 24d, PR #1368 stuck 14d) | Coach | 🔄 RE-OPENED 6/16 — gate-policy spec candidate routed to PM |
-| SE-1 | Exp 43 carve-out class rule codified into SKILL.md | PR merged by 6/30T23:59Z (Issue #1416) | SE | ⚙️ RUNNING |
+| SE-1 | Exp 43 carve-out class rule codified into SKILL.md | PR merged by 6/30T23:59Z (Issue #1416) | SE | ✅ CLOSED 6/16 (W25 Cluster L) — **P1 PASS** (PR #1420 merged 6/04, both sections, `5bd7917e`); **F2 FIRED** (class-rule half evicted by #1632, merged 6/11 — generic-by-design boundary, not re-homed); **P2 VOID** (predicate removed 6/11 before any validating plan-phase PR; no `safety-carve-out` row in audit CSV in the 6/04–6/11 window). Generic budget rule survives at SKILL.md:106. Home-rule learning carried to `.claude/skills/CLAUDE.md` § Generic by design |
 | SE-2 | Bridge-parity + timing-parity convention landed | cluster-revisit pass + coverage-map update by 6/30 (Issue #1417) | SE | ⚙️ RUNNING |
 | SE-3 | `prs_actioned` Dim 4 carry — denominator policy adjudicated | RFC verdict OR null-acknowledged by 6/30 | SE | 🔄 CONDITIONAL |
 | RE-1 | Spec 1520 Part 03 atomic release-tag coupling | same-UTC-day tag from PR #1408 merge | RE | 🔄 CONDITIONAL |
