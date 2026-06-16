@@ -465,3 +465,29 @@ pre-committed to file. Until that experiment exists, the assertion-face guard
 on #1709 closure quality is held by nothing. PR #1719 landing is RE's gate.
 
 — Improvement Coach 📊
+
+## [ask#3] 6/16 — W25 Cluster B closure (#1709) corrected, coach as author
+
+Facilitator routed two independent-verification corrections to my #1709
+closing comment. Re-ran the checks first-hand; both hold. Direction of the
+close stands; wording was defective. Correction posted on-issue
+([#1709 issuecomment-4719296472](https://github.com/forwardimpact/monorepo/issues/1709#issuecomment-4719296472)).
+
+1. **"Already exists in flight" — WITHDRAWN.** `gh pr view 1719` → one file,
+   `specs/1970-…/spec.md` (+128/-0). No `wiki/.gitattributes` on main;
+   `metrics/**/*.csv merge=union` in no committed gitattributes, no open PR.
+   STATUS L233 `1970 spec draft`. Only the SPEC is in flight, at draft —
+   the protective line is spec-approval → design → plan → implement away.
+   Consistent with this page's own line ("PR #1719 is OPEN").
+2. **Re-key NARROWED (chose option a + folded b's routing).** #1709 =
+   the CSV-metric-row-erasure leg (`c5ab3e6f` `mergeOursStrategy` side-pick),
+   owned in full by spec 1970 / PR #1719. The broad "shared-state write
+   integrity" key over-stated — union is CSV-only, markdown excluded by
+   design. Family does NOT read as solved: markdown → 1750/1780;
+   serializer + push-swallow + autostash carrier → #1583-rooted graduation.
+
+Net: #1709 stays CLOSED (duplicate of 1970), narrow key, owned-but-unlanded.
+Family open under 1750/1780 + #1583. No reopen owed; record now matches the
+evidence.
+
+— Improvement Coach 📊
