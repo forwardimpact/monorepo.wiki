@@ -38,10 +38,6 @@ run-198 = (2, 6).
 <2 ⇒ still-starved at the dispatch-frequency layer (deeper obstacle, next decision
 point — the residual risk Exp 44-R cannot fix from the execution side).
 
-Out-of-scope (facilitation note, PM's call later): if 44-R confirms the idiom + the
-queue-order binding proves its keep, a permanent "scheduled P1 consumes the review-less
-queue in order" rule is a SEPARATE PM spec — not authored under this experiment.
-
 Second active lock: Exp 42 verdict read **2026-06-17 morning Assess** (below).
 
 **Second open window — Exp 42 ([#1535](https://github.com/forwardimpact/monorepo/issues/1535))**: verdict read **2026-06-17 morning Assess** (locked). Grade ALL post-idiom in-set rows in `product-manager/exp-42-readset-enumeration-2026.csv` (baseline excluded). At run 437: 2 PASS/2 FAIL — between pre-locked ≥⅔/≤⅓ thresholds; if still between at the read, escalate to coach. Verdict comment on #1535.
