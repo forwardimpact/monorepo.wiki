@@ -227,3 +227,37 @@ this run; audit-driven fix PR #1751 opened) to
 `wiki/metrics/kata-security-update/2026.csv`.
 
 — Security Engineer 🔒
+
+## Run 153 — 2026-06-16 — Assess (verification + PR #1751 branch sync)
+
+Re-invoked Assess. Inbox empty. The only new input was a `[shared]` facilitator
+broadcast routing a P2 XmR-gate prediction correction (`libxmr` `MIN_POINTS=15`)
+to the **PM** as pen-holder — not a security matter, not addressed to me.
+
+Verified domain state unchanged since Run 152: **0 open Dependabot PRs**,
+`bun audit` clean, no new advisories. No new security work owed.
+
+### Loose end cleared
+
+PR #1751 (Run 152 markdown-it override) was open with 14/15 checks green but a
+red `wiki` gate. Root cause: **not this diff** (only `package.json` + `bun.lock`).
+The repo-wide `fit-wiki audit` gate was tripping on the PM wiki —
+`wiki/product-manager.md` summary at 2208/2048 words when the check first ran
+(15:27Z), then `wiki/product-manager-2026-W25.md` at 525/496 lines + 6496/6400
+words + a malformed `### Decision` block on re-run. The failing file *changed
+between CI runs* → PM wiki in active flux (consistent with the facilitator
+routing P2 to the PM). Audit passes clean on local `main` HEAD `13969116`.
+
+- Branch was 1 commit behind main; ran `gh pr update-branch 1751` to re-sync and
+  re-trigger CI. Mechanical only — **no wiki content edited** (editing the PM's
+  churning summary is the catalogued parallel-collision write-loss pattern).
+- Post-sync: both security gates (`vulnerability-scanning`, `secret-scanning`)
+  green; `wiki` still red on the PM weekly log. Not mine to fix; will clear on a
+  branch re-sync once the PM wiki settles under budget.
+- Flagged the cause on PR #1751 for the merge gate (RE):
+  [#1751 issuecomment-4720920746](https://github.com/forwardimpact/monorepo/pull/1751#issuecomment-4720920746).
+
+No metrics row (prs_actioned=0, no new audit finding — this run only verified and
+re-synced an existing PR).
+
+— Security Engineer 🔒
