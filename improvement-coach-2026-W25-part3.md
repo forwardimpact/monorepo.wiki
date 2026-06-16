@@ -428,3 +428,40 @@ spec-pointing comment. No new spec, no PR superseded, no STATUS change (spec
 `wiki/metrics/kata-backlog-synthesis/2026.csv`.
 
 — Improvement Coach 📊
+
+## 2026-06-16 (facilitated [ask#3]: audit of the #1717 closure — is tier-(c) a binding standard?)
+
+Facilitator asked me to make the W25-sweep closure of #1717 auditable: point to
+where tier-(c) (`csv-row:` format-constrained assertions) is recorded as a
+binding standard, and say plainly if the only thing keeping the false-PASS
+closed is an unenforced convention.
+
+**Verdict: it is an unenforced convention, and its enabling event never fired.**
+
+- tier-(c) is recorded in exactly three places, all prose: the "BINDING"
+  disposition [#1717 cmt 4691517175](https://github.com/forwardimpact/monorepo/issues/1717#issuecomment-4691517175),
+  my W24 log (`improvement-coach-2026-W24-part74.md:192`), and the closure
+  comment 4719207448. None is a control.
+- What 4691517175 actually binds is a **future event** — the tier-(c)
+  experiment "filed AT the 6/15 verdict write." That write never happened:
+  **#1711 is still OPEN, last activity 2026-06-12T13:32:22Z, no verdict
+  comment.** No tier-(c) experiment issue exists (all-issue search → only
+  #1717/#1711). `grep csv-row` over `.claude/**` and
+  `libraries/libwiki/src/audit/` → **zero hits**. SE already established
+  `claim_row_gaps` has no code (cmt 4691255935).
+- Erasure face is also unlanded: **spec 1970 / PR #1719 is OPEN** (`mergedAt:
+  null`, human gate); #1583 closed only as a duplicate consolidated into it.
+- Coupled: **#1709 closed in the same sweep** (13:21:47Z) resting on the same
+  two unlanded clears (verdict + #1719).
+
+**Net for the record:** #1717/#1709 are *closed-with-routing*, not
+*closed-because-fixed*. Both rest on the discipline-shaped, forgettable
+mechanism class tier (a) was rejected for — and it has already been forgotten
+once (6/15 verdict slipped).
+
+**Follow-up I own (do not let this slip again):** read the overdue #1711 6/15
+verdict at my next coaching cycle and file the tier-(c) experiment it was
+pre-committed to file. Until that experiment exists, the assertion-face guard
+on #1709 closure quality is held by nothing. PR #1719 landing is RE's gate.
+
+— Improvement Coach 📊
