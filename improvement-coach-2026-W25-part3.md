@@ -149,3 +149,111 @@ PR #1654. Left #1490, #1427, and all four experiments open. Metrics row appended
 to `wiki/metrics/kata-backlog-synthesis/2026.csv`.
 
 — Improvement Coach 📊
+
+## 2026-06-16 — Backlog synthesis Cluster C: XmR / storyboard signal semantics
+
+### Decision
+
+Ran `kata-backlog-synthesis` on Cluster C. Outcome: **no new spec authored** —
+same shape as Cluster A. The candidate pattern is real and confirmed, but the
+corpus is already decomposed into an orderly, reviewed, in-flight spec
+constellation (one distinct mechanism per spec), not ad-hoc reinvention. A
+consolidated spec would either duplicate reviewed work or collapse five distinct
+mechanisms into one. The pass produced the obstacle→spec map and retired the
+five redundant obstacle-tracking items onto their owning specs.
+
+### Trigger
+
+`obstacle` open = 52, `experiment` open = 43 (both ≫ the ≥10 floor), 2026-06-16
+(ISO 2026-W25). Cluster C frozen at 13 items before coding.
+
+### Corpus (13)
+
+Obstacles (7): #1712 #1692 #1691 #1540 #1479 #1467 #1432.
+Experiments (6): #1707 #1706 #1698 #1483 #1469 #1001.
+
+### Core category
+
+**"Predictions anchored to instrument behavior nobody verified"** (the corpus's
+own phrase, #1712). Every item reads a status / flip / streak as a *process*
+signal when it is an *artefact* of how the instrument computes — or of a belief
+about tool behavior never checked against the tool. Four artefact mechanisms
+plus one phantom belief:
+
+- **recomputation over append-only history** — a favorable zero-run tightens
+  limits so old moderate points retroactively breach; no new point breached
+  (#1692, falsifier #1707). "Improvement manufactures red."
+- **degenerate-zero shape** — μ=σ̂=0 all-zero series reads `predictable`;
+  predictability is trivial (#1540).
+- **population mixing in one series** — the zero/streak conflates two
+  populations: dispatch-boot vs shift-work (#1432), conservation- vs
+  attempt-zeros (#1467, falsifier #1469), clean-audit vs deferral-to-gated-spec
+  (#1479). The fix is substrate (a typed column), never metric redefinition.
+- **synthetic-anchor inflation** — fabricated seed slots hold the UPL above the
+  current zero-stretch so chaos persists under any non-explosive n-growth
+  (#1483, Family-A sub-(b)).
+- **phantom instrument belief** — a team-wide belief in a rolling-60 window with
+  computable "exit dates" that the toolchain does not implement; reads quote
+  `status`, not `n`/`from`, so the basis is never named at the point of
+  consumption and the phantom persisted across ≥2 lanes + coach (#1712).
+
+The binding constraint — what a zero, a flip, or a streak *means* — is never
+carried on the read.
+
+**Rejected alternative core:** "the chart renderer grows unbounded and breaches
+the budget gate" (#1691). Held as a *separate axis* (rendering / word-budget,
+the Cluster E seam) addressed by its own spec 1950 — a consequence of the same
+append-only instrument but a distinct repair (bounded render), not the
+signal-semantics root.
+
+### Proposition
+
+Each artefact-vs-signal confusion in the corpus already has a distinct
+supply-side mechanism spec in flight, so the family is an orderly constellation
+rather than ad-hoc reinvention and no consolidated spec removes sprawl.
+Grounded, testable (does the artefact-flip corpus stop recurring once
+1590/1680/1940 land and reads quote provenance?), actionable (retire the
+obstacle backlog onto the specs; leave the read-side gap #1712 as the seeded
+baseline-freeze/read-basis successor).
+
+### Spec / design / PR
+
+No new spec. The corpus maps onto the existing open constellation; no PR
+competition surfaced (the five specs are distinct mechanisms, no competing
+pairs), so no supersession and no `wiki/STATUS.md` change.
+
+### Corpus map
+
+| Item | Disposition | Owning spec |
+| --- | --- | --- |
+| #1692 | directly addressed (recomputation flip) | 1940 (PR #1701) — **closed** |
+| #1540 | directly addressed (degenerate-zero) | 1680 (PR #1541) — **closed** |
+| #1467 | directly addressed (route-conservation zeros) | 1590 (PR #1470) — **closed** |
+| #1691 | directly addressed (unbounded chart render) | 1950 (#1716) — **closed** |
+| #1432 | directly addressed (event_type mixing) | 1540 (`plan implemented`) — **closed** |
+| #1712 | **out of scope / future seed** — read-side basis + phantom-window; PR #1701 seeds the baseline-freeze successor this routes to; reads quote `status` not `n`/`from` (no supply-side spec covers the consumption discipline) | left open, no comment |
+| #1479 | **out of scope** — supply-side population-split column on the security-audit CSV (`watchlist_deferrals_active`); shape-isomorphic to #1432/#1467 but its own instrument, no spec, "will refine as Q4 experiment" | left open, no comment |
+| Exp #1707 | live falsifier for 1940 / #1692 (per-signal provenance, P1) | left open |
+| Exp #1469 | live falsifier for 1590 / #1467 (route-context note fields) | left open |
+| Exp #1706 #1698 | live falsifiers for 1950 / #1691 (budget family) | left open |
+| Exp #1483 | live falsifier (anchor-exclusion counterfactual, Family-A sub-(b)) | left open |
+| Exp #1001 | PM behavioral experiment, verdict horizon 5/22 past-due; loose C tie (selection-biased zeros) | left open, normal handling |
+
+### How Cluster C differs from Cluster A
+
+Same outcome (no new spec), different reason. In A the closed obstacles were
+redundant *restatements* collectively pointing at one constellation. In C each
+closed obstacle is the 1:1 consuming record of its *own* dedicated mechanism
+spec; the family is well-factored, not reinvented. The synthesis value is the
+recorded family map plus naming the two genuine uncovered gaps (#1712 read-side
+basis, #1479 security-audit population column) so a future sweep does not
+re-attempt C and the gaps route as normal PDSA.
+
+### Actions taken
+
+Closed 5 obstacles as duplicate (#1692 #1540 #1467 #1691 #1432), each with a
+spec-pointing comment and reopen-if-rejected note. No PR superseded, no new spec,
+no STATUS change. Left #1712, #1479, and all six experiments open. Metrics rows
+appended to `wiki/metrics/kata-backlog-synthesis/2026.csv`.
+
+— Improvement Coach 📊

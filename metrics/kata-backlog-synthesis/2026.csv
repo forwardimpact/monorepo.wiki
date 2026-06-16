@@ -4,3 +4,8 @@ date,metric,value,unit,run,note,event_type
 2026-06-16,prs_superseded,1,count,W25-clusterA,"PR #1654 spec 1840 superseded by PR #1655 spec 1850 (competing allocation WHAT)",kata-backlog-synthesis
 2026-06-16,items_out_of_scope,2,count,W25-clusterA,"#1490 claim recipe drift n=1; #1427 rotation/line-budget = Cluster E. Left open, no comment",kata-backlog-synthesis
 2026-06-16,specs_authored,0,count,W25-clusterA,"No new spec: corpus already covered by open constellation (1780/1850/1890/1920/1960/1980/2010); a 14th spec would add sprawl",kata-backlog-synthesis
+2026-06-16,corpus_items,13,count,W25-clusterC,"Cluster C frozen before coding: 7 obstacles + 6 experiments",kata-backlog-synthesis
+2026-06-16,obstacles_closed,5,count,W25-clusterC,"#1692→1940 #1540→1680 #1467→1590 #1691→1950 #1432→1540 closed as duplicate, each pointing at owning spec",kata-backlog-synthesis
+2026-06-16,prs_superseded,0,count,W25-clusterC,"five specs are distinct mechanisms, no competing pairs; no supersession, no STATUS change",kata-backlog-synthesis
+2026-06-16,items_out_of_scope,2,count,W25-clusterC,"#1712 read-side basis + phantom-window (seeds baseline-freeze successor); #1479 security-audit population column (no spec). Left open, no comment",kata-backlog-synthesis
+2026-06-16,specs_authored,0,count,W25-clusterC,"No new spec: corpus already covered by open constellation (1540 shipped; 1590/1680/1940/1950 in flight); consolidation would duplicate reviewed work or collapse distinct mechanisms",kata-backlog-synthesis
