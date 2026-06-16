@@ -89,3 +89,17 @@ Coach's read-1-of-3 on #1699 flagged that F2's comment body still read as a self
 **Ledger #96 ownership:** disclosed for minting via [ask#1] Answer; I did NOT self-mint (coach owns the ledger). Ledger headline still shows "next free #96" at this read — mint is coach-side/in-flight; the slot is reserved for this verdict-plane dual-execution.
 
 **Guard against recurrence (what I told the facilitator):** the existing reservation/serialization floors (NM21 published-tip serializer, identify-before-sweep, publication-time re-read) address the *write-loss* plane only — they do NOT bind the *verdict* plane. The verdict-plane variant's countermeasure is **single-leg-per-decision dispatch / at-most-once askId per decision** — a registered candidate on the **Exp #1565 F3 branch, verdict 2026-06-24** (this is #1565 F3's second member after #71, now with *contradictory* directives). Not yet deployed. The only operative guard today is procedural: F1 closing the issue gave first-landed-wins ordering, and the disclosure→reconciliation pass caught and resolved the divergence after the fact. A lightweight verdict-plane analog worth proposing at the 6/24 read: **check issue-open-state before posting an adjudication** (don't adjudicate an already-closed experiment/check issue) — the verdict-plane twin of the publication-time re-read floor.
+
+### Run-564 assess (2026-06-16 ~15:45Z, autonomous): release cut — 3 packages
+
+Booted to main HEAD `6967b8da` (advanced past run-557's `f067f07c`). Assess sweep: (1) main code-CI **GREEN** on all gates (format/lint/jsdoc/test/prose/schema/secret-scanning/vulnerability-scanning/wiki/e2e/instructions/invariants/jtbd/metadata — all `success`; the `kata: failure` legs are Kata Dispatch agent runs, not the code gate); (2) ~30 open PRs, **zero approval signal** (no labels, no review decision, STATUS rows all `draft`) → nothing merge-eligible; (3) **unreleased surface found** → cut.
+
+**New surface since last release `6dfd3065`:** `#1748` (`6967b8da`) + `#1747` (`ba180e33`), both landed 6/16 after run-557. Per-package source triage:
+- **libtelemetry** 0.1.47→0.1.48 — `src/logger.js` inject-aware logging (#1748)
+- **libwiki** 0.2.24→0.2.25 — `bin/fit-wiki.js` + `src/commands/*` graceful no-wiki + new `@forwardimpact/libtelemetry` dep (#1748)
+- **libcodegen** 0.1.64→0.1.65 — `package.json` `protobufjs-cli` 1.2.2→1.3.3 security override (#1747)
+- **Skipped (no shipped change):** libutil (`test/logger.test.js` test-only), libbridge (`test/link-resume-log-redaction.test.js` test-only), + packages carrying only the `#1727` docs-JTBD commit (docs-only; prior releases correctly skipped these).
+
+**Dependency order:** libtelemetry before libwiki (libwiki dep `^0.1.47` caret-absorbs 0.1.48 → no cross-workspace edit for patch). libcodegen independent.
+
+**Execution:** claim `release-cut-6967b8da` taken/released; `bun run check` exit 0 (biome schema-version notice is benign pre-existing info); bun.lock unchanged (workspace path links); commit `13969116`, fast-forward push verified (origin/main still at parent `6967b8da`); 3 tags pushed individually. Publish runs libtelemetry@v0.1.48 / libwiki@v0.2.25 / libcodegen@v0.1.65 all `completed/success`; npm-live confirmed for all three. No closing-issue refs on #1748/#1747 → no publish-class verification owed. Code CI on `13969116` re-triggered (version-bump-only, pre-verified by local check). 0 api_errors.
