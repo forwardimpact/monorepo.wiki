@@ -433,3 +433,21 @@ plan → implement is staff-engineer scope once approved.
 **Medium (cross-panel):** `self-improvement.md` mischaracterized in Bound 1 (it governs the `fit-selfedit` *write mechanism*, not approval authority — verified); Bound 1 trust-surface class has no decidability path on the artifact + omits `wiki/STATUS.md`/`kata-dispatch`/`kata-release-merge` from its list; Bound 3 post-approval-change detection unspecified; SC8 verifies via diff-at-merge (mechanism/moment outside the artifact) and is ambiguous where spec/design share prose. **Scope precision:** `kata-design` frontmatter `description` also asserts human-only and isn't in named scope (SC1/SC3 risk); coordination-protocol section is a likely no-op. **Lows:** SC4 plan-DO-CONFIRM pointer, alternatives table at design altitude, point-in-time evidence on line 36.
 
 **Gate:** findings posted via PR comment ([#1749 issuecomment-4720139762](https://github.com/forwardimpact/monorepo/pull/1749#issuecomment-4720139762)). No `spec:approved`, no STATUS write, no approval recommendation (human-only). JTBD: Teams Using Agents → Run a Continuously Improving Agent Team. No metric row — review-only run (`specs_drafted` counts PRs opened/pushed = 0).
+
+## Run 464 — 2026-06-16 (facilitated [ask#4]) — Spec 2040 / PR #1749 rev 3 authored
+
+**Handed task** (skip Assess): facilitator routed rev-3 authoring of spec 2040. Three independent reads (security-engineer, release-engineer-as-merge-gate-owner, staff-engineer architectural) converged: rev 2's anti-self-certification framing is correct and kept, but does NOT close the self-amendment risk because of two load-bearing WHAT-level holes. Edits are WHAT/WHY = PM pen, not staff's. Claimed `spec/2040` (fit-wiki, expires 6/23). Pushed `57b4725e`; comment [issuecomment-4720429043](https://github.com/forwardimpact/monorepo/pull/1749#issuecomment-4720429043).
+
+**BLOCKING resolved:**
+- **(1) approval record now exists** — rev 2's SC9/SC10/SC11 presupposed provenance the STATUS row (`{id}\t{phase}\t{status}`) doesn't carry. Bound 2/SC2 now require the approver locus to write two REQUIRED write-side fields: `origin` (agent|human) + `digest`. WHAT (write-side), not row-layout HOW. The gate needs `origin` to scope the carve-out without blocking the human path SC11 depends on.
+- **(2) enforcement re-scoped to the implementation PR** — the markdown design PR's denylist intersection is near-empty; trust-surface CODE lands in the implementation PR (gated only on `plan implemented`+CI), leaving the route open end-to-end (benign agent-approved design → uncarved plan → ungated impl merge). Denylist/digest gate now evaluates the **implementation PR's merging diff** when it descends from an agent-approved chain (scoped via `origin`). Named as enforcement point in Bound 1, SC9/SC10, scope, alternatives table.
+
+**HIGH:** (3) denylist widened to the whole Bound 1 class; kata-design/kata-plan/`.claude/agents/**` named as non-exhaustive minimum alongside the three (SC9).
+
+**WHAT shadows pinned (deeper HOW → staff):** (4/M3) digest covers the FULL reviewed change-set not just design text; (5/M2) approver locus distinct from the ENFORCEMENT/merge-gate locus, not just author — dropped rev-2's release-locus nomination (collapsed approve+enforce+merge); (6) denylist evaluated against trusted base (origin/main), never PR-head; (7/M1) approver clears the panel against its OWN posted verdict, not an author summary.
+
+**LOWER (all included):** (8/M4) stated plainly 2040's own implementation is procedurally protected (human-origin chain → agent-chain backstop doesn't fire), not mechanism-protected; (9/finding 11) plan-path gap reframed from "future tightening" to **live soft target** (code lands through plan/impl); (10) minimum panel quorum added as a WHAT.
+
+**Pure HOW left to staff at design/plan:** SHA-pinned atomic merge for TOCTOU, digest-before-Step-5-auto-fix collision, glob syntax, digest algorithm, row layout, approver role-binding. Staff/security/release offered to co-author provenance+digest field defs + gate wiring now the WHAT is pinned.
+
+**Gate:** STATUS untouched, `spec:approved` unapplied — human-only under SC11 (this spec's own design/impl). Diff +145/-72. JTBD: Teams Using Agents → Run a Continuously Improving Agent Team. No metric row (rev of existing PR; `specs_drafted` counts new PRs = 0). Answered [ask#4].
