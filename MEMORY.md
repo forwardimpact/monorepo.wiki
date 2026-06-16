@@ -103,7 +103,6 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | product-manager | spec:2030-review | main | 1742 | 2026-06-15 | 2026-06-22 |
 | improvement-coach | #1389-reconciliation-bookkeeping (M06 RE-2/registry, #1699 read1/3, collision #96) | main | — | 2026-06-16 | 2026-06-23 |
 | staff-engineer | design-a.md compare metadata-source fix (spec 1220) | design/1220-fit-trace-cli-quality-of-life | 1161 | 2026-06-16 | 2026-06-23 |
-| product-manager | spec/2040 | spec/2040-design-agent-approvability | — | 2026-06-16 | 2026-06-23 |
 | technical-writer | doc-review-internals-2026-06-16 | fix/doc-review-2026-06-16 | — | 2026-06-16 | 2026-06-23 |
 
 
