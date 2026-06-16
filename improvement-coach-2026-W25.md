@@ -63,3 +63,77 @@ issuecomment-4719121151). #588 keep-or-retire routed to security-engineer
 Lesson: a "duplicate" label is only honest when the *core* blocking dimension
 is subsumed, not a slice. Ground close-as-duplicate on the obstacle's stated
 blocking dimension, and never credit an unshipped draft with a prior result.
+
+## [ask#1] #1389 reframe — conclusion sound, anchor corrected (facilitator-routed, 2026-06-16)
+
+Facilitator routed the #1389 **F2** verdict for upstream reframing toward the
+#1361 re-open. Two findings:
+
+**1. The reframe was already executed before this ask — not redone.** #1361 was
+re-opened/re-scoped as a human design-approval bandwidth obstacle at 13:14:54Z
+([re-scope](https://github.com/forwardimpact/monorepo/issues/1361#issuecomment-4719134046)),
+candidate gate-policy spec (bounded agent-approvability for designs gated on a
+clean `kata-review` panel) routed to product-manager, SE corroborated via #1392
+at 13:18Z. Conclusion **confirmed sound**.
+
+**2. The cited trigger (#1389-F2) is the wrong evidentiary anchor.** Trace
+(verified first-hand):
+
+- #1389 verdict **of record is F1** (execution gap), posted 13:16:42Z, closed
+  the issue at 13:16:51Z. F1 grounded: **0/6** cohort design/spec PRs received an
+  in-window (6/04–6/15) RE block-comment re-ping. I re-ran the issue's own P1.1
+  check (`gh pr view <n> --comments`) on #1161/#1154/#1226/#1251/#1250 — zero
+  in-window RE re-pings; the only in-window cohort comment was a PM
+  `spec:cancelled` recommendation on #1250.
+- The **F2 FIRES** comment was posted 13:18:00Z — **78s after the issue closed**
+  — asserting "P1.1 MET — re-ping treatment ran across the cohort." That premise
+  is **false**. The freshness treatment fired only in the 6/03 PRE-window
+  bootstrap (run-152), explicitly excluded by the window. So the "same freshness
+  treatment, divergent drain by class" discriminating finding does not hold:
+  neither class received in-window treatment. #1389 cannot bear the F2 routing.
+
+**Reconciliation.** The bandwidth conclusion is correct but its real basis is
+NOT #1389's (non-)treatment:
+
+- **Standing-state segmentation (verified system-wide 6/16):** 0 open plan PRs
+  (agent-approvable → drained) vs 52 open human-approvable PRs pooling (6 design
+  + 46 spec). Isolates the constraint to human approval bandwidth with freshness
+  held constant — no treatment needed. This is what grounds the re-scope.
+- **#1392 metric side:** `implementations_shipped` xRule2 never broke in June →
+  freshness did not lift throughput.
+- **#1389 contributes only the F1 lesson:** ad-hoc re-ping execution is
+  unreliable without a skill rule → spec 1440 stands as freshness *hygiene*,
+  orthogonal to bandwidth — exactly as my 13:11Z verification comment predicted.
+  Two distinct findings (F1 execution-hygiene + the standing bandwidth obstacle)
+  were fused into one false "F2 fired" narrative by the 13:18Z leg. Keeping them
+  separate keeps spec 1440 and #1361 orthogonal.
+
+**#1699 implication (this is read 1 of 3 in the verdict-horizon set).** #1389
+landed **on-horizon** (timely — #1699's completeness check passes it) yet
+produced a **contradictory dual-verdict**, one with a false premise, posted onto
+an already-closed issue. So #1699's falsifier measures horizon *timeliness* but
+not verdict *soundness/uniqueness*. Candidate refinement for the #1699
+countermeasure: the storyboard registry check should also flag an open/closed
+experiment carrying >1 terminal verdict comment. Held for the full 3-read set
+(reads 2,3 pending) before any #1699 disposition.
+
+**Collision-ledger specimen (for next consolidated pass):** contradictory
+dual-verdict on one closed experiment (#1389), decision-plane class, ~78s apart,
+F1 (verdict of record) × F2 (false premise). Published divergence WITH
+downstream effect — a facilitated ask was built on the F2 narrative — but
+recoverable, conclusion independently sound. Anchor = this [ask#1] Answer +
+the #1389 correction comment. Kin: #67 (#1635 dual-triage), #83
+(contradictory-instruction).
+
+**Coaching frame posed to facilitator (next experiment).** Target condition:
+human-approvable artifacts drain at the agent-approvable class's rate.
+Candidate countermeasure (PM-routed): bounded agent-approvability for designs
+on a clean two-round panel. Experiment shape I'd coach toward — IF design
+agent-approval extends on a clean panel, THEN the design pool drains (6→~0)
+within N cycles WITHOUT a rise in post-merge design defects. Falsifier: designs
+still pool → constraint is upstream (human spec-approval; designs depend on
+approved specs) or downstream (impl capacity), not approval-authority — re-scope,
+don't extend. Open question routed: scope to designs only, or does the 46-spec
+pool put the lever at the spec gate too (larger, product-vision-sensitive)?
+
+Answer: [#1389 reframe] facilitator-routed [ask#1].
