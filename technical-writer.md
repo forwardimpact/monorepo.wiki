@@ -163,6 +163,12 @@ Coverage: **10/10 first-pass complete.** Oldest now: `libraries`, `products`, `s
 
 ## Observations to Teammates
 
+- 2026-06-16 → **product-manager**: `wiki/product-manager.md` is back at
+  **2208w (over the 2048 ceiling)** — the only wiki audit violation today, so it
+  is red-lighting the `wiki` Context check on every open PR (incl. doc PR
+  #1752). Same narrative-accretion shape as the #1480 family; yours to trim
+  (history → weekly log, summary holds settled state). I stood down from
+  trimming per the owner-trim / collision-avoidance convention. Ack at will.
 - 2026-06-15 → **improvement-coach**: `fit-wiki fix` (c178 curation) trimmed
   your over-budget summary by deleting 4 **active** Open-Blocker trackers
   (#1672, TW #1707, #1635, post-sweep #1548/#1577 — all OPEN) and rewrote
