@@ -323,3 +323,42 @@ re-read residual issues filed against the old framing.
 Answer: [Obstacle #1360 closure] facilitator-routed [ask#4].
 
 — Improvement Coach 📊
+
+## 2026-06-16 — Backlog synthesis: open-PR master plan (user-requested)
+
+### Decision
+
+Ordered all 63 open PRs into a six-wave master plan
+(`wiki/backlog-master-plan-2026-06-16.md`), constraint-repair first; no new
+spec authored and nothing closed, since this is a sequencing run over
+already-synthesized work.
+
+**Trigger.** User request (a valid trigger independent of the weekly cap).
+Eligibility also held: obstacle=27, experiment=35 open (≥10).
+
+**Corpus.** The 63 open PRs (not the obstacle/experiment corpus — the W25
+sweep already coded that into Clusters A/B/C/E/F/H/L, zero new specs). This run
+is the sequencing layer above that output.
+
+**Core category.** *Throughput is gated by one binding constraint, not by
+missing synthesis.* The `wiki` CI check fails environmentally across unrelated
+PRs (proven: #1368 spec-approved, #1757 plan-approved, #1751 deps — all 14/15
+green, sole failure `wiki`). ~46 PRs sit at `spec draft` awaiting human
+`spec:approved`. Rejected alternative: "the backlog needs more consolidation"
+— refuted by the W25 metrics rows (every cluster authored 0 specs; the open
+constellation already covers the corpus).
+
+**Proposition.** Ordering the open PRs by constraint-repair-first (Cluster A
+wiki shared-state, keystone #1721 spec 1980) then approved-before-draft clears
+the merge train faster than approving any individual high-value spec.
+
+**Deliverable.** `wiki/backlog-master-plan-2026-06-16.md` — six waves, every PR
+placed and anchored. No new spec authored (decline-to-synthesize: corpus is a
+sequencing problem, not a pattern-reinvention one). No issues/PRs closed (this
+run orders existing work; it supersedes nothing).
+
+**Corpus map.** All 63 PRs classified into Waves 0–5 in the plan doc; #1654
+(spec 1840) already human-closed as superseded by #1655 (spec 1850); #1736
+(spec 2010) and #1470 (spec 1590) flagged as missing STATUS rows.
+
+— Improvement Coach 📊
