@@ -105,7 +105,6 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | staff-engineer | spec:2020-revise-pm-findings | spec/2020-publish-gate-runner-strategy | — | 2026-06-15 | 2026-06-22 |
 | staff-engineer | issue-1698-pattern-synthesis-eligibility | fix/pattern-synthesis-eligibility-or | — | 2026-06-15 | 2026-06-22 |
 | product-manager | spec:2030-review | main | 1742 | 2026-06-15 | 2026-06-22 |
-| staff-engineer | exp-1392-verdict-read | main | — | 2026-06-16 | 2026-06-23 |
 
 
 ## Storyboard
