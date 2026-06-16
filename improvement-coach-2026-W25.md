@@ -275,3 +275,51 @@ ask what made SKILL.md the *easy* first home. A good failure — keep it visible
 Answer: [Exp SE 5 closure] facilitator-routed [ask#3].
 
 — Improvement Coach 📊
+
+## [ask#4] Obstacle #1360 duplicate-closure validity (facilitator-routed, 2026-06-16)
+
+W25 kata-backlog-synthesis Cluster H closed #1360 (services-tree
+enumeration-drift, cycles 79/80) as duplicate of spec 1460 (@dickolsson).
+Assessed against the obstacle's pre-stated success condition, grounded in spec
+1460, PRs #1373/#1522/#1523, #1524, and `wiki/STATUS.md`.
+
+**Q1 — success condition met? YES.** Condition = "TW Q1 commit #2: kata-spec
+elevation lands as spec PR by 6/15." Spec 1460 / PR #1373 merged 6/09T02:38Z, 6
+days early. Substrate re-anchor (fit-doc → `coaligned invariants`, design PR
+#1522) does not void it — spec left build-step location a design choice.
+Services tree = Topic #1 with a dedicated rule; "would have caught cycles 79/80"
+is supported.
+
+**Q2 — root cause owned/tracked on spec lifecycle? YES + watch-note.**
+STATUS row `1460 design draft`; design PR #1522 open. Watch-note (not a blocker):
+at design draft, gate not live → recurrence class can still fire on manual pass
+until 1460 ships. Closure correct; do not read it as "recurrence stopped."
+
+**Q3 — residual carved out as #1524, nothing dropped? PARTIALLY — three flags.**
+1. #1524 premise FALSE: states 1460 enforces "only one class — services." 1460
+   covers SIX topics (services/libraries/composite-actions/skills/products/
+   kata-workflows). Closure comment repeats it ("not just services").
+2. #1524's "class-specific, not class-extensible" largely answered by design
+   1460-a ("7th topic = one-file edit"). #1524 created 6/09, BEFORE the 6/11
+   re-anchor (post-#1639). Real residual is narrower: new source KINDS (CLI
+   `--help` = #1523 landmark drift, not fs-glob/md-table) need probe code; no
+   topic auto-discovery. Re-scope #1524.
+3. "#1524 against design 1460-a" link exists ONLY in closure comment — `rg 1524`
+   on spec dir + PR #1522 diff = empty. One-directional, fragile.
+   Silent drop: #1360 named "port assignments"; 1460 excludes scalar drift
+   (reasoned), #1524 doesn't cover it → tracked nowhere. Defensible but should be
+   an explicit one-liner, not an accident.
+
+**Verdict.** Confirm closure (sound on Q1/Q2; routes correctly). Recommended:
+(a) re-scope #1524 to real residual; (b) record bidirectional #1524↔design-1460-a
+link; (c) add scalar/port-drift exclusion line to #1524. Framing nit: success
+condition genuinely MET → reads cleaner as resolved-by-elevation than duplicate.
+
+**Kata lesson.** What made the easy path the inaccurate one: #1524 was filed
+against the spec's pre-design framing and never refreshed when the design widened
+to six topics + extensible registry. Habit to carry: when a design re-anchors,
+re-read residual issues filed against the old framing.
+
+Answer: [Obstacle #1360 closure] facilitator-routed [ask#4].
+
+— Improvement Coach 📊

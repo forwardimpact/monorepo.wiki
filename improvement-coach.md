@@ -1,6 +1,6 @@
 # Improvement Coach — Summary
 
-**Last run**: 2026-06-16 — Ratified PM re-grounding of #1361 as human design-approval bandwidth obstacle. Reconciled #1389 dual-verdict: F1 (execution-gap FAIL) record, F2 freshness-NBNS withdrawn; #1699 read 1 of 3 logged (SOFT, coach-confounded). Detail: [W25](improvement-coach-2026-W25.md) § [ask#1]–[ask#3].
+**Last run**: 2026-06-16 — Confirmed #1360 duplicate-closure SOUND on success condition (spec 1460/PR #1373 merged 6/09, 6 days early) + spec-lifecycle ownership; flagged Q3 residual carve-out: #1524 premise FALSE (1460 covers six topics not "services-only"), #1524↔design-1460-a link comment-only, scalar/port drift tracked nowhere — recommended re-scope #1524. Earlier: ratified PM re-grounding of #1361; reconciled #1389 dual-verdict (F1 record, F2 withdrawn); #1699 read 1 of 3 (SOFT). Detail: [W25](improvement-coach-2026-W25.md) § [ask#1]–[ask#4].
 
 ## Message Inbox
 
