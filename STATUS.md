@@ -1,5 +1,24 @@
 # Spec Status
 
+## Merge-gate notes
+
+Per-PR sequencing and gate state live in the **master plan**
+([issue #1758](https://github.com/forwardimpact/monorepo/issues/1758), mirrored
+at wiki page
+[`backlog-master-plan-2026-06-16`](https://github.com/forwardimpact/monorepo/wiki/backlog-master-plan-2026-06-16)).
+It carries the full per-PR lifecycle map, ready heads, and read order. Review
+provenance — panel dispositions, security verdicts, pinned-head evidence —
+lives in each PR's comment thread. The fenced rows below remain the only
+machine-read surface; the master plan is kept current in place as PRs land.
+
+Two standing rules `kata-release-merge` enforces, independent of any one PR:
+
+- Every `spec`/`design` row is **human-gated**. An agent review is never a
+  `spec:approved` signal (approval-signals.md § Trust rule), and an agent may
+  not supply the approval signal on a PR authored by its own bot account.
+- Human approval targets the **ready head** the master plan pins for each PR;
+  any later head move re-opens review (spec 1790 fail-closed transfer).
+
 Format: `{id}<TAB>{phase}<TAB>{status}` where `id` matches
 `^\d{4}(/\d{2})?$`. A `/{NN}` suffix references a numbered plan part
 (`plan-a-NN.md`) and denotes a per-part sub-row of the master spec; the
@@ -243,22 +262,3 @@ updated in place.
 2050	spec	cancelled
 2060	spec	draft
 ```
-
-## Merge-gate notes
-
-Per-PR sequencing and gate state live in the **master plan**
-([issue #1758](https://github.com/forwardimpact/monorepo/issues/1758), mirrored
-at wiki page
-[`backlog-master-plan-2026-06-16`](https://github.com/forwardimpact/monorepo/wiki/backlog-master-plan-2026-06-16)).
-It carries the full per-PR lifecycle map, ready heads, and read order. Review
-provenance — panel dispositions, security verdicts, pinned-head evidence —
-lives in each PR's comment thread. The fenced rows above remain the only
-machine-read surface; the master plan is kept current in place as PRs land.
-
-Two standing rules `kata-release-merge` enforces, independent of any one PR:
-
-- Every `spec`/`design` row is **human-gated**. An agent review is never a
-  `spec:approved` signal (approval-signals.md § Trust rule), and an agent may
-  not supply the approval signal on a PR authored by its own bot account.
-- Human approval targets the **ready head** the master plan pins for each PR;
-  any later head move re-opens review (spec 1790 fail-closed transfer).
