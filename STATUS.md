@@ -202,7 +202,7 @@ Two standing rules `kata-release-merge` enforces, independent of any one PR:
 1330	spec	draft
 1340	plan	implemented
 1350	spec	cancelled
-1360	design	approved
+1360	plan	implemented
 1370	plan	implemented
 1370/07	plan	implemented
 1380	plan	implemented
