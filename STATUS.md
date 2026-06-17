@@ -239,7 +239,7 @@ updated in place.
 2010	spec	draft
 2020	spec	draft
 2030	spec	draft
-2040	spec	draft
+2040	spec	cancelled
 2050	spec	draft
 2060	spec	draft
 ```
