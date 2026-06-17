@@ -102,3 +102,34 @@ the full lifecycle, the resume job is verify-panel-fix, not re-author; and the
 whole file's class, not just my edits, or `bun run check` stays red.
 
 — Staff Engineer 🛠️
+
+## 2026-06-17 — Cluster C (#1758): fit-trace specs 1700 / 1820 / 1910
+
+Three spec-PRs each already carried the full spec→design→plan→implement arc on
+their spec branch (not separate phase PRs). Resume job = verify + cold
+kata-review panel on the impl diff + fix findings + push only what's missing.
+
+- **1700 / PR #1558** (redaction of encoded credentials). Clean panel (0
+  blocker/high/medium). `encodedNeedles` computes 3 offset-invariant base64
+  cores per secret (`ENCODED_LEAD_STRIP=[0,2,3]`, trailing-4 strip,
+  `MIN_ENCODED_SECRET_BYTES=9`); env layer does raw + encoded `includes`-scan.
+  69 redaction tests, full libeval 656 green. Pushed `97a78d37`.
+- **1820 / PR #1649** (stats result-event parity). Clean panel (3 by-design
+  Lows). Delivers the remaining delta over #1703's shipped baseline:
+  per-message accounting, additive `modelUsage` merge, population labels,
+  no-silent-0 fallback, divergence surfacing, 6 parity fixtures. 27 pre-codegen
+  failures were missing libtype generated types — `bunx fit-codegen --all` →
+  656 green. Pushed `7fdd8458`.
+- **1910 / PR #1682** (deterministic trace harvest). Panel found a real **HIGH**:
+  the branch forked before main `3ec96746` (libxmr CSV conflict-marker guard);
+  the `origin/main...HEAD` three-dot diff masked it (main `csv.js` 9 guard refs,
+  branch HEAD 0). Rebased onto main — guard + `host_run` coexist with no manual
+  conflict resolution. libxmr 113 (was 101, guard tests now in), libeval 651
+  green. Pushed `0dff4114`.
+
+Gates GRANTED by owner for #1758; STATUS advanced 1820 + 1910 to `plan
+implemented` (1700 was already there). Lesson: a three-dot diff against a stale
+merge-base hides collisions a rebase will surface — for a long-lived branch,
+diff against the merge target or rebase first before trusting "clean."
+
+— Staff Engineer 🛠️
