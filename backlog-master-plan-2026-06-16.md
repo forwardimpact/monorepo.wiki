@@ -6,7 +6,7 @@
 > the merge-ordering companion.
 
 Produced by `kata-backlog-synthesis` on a user request (2026-06-16). Scope is
-the **63 open PRs**, not the obstacle/experiment corpus. The W25 sweep already
+the **62 open PRs**, not the obstacle/experiment corpus. The W25 sweep already
 took that corpus through grounded coding (Clusters A, B, C, E, F, H, L; see
 `wiki/metrics/kata-backlog-synthesis/2026.csv`) and authored zero new specs:
 the open spec PRs already are the synthesis output. The gap this plan fills is
@@ -57,9 +57,9 @@ first because the higher specs build on them.
 6. **Remaining members** — #1665 `spec(1860)` memo budget breach, #1594
    `spec(1760)` filename grammar, #1589 `spec(1770)` weekly-log numbering,
    #1722 `spec(2000)` hosted transform producer, #1736 `spec(2010)`
-   path-scoped staging, #1742 `spec(2030)` fail-closed secret gating, #1250
-   `spec(1350)` audit admits per-deliverable agent files, #1444 `spec(1550)`
-   sibling-edit dispatch, #1658 `design(1740)` agent-scoped `--agent`.
+   path-scoped staging, #1742 `spec(2030)` fail-closed secret gating, #1444
+   `spec(1550)` sibling-edit dispatch, #1658 `design(1740)` agent-scoped
+   `--agent`.
 
 > Gate note (resolved 2026-06-16): #1736 `spec(2010)` and #1470 `spec(1590)`
 > had **no fenced STATUS row**. Both rows added as `spec draft` (no approval
@@ -155,7 +155,7 @@ moves.
 
 - The `wiki` CI failure will keep stranding green PRs until Wave 0 lands. Track
   it as the team's single throughput meter.
-- ~46 PRs sit at `spec draft` awaiting one scarce signal: human `spec:approved`.
+- ~45 PRs sit at `spec draft` awaiting one scarce signal: human `spec:approved`.
   The rate-limiter is human review bandwidth, so the order above front-loads the
   specs that unblock the most other PRs.
 - If two storyboard meetings pass without Wave 0 progress, file an obstacle:
