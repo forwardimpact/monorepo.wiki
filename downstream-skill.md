@@ -4,6 +4,24 @@ Last reviewed: 2026-06-17
 
 ## Processed
 
+### 2026-06-17 wave — identity model + skill removals (user-approved: adopt fully)
+
+A coordinated downstream wave: replace static `USER.md` with a new `identify-user`
+skill (live corporate AD/Kerberos LDAP lookup → cache at
+`~/.cache/fit/outpost/state/identity.md`), migrate all consumers to the cache, and
+retire two unused skills. User chose **adopt fully** (replace USER.md) and **remove
+both** skills. Incorporated:
+
+- **identify-user** (new): copied SKILL.md + scripts/identify.sh into template. Script is generic (nothing hardcoded; derives user/realm/DC from ticket + DNS SRV; SASL/GSSAPI, no password). Note: presupposes a corporate AD/Kerberos env — non-AD installs get an empty cache and consumers degrade gracefully.
+- **Identity migration** (extract-entities, hyprnote-process, req-track, req-workday, candidate-report, sync-teams): consumer skills now read `identity.md` cache instead of USER.md. Copied the differing files after diffing each (changes were identity-only; candidate-report also had cosmetic table re-padding — taken as-is).
+- **extract-entities no-stubs bar**: "Minimum content bar — no stubs" section + calendar-only attendee exclusion + do_confirm item (general quality improvement; would have been incorporated regardless of identity decision).
+- **Removed USER.md** from template + product coupling: deleted `templates/USER.md`, rewired `templates/CLAUDE.md` (workspace layout, `## User Identity` now points to the cache with identify-user as refresh path — per user follow-up for fast lookup), `kb-manager.js` init (dropped USER.md copy, onboarding message → run identify-user), its test, and `pkg/macos/conclusion.html` step 1.
+- **fit-outpost** (canonical `.claude/skills/fit-outpost/SKILL.md`): init description no longer lists USER.md; identity resolved live by identify-user. Wrote a cleaner/accurate version (downstream wording wrongly listed identity.md among copied files).
+- **weekly-update removed**: deleted skill dir; unwired from chief-of-staff (skills list + Monday routing row); dropped Weeklies from CLAUDE.md layout + Skills prose.
+- **manage-tasks removed**: deleted skill dir; unwired from librarian (skills list); dropped Tasks from CLAUDE.md layout + Skills prose.
+
+Verification: 98 outpost tests pass, biome clean, invariants pass, no residual USER.md / weekly-update / manage-tasks refs in product source.
+
 ### fit-outpost
 - **2026-05-20** Managing Agent Schedules section: Incorporated into canonical `.claude/skills/fit-outpost/SKILL.md`. Added "Managing Agent Schedules" subsection under Common Tasks (scheduler.json structure, schedule types, remove/disable/change recipes) and a "When to Use" bullet for schedule management. Verified `~/.fit/outpost/scheduler.json` matches `OUTPOST_HOME` in product code. Kept upstream's grouped When-to-Use structure rather than overwriting with downstream's flat list. Invariants pass.
 
