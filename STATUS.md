@@ -252,7 +252,7 @@ Two standing rules `kata-release-merge` enforces, independent of any one PR:
 1910	design	approved
 1920	spec	draft
 1930	plan	approved
-1940	design	approved
+1940	plan	approved
 1950	spec	draft
 1960	spec	draft
 1970	spec	draft
