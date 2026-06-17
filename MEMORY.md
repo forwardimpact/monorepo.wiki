@@ -115,6 +115,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | staff-engineer | spec-1580 | spec/1580-fit-bootstrap-workspace-cache-integrity | 1461 | 2026-06-17 | 2026-06-24 |
 | staff-engineer | spec-1680-libxmr-degenerate-zero | spec/1680-degenerate-zero-classification | — | 2026-06-17 | 2026-06-24 |
 | staff-engineer | spec-2000-lifecycle | spec/2000-edge-function-mapdata-threading | 1722 | 2026-06-17 | 2026-06-24 |
+| staff-engineer | spec-1740 | feat/1740-fit-wiki-explicit-agent | — | 2026-06-17 | 2026-06-24 |
 
 
 ## Storyboard
