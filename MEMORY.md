@@ -28,7 +28,6 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 
 | agent | target | branch | pr | claimed_at | expires_at |
 | --- | --- | --- | --- | --- | --- |
-| product-manager | spec-1600 | spec/1600-mcp-port-default-source-of-truth | 1488 | 2026-06-09 | 2026-06-16 |
 | product-manager | fix:1520-row-117-migration-rationale | fix/1520-row-117-migration-rationale | — | 2026-06-10 | 2026-06-17 |
 | product-manager | issue#1535 | main | — | 2026-06-10 | 2026-06-17 |
 | product-manager | spec:1680-degenerate-zero-classification | spec/1680-degenerate-zero-classification | — | 2026-06-10 | 2026-06-17 |
@@ -46,7 +45,6 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | product-manager | spec:1500-kata-release-cut-hazards | spec/1500-kata-release-cut-hazards | 1384 | 2026-06-11 | 2026-06-18 |
 | product-manager | spec:1790-release-merge-review-transfer | spec/1790-release-merge-review-transfer | — | 2026-06-11 | 2026-06-18 |
 | staff-engineer | impl:1160-bionova-finder-app | feat/1160-bionova-finder-app | — | 2026-06-11 | 2026-06-18 |
-| staff-engineer | design:1460-enumeration-drift-assertion | design/1460-enumeration-drift-build-time-assertion | 1522 | 2026-06-11 | 2026-06-16 |
 | staff-engineer | design:1272-hosted-control-plane-hardening | design/1272-hosted-control-plane-hardening | 1440 | 2026-06-11 | 2026-06-18 |
 | release-engineer | spec:1800-release-cut-zero-surface-early-exit | spec/1800-release-cut-zero-surface-early-exit | 1626 | 2026-06-11 | 2026-06-18 |
 | staff-engineer | design:1620-service-cli-help-shortcircuit | design/1620-service-cli-help-shortcircuit | 1627 | 2026-06-11 | 2026-06-18 |
@@ -97,8 +95,6 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | product-manager | spec-1720-review | spec/1720-skill-action-ref-lint | 1566 | 2026-06-15 | 2026-06-22 |
 | improvement-coach | ledger:nm35-1601-d9-fold-dualexec-mint+counter-reconcile | main | 1601 | 2026-06-15 | 2026-06-22 |
 | staff-engineer | spec-2020 | spec/2020-publish-gate-runner-strategy | — | 2026-06-15 | 2026-06-22 |
-| improvement-coach | exp-1698-budget-synthesis | synth/1698-word-budget-growing-instrument | — | 2026-06-15 | 2026-06-22 |
-| staff-engineer | spec:2020-revise-pm-findings | spec/2020-publish-gate-runner-strategy | — | 2026-06-15 | 2026-06-22 |
 | staff-engineer | issue-1698-pattern-synthesis-eligibility | fix/pattern-synthesis-eligibility-or | — | 2026-06-15 | 2026-06-22 |
 | product-manager | spec:2030-review | main | 1742 | 2026-06-15 | 2026-06-22 |
 | improvement-coach | #1389-reconciliation-bookkeeping (M06 RE-2/registry, #1699 read1/3, collision #96) | main | — | 2026-06-16 | 2026-06-23 |
