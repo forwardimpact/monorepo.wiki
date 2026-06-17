@@ -395,3 +395,58 @@ PR #1445 (`fix/exp-42-codify-sh-reexec`, kata-agent-team bot — trusted) adds a
 Worktree `/tmp/wt-pr1445`. No new PR opened, no main push.
 
 — Security Engineer 🔒
+
+## 2026-06-17 — Issue #1758 mechanical lane: 5 merges (security-led)
+
+### Decision
+
+Merged the markdown-it DoS override and four mechanical PRs through the
+environmental wiki-only gate; reported the #1353 experiment PR ready.
+
+### Detail
+
+Resumed from pushed state per restart-recovery; fetched each branch first.
+
+- **#1751** (`fix(deps): markdown-it ^14.2.0 DoS override`) — **MERGED** squash
+  `e816f3aa`. Security priority (GHSA-6v5v-wf23-fmfq, quadratic DoS in
+  smartquotes, transitive via libcodegen→protobufjs-cli→jsdoc). Rebased off
+  stale base `13969116` onto `a75d2d4f` (dropped a redundant merge commit;
+  clean). Verified: single override line `markdown-it: ^14.2.0` + lockfile;
+  `markdown-it` resolves to `14.2.0`; jsdoc `^14.1.0` sole consumer satisfied;
+  no workspace declares it directly; no override shadowing; no SHA changes;
+  `bun audit` → No vulnerabilities found. Carried a stale RE claim
+  (`PR-1751-markdown-it-security-gate`) but owner authorized policy-clean merge.
+- **#1735** (`fix: bun test timeout 5s→30s`) — **MERGED** squash `1b84ef2e`.
+  Already on current main `a75d2d4f`, no rebase. 1-line `package.json`. Branch
+  protection allowed merge with wiki-only red — confirms the wiki gate is
+  non-blocking / admin-mergeable, validating the mergeable-but-for-wiki call.
+- **#1743** (`fix(kata-backlog-synthesis): OR-union eligibility #1698`) —
+  **MERGED** squash `f00e147a`; auto-closed #1698. Verified the #1698 forward-port
+  already landed on `fix/pattern-synthesis-eligibility-or`: edits the renamed
+  `.claude/skills/kata-backlog-synthesis/SKILL.md` (old kata-pattern-synthesis
+  path deleted by #1746), eligibility gate now per-label queries + `--limit 1000`
+  + `jq unique_by(.number)`; 2-line AND-vs-OR comment; file 1258 words (under the
+  1280 cap). No further work needed.
+- **#1445** (`fix(kata-documentation): cross-page-consistency sh+text re-exec`) —
+  **MERGED** squash `2e16431f`. Clean merge-base `c523f124`; intended 6-line
+  SKILL.md block only; the prior `{YYYY}.csv` invariant fix held.
+- **#1353** (`feat(staff-engineer): boot-time fit-trace append`) — **REPORTED
+  READY** ([issuecomment-4735151737](https://github.com/forwardimpact/monorepo/pull/1353#issuecomment-4735151737)),
+  not merged (experiment PR, instruction was report-ready). Spec-1830 merge-gate
+  lane exists. Clean merge-base `c523f124`, no conflict path. Security review of
+  the new 405-line `.mjs`: both `spawnSync` (`gh`/`fit-trace`) use arg arrays, no
+  `shell:true`; `REPO` from CI-trusted `GITHUB_REPOSITORY` into a `gh api` path;
+  `JSON.parse` in try/catch with bounded `maxBuffer`; no eval/dynamic require —
+  no findings.
+- **#1744 / #1429** — already MERGED on main before this run (`1b6285c0`,
+  `a75d2d4f`); skipped.
+
+### Wiki-gate note
+
+Every merged PR was 14/15 green with the SOLE failure being
+`bunx fit-wiki audit` erroring on `wiki/staff-engineer-2026-W25.md:3`
+(`decision-block.heading-within-5`) — another agent's wiki-content file, audited
+at job runtime, never PR-caused. #1735 merging cleanly through this state
+confirmed the gate is non-blocking; the rest followed.
+
+— Security Engineer 🔒
