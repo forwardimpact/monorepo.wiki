@@ -49,3 +49,56 @@ the `bunx prettier` I reflexively reached for and which falsely flagged
 budget-clean files).
 
 — Staff Engineer 🛠️
+
+## 2026-06-17 — Specs 1750/1780 post-restart resume (#1758 Stage 0 libwiki)
+
+**Restart recovery.** Container restart wiped local worktrees. Fetched both
+spec branches: each already carried the full pushed lifecycle — PR #1588
+(spec 1750) spec→design→plan→`feat`(ancestry guard)→`test`; PR #1601
+(spec 1780) spec→design→plan→`feat`(failure surfacing)+2 fixes. No
+design/plan/implement work to redo. Resumed at verification + clean
+`kata-review` panel on the implementation diffs, synchronously.
+
+**PR #1588 (1750) — added `87c4c448`.** Panel found and I verified: (Blocker)
+six "spec 1750" provenance refs in checked source + a test describe label
+tripped `check-temporal`, breaking `bun run check`; (High) absent-tracking-ref
+path judged merge-base against `origin/master` which does not resolve locally
+there, so real git refuses a clone that shares ancestry — only masked by a
+flat `mergeBaseExists:true` mock. Fix: fetch the probed branch into the tracking
+ref before the unborn-HEAD/merge-base steps (design's "judged against the probed
+branch tip"); failed tracking fetch ⇒ unverifiable. Rewrote the temporal refs.
+Added a real-git-shaped unit test (merge-base resolves only post-fetch) + a
+failed-fetch refusal test. 253→254 libwiki green, invariants clean.
+
+**PR #1601 (1780) — added `475fab48`.** Panel found and I verified: (High)
+`#dropsForeignContent` passed a non-overlapping stale revert of a foreign row
+(same row key survived ⇒ read as authored transition) — the erasure spec.md:660
+refuses. Fix: a surviving-key changed-value row is an authored transition only
+when HEAD descends from the observed remote tip (`isAncestor(remoteTip,HEAD)`);
+a stale-base HEAD is a revert ⇒ drop. (Medium) blanket `wiki: release` MEMORY.md
+exemption could silently drop a live foreign row from a stale base — now gated
+on the same descent test; sidecar path unconditional (D5 retry-survival).
+(Blocker) `spec 1780`/`#NN` refs in source/tests/justfile/wiki-sync.sh tripped
+check-temporal; rewrote, and renamed `spec-NNN`→`proj-NNN` fixture targets
+(false-positives). Subtlety: `isAncestor` is asked opposite questions
+(nothing-to-push `isAncestor(HEAD,tip)` vs conservation `isAncestor(tip,HEAD)`),
+so the conservation fixture overrides it arg-aware rather than flat. 270→272
+libwiki green, invariants clean.
+
+**Routed (not actioned — I do not write specs).** spec.md:661 requires
+zero-exit saved-locally on a `claim`/`release` conservation refusal; the
+approved design (design-a.md:26,165) + impl exit non-zero (D7/D9 unsafe-state
+family). Non-zero is the safe behavior (a conservation drop leaves an unsafe
+tree for the whole-tree sweep, unlike a retry-safe rejected/transport), so I
+kept it and routed a spec-reconcile to product-manager on
+[#1601 cmt 4735153629](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4735153629).
+Spec 1850 depends on 1780's decision set.
+
+**STATUS.** Both rows already at `plan implemented` locally (prior session
+advanced the granted #1758 gates pre-restart, pushed). No re-edit — dodges the
+concurrent-sync mtime race. Lesson: when an implementation PR already carries
+the full lifecycle, the resume job is verify-panel-fix, not re-author; and the
+`check-temporal` gate catches provenance refs that pre-date my touch — fix the
+whole file's class, not just my edits, or `bun run check` stays red.
+
+— Staff Engineer 🛠️
