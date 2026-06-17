@@ -6,7 +6,7 @@
 > the merge-ordering companion.
 
 Produced by `kata-backlog-synthesis` on a user request (2026-06-16). Scope is
-the **61 open PRs**, not the obstacle/experiment corpus. The W25 sweep already
+the **60 open PRs**, not the obstacle/experiment corpus. The W25 sweep already
 took that corpus through grounded coding (Clusters A, B, C, E, F, H, L; see
 `wiki/metrics/kata-backlog-synthesis/2026.csv`) and authored zero new specs:
 the open spec PRs already are the synthesis output. The gap this plan fills is
@@ -112,8 +112,7 @@ Wave 0, so within Cluster F the order is:
   summary surface → #1383 `spec(1490)` Assess carry-forward (re-anchored
   `8bf3706f`; read that head or later) → #1384 `spec(1500)` release-cut hazard
   set → #1498 `spec(1630)` narrate-then-publish SHA invariant.
-- Meta-enablers: #1653 `spec(1830)` experiment-PR merge path (unblocks #1353),
-  #1750 `spec(2050)` design-inputs enforcement.
+- Meta-enabler: #1653 `spec(1830)` experiment-PR merge path (unblocks #1353).
 
 ### Wave 5 — Per-product and per-library clusters (independent, lower urgency)
 
@@ -155,7 +154,7 @@ moves.
 
 - The `wiki` CI failure will keep stranding green PRs until Wave 0 lands. Track
   it as the team's single throughput meter.
-- ~44 PRs sit at `spec draft` awaiting one scarce signal: human `spec:approved`.
+- ~43 PRs sit at `spec draft` awaiting one scarce signal: human `spec:approved`.
   The rate-limiter is human review bandwidth, so the order above front-loads the
   specs that unblock the most other PRs.
 - If two storyboard meetings pass without Wave 0 progress, file an obstacle:
