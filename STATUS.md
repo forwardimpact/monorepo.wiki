@@ -167,7 +167,7 @@ updated in place.
 1320	plan	implemented
 1330	spec	draft
 1340	plan	implemented
-1350	spec	draft
+1350	spec	cancelled
 1360	spec	approved
 1370	plan	implemented
 1370/07	plan	implemented
