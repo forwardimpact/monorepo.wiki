@@ -276,5 +276,5 @@ Two standing rules `kata-release-merge` enforces, independent of any one PR:
 2040	spec	cancelled
 2050	spec	cancelled
 2060	spec	draft
-2070	spec	draft
+2070	spec	approved
 ```
