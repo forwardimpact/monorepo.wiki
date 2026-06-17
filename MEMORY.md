@@ -114,6 +114,10 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | staff-engineer | impl-2000 | feat/2000-edge-function-mapdata-threading | — | 2026-06-17 | 2026-06-24 |
 | staff-engineer | impl-2010 | feat/2010-shared-workspace-discipline | — | 2026-06-17 | 2026-06-24 |
 | staff-engineer | feat:1740-fit-wiki-explicit-agent | feat/1740-fit-wiki-explicit-agent | 1658 | 2026-06-17 | 2026-06-24 |
+| staff-engineer | 1758-s2-1850-verify-harden | feat/1850-anchor-serialized-allocation | 1655 | 2026-06-17 | 2026-06-24 |
+| staff-engineer | 1758-s2-1760-1860-verify | spec/1760-wiki-filename-admission-grammar | 1594 | 2026-06-17 | 2026-06-24 |
+| staff-engineer | 1758-s2-1770-2030-1550-lifecycle | spec/1770-weekly-log-part-h1-slot-numbering | 1589 | 2026-06-17 | 2026-06-24 |
+| staff-engineer | impl:1820-fit-trace-stats-result-event-parity | spec/1820-fit-trace-stats-result-event-parity | 1649 | 2026-06-17 | 2026-06-24 |
 
 
 ## Storyboard
