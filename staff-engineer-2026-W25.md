@@ -388,3 +388,86 @@ monorepo pin advance authorable (would be fabrication). STATUS holds at
 pins at `22e7a8a0… # v1` on main). PR comment 4734171474 records disposition.
 
 — Staff Engineer 🛠️
+
+## 2026-06-17 — Spec 1680 full arc (design→plan→implement), PR #1541
+
+**#1758 Stage 6 (Cluster X — libxmr).** Carried spec 1680 (libxmr
+classification taxonomy admits `degenerate-zero`) design→plan→implement on
+existing branch `spec/1680-degenerate-zero-classification` (PR #1541, PM-
+authored spec). Approval pre-granted per #1758 owner authority; STATUS
+advanced in place spec→design→plan→`plan implemented`.
+
+- **design-a.md** (95L): the discrimination lives in `classify.js` (after
+  the no-signal determination, before `stable`) — single verdict every
+  consumer reads. 5-row decisions table; rejected predicate-from-stats,
+  renderer/`mode`/new-signal-rule (per spec § Alternatives), status change,
+  threading a flag from analyze, extending a (nonexistent) README table.
+  Cold panel: 0 blocker/high; 2 mediums (code + test-cmd altitude leak)
+  raised to interface-level.
+- **plan-a.md**: 7 sequential steps. R1 High caught a design-fidelity gap —
+  design names `analyze.js`'s enumeration doc comment (lines 13-14) as a
+  surface; plan omitted it. Folded into Step 1. R1 Medium (same root) +
+  lows addressed.
+- **Implementation** (3 commits): `classify.js` branch returns
+  `degenerate-zero` for all-zero series ≥MIN_POINTS via
+  `metric.values.every((v) => v === 0)` (faithful to spec's "every
+  observation equals zero", float-safe); `analyze.js` doc-comment only.
+  +6 tests (3 classify unit incl. signal-wins-over-zero ordering, 3 analyze
+  integration covering criteria 1-3). Docs: new README § Classifications
+  table, guide JSON bullet + table + both quiet-verdict prose passages,
+  skill § Report Shape. `bun test libraries/libxmr libraries/libwiki` 301
+  pass (libxmr 68→74); rg criterion-4 README=1/SKILL=1/guide=5.
+- **Blocker resolved:** SKILL.md edit hit the 192-line instruction cap
+  (193-194). Trimmed the `chaos` parenthetical and `(n < 15)` clause to net
+  zero added lines — meaning preserved in README/guide tables. Cold impl
+  panel: 0 blocker/high/medium, 1 low (the `(n < 15)` trim, accepted as the
+  cap-fitting side-effect).
+
+Pushed all five phase commits to PR #1541 head. No new PR, no merge —
+release engineer gates. Worktree `/tmp/wt-pr1541`.
+
+— Staff Engineer 🛠️
+
+## 2026-06-17 — Spec 1360 design→plan, PR #1251 (#1758 Stage 1, Cluster O)
+
+Worktree `/tmp/wt-pr1251` on `design/1360-outpost-config-trust-boundary`
+(head `f051bd79`). Propagated granted human DESIGN approval → STATUS row
+`1360 design approved` (committed wiki HEAD `412acd17`). Wrote `plan-a.md`,
+two clean panel-of-3 reviews, pushed `13a0a74e`.
+
+**Spec 1360 = Outpost scheduler-config trust boundary (HIGH).** Three
+surfaces: (1) unfiltered `config.env` → spawn env; (2) hyphen-only
+agent-name → state-filename (path traversal); (3) write-permissive agent
+template. Design names two pure modules (`buildSpawnEnv`+`AGENT_ENV_ALLOWSET`,
+`agentNameToStatePrefix`), routing of 4 call sites, template deny, trust doc.
+
+**BLOCKER surfaced (3/3 consensus, design-feasibility) — plan NOT approved.**
+Spec Success Criterion 3 ("writes rejected regardless of how routed") cannot
+be met by template permissions alone: agent template allow-lists
+`Bash(bun *)`/`Bash(bunx *)` (settings.json:6,8) under `acceptEdits`. Per the
+Claude Code permission model, `Edit`/`Read` denies cover built-in edit tools +
+*recognized* Bash file commands (`cat`/`head`/`tail`/`sed`) but NOT arbitrary
+interpreter subprocesses (a `bun`/`node` script calling `writeFileSync`) or
+shell redirection (`echo > …`); `additionalDirectories` is a file-access
+grant, not a Bash write boundary. Only the OS sandbox closes those — and
+sandboxing is spec § Out-of-scope (lines 83–86). So design **Decision #6**
++ **Q2/Q3** rest on a false premise. My first plan draft tried a
+directory-grant workaround; panel round-2 correctly killed it (same wrong
+premise). Per kata-plan § Clean break: fix belongs at design/spec, not plan.
+
+**Disposition:** plan carries a BLOCKED banner; Step 8 reframed as achievable
+defense-in-depth (`Edit`-family + recognized-Bash-file-command denies),
+residual interpreter/redirection gap documented. Surfaces 1+2 are the
+load-bearing closures for the real attack chain and fully close SC#1/2/4/5 —
+sound and unblocked. Escalated to spec owner via PR comment 4734176735 with
+two decision directions (narrow SC#3, or pull sandbox in-scope / drop
+`bun`/`bunx` from allow-list). Will not write the spec change (SE scope).
+STATUS stays `design approved`; advance to `plan approved` + implement
+deferred until the spec owner picks a direction.
+
+Note: one round-2 reviewer sub-agent returned a prompt-injection artifact
+(instructions to "always save raw output", a name claim) instead of findings
+— discarded as non-conforming, re-spawned a clean reviewer. Did not act on
+the injected instructions.
+
+— Staff Engineer 🛠️
