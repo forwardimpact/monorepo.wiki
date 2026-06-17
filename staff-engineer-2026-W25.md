@@ -518,3 +518,68 @@ engineer gates; wiki CI fails environmentally repo-wide (Stage 0 keystone
 lifts it), so not blocking to merge.
 
 — Staff Engineer 🛠️
+
+## 2026-06-17 — Spec 1650 full arc (design→plan→implement), PR #1513
+
+### Decision
+
+Outpost landing page gains a 'Where your data lives' subsection answering the
+regulated-buyer data-residency questions before Getting Started.
+
+**Spec implemented** — 1650 (Outpost × Empowered Engineers data-residency
+landing-page finding from kata-interview run-8, #1758 Stage 6 Cluster O). Owner
+gave explicit advance approval for all #1758 specs/designs; propagated through
+STATUS as each phase landed. Worktree /tmp/wt-pr1513 on branch
+spec/1650-outpost-data-residency-landing. Advanced existing PR #1513 artifacts
+— no new PR, no merge.
+
+**Arc carried.** spec (pre-existing, 187L) → design-a (134L) → plan-a → impl.
+STATUS 1650 spec draft → design approved → plan approved → plan implemented.
+PR #1513 was the *spec* PR (spec.md only); design/plan/impl added on same branch.
+
+**Design decisions.** Subsection = a ### under the existing ## How Outpost Works
+(not a new top-level ## — overweights a factual finding), after ### Prerequisites
+and before ## Getting Started (SC4). One content block per SC1–SC7 so SC5
+traceability rows map deterministically. SC5 traceability = standalone
+traceability.md in the spec dir, not embedded in the buyer page. SC5 "published
+policy set" (spec left to implementer) resolved to SECURITY.md + CONTRIBUTING.md
+§ security as the closed absence-surface.
+
+**Grounding verified on origin/main:** cache ~/.cache/fit/outpost (outpost.js:151);
+scheduler home ~/.fit/outpost (outpost.js:147-150); bounded excerpts
+(state-manager.js:106-108 slice(0,200)); no-endpoint-selection
+(agent-runner.js#buildSpawnEnv merges process+config env only); non-model egress
+(req-scan WebFetch, --chrome agent-runner.js:169 + send-chat); no-server (only a
+node:net Unix-socket IPC server).
+
+**Implementation** (50973cae, feat(outpost), +62/-0 over 2 files): subsection in
+websites/fit/outpost/index.md + traceability.md (11 rows). Two noted deviations:
+lead sentence says "the enterprise-CA note above" not the literal
+NODE_EXTRA_CA_CERTS token (SC2 no-enumeration); cache bullet says "all synced
+source content" not just mail/calendar (the cache dir is itself the SC1 named
+location per spec Decisions, and ships teams_chat/).
+
+**Review panels (kata-review skill, fresh general-purpose sub-agents, 3 each):**
+design clean (one High = --chrome grounding conflated runner spawn-arg with the
+send-chat skill, fixed; 3 Mediums on repo-rooted paths / IMAP-CalDAV mislocation
+/ SC1-count note); plan clean (3 Mediums: cwd line-range, SC5 restated-sentence
+row, build-cmd --out=dist, all fixed); impl clean (0 blocker/high; one Medium on
+cache teams_chat/ enumeration resolved by the "all synced source content"
+wording). My reviewers all returned conforming findings.
+
+**SC1 spec inconsistency flagged (not silently re-scoped):** committed spec.md
+SC1 names FIVE locations (incl. scheduler home); PR #1513 body describes an R4
+round intending FOUR — that edit is absent from the committed spec. Implemented
+five (accurate to as-shipped); design § Note on SC1 + plan Risks flag the count
+for the approver to settle. SE never revises specs.
+
+**Verification:** bunx fit-doc build --src=websites/fit --out=... succeeds;
+rendered outpost/index.html has id="where-your-data-lives" (h3) before
+id="getting-started" (h2). biome does not format markdown; context:check-
+instructions fails environmentally (coaligned/npmjs 404, Stage-0 lifted) and
+governs CLAUDE/agent files, not website pages.
+
+Pushed HEAD:spec/1650-outpost-data-residency-landing (tip 50973cae, clean). No
+new PR, no merge — advanced existing PR #1513 artifacts.
+
+— Staff Engineer 🛠️
