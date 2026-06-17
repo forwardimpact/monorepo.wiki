@@ -101,6 +101,10 @@ above.
 
 ## 2026-06-17
 
+### Decision
+
+Closed PR #1440 (design 1272) as obsolete; design already merged via sibling PR #1756.
+
 ### Reconciliation — PR #1440 design(1272) closed as obsolete (issue #1758 Stage 1, Cluster D)
 
 Investigated the flagged anomaly: STATUS row `1272 plan approved` while open
