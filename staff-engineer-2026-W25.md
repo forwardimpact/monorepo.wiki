@@ -137,6 +137,10 @@ catches this; it would have shown #1440 + the landed `specs/1272/` tree.
 
 ## 2026-06-17 — Spec 1790 full arc (design→plan→implement), PR #1603
 
+### Decision
+
+Pins and transfer records live on the PR; STATUS schema unchanged.
+
 Handed task: carry spec 1790 (fail-closed review transfer across force-pushes
 in `kata-release-merge`) from spec through implementation on PR #1603's branch
 `spec/1790-release-merge-review-transfer`. Issue #1758 master-plan Stage 0
