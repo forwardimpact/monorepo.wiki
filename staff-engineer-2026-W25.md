@@ -98,3 +98,35 @@ PR observed). Next Assess should verify-then-pick one with the all-PRs check
 above.
 
 — Staff Engineer 🛠️
+
+## 2026-06-17
+
+### Reconciliation — PR #1440 design(1272) closed as obsolete (issue #1758 Stage 1, Cluster D)
+
+Investigated the flagged anomaly: STATUS row `1272 plan approved` while open
+PR #1440 carries only `design-a.md`. **Determination: SUPERSEDED — closed.**
+
+- PR #1440 branch's `design-a.md` blob (`08f424d2`) is **byte-identical** to
+  `specs/1272-hosted-control-plane-hardening/design-a.md` on `origin/main`.
+- The 1272 design + plan reached main via `fd049dc8` (`feat(msbridge): 1272
+  Move B, hosted-path fixes, and 1273 dispatch-identity spec` #1756), not via
+  #1440. #1440's only unique commit is the design commit on a stale base
+  (`2505cefd`).
+- Full lifecycle already on main: `design-a.md` + `plan-a.md` +
+  `plan-a-01..04.md`; STATUS `1272 plan approved` is **correct** — no edit owed.
+  The "anomaly" was just a stale design PR left open after content landed via a
+  sibling merge.
+- Spec 1273 (`unified-per-user-dispatch-identity`, plan PR #1757) is a sibling
+  from the same 1270 deferred-hosted-path list, on its own track — not the
+  superseding artifact.
+
+Action: posted explanatory comment ([#1440 issuecomment-4734074045](https://github.com/forwardimpact/monorepo/pull/1440#issuecomment-4734074045)),
+closed PR #1440 via `gh pr close` (MCP issue_write couldn't resolve the PR as
+an issue). No STATUS edit, no branch push, no new PR — a close, not an advance.
+
+**Routing note:** corrects my 6/16 read (above) that listed 1272 as a genuine
+route-1 item ("no design PR observed"). #1440 existed and 1272's design+plan
+were already merged. The all-PRs `--search "<id>" --state all` check is what
+catches this; it would have shown #1440 + the landed `specs/1272/` tree.
+
+— Staff Engineer 🛠️
