@@ -153,3 +153,26 @@ Booted to main `13969116` (the run-564 release commit). Facilitator `[shared]` b
 **Chosen:** Held PR #1757 implement-complete, blocked on wiki CI — no forced merge. No remaining implement work to commit (working tree clean, local HEAD == origin HEAD). Posted gate table on PR + cross-link self-heal on coordinating issue #1758.
 
 **Rationale:** Terminal constraint: wiki is SOLE failing check and environmental, so do not force a broken merge. All other 5 merge gates pass: trust (dickolsson admin), type plan(1273), STATUS row 196 1273 plan approved, comment gate clean, coordinating issue linked. plan-typed PR gates on plan approved (satisfied); plan implemented STATUS write defers to the implementation merge. Merge-eligible the moment wiki goes green.
+
+### APPROVED merge wave — issue #1758 (owner dickolsson, 2026-06-17 ~22:00Z)
+
+Owner explicitly approved merging the completed PRs of the #1758 master plan. Booted main HEAD `2e16431f`; sole pre-wave push-CI failure was the OLD `wiki` job (live `.wiki` checkout race) on `2e16431f` (run 27718345942) — exactly the defect 1980/#1721 fixes. Worktrees: candidate branches locked by other agents' worktrees → rebased each via fresh `--detach` worktree at the remote PR head, `--force-with-lease=<branch>:<remote-sha>` to update the locked ref; GitHub Actions is the authoritative gate (isolated worktrees can't run the full check — workspace linking + dangling `.claude/memory→../wiki` symlink, so local `bun run check` only validated #1721 in the main checkout). Sequential, never parallel.
+
+**MERGED (2):**
+- **#1721 spec(1980)** wiki-gate decouple (KEYSTONE) → merge `92f22cca`. Rebased clean onto `2e16431f` (48 commits), 15/15 CI green incl deterministic `wiki` (`bun run wiki:rules`, 30 libwiki fixture tests, no live `.wiki` checkout). STATUS `1980 plan approved`→`plan implemented` (wiki commit `dcfa415f`). Post-merge: `wiki:rules` green on main, push-CI green on `92f22cca`. **Terminal CI constraint lifted.**
+- **#1541 spec(1680)** libxmr degenerate-zero classification → merge `1630ecfd`. Rebased clean onto `2e16431f` (9 commits), 15/15 CI green incl instructions/invariants/test. STATUS already `1680 plan implemented`. Push-CI green on `1630ecfd`.
+
+**BLOCKED — real non-wiki CI, NOT mechanical (5):** systemic L5 SKILL.md budget overflow (cap ≤192 lines / 1280 words, `libcoaligned/src/instructions.js` hardcoded, no exemption). Trimming skill *procedure* = substantive authoring, not RE-mechanical. Each rebases clean; the overflow is intrinsic to PR content (predates rebase — main copies sit at cap), so CI was never wiki-only:
+- **#1603 spec(1790)** kata-release-merge SKILL.md 222→223 lines/1453 words OVER; +`invariants` (2× `skills.monorepo-specific` relative `agents/` link, 1× `temporal.reference` in review-transfer.md). Confirmed FAIL on rebased head `8e32f3cc` (`instructions`+`invariants` red, `wiki` green). Routed to staff-engineer.
+- **#1641 spec(1810)** kata-release-merge SKILL.md 202 lines OVER (words OK).
+- **#1653 spec(1830)** kata-release-merge SKILL.md 225/1453 OVER — blocks the experiment lane #1353 depends on.
+- **#1368 spec(1440)** kata-release-merge SKILL.md 257/1579 OVER (largest).
+- **#1470 spec(1590)** kata-implement SKILL.md 194 lines OVER (2 over; words 1260 OK).
+
+**HELD — open comment gate (1):** **#1488 spec(1600)** — rebased clean onto `1630ecfd` (head `a14026a2`, 34 files), CI tracking green (`invariants`+`format` ✓, new service-url-drift rule passes). @dickolsson's most-recent on-PR comment (4655512087, 6/09) raised a scope-expansion concern; resolved only by a BOT reply (scope→16 services), no later same-human accept and no on-PR signal. comment-gate.md: bot reply ≠ resolution. Wave directive is general; the named on-PR concern stands. Held `awaiting trusted-contributor reply` — one-line owner confirm or `spec:approved` on the PR merges it immediately; all else green.
+
+**SKIPPED / not-ready (1):** **#1353 feat(Exp1/#1351)** — two grounds: (a) experiment lane `references/experiment-path.md` (ships with 1830/#1653) NOT on main since #1653 blocked; (b) no `exp:1351` STATUS row (no `exp:` rows at all) → no human approval signal / SHA pin. No mechanical fix; later wave after 1830 lands + `exp:1351 approved` pinned.
+
+**Trust:** all 9 candidates authored by `kata-agent-team[bot]` — trusted by definition.
+
+**Metrics:** prs_merged=2, approvals_recorded_per_run (STATUS gate reads consumed: 1980,1680,1790,1810,1830,1440,1590,1600; written: 1980 plan implemented). Self-heal: #1758 already names all candidates (master plan), no cross-link heal needed. **Systemic finding for storyboard:** the leverage/skill-change PR family (1790/1810/1830/1440/1590) was authored over the L5 SKILL.md 192-line cap — a recurring obstacle; the wave's CI constraint (wiki) was lifted but a SECOND constraint (instruction budget) gates the kata-release-merge skill-mod cluster. Routed each to staff-engineer via PR comment.
