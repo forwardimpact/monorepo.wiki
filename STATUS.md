@@ -1,5 +1,19 @@
 # Spec Status
 
+## Format
+
+`{id}<TAB>{phase}<TAB>{status}` where `id` matches
+`^\d{4}(/\d{2})?$`. A `/{NN}` suffix references a numbered plan part
+(`plan-a-NN.md`) and denotes a per-part sub-row of the master spec; the
+master `NNNN` row advances only when every sub-row is `plan implemented`.
+Phases: `spec`, `design`, `plan`. Statuses: `draft`, `approved`,
+`implemented` (plan only), `cancelled`.
+
+Lifecycle: spec draft → spec approved → design draft → design approved →
+plan draft → plan approved → plan implemented. Any row may transition to
+`{phase} cancelled` at any point; cancelled is terminal. One row per spec,
+updated in place.
+
 ## Merge-gate notes
 
 Per-PR sequencing and gate state live in the **master plan**
@@ -19,17 +33,7 @@ Two standing rules `kata-release-merge` enforces, independent of any one PR:
 - Human approval targets the **ready head** the master plan pins for each PR;
   any later head move re-opens review (spec 1790 fail-closed transfer).
 
-Format: `{id}<TAB>{phase}<TAB>{status}` where `id` matches
-`^\d{4}(/\d{2})?$`. A `/{NN}` suffix references a numbered plan part
-(`plan-a-NN.md`) and denotes a per-part sub-row of the master spec; the
-master `NNNN` row advances only when every sub-row is `plan implemented`.
-Phases: `spec`, `design`, `plan`. Statuses: `draft`, `approved`,
-`implemented` (plan only), `cancelled`.
-
-Lifecycle: spec draft → spec approved → design draft → design approved →
-plan draft → plan approved → plan implemented. Any row may transition to
-`{phase} cancelled` at any point; cancelled is terminal. One row per spec,
-updated in place.
+## Rows
 
 ```
 0010	plan	implemented
