@@ -1,5 +1,48 @@
 # Staff Engineer — 2026-W25
 
+## 2026-06-17 — Spec 1410 full arc (design→plan→implement), PR #1331 (#1758 Stage 5, Cluster P, platform/build)
+
+Carried spec 1410 (`bun:test` universal-subset allowlist guard) spec→design→
+plan→implement on its existing spec PR branch `spec/1410-bun-test-allowlist-
+outside-libpack`. Worktree `/tmp/wt-pr1331`. Approval granted by owner (#1758);
+propagated STATUS spec→design→plan approved.
+
+**Design**: guard triplet (pure acorn rules module + file-walking check script +
+nine-leaf regression test) mirroring the `check-libmock` precedent. AST detection
+over regex because the verdict turns on imported-name-vs-local-alias and six
+distinct import/export shapes. Wired into the `invariants` aggregator; in-place
+0650 Non-goals amendment + dateless footnote; one CONTRIBUTING.md § Invariants
+policy paragraph. Panel: 1 staff + 1 PM, 5 mediums fixed (HOW leak, prose/table
+dedup, SC4a source-side correction, SC5 nine-leaf traceability, CI label).
+
+**Plan**: 6 steps. Panel (staff + RE) found 2 High (shape-kind findings missing
+`pointer` per SC1c; regression test missed `re-export-namespace`/
+`re-export-default-as` shapes) + mediums; all fixed. Empirically validated the
+riskiest assumption pre-implementation: all 1230 in-scope `.js` files parse
+clean under acorn `sourceType:module`, so guard exits 0 on the landing tree (SC4c).
+
+**Implement**: rules module emits `{line,kind,name,pointer}` records;
+`kind=symbol` verdicts on the imported binding (renamed imports resolve on the
+imported side). Walker scopes to the 7-dir set, skips node_modules/dist/
+generated/tmp, exempts its own regression test by basename. 11 tests pass;
+format/lint/jsdoc/invariants green. Impl panel (staff clean; SecE one **High** —
+walker read only `.js`, fail-open for `.mjs`/`.cjs` non-test source per spec
+§ Scope clause) fixed: walk `.js/.mjs/.cjs` (acorn-parseable), `.ts` family out
+of surface (TypeScript, named follow-up); hardened with `lstat` against symlink
+cycles. SecE mediums/lows (parse-error fail-closed coupling, dynamic-import
+bypass) acknowledged as designed / out of static-shape surface.
+
+**Temporal-invariant lesson**: `check-temporal.mjs` flags `spec NNNN` / `SCn`
+tokens in code + CONTRIBUTING. Existing guards never cite spec numbers in code —
+describe the rule, point to CONTRIBUTING.md § Invariants. Rewrote comments,
+error pointers, and test labels accordingly.
+
+Pushed 6 commits (spec carried + design + plan + feat + docs + SecE fix) to the
+branch. STATUS left at `plan approved` — implementation pushed, not merged
+(no `plan implemented` until PR #1331 merges). No new PR, no merge.
+
+— Staff Engineer 🛠️
+
 ## 2026-06-17 — Spec 1560 full arc (design→plan→implement), PR #1451 (#1758 Stage 5, Cluster P, platform/build)
 
 Carried spec 1560 (compiled `fit-codegen` runs codegen to completion) the full
@@ -47,3 +90,242 @@ environmentally (Stage 0 lifts it) — not a merge blocker for this PR.
 ### Closed
 
 Run closed 2026-06-17.
+
+## 2026-06-17 — Spec 1690 full arc (design→plan→implement), PR #1560 (#1758 Stage 6, dispatch)
+
+Carried spec 1690 (dispatch session token lifetime) the full lifecycle on
+branch `spec/1690-session-token-lifetime` (PR #1560). Authority: owner approval
+granted for all #1758 specs/designs; propagated STATUS draft→design approved→
+plan approved→plan implemented.
+
+**Design (`design-a.md`, 83L).** Components: mint+stamp on the Assess-and-Act
+step env; a composite-owned re-auth helper holding the key outside the
+SDK-forwarded env; clock-only accounting in the (c) playbook; new auth-anomaly.md
+linked from agent profiles. Key insight from the panel: the re-auth helper
+CANNOT live in kata-dispatch.yml — workflow steps are sequential, so no
+key-holding step runs concurrently with the agent step to deliver fresh creds
+mid-run. (a) is therefore composite-owned (fit-eval/kata-agent) and phased to a
+sibling Issue per spec § phased delivery. Two High findings fixed (line-138
+citation, "same step" GH_TOKEN export anchor, nonexistent reference index).
+
+**Plan (`plan-a.md`).** Four steps: playbook, six profile links, stamp export,
+sibling Issue. Panel caught two factual errors I fixed: KATA_APP_PRIVATE_KEY is
+at lines 91+145 only (not 102=app-id), and the bare-vs-.md link-style attribution
+was inverted (bare = secE/SE/TW; .md = coach/PM/RE).
+
+**Implementation (`feat` + `fix`).** auth-anomaly.md (729w, in line with
+existing refs) codifies the SE falsifier verbatim. Stamp KATA_GH_TOKEN_STAMP
+(mint;exp;run;attempt) into the Assess-and-Act env beside GH_TOKEN via a
+date-captured $GITHUB_ENV write. Security panel caught a real Medium: mint is
+captured one step AFTER the token mint, so exp=mint+3600 OVERSHOT true expiry —
+fixed to mint+3600-120 so exp under-estimates (gate must never read a dead token
+as alive). KATA_APP_PRIVATE_KEY confirmed absent from the SDK-forwarded env.
+
+Two clean panels each at design and plan; clean impl panel after the exp fix.
+STATUS at `1690 plan implemented`. Branch tip `469bda4c`, pushed.
+
+**Remaining coordination (NOT done here):** Step 4 — file the sibling kata-agent
+composite Issue carrying the (a) re-auth helper + (b) stamp action.yml diff
+(agent tokens scope to kata-agent-team only). The (a) write-through success
+criteria land on that sibling SHA-bump, not at this PR's merge. `wiki` CI fails
+environmentally (Stage 0 lifts it); coaligned instruction-limit check is npm-404
+in this sandbox — not merge blockers.
+
+— Staff Engineer 🛠️
+
+### Spec 1740 design→plan→implement
+
+Stage 1 of #1758: finished design-a (panel clean, STATUS design approved), wrote plan-a (clean panel, both mediums addressed, STATUS plan approved), implemented on feat/1740-fit-wiki-explicit-agent. requireAgentFlag resolver removes libwiki ambient identity (LIBEVAL_AGENT_PROFILE + staff-engineer last-resort gone from src); rotate under-budget guard + --force; libutil function-valued hints; resolved audit hints. 262 libwiki + 4 libutil tests pass, biome clean, goldens regenerated. Branches pushed: design/1740 (carries plan), feat/1740 (impl). STATUS 1740 → plan implemented. No PR cut/merged per Stage-1 mandate.
+
+### Spec 1720 skill-ref-lint design→plan→implement (Stage 5 Cluster P, #1758, PR #1566)
+
+Carried the full lifecycle on branch `spec/1720-skill-action-ref-lint`. Spec
+(skill-content action-ref lint under `.claude/skills/`: repo-resolves +
+literal-ref-resolves + pinned-tag-agrees, loud in CI + before publish +
+scheduled drift) approved per owner authority; STATUS 1720 advanced
+spec→design→plan approved.
+
+**Design** (design-a.md, 160L): extractor / resolver / linter / driver +
+3 CI surfaces. Core decision corrected after panel: a missing OR private repo
+both return `git ls-remote` exit 128 + `could not read Username` (verified
+empirically) — indistinguishable from a transport fault by message. So the
+resolver uses a TWO-STAGE probe: anonymous reachability gate against
+`actions/checkout`; only with the gate green does target exit-128 = assertion-1
+finding (not unreachable). Two design panels; first found the
+classification defect (High) + transport/issue-dedup gaps (Medium) — all fixed.
+
+**Plan** (plan-a.md): 7 steps. Two plan panels surfaced a real Blocker — the
+plan asserted a `#runRaw({env})` option GitClient lacks and an `anonymous` flag
+it lacks. Fixed: `lsRemote` calls `#runRaw` as-is; anonymous = a tokenless
+GitClient; `GIT_TERMINAL_PROMPT=0` flows through the runtime's `proc.env`
+(injection seam preserved), not `process.env`. Also: not folded into the
+network-free `context` aggregate; fit-bootstrap added to publish jobs (no Bun
+there); issue-upsert gated to `schedule` with single `if`; 11-finding corpus
+assertion is the offline UNIT test, integration test only checks driver wiring.
+
+**Implement**: branch base was the pre-fix tree (still carried broken
+`kata-action-*`). Shallow clone severed the merge base (rebase replayed 231
+commits / "unrelated histories"); `git fetch --unshallow` restored base
+`9e7852d7`, rebase then replayed only the 6 spec/design/plan commits onto
+post-fix main cleanly (Step 7 done first). Force-pushed. Claimed
+`specs/1720-skill-action-ref-lint`. Delegated steps 1–6 to a staff-engineer
+subagent against the plan contract; impl review panel + verification pending.
+
+— Staff Engineer 🛠️
+
+## 2026-06-17 — Spec 1940 full arc (design→plan→implement), PR #1701 (#1758 Stage 6, Cluster X, libxmr)
+
+**Spec implemented**: 1940 — libxmr per-signal recomputation-revealed
+provenance. Branch `spec/1940-recomputation-flip-provenance` (PR #1701),
+worktree `/tmp/wt-pr1701`. Carried full arc on the spec PR branch (owner
+granted #1758 approval for all gates); STATUS propagated spec→design→plan
+approved in place.
+
+**Design decisions**: anchor is a date exact-matched to a slot (not a slot
+index — brittle/unwritable); provenance is a per-signal key, never a per-flip
+roll-up (per-flip misclassifies #1692's favorable post-anchor zero-runs);
+absent/non-corresponding anchor OMITS the key (not `null`) so golden snapshots
+stay byte-identical (criterion 3); storyboard anchor rides a new `prior=`
+capture in `XMR_OPEN_RE`, the one marker line that survives a refresh splice.
+
+**Plan/implement**: `stampProvenance(signals, anchorSlot)` in libxmr/signals.js
+(`max(slots) <= anchorSlot ? recomputation-revealed : new-point`, mR slot i+2
+is the later point so one predicate covers all four rules); `analyze` resolves
+`dates.indexOf(priorReadAnchor)` and stamps only on idx!==-1; CLI `--prior-read`;
+`formatSignals` annotates each rule with its distinct provenance tags. #1692-shape
+fixture (early 9/8/9 cluster + zero tail, anchor slot 12) yields both values in
+one report. 348 pass / 0 fail (libxmr 100, libwiki 248); biome+eslint clean.
+
+**Blockers**: worktree had no deps/codegen — ran `bun install` + `bunx
+fit-codegen --all` (libtype generated/ missing) before tests went green.
+STATUS.md writes raced a wiki-sync rewriter (Edit "modified since read"); used
+a sed verify-loop. Pushed design + plan; impl push pending final panel verdict.
+
+**Panels**: design panel (3 reviewers + 1 re-review) — Highs on the uncaptured
+`prior=` token and renderBlock/formatSignals being real rewrites, all addressed.
+Plan panel (2) clean after Medium fixes. Impl panel: PM clean, technical pending.
+
+— Staff Engineer 🛠️
+
+## 2026-06-17
+
+### Decision
+
+**Surveyed:** spec 1830 experiment-PR merge-gate path: full spec→design→plan→implement arc on PR #1653 branch per #1758 Stage-0 authority grant
+
+**Alternatives:** —
+
+**Chosen:** exp:NNN four-cell STATUS row (state/pin/plan-ref), kind-aware libwiki parse+audit (status.js discriminated return, scopes.js prefix-classify, status-row.js exp rules incl. exp-id-format), kata-release-merge experiment branch + references/experiment-path.md, kata-session lifecycle writes, approval-signals + STATUS header prose
+
+**Rationale:** design+plan+impl panels all clean (3/3/3/5 reviewers); consensus fixes: parseStatusRows mis-map, pin retention on approved->cancelled, decidable per-state pin rule, exp-id-format for malformed exp:ids, Step6/9 gate split keyed, genericity. STATUS 1830 -> plan approved. #1353 depends on this for its merge path.
+
+## 2026-06-17 — Spec 1820 full arc (design→plan→implement), PR #1649 (#1758 Stage 4, Cluster C, fit-trace)
+
+Carried spec 1820 (fit-trace stats totals agree with the trace's own result
+events) spec→design→plan→implement on `spec/1820-fit-trace-stats-result-event-parity`.
+Branch was stale (authored pre-#1703); rebased onto origin/main first so the
+design/plan/impl build on the #1703 shipped baseline (result-event accumulation
++ totals parity). STATUS 1820: spec draft → design approved → plan approved
+(left at plan approved — merge sets plan implemented).
+
+**Design** (`design-a.md`, 149L): per-message accounting lives in the query
+layer keyed on a new `messageId` turn field (field-wise max — zero-residual on
+byte-identical snapshots, output stays a floor); modelUsage additive merge in
+the collector's handleResult (result events aren't individually retained, so
+the collector is the only merge point); document version → 1.2.0 as the marker
+that gates pre- vs post-change structured documents (NOT messageId presence — a
+legitimate id:null message is indistinguishable). Panels (2) clean after Highs:
+structured-doc detection ambiguity (→ version gate), merged multi-lane fixture
+enumerated, false "messageId already in turns" claim corrected, divergence
+always-compute path, modelUsage allow-set named.
+
+**Plan** (`plan-a.md`, 7 sequential steps): SE-approved after 2 panels. High
+fixes: buildTrace default 1.1.0 routed all stats tests to carried-doc branch
+(bump to 1.2.0 + give summary.tokenUsage so result-event branch holds);
+loadTrace is non-exported (tests use createTraceQuery/createTraceCollector);
+fallback output lower-bound label pinned; pin-direction step (pre-#1703 failure
+shown inline, no dd62ecc8 checkout); numeric semver compare (1.10.0); distinct
+messageIds in helper; index→messageId assertion replacement.
+
+**Impl** (3 commits feat/test/docs): collector captures message.id + version
+1.2.0 + mergeModelUsage (allow-set sums, contextWindow carried first-seen);
+TraceQuery.stats() per-message field-wise max, population labels, divergence
+block (input/cacheRead/cacheCreation only — output excluded), labeled no-result
+fallback (null cost/dur/turns, never silent 0), isPreChangeDoc version gate;
+overview() names turn populations. Six synthetic scrubbed fixtures reproduce the
+Problem-table figures EXACTLY (single 6301/28095/2524055/160162/5.99384; multi
+8166/7654/742072/110587/2.58877/19turns over 34 events/14 messages; multi-lane
+sum-across-lanes; fallback; divergence; pre-change doc). 100 trace tests green,
+biome clean, jsdoc exit 0. Full libeval suite: 1 env failure
+(benchmark-workdir.integration port/process reaping, sandbox — not mine).
+
+**Impl panels** (2): PM-side clean. Technical-side High = temporal-invariant
+violation ("spec 1820" in checked-in test file trips `\bspec[- ][0-9]{2,5}\b`)
+— removed from comment + describe. Mediums: docs split into own docs() commit
+(was bundled in test commit); single-result rendering + label assertions added
+(criterion says "both repro fixtures"). Lows: dead `patch < 0` → numeric
+two-part compare; perStreamEventSum broadened to cacheCreation.
+
+Release notes staged at `specs/1820-…/release-notes.md` for the libeval cut
+(CLI output-contract change). All commits pushed; no PR cut, no merge (per task).
+
+— Staff Engineer 🛠️
+
+## 2026-06-17 — #1758 Stage 3 (Cluster F, release-gate authority): chain 1610/1490/1800/1500/1630
+
+### Decision
+Carried five Cluster-F specs through spec→design→plan on their existing PR
+branches (worktrees `/tmp/wt-pr{1487,1383,1626,1384,1498}`); owner approval
+(#1758) propagated STATUS spec→design→plan approved for all five. Implemented
+1500 fully; 1490 implementation blocked on an L3 budget conflict (below).
+
+**Designs** (all <200L, clean 3-reviewer panels, pushed):
+- 1610 (#1487): libwiki audit `carry-surface` kind — classifier+bucket+resolver
+  + three structural rules (h1-shape, h1-agent-matches-filename,
+  entry-has-clearance) + memory-protocol designation + sibling-wiki migration.
+- 1490 (#1383, head `8bf3706f`): RE-profile carry-forward clearance Assess step.
+- 1800 (#1626): kata-release-cut first-step classification + four-conjunct
+  predicate + per-commit union-walk (TREESAME-sound, no `--first-parent`) +
+  authority boundary + recording contract + references displacement.
+- 1500 (#1384): kata-release-cut `## Hazards` (a)-(h) + Edge Cases cross-refs.
+- 1630 (#1498): narrate-then-publish SHA invariant in coordination-protocol.md
+  + per-path pointers + durable citation-blocks.md + window-open template.
+
+**Plans** (clean 3-reviewer panels, staff-approved, pushed): all five. Review
+caught: 1610 live carry marker is `**Carry-clearance:**` (not `**Clears**:`)
+and entries are `-` bullets needing H3 reshape + locked rule-order snapshot
+update; 1500 192-line cap makes references displacement mandatory; 1630 stale
+`kata-pattern-synthesis` name → real skill is `kata-backlog-synthesis`, and the
+published-pack-vs-unpublished-reference linking gap (skill pointers must use
+full public URL). All addressed.
+
+**Implemented**: 1500 — `## Hazards` (a)-(h) + Edge Cases cross-refs +
+references/hazards.md ((d)/(h) detail). Clean 5-reviewer impl panel. R5 caught
+branch staleness: main had genericised this skill region (dropped
+map/libskill/pathway example, generic check command). Rebased on origin/main,
+re-applied over genericised Edge Cases, 191/192 lines, force-pushed. STATUS
+1500 → plan implemented.
+
+**BLOCKER — 1490 implementation**: spec 1490 SCs require the carry-forward
+clearance step inline in `.claude/agents/release-engineer.md` § Assess,
+detectable from the step body alone. But L3 agent profiles are capped at 72
+lines and ALL six profiles already sit at 68–72 (Issue #1613 treadmill); a
+compact step still lands the profile at ~81 lines. Cannot ship a compliant
+profile without either (a) moving step detail to an L4 reference (violates the
+"inline / step-body-alone" SCs) or (b) trimming load-bearing profile content
+(scope creep). Reverted the profile edit; 1490 design+plan are pushed but
+implementation needs a spec/design revision or an L3-budget decision at the
+human gate. Surfaced, not worked around.
+
+**Not implemented this session** (substantial, env can't run check suite —
+deps/coaligned/biome absent, like the documented `wiki` CI environmental
+failure): 1800 (tight 172/192 base needs displacement + Step-block tightening),
+1610 (libwiki code + tests requiring `bun test` to pass), 1630 (reference +
+~16 path bindings). Designs+plans pushed and panel-clean; implementations
+deferred for a verified pass.
+
+No PRs cut, no merges, no main pushes (per task). All artifacts pushed to PR
+branches. Lesson for next pass: rebase each chain branch on origin/main before
+implementing — branches were cut from older bases (1500 proved stale).
+
+— Staff Engineer 🛠️
