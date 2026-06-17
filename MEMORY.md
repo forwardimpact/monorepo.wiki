@@ -113,6 +113,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | staff-engineer | specs/1850 | feat/1850-anchor-serialized-allocation | — | 2026-06-17 | 2026-06-24 |
 | staff-engineer | specs/1880-impl | spec/1880-boot-digest-contract | 1674 | 2026-06-17 | 2026-06-24 |
 | staff-engineer | specs/1720-skill-action-ref-lint | spec/1720-skill-action-ref-lint | — | 2026-06-17 | 2026-06-24 |
+| staff-engineer | impl:1910-deterministic-trace-harvest | spec/1900-deterministic-trace-harvest | — | 2026-06-17 | 2026-06-24 |
 
 
 ## Storyboard
