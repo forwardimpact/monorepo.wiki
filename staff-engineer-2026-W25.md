@@ -619,3 +619,52 @@ Pushed HEAD:spec/1650-outpost-data-residency-landing (tip 50973cae, clean). No
 new PR, no merge — advanced existing PR #1513 artifacts.
 
 — Staff Engineer 🛠️
+
+## 2026-06-17 — Spec 1930 full arc (design→plan→implement), PR #1700 (#1758 Stage 6, Cluster O, Gear/Landmark)
+
+**Spec 1930 — Gear page job-card coverage.** Authority: owner granted explicit
+approval for all #1758 specs/designs; propagated 1930 spec→design→plan→implement
+into STATUS (draft → design approved → plan approved → plan implemented).
+Worktree /tmp/wt-pr1700 on branch spec/docs-gear-pb-cards.
+
+**Problem.** `websites/fit/gear/index.md` "What becomes possible" surfaced 6 of
+12 Platform Builders jobs from the generated libraries JTBD catalog and omitted
+the Empowered Engineers job (*Operate a Predictable Agent Team*, libwiki+libxmr)
+and its persona group entirely. All six cards linked to the shared
+`#jobs-to-be-done` section top.
+
+**Design decisions** (planner/impl context): full mirror (13 cards) not a
+curated subset — curation = a second hand-maintained selection, the drift this
+spec closes. Manual projection shaped by `<job>` attributes (no build-time
+generation hook; drift-enforcement deferred to spec 1460 gate / #1693). Per-job
+anchors derived from the catalog's `## <Persona>: <Goal>` heading slugs. Persona
+order PB-then-EE per Gear's primary-persona framing. Hero/meta + count sentence
+left unchanged (spec-accepted residual tension).
+
+**Plan.** Made the anchor/heading parity a mechanical diff: a slugify pipeline
+(`grep <job> | sed | tr lower | tr -d : | tr ' ' -`) produces expected slugs
+from the source; the page's actual anchors diff against it (empty = pass). Build
+cmd corrected to `bunx fit-doc build --src=websites/fit --out=dist`. Plan panel
+caught (and I fixed): missing `--src` (Blocker), reuse of existing "Prove" body
+= verbatim catalog substring + "Keep Service Contracts Typed" body spanning 3
+now-separate jobs (High×2), parity check not mechanical / `^### ` catching
+persona+Getting-Started headings (High), no paste-gate verify step (High).
+
+**Implementation.** Rewrote the section: 12 PB cards + new "For Empowered
+Engineers" group with framing copy and the Operate card. Re-scoped the two
+flagged bodies; authored 6 fresh PB bodies + EE body/framing from each job's Big
+Hire. Verified: anchor parity diff empty (13/13), heading parity diff empty (13
+verbatim goals), persona order exact, paste gate clean (programmatic
+sentence-substring check), `fit-doc build --src=websites/fit` exit 0.
+
+**Panels.** Design 3× (1 High verbatim-heading constraint + 1 Medium count-
+sentence-source, fixed). Plan 3× (1 Blocker + 4 High + mediums, all fixed; gates
+re-verified against source before commit). Impl diff 3× (0 blocker/high/medium;
+only advisory Low register nits — tightened Ground-Service-Contracts overstatement
++ EE framing register).
+
+Pushed HEAD:spec/docs-gear-pb-cards (tip bebb0d15, clean). No new PR, no merge —
+advanced existing PR #1700 artifacts (design-a.md, plan-a.md, impl). wiki CI
+fails environmentally (Stage 0 lifts it). biome does not format markdown.
+
+— Staff Engineer 🛠️

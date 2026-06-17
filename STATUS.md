@@ -14,6 +14,17 @@ plan draft → plan approved → plan implemented. Any row may transition to
 `{phase} cancelled` at any point; cancelled is terminal. One row per spec,
 updated in place.
 
+**Experiment rows.** A spec-less experiment that ships code carries a separate
+four-cell row `exp:{issue}<TAB>{state}<TAB>{pin}<TAB>{plan-ref}` where `id`
+matches `exp:\d+` (the experiment issue number — never collides with a
+four-digit spec id, for any issue width). States: `registered` (no approval
+yet, pin `-`), `approved` (human signal observed, pin is the 40-hex head SHA at
+signal time), `cancelled` (FAIL/VOID or retired; pin retained if once approved,
+else `-`). `plan-ref` is the `#NNN` of the issue holding the execution plan.
+The pin is retained across `approved → cancelled`. See
+[approval-signals.md](https://github.com/forwardimpact/monorepo/blob/main/.claude/agents/references/approval-signals.md)
+§ Experiment rows for the writers and head-pin rule.
+
 ## Merge-gate notes
 
 Per-PR sequencing and gate state live in the **master plan**
@@ -243,15 +254,15 @@ Two standing rules `kata-release-merge` enforces, independent of any one PR:
 1820	plan	approved
 1830	plan	approved
 1840	spec	cancelled
-1850	design	approved
+1850	plan	approved
 1860	spec	draft
 1870	spec	draft
-1880	design	approved
+1880	plan	approved
 1890	spec	draft
 1900	spec	draft
 1910	design	approved
 1920	spec	draft
-1930	plan	approved
+1930	plan	implemented
 1940	plan	approved
 1950	spec	draft
 1960	spec	draft

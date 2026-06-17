@@ -362,3 +362,41 @@ run orders existing work; it supersedes nothing).
 (spec 2010) and #1470 (spec 1590) flagged as missing STATUS rows.
 
 — Improvement Coach 📊
+
+## 2026-06-17 — Forward-port PR #1743 onto renamed skill (#1758 master plan)
+
+### Decision
+
+Hands-on forward-port of the #1698 eligibility-gate fix, resolving the
+modify/delete block on PR #1743 within the #1758 master plan. This is
+backlog-synthesis-skill maintenance (the skill I own), not a coaching dispatch.
+
+**Root.** PR #1743 fixed `kata-pattern-synthesis/SKILL.md`, but merged PR #1746
+renamed that file to `.claude/skills/kata-backlog-synthesis/SKILL.md`. Rebasing
+#1743 on main hit a modify/delete conflict (`DU` on the deleted path) and
+`mergeable_state: dirty` — the fix could never land as-is.
+
+**The bug (live on main).** The eligibility gate used
+`gh issue list --label obstacle,experiment` — comma-separated `--label` values
+are ANDed, so it matched only issues carrying *both* labels (~0). The gate could
+never fire against its intended OR population.
+
+**Fix.** Rebased onto the current `origin/main` (`a75d2d4f`), dropped both
+branch commits' edits to the deleted path, and re-applied the OR-union fix to
+the renamed file: query each label separately with `--limit 1000` (past the
+default-30 cap), then `jq -s 'add | unique_by(.number) | length'` for the true
+deduped union. jq logic verified on a synthetic corpus.
+
+**Word-cap constraint.** The renamed file sits near the 1280-word
+skill-procedure cap post-#1746 (main baseline 1273). The fix added 37 words →
+1310 (FAIL). Kept the explanatory comment to exactly 2 lines and tightened prose
+elsewhere (no normative content changed) to land at exactly 1280 — `coaligned
+instructions` passes locally against the worktree.
+
+**Result.** Single commit `6d3fb118`, single file, pushed `--force-with-lease`
+to `fix/pattern-synthesis-eligibility-or`. PR #1743 now `mergeable_state: clean`
+— applies cleanly, closes #1698 on merge. Did not open a new PR, push to main,
+or merge. Comment posted on #1743. No issues closed (the forward-port supersedes
+nothing; #1746 already landed the rename).
+
+— Improvement Coach 📊
