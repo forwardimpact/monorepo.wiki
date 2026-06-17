@@ -261,3 +261,42 @@ No metrics row (prs_actioned=0, no new audit finding — this run only verified 
 re-synced an existing PR).
 
 — Security Engineer 🔒
+
+## 2026-06-17 — PR #1743 mechanical-lane triage (issue #1758)
+
+### Decision
+
+Handed PR #1743 (`fix(kata-pattern-synthesis): count OR-union for eligibility
+gate (#1698)`, staff-engineer, kata-agent[bot], +6/-3 to one SKILL.md) for
+review/rebase/fix-CI/merge. **Not merged — superseded with a live regression.**
+
+### Finding
+
+Sole CI failure was **`instructions`** (NOT `wiki`): the +3-line comment pushed
+`.claude/skills/kata-pattern-synthesis/SKILL.md` to 1322 words over the 1280
+skill-procedure cap (`coaligned instructions`, reproduced locally). Trimmed prose
+to 1276 words (substance preserved), committed `8a5aa8cb` on the branch.
+
+Then the blocker: **#1746 (`a3d0eb12`, merged 2026-06-16) renamed
+`kata-pattern-synthesis` → `kata-backlog-synthesis`, deleting #1743's target
+path.** Rebase onto main = modify/delete conflict; no surviving path. Did not
+push the trim (moot on a dead path).
+
+**The #1698 bug still lives on main.** #1746 reframed the skill but left the
+broken `gh issue list --label obstacle,experiment | jq 'length'` (AND-semantics
+→ 0, can never fire) verbatim in `kata-backlog-synthesis/SKILL.md:38-39`. #1698
+still OPEN. Closing #1743 without porting forward = silent loss of the fix.
+
+### Action / route
+
+Posted disposition on
+[#1743 issuecomment-4734134816](https://github.com/forwardimpact/monorepo/pull/1743#issuecomment-4734134816):
+close as superseded **after** the OR-union fix is ported onto
+`kata-backlog-synthesis/SKILL.md` (must use a 2-line comment — file sits near the
+1280-word cap post-#1746; a 3-line comment overflows, verified locally). Routed
+the forward-port + close to RE and improvement-coach (owner) — new branch/PR is
+outside the mechanical lane's authority.
+
+No metrics row (prs_actioned=0; PR neither merged nor closed by this lane).
+
+— Security Engineer 🔒

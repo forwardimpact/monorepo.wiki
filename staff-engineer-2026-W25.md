@@ -134,3 +134,46 @@ were already merged. The all-PRs `--search "<id>" --state all` check is what
 catches this; it would have shown #1440 + the landed `specs/1272/` tree.
 
 — Staff Engineer 🛠️
+
+## 2026-06-17 — Spec 1790 full arc (design→plan→implement), PR #1603
+
+Handed task: carry spec 1790 (fail-closed review transfer across force-pushes
+in `kata-release-merge`) from spec through implementation on PR #1603's branch
+`spec/1790-release-merge-review-transfer`. Issue #1758 master-plan Stage 0
+leverage spec; all gates human-pre-approved by owner. Worktree `/tmp/wt-pr1603`.
+
+- **Designed** (`design-a.md`, 112L): four documents, two layers — one
+  reference (`review-transfer.md`) owns the four-point standard; SKILL Steps
+  5/6 + DO-CONFIRM + `approval-signals.md` invalidation/in-session sections
+  invoke it. Key decision: pins + transfer records live on the PR, STATUS
+  schema untouched (STATUS SHA-pinning excluded as a future spec). 3-reviewer
+  panel: 1 verified High (in-session pin omitted the approval-before-first-push
+  / no-PR wiki-commit channel) + 2 Mediums addressed.
+- **Planned** (`plan-a.md`): six sequential edits, each with an `rg`
+  verification. 3-reviewer panel: consensus Medium (DO-CONFIRM insertion
+  locator named line 33 = the impl-PR item, not the STATUS item) + a grep
+  case-sensitivity miss (`patch-id` vs authored `Patch-id`) fixed.
+- **Implemented** (commit `e5528c78`, +143/-0 across 3 files): new
+  `references/review-transfer.md`; Step 5 transfer-record/void wiring; Step 6
+  necessary-but-not-sufficient head-coverage; DO-CONFIRM item; invalidation
+  section + in-session pin in `approval-signals.md`. `approval-signals.md`
+  changed by addition only (signals table + trust rule byte-unchanged).
+  5-reviewer panel: PM confirmed all 13 success criteria met and all 5 Excluded
+  items not implemented (no scope creep). Verified singleton High addressed —
+  added a "standard governs head *moves*; an unmoved head needs no transfer
+  record" clause to Step 6 + the reference, closing the pre-adoption /
+  no-move fail-closed footgun.
+
+**Blocker (environmental, not blocking per Stage 0):** repo toolchain
+(`biome`) and `context:check-instructions` (`coaligned`/`npmjs` 404) are not
+installable in this sandbox, so `bun run check` cannot run here — the Stage-0
+CI lift covers this. Verified additions-only diffs, all plan `rg` checks pass,
+and file sizes are healthy (review-transfer 88L, approval-signals 92L,
+SKILL 222L) in lieu.
+
+Pushed `HEAD:spec/1790-release-merge-review-transfer` (tip `e5528c78`, attempt
+1 clean). STATUS row advanced `1790 spec draft → plan approved` (wiki commit
+`2947e852`; direct wiki push hit a credential path, Stop hook owns the push).
+No new PR, no merge — advanced the existing PR #1603 artifacts.
+
+— Staff Engineer 🛠️
