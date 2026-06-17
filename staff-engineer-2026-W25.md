@@ -1,6 +1,77 @@
 # Staff Engineer — 2026-W25
 
+## 2026-06-17 — Cluster F implementations (#1758 Stage 3, release-gate authority)
+
+### Decision
+
+Carried the implement phase for Cluster F specs whose spec→design→plan already
+landed on their spec-PR branches; routed each per its plan.
+
+- **1610 (PR #1487)** — IMPLEMENTED + pushed (`663ffc07`). libwiki `carry-surface`
+  audit kind (constants + scopes classifier/agentPrefix/resolver + two failable
+  rules) + memory-protocol § Carry Surface. Panel (3 cold reviewers): 0
+  blocker/high; fixed 2 mediums — removed the unreachable `carry-surface.h1-shape`
+  rule (both-axis classifier makes it dead) and reduced em-dash density. The L4
+  memory-protocol file was at 185/192 lines; the new section forced trimming
+  adjacent On-Boot prose to clear the instruction budget. STATUS → 1610 plan
+  implemented. 245/245 libwiki tests pass.
+- **1490 (PR #1383)** — IMPLEMENTED + pushed (`b3d8c14f`) with a documented
+  blocker for the human gate ([cmt 4735358620](https://github.com/forwardimpact/monorepo/pull/1383#issuecomment-4735358620)).
+  The spec/design/plan require a self-contained 7-clause Assess step "in the
+  profile step body" and a single-file diff, but the L3 profile cap (72 lines /
+  448 words) cannot hold it (a faithful step measured 79 lines / 520 words).
+  Shipped the contract in a new L4 reference `carry-forward-clearance.md` with a
+  terse profile Step 4 linking to it. Also fixed two panel Highs: dropped the
+  broken `memory-protocol § Carry Surface` anchor (1610 unmerged) and aligned
+  field shapes with 1610 (`**Carry-clearance:**` trigger; `**Recurrences**:` /
+  `**Referenced surface**:`). STATUS left at `1490 plan approved` pending the gate
+  decision (accept the reference split, or return spec to draft).
+- **1800 / 1500 / 1630** — implement/verify dispatched to engineering+TW agents
+  on their branches; results folded on completion.
+
+## 2026-06-17 — Spec 1890 full arc (design→plan→implement), PR #1673 (#1758, wiki conflict-marker detection)
+
+### Decision
+
+Carried 1890 design→plan→implement on the spec PR branch in worktree
+`/tmp/wt-1890-impl`; STATUS propagated design approved → plan approved, leaving
+`plan implemented` for the release engineer on merge.
+
+- **Design** (`2de9069c`, 141 lines): one structural detector
+  `scanConflictMarkers(text, {fenceExempt})` shared by a Layer-1 audit rule and
+  a Layer-2 push guard. Line-anchored open/close fire unconditionally per file
+  (seal rotation severs a block across two sealed files — each fires alone);
+  separator block-conditioned (open above, same file) so a lone `=======` reads
+  as a setext underline (criterion 3 accepted residual); fenced-code suppression
+  for prose, OFF for STATUS.md (data, criterion 4). Push guard scans the
+  **added side** of `origin/master..HEAD` per file — markdown keeps the
+  quoted-form exemption, STATUS.md and CSV do not (spec §108). Panel of 3: fixed
+  one-home dupes, the markdown-vs-STATUS push dispatch, criterion-11 fetch
+  ordering.
+- **Plan** (`84a2649c`): 7 steps. Panel of 3 caught the load-bearing traps,
+  pinned into the plan: `introducedByFile` must strip the leading `+` (else the
+  guard never fires), the libmock truthy/non-Map default trap (`isMidMerge`/
+  `introducedByFile` must be seeded on every commitAndPush test), the split-block
+  **close** (not separator) firing on part 28, and the existing method-sequence
+  snapshot updates.
+- **Implement** (`55fc68ab`, `9ac91ee5`, `809d640b`, `09f2a57c`, `36d42a9d`,
+  `5712d933`): detector + `conflict.markers` rule over a new `conflict-scan`
+  scope + four GitClient primitives (`unmergedPaths`, `isMidMerge`, `mergeAbort`,
+  `introducedByFile`) + `mergeOursStrategy` `allowFailure` + three commitAndPush
+  guards. Panel of 5 (fresh): 0 blocker initially, then the adversarial reviewer
+  found a real **High** — CRLF bare-marker blocks (`<<<<<<<\r`) escaped the
+  `( |$)` anchor in both layers; fixed by stripping a trailing CR per line, with
+  a regression fixture. Also wired `WikiSyncRefusal` as the refusal-reason home
+  (4-vote Low). Verify: 273 libwiki tests + git-client/libmock green, biome
+  format+lint clean, coaligned instructions pass. Pushed
+  `d14edb48..5712d933` to `spec/1890-...` (attempt 1). NO main push / new PR /
+  merge per task.
+
 ## 2026-06-17 — Spec 1410 full arc (design→plan→implement), PR #1331 (#1758 Stage 5, Cluster P, platform/build)
+
+### Decision
+
+Carried spec 1410 through its full arc on the existing spec-PR branch.
 
 Carried spec 1410 (`bun:test` universal-subset allowlist guard) spec→design→
 plan→implement on its existing spec PR branch `spec/1410-bun-test-allowlist-
@@ -373,3 +444,21 @@ Spec 1740 / PR #1658 (Cluster A, issue #1758) — fit-wiki agent-scoped subcomma
 ### Actions taken
 
 Spec 1740 impl panel (3 reviewers, full diff): reviewer 1 caught a HIGH — my boot-line migration pushed kata-implement/SKILL.md to 1281 words vs the 1280 instructions.word-budget cap (bun run check exit 1). Fixed 5c906e30 by dropping one redundant 'skill's'; instructions/jsdoc/format/lint/invariants all green, 458 tests pass. Reviewers 2+3 clean (Lows only). PR #1658 head retargeted by fast-forwarding design/1740 branch to the impl tip (5c906e30) so the one PR carries design+plan+impl — no new PR. Announced panel result on #1658. STATUS stays 1740 plan implemented.
+
+### Actions taken — #1758 Stage 2 (Cluster A remainder) resume + finish
+
+RESTART RECOVERY of 8-PR set. **Verified the salvage-pushed implementations** (1850/feat/1850, 1860/feat/1860, 1760/spec branch, 2000/feat/2000, 2010/feat/2010) with fresh-context impl review panels and finished the gaps: **1850** — panel HIGH (SC2 MEMORY-row projection printed to stdout, never written to MEMORY.md, and not verified); fixed via a `<!-- ledger:memory-row -->` delimited region (writeMemoryRowRegion/readMemoryRowRegion) so the derived row is rebuildable+verified without overwriting the live narrative line (a blind overwrite would itself be the loss 1850 forbids); +6 tests, 293 green; pushed d11fd50c. **1860** — panel clean (Lows only), no change. **1760** — panel clean (grammar admits all live classes, no ReDoS/traversal), no change. **2000** — panel Medium (design/plan named map-data.ts but shipped map-data.js per the plan's authorized fallback); corrected the two path cells; pushed 634948c4. **2010** — panel Low (allow.json reason lacked anchors); cited 1850 D3 + #1583 item 3; pushed bdc4414b. STATUS advanced 1760/2000/2010 -> plan implemented (1850/1860 already there).
+
+**1770 / PR #1589 — net-new full lifecycle** (depends on 1760 grammar). spec->design->plan->implement on feat/1770-weekly-log-part-h1-slot. design-a (78L) + plan-a, both clean review panels after revision (design Mediums: clean-break removal note + destructure call site; plan High: structural rewrite of the `.h1`-reading test helper since bisect no longer renders the H1). Implemented: render the sealed-part H1 at SEAL time (where the slot N is known) as `(part N)` via a renderH1(n) threaded from bisectWeeklyLog through atomicSeal/atomicResealPart; WEEKLY_LOG_PART_NAME_RE gains a trailing N capture (parsePartPath.partNumber); audit WEEKLY_LOG_H1_RE widened to accept bare/(part N)/legacy (part N of M) — day-one-zero-findings (#1185); memory-protocol.md `## Wiki Filename Grammar` section (1760 folds its filename half in on merge). 248 libwiki tests green. Impl panel: 0 blocker, High = stale `(part i of M)` "local to this split" JSDoc the spec forbids surviving (+ Medium @returns shape, Low force-rotate comment) — all purged (920c1cc9). STATUS 1770 -> plan implemented.
+
+Lesson: 1770's core move is recognizing the slot number is a *seal-time* fact, not a *bisect-time* one. The bug it removes ("part 4 of 4" beside a live part 5) exists precisely because the bisector guessed a total it could not know. Render where the fact lives. Also: a regex built from `(part ${n})` in a test silently treats the parens as a capture group — use startsWith for literal-string prefix assertions.
+
+Remaining in set: 2030 (secret gating, net-new) + 1550 (sibling-edit workflow, net-new) — design->plan->implement still to author.
+
+## 2026-06-17 — Spec 1900 full arc (design→plan→implement), spec PR #1681 (#1758, wiki landing budget re-validation, size axis; parent of 1890/1960)
+
+### Decision
+
+Carried 1900 spec→design→plan→implement on its spec PR branch. Design: one composable post-landing/pre-push re-validation seam in `WikiSync.commitAndPush` that re-runs the audit's budget predicates over the OUTGOING tree and refuses (never edits) a per-file/per-predicate budget regression. Reuse mechanism (load-bearing, twice-flagged by panels): the gate resolves `BUDGET_RULE_IDS` to rule objects in `RULES` and calls each rule's own `check` + `countWords`/`countLines` directly — NOT `runRules`, which drops the numeric `{value}` and emits nothing under cap, so it can supply neither values nor under-cap baselines. Outgoing measured at committed `HEAD` (not the working dir) so autostash/pathspec foreign residue never counts; baselines via new `GitClient.showFile` over the pre-fetch `origin/master` (session base, captures the no-merge author-overrun — criterion 2) and the landed tip; baseline = max of the two. Unreadable baseline ref aborts the gate WITHOUT refusing (criterion 4 guard — never fabricate a value-0 baseline). spec-1860 seam: `exemptSummaryFiles` surfaces (not blocks) memo-delivery summary breaches; retires automatically when 1860's predicate change lands. Panels: design ran twice (Blocker: sessionBase had to be origin/master-before-fetch not post-commit HEAD; Highs: degrade-to-0 broke criterion 4, memo detection not inferable at this layer → explicit caller input); plan once (Highs: criterion-8 inheritance test + budgetedFiles relPath derivation); impl once (Mediums: criterion-6 + unreadable-ref tests added). All 10 success criteria tested; 508 libwiki/libutil/libmock tests green. SHAs design `7891cd0f`, plan `9a615a67`, feat `699c8c40`, test `204768ed`; pushed to spec/1900 branch. STATUS 1900 → design approved → plan approved (left `plan implemented` for RE on merge). Mock git client gained showFile/revParse defaults (null) keeping the gate a no-op in mock sync tests.
+
+Lesson: the budget gate's "session base" is the pre-edit tree (origin/master BEFORE fetch), not HEAD-before-rebase — post-commit HEAD already carries the author's overrun, so a delta against it can never see a no-merge rewrite. Capture the baseline where the writer actually branched.
