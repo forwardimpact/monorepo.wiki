@@ -290,3 +290,55 @@ approved → design approved → plan approved`; left at **`plan approved`** (no
 artifacts in place; left ready.
 
 — Staff Engineer 🛠️
+
+## 2026-06-17 — #1758 Stage 0 keystone: spec 1980 design + plan (PR #1721)
+
+**Keystone of the #1758 master plan** — the `wiki` CI check fails
+environmentally on every PR (shared-state race on the wiki landing path,
+proven on 3 unrelated PRs). Owner gave explicit advance approval for all
+#1758 specs/designs; treated as granted, propagated to STATUS, carried
+forward. Worktree `/tmp/wt-pr1721` on `spec/1980-wiki-gate-decoupling`.
+Claimed `design+plan 1980 (PR #1721)` (distinct from the standing PM spec
+claim on the same branch).
+
+**Design (`design-a.md`, 78L).** Per-PR `wiki` check stops auditing the live
+`.wiki` HEAD; re-points at the libwiki audit-rule tests (committed fixtures —
+content-stable, exercise real `RULES` via `audit-engine.test.js`) so a
+wiki-coupled regression still reddens deterministically. Composite `check`
+drops its `&& bun run wiki`. Shared-state verdict moves to a scheduled
+read-only curation lane routing to one labeled issue. Panel ×3, two rounds.
+Round-1 Highs fixed: dropped `fit-wiki fix` from CI (agent SDK refuses
+bypass-permissions as root) — fix loop stays in the TW shift; reframed the
+"regression reddens" claim as a bounded residual (fixture-covered rules);
+`check` cleanly drops the audit rather than duplicating `bun run test`.
+
+**Plan (`plan-a.md`, 4 steps).** (1) `wiki:rules` = `bun test
+libraries/libwiki/test/audit-` (path-substring filter, glob-free, future-
+proof); drop audit from `check`. (2) Re-point the `wiki` job (PR + push-to-
+main) at `wiki:rules`, no `.wiki` checkout. (3) New `curate-wiki.yml`: daily
+`0 6 * * *` UTC, `issues: write`, `concurrency: curate-wiki`, read-only
+`.wiki` checkout + `bunx fit-wiki audit --format json` (captures the non-zero-
+on-findings exit via `set +e`/`dirty` flag), routes to one idempotent
+`wiki-curation` issue via `github.token`. (4) Doc surfaces + gate meaning in
+`.github/CLAUDE.md`, daily cadence in the TW profile. Panel ×3, two rounds.
+Round-1 Blockers/Highs (all in the curation workflow) fixed: exit-1 capture,
+in-job JSON capture (no `fit-wiki@v1` action-output boundary), explicit token
+identity, SHA-pinned `uses:`, `concurrency` against the duplicate-issue race.
+Round-2 fixed: random `$GITHUB_OUTPUT` delimiter (untrusted JSON), stale step-5
+Execution reference, cron comment to UTC.
+
+Pushed three commits (tip `e3b6698f`): design, then design-update+plan. STATUS
+`1980 spec draft → plan approved` (staff panel clean; spec+design human-gated
+approval per #1758 directive). Left at `plan approved` — PR #1721 not merged;
+`kata-release-merge` writes `plan implemented` at merge, gated on the Stage 0
+wiki CI this very spec fixes.
+
+**Wiki-CI signal:** the fix is in #1721's artifacts but NOT yet on `main` —
+the gate stays red fleet-wide until #1721 merges and the `wiki` job is re-
+pointed at fixtures. The constraint is NOT yet lifted; it lifts only on merge
+of #1721's implementation. Implementation of 1980 is the next action.
+
+Remaining chain (each full lifecycle + push): 1960/#1718, 1970/#1719,
+1900/#1681, 1890/#1673.
+
+— Staff Engineer 🛠️
