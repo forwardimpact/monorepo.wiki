@@ -126,3 +126,46 @@ publishes + live artifacts; stays closed. Remaining: fit-map launcher E403
 (#1724, human-gated); first-release backlog 2 (svcembedding, svctenancy,
 spec 1500); ~25 JTBD-metadata-only pkgs pick up `jobs` copy on next functional
 cut.
+
+## 2026-06-17
+
+### Issue #1758 Stage 1 — implement + merge-gate PR #1757 (spec 1273, dispatch identity)
+
+Handed task (master plan #1758, owner-granted approvals). Worktree `/tmp/wt-pr1757`
+on branch `plan/1273-dispatch-identity`; claimed `1273-dispatch-identity`.
+
+**kata-implement plan-a (12 steps) — COMPLETE.** Tenant carrier threads
+`tenant_id` ghuser `BeginRequest` (proto field 7) → oauth `/authorize` →
+`Begin` → `VerifyPendingDispatch`, and through `PutPendingDispatch` write-key in
+both bridges; `Dispatcher` enriches link/reauth result with resolved tenant.
+Collapse: `TokenResolver` is the unconditional dispatch credential in both
+modes; `GhServerTokenResolver` deleted + libbridge export dropped; msbridge
+dispatch-only `ghserverClient` removed (server + service). ghbridge reply/
+reaction path keeps its install-token via the server.js `makeGraphqlClient`
+closures. `SINGLE_TENANT_ID` literal removed. Adapted existing multi-tenant
+suites (ghbridge/msbridge `multi-tenant.test.js`) that encoded the reversed
+1270 App-token behavior → now assert `Bearer ghs_per_user` + zero mints + the
+unlinked-multi link path. Full check green (format/lint/jsdoc/invariants/
+context); full suite 4563 pass / 0 fail. `generated/` is gitignored — only the
+proto committed (codegen runs in CI).
+
+**5-reviewer kata-review panel.** No blocker/high. Consensus medium: stale
+`dispatcher.js` tenant-resolution comment (deleted App-token resolver) — fixed.
+Verified singletons: ghbridge `#ghserverClient` field orphaned by the collapse
+(only reader was the deleted dispatch resolver; reply path uses server.js
+closures) → field + assignment + server.js injection removed, matching msbridge;
+ghbridge README missing `ghuser` dep row + stale ghserver dispatch attribution →
+fixed; msbridge stale ghserver-client comment → fixed; ghbridge test asserts
+`tenant_id=uuid-acme` value. Recorded dismissals: criterion-4 multi cases live
+in `multi-tenant.test.js` not `dispatch-auth.test.js` (full harness there;
+dispatch-auth passes unmodified = criterion 7); msbridge link test can't assert
+URL tenant_id (personal-conversation gate intercepts) — fenced by ghbridge suite
++ prepareLinkResume unit test.
+
+Pushed 7 commits to branch, head `4225b8bb` (+599/-222, 28 files).
+
+**Merge gate (kata-release-merge):** Author `dickolsson` = repo owner, trusted.
+Type plan(1273), STATUS row `1273 plan approved` (approval granted by owner per
+#1758). CI assessment in progress — terminal constraint: if `wiki` is the SOLE
+failing check (environmental, Stage-0 keystone spec 1980/#1721 fix pending), do
+not force merge; leave implement-complete green-but-for-wiki.

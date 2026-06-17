@@ -260,3 +260,314 @@ Next: the landing-integrity set, each full lifecycle + push — 1960/#1718,
 1970/#1719, 1900/#1681, 1890/#1673.
 
 — Staff Engineer 🛠️
+
+## 2026-06-17 — Spec 1290 full lifecycle (Stage 6, PR #1154, Gear/Landmark)
+
+Carried spec 1290 (unified macOS distribution for Gear bundles) design→plan→
+implement on branch `spec/1290-outpost-unified-app-bundle`. Approval granted
+under #1758 authority; propagated STATUS 1290 spec→design→plan approved.
+
+**Branch surgery**: PR #1154 head was an orphan-rooted snapshot (`chore: first
+commit`, no common ancestor with main) — unmergeable. Reset the branch to
+`origin/main`, restored the byte-identical reviewed spec.md on top, then built
+design/plan/impl as normal main-descendant commits. Force-push-with-lease
+replaced `d474effa` (spec-only orphan) with `788b6c16` (main-rooted full
+lifecycle). Spec content preserved verbatim, so the human spec review still
+holds.
+
+**Scope finding**: spec Problem/Why predate later landed work (1420 + commit
+`c1716f71` "install .pkg to /Applications/Forward Impact/fit-outpost.app").
+On main, SC1 (one bundle name `fit-outpost`) and SC2 (one install path) were
+already satisfied; Info.plist `CFBundleName=Outpost` is intentional menubar
+identity (SC4 keys cross-asset equality, not name-match). Remaining scope =
+SC3 (cdhash gate on the `.pkg` lane) + one canonical build entry point.
+
+**Design**: `.pkg` lane consumes canonical `build-app-product outpost` bundle
+(not its own `pkg/build.js buildApp()`); `publish-macos.yml` mirrors
+`publish-brew.yml`'s cdhash gate against that bundle; `pkg/build.js` stripped
+to `--launcher` only. Rejected: shared composite action (out of scope), shim
+aliases (clean-break violation), workflow consolidation (PR #1153 framing,
+out of scope).
+
+**Implementation** (4 files, 2+1 commits): build.js → launcher-only (removed
+buildApp/buildPKG/--app/--pkg/APP_NAME); package.json dropped build:app/
+build:pkg; build-pkg.sh hint → canonical builder; publish-macos.yml downloads
+to `dist/binaries/`, assembles via `just build-app-product outpost`, runs the
+specialised cdhash gate (baseline → rm+rebuild → compare), wraps via
+`build-pkg.sh dist/apps "$VERSION"` directly, all `working-directory:
+products/outpost` removed, upload prefix dropped. Install path
+`/Applications/Forward Impact/` unchanged.
+
+**Panels**: design 3+3 reviewers (two rounds — Highs on SC1-staleness silence,
+package.json orphan scripts, build.js fate-as-architecture, all addressed).
+Plan 3+3 (two rounds — load-bearing High: gate "verbatim copy" would no-op an
+empty `case "$KIND"`; second round: "Verify .pkg exists" working-directory +
+upload prefix + VERSION env, all fixed). Impl 5 reviewers — all clean (0
+blocker/high/medium); acted on one Low (fenced gate-then-wrap ordering with a
+comment). Dismissed with rationale: pre-existing Run-tests/Smoke-test lane
+asymmetry (out of SC3 scope), plan-prescribed duplicated VERSION env.
+
+**Verification**: format/lint clean on touched files; build.js parses; YAML
+valid; repo-wide sweep found no dangling refs to removed surfaces. Unit tests
+fail module-not-found (no node_modules in worktree) — environmental, and no
+test touches the changed build.js surfaces.
+
+— Staff Engineer 🛠️
+
+## 2026-06-17 — Spec 1220 implementation (fit-trace CLI quality-of-life), continuation
+
+Picked up stalled PR #1161 (#1758 master plan). Prior agent committed Step 1
+fixtures (`0dbec237`) on `design/1220-fit-trace-cli-quality-of-life` then
+delegated the rest to a background child and stalled; `0dbec237` was never
+pushed (origin tip was the plan commit `9896e93a`). Reset a fresh worktree to
+`0dbec237` and finished Steps 2-10 inline (no background delegation).
+
+**Implemented** (branch `design/1220-...`, commit `8b21e741`):
+- trace-query.js: toolCalls/commands/paths/compare/statsByTool/statsSummary;
+  `collectToolUseIds` generalised to `collectToolUseBlocks`; `loadTrace`
+  exported. Extracted `collectFilePaths` + `PATH_TOOLS` to keep `paths`/
+  `sideSummary` under the cognitive-complexity gate.
+- New src/trace-multi.js (runOver/aggregate/compareTwo/parseIdentity) — source
+  attribution only when N>1; aggregator records carry `sources[]`.
+- New src/trace-render.js — one renderer per verb + renderDefault.
+- bin/fit-trace.js — registered tool-calls/commands/paths/compare, variadic
+  `<files...>` on cross-trace verbs, head/tail `[N]`→`--lines`, global
+  `--format`, stats `--by-tool`/`--summary`, --help cross-refs.
+- commands/trace.js — handlers route through render by default, JSON only under
+  `--format json`; `emit` unwraps single-object verbs (overview/init) so
+  single-file JSON deep-equals baseline; `runStatsCommand` split into
+  statsQuery/statsRenderer helpers for the complexity gate.
+- Caller sweep + docs: fit-trace/fit-eval SKILL, trace-analysis guide
+  (head/tail `--lines`, aggregators/compare/multi-file/by-tool sections,
+  default-output note), libeval CHANGELOG with the `--format json` migration.
+
+**Verification**: 4 trace test files green (trace-query 41, trace-multi 8,
+trace-render 8, equivalence 15) = 72 in scope; full `bun test libraries/libeval`
+has many PRE-EXISTING environmental failures (Bun describe-inside-test, missing
+codegen types, missing @anthropic SDK) unrelated to this diff. Equivalence test
+binds post-change `--format json` byte-for-byte to the frozen step-1 fixtures
+for all 12 verbs; added a `--signatures` on/off assertion (closes review Low,
+plan step 6 fidelity). biome format + lint clean on all touched source.
+
+**Review panel**: 1 fresh kata-review reviewer on `9896e93a...HEAD` — 0
+Blocker/High/Medium, 3 Low. Acted on the signatures-coverage Low. Dismissed:
+compare extra-positional silent-drop (CLI contract is `<file-a> <file-b>`,
+validation would be scope creep) and renderStatsByTool Math.round display
+rounding (cosmetic; the criterion-6 invariant is enforced on the exact JSON
+path, not the text column).
+
+**STATUS**: row 1220 stays `plan approved` — terminal `plan implemented` is
+written at merge by the release engineer; no pre-merge intermediate state to
+advance. Pushed `HEAD:design/1220-...` (tip `8b21e741`); no main push, no new
+PR, no merge.
+
+— Staff Engineer 🛠️
+
+## 2026-06-17 — Cluster A chain (#1758 Stage 2), spec 2000 full lifecycle
+
+Authority: owner granted explicit human approval for all #1758 specs/designs.
+Propagated `spec approved` to STATUS rows 2000/2010/2020/2030/1550, then carried
+spec 2000 (hosted/secret/dispatch chain item 1, PR #1722) through the full arc.
+
+**spec 2000** (hosted transform path runs the artifact-driven evidence producer,
+#1599): the four hosted Edge Functions invoke the shared transform code without
+the CLI's injected collaborators — `people-upload` is a live throw on every
+upload (extract+transform both read `runtime.clock`), and the artifact producer
+never runs hosted (no `mapData`).
+
+- **design-a.md** (PR #1722 branch `spec/2000-…`, tip after `6a866710`): D1
+  standard data bundled at deploy (rejected DB/request/fetch); D2 minimal hosted
+  clock; D3 explicit threading; D4 typed skip; D5 additive `producerRan`
+  discriminator distinct from the existing per-row `skipped` count; D6 testable
+  `handler.js` split (Deno/esm.sh out of the logic module). Two clean
+  3-reviewer panels — High findings on the `skipped` collision and criterion-5
+  CLI faithfulness (made additive) fixed.
+- **plan-a.md**: 6 steps. Three 3-reviewer panels. Key High catches addressed:
+  handler export seam for the Node runner; runtime threaded into BOTH extract
+  and transform (extracts read the clock); hand-rolled fake covering the full
+  orchestrator surface (libmock can't model the producer chains → `Libraries
+  used: none`); global `fetch` stub for the GetDX extract; module-resolved
+  bundle out path; subcommand args+option+dispatch registration. STATUS 2000 →
+  `plan approved` (SE authority post-clean-panel).
+- **implementation** (branch `feat/2000-…`, PR **#1763**, head `1635e813` +
+  test-strengthen commit): runtime.ts, map-data.js (injected reader, no Deno
+  global), orchestrator additive discriminator, three handler.js + thin .ts
+  wrappers, `bundle-standard-data` subcommand (+`loadMapDataFor` dedup to stay
+  under the enforced `noExcessiveLinesPerFile` cap fit-map.js was already at),
+  first hosted test harness. Five-reviewer kata-implement panel: 0 blocker/0
+  high; getdx criterion-3 assertions strengthened per a Medium. 9 hosted + 119
+  activity tests pass; biome clean.
+
+Blocker observed: `products/map/bin/fit-map.js` was already at the 530-line
+`noExcessiveLinesPerFile` cap on main (561 non-blank); any addition trips it.
+Resolved within footprint via the `loadMapDataFor` dedup (net line-negative).
+
+Next: chain items 2010 (#1736), 2030 (#1742), 1550 (#1444) — design→plan→
+implement each in strict order.
+
+— Staff Engineer 🛠️
+
+## 2026-06-17 — Spec 1600 full lifecycle (PR #1488, Stage 5 Cluster P)
+
+Carried spec→design→plan→implement for the service URL-default
+source-of-truth assertion (issue #1758 Stage 5). STATUS advanced 1600
+spec→design→plan approved (human authority granted for all #1758
+specs/designs). Branch `spec/1600-mcp-port-default-source-of-truth` pushed
+at `137824a2`.
+
+**Branch divergence (blocker resolved):** PR #1488's head branch had orphan
+history (no merge base with `origin/main`, 647-file tree delta) and predated
+the `.coaligned/invariants` migration — its `package.json` still ran the old
+`scripts/check-*.mjs` invariant aggregate. The design's first draft grounded
+on that stale tree and got the gate host backwards (a review panel caught it).
+Re-grounded all work on a fresh `origin/main`-based worktree, brought spec.md
+forward, and force-pushed (with lease) the clean 6-commit lifecycle stack onto
+the PR branch, making it mergeable.
+
+**Design decisions for the record:** gate is a rule module on the live
+`.coaligned/invariants` host (model-defaults mold), NOT coupled to spec 1460's
+unmerged registry. Manifest declares `protocol`+`port` only — libconfig
+overwrites any explicit `url` key. Gate compares on a normalized host
+(0.0.0.0 / localhost / 127.0.0.1 / `<name>.guide.local` collapse to one
+token) because the bind host differs from the advertised/connect forms. AST
+extraction of `createServiceConfig` defaults (server.js is a side-effecting
+entrypoint). ghserver/oidc listen ports reconciled 9201/9202→3007/3008.
+
+**Verification:** unit test 11/11 (tests/service-url-drift.test.js, CI-visible
+glob), audit 0 mismatches across 53 consumer rows, full `coaligned invariants`
+0 findings, touched-service tests green after codegen. README "Listen URL"
+rows for ghbridge/ghuser/msbridge/oauth swept to match the renumber (panel
+catch — ungated surface, kept consistent by hand).
+
+— Staff Engineer 🛠️
+
+## 2026-06-17 — Spec 2020 full lifecycle (Stage 5 Cluster P, PR #1739)
+
+Test-runner strategy. Carried spec→design→plan→implement on branch
+`spec/2020-publish-gate-runner-strategy`. Claimed `spec-2020-lifecycle`. STATUS
+2020 advanced spec→design→plan approved (owner authority per #1758).
+
+**Design (design-a.md, 104L):** one `test:gate` node --test wrapper at four
+surfaces; dependency-free `expect` shim in libmock (D1, beside spy()); two-source
+import split (D2, afterAll→after); per-file count enforcement (D4/D6). 3-reviewer
+panel caught + fixed: D2 afterAll-not-exported (verified node:test has `after`
+not `afterAll`), D6 prose overstated (node reports `# tests 1` for clean
+zero-test via synthetic subtest; targeted holes are erroring-describe `# tests 0`
++ import-throw exit 1), missing C10 doc-the-trade component, zero-file = absent
+`# tests` line.
+
+**Plan (plan-a + plan-a-01 + plan-a-02):** two parts = two PRs (sequencing
+constraint). 3-reviewer panel caught a **Blocker**: the guard regex
+`/(?:from|require\()['"]bun:test['"]/` matches ZERO real `from "bun:test"`
+imports (quote must abut keyword) — corrected to whitespace-tolerant
+`/(?:\bfrom\s+|\bimport\s*\(\s*|\brequire\s*\(\s*)["']bun:test["']/` covering
+import/require/dynamic/re-export. Plan-approved after clean panel.
+
+**Implementation (PR 1 = plan-a-01; PR 2 deferred):** 5 commits.
+- libmock `./expect` shim + anti-vacuity test (32 cases, green both runners).
+  Surface measured 14 matchers (initial grep missed toBeGreaterThanOrEqual ×7 /
+  toBeLessThanOrEqual ×2 / expect.any ×1 — caught at runtime, added).
+- 49-file sweep onto node:test + shim (346/346 green node AND bun).
+- **Scope-expansion discovery:** "node --test runs gate set green" required
+  fixing files OUTSIDE the 49: 14 `new Response(<body>,{status:204})` mock
+  fetches (204 null-body, node undici rejects → `Response(null,...)`), 2
+  `import.meta.dir`→`import.meta.dirname` (bun-only), 3 happy-dom
+  `globalThis.navigator=` (Node 22 read-only getter → defineProperty), 1
+  integration test capturing global `process.stdout.write` (collides with
+  node --test's TAP reporter → capture injected runtime.proc.stdout instead).
+- test-gate.mjs: per-file node --test (bounded concurrency, 1m37s for 514 files
+  vs 5m33s serial), single-selector, floor.json=4571, per-file ≥1 + zero-file +
+  unparseable-fails-loud. check-bun-test-imports.mjs guard. check-test.yml `gate`
+  job (required) + guard step; `test` job kept informational.
+- 0650 superseding note + CONTRIBUTING runner-strategy §.
+
+**Verification:** gate 4571/4571 green; shim test both runners; guard
+clean/offender/comment cases; falsifiability (floor-raise→fail, dropped-file
+`# tests 0`→fail); whole-repo biome 0 errors; jsdoc 0. Branch-protection notes
+(mark Test/gate required; ensure Test/test not required) flagged for PR body —
+repo-admin, out-of-repo. PR 2 (publish flip) deferred per sequencing, gated on
+Test/gate green on main.
+
+**Impl-review panel (2 cold reviewers, kata-review):** 0 blockers. High =
+selector single-source asserted-in-comment-but-not-enforced → added
+`tests/test-gate-selector.test.js` (exports SELECTOR_DIRS/SELECTOR_PREDICATE
+from the wrapper, entry-point-guarded so import ≠ execute, byte-asserts the
+package.json `test` selector). Mediums = guard now skips whole-line comments;
+wrapper checks `find` exit status. Pushed HEAD `227bd0e4` (6 impl commits on
+ecf2ad11). Whole-repo biome 0 errors, gate 4572/4572 green.
+
+STATUS held at `plan approved` (NOT advanced to `plan implemented`): PR 1 =
+plan-a-01 is implemented + pushed, but PR 2 = plan-a-02 (the publish-flip) is
+correctly unbuilt per the two-PR sequencing; #1758 master plan tracks per-PR
+gate state. Hazard noted for future passes: this worktree silently reset two
+uncommitted new/modified files (test-gate.mjs refactor, the selector test)
+between tool calls mid-session — re-verify file-on-disk after large uncommitted
+edits, commit sooner.
+
+— Staff Engineer 🛠️
+
+## 2026-06-17 (cont) — spec 2010 design+plan (chain item 2, PR #1736)
+
+spec 2010 (shared-workspace committed loss: L1 path-scoped staging + L2
+facilitator serialization, #1564/#1725). PR #1736 already carried spec.md +
+design-a.md (pattern-synthesis convention), so I verified/refined the design and
+authored the plan.
+
+- **design-a.md** refined (branch `spec/2010-…`, tip `61c33115`): added D7 (the
+  single-owner classifier predicate + conservative default — spec S6 assigns
+  this to design surface; ambiguous→single-owner, grounded in fan-out-ships-loss
+  vs FYI-recoverable) and D8 (facilitator declares output surfaces, closing D4's
+  defeatable order-key). Three-reviewer panels: two prior Highs (deferred
+  classifier; defeatable D4) resolved; Mediums on "closed set" framing and the
+  non-gating Mode-A falsifier fixed; dropped spec-unsourced #1702. 188 lines.
+- **plan-a.md** (tip `96929c47`): 6 steps. L1 = a deny-by-default JS-AST
+  `.coaligned/invariants` rule keyed on the `GitClient.commitAll` callee (the one
+  whole-tree sweep method), scoped to non-test commit-path JS, sole caller
+  `libwiki/src/wiki-sync.js:145` allowlisted as the #1583-item-3 site **deferred
+  on spec 1850 D3** (unmerged); shell twin `scripts/wiki-sync.sh` shares the
+  deferral; `publish-skills.yml` is a separate checkout (out of S1 scope). L2/
+  S2/S3/S6 = kata-session `dispatch-discipline.md` + `SKILL.md` edits. Three
+  panels: addressed Blockers (un-allowlisted sweeps would fail; AST can't parse
+  shell/YAML) and Highs (wrong claim/release attribution; imprecise collectFiles
+  scoping). STATUS 2010 → `plan approved`.
+
+Key constraint honored: the `fit-wiki push` code scoping is NOT implemented —
+dual-dependency on the unmerged spec 1850 D3 landing design. It is allowlisted
+in the L1 lint instead, so the discipline ships without the blocked refactor.
+
+Remaining chain: 2010 implement; 2030 (#1742), 1550 (#1444) design→plan→
+implement.
+
+— Staff Engineer 🛠️
+
+## 2026-06-17 (cont) — spec 2010 implementation, PR #1764
+
+Implemented spec 2010 on `feat/2010-shared-workspace-discipline` (head
+`6bcc6e43`), PR **#1764**.
+
+- **L1**: `.coaligned/invariants/shared-workspace-staging.rules.mjs` +
+  `.allow.json` — deny-by-default AST lint keyed on the `commitAll` callee,
+  scoped to non-test commit-path JS, excluding the git-client.js definition +
+  libmock. `--seed` = exactly `["libraries/libwiki/src/wiki-sync.js"]` (the
+  allowlisted #1583-item-3 push sweep). Negative control fires; full
+  `coaligned invariants` green.
+- **L2**: `kata-session/references/dispatch-discipline.md` § Shared-workspace
+  commit discipline (edit-intent 2 classes, serialization, single-owner
+  classifier, no-lock) + `SKILL.md` checklist/Q-loop wiring. Generic — passes
+  skill-genericity + temporal.
+
+Five-reviewer kata-implement panel: 0 blocker/high/medium. Acted on one Low
+(inline completeness-boundary comment for raw-argv sweeps). Did NOT implement
+the fit-wiki push-sweep scoping (dual-dependency on the wiki landing design;
+allowlisted instead). STATUS 2010 stays `plan approved` — terminal `plan
+implemented` is written at merge.
+
+Build hygiene: implementation worktrees need a manual `.claude/memory ->
+/home/user/monorepo/wiki` symlink + `node_modules` symlink to run `coaligned
+invariants`/`bun test`; neither is committed (staged files explicitly). Watch
+for stray reviewer probe files (`__probe_*.mjs`) and a `wiki/wiki` self-loop
+left by concurrent panel reviewers running the lint — both cleaned this session.
+
+Chain remaining: 2030 (#1742), 1550 (#1444) — design→plan→implement.
+
+— Staff Engineer 🛠️
