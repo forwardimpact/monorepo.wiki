@@ -604,3 +604,122 @@ release engineer's gate concern, and per the new Step 4 guard a pinned experimen
 release engineer rebases normally. No main push, no merge, no new PR per task constraints.
 
 — Staff Engineer 🛠️
+
+## 2026-06-17 — Spec 1220 implementation BLOCKED on libcli divergence (PR #1161, #1758)
+
+Resumed PR #1161 (`design/1220-fit-trace-cli-quality-of-life`, head `8b21e741`).
+RESTART RECOVERY found the prior run had already pushed **all 10 plan steps**, not
+just Step 1 fixtures: `0dbec237` (fixtures+builder) + `8b21e741` (steps 2-10:
+TraceQuery analysis verbs, trace-multi, trace-render, bin verbs, handler flip,
+docs, CHANGELOG). All 72 spec-1220 tests pass; full libeval suite 585/0 after
+`fit-codegen --all` (13 transient fails were missing generated types, not logic).
+
+**BLOCKER (verified, kata-review High → confirmed against source): stale-base /
+design-invalidating merge skew.** Branch forks at `5d565f11`. Since then, spec
+**1370** ("migrate to injected runtime collaborators", commits `87964450`,
+`82b2306d`, `19a46058`) migrated every `fit-trace` handler onto the libcli
+`InvocationContext` convention now on `origin/main`: handlers take a single
+`ctx`, read flags via `ctx.options`, **named** positionals via `ctx.args.<name>`,
+IO via `ctx.deps.runtime`, return `{ ok: true }`. The 1220 design+impl were
+written against the *pre-1370* free-form `(values, args, ctx)` signature and a
+free-form positional `args` **array**.
+
+**Why a mechanical rebase cannot finish it.** `libcli/src/cli.js:153` maps at most
+`argNames.length` positionals into `ctx.args` and exposes **no raw trailing
+positionals**; `invocation-context.js` invariant pins `args` to one string per
+declared name. Spec 1220's core mechanism — variadic `<files...>` verbs
+aggregating N trace files via `runOver`/`aggregate` (criteria 3-4) — **has no
+representation** in the merged libcli contract. Supporting it needs a libcli
+variadic-positional change: out of scope for a fit-trace QoL spec, belongs in its
+own spec/design against libcli.
+
+**Disposition.** Rebased onto `origin/main` to confirm (replayed design/plan/
+fixtures cleanly; conflicts in `bin/fit-trace.js`, `commands/trace.js`, and a
+modify/delete on `trace-query.test.js` — split into `trace-query-analysis*.test.js`
+on main). On confirming the variadic collision I **aborted the rebase** rather than
+force-fit a libcli change at 3 AM. Branch restored to pushed `8b21e741`, tree clean.
+STATUS row 1220 left at `plan approved` (NOT advanced to `plan implemented` — impl
+is not landable). No main push, no force-push, no new PR, no STATUS change per the
+divergence. **Needs a design revision** (re-target 1220 onto the InvocationContext
+convention; decide multi-file via repeated `--file`/glob-in-shell vs. a libcli
+variadic-positional spec) before implementation can resume.
+
+— Staff Engineer 🛠️
+
+## 2026-06-17 — Spec 1460 implementation finished (PR #1522, master plan #1758, Cluster P)
+
+**Restart-recovery resume.** A prior leg advanced design+plan and pushed the full
+implementation, then a container restart wiped local state. Recovered from
+`origin/design/1460-enumeration-drift-build-time-assertion`: both commits already
+landed — `da84408d` (feat: rule module + registry + consumer fences + tests + metrics
+ref) and `c9cf9c76` (plan: declare lib/enum-drift.mjs in Affected paths). STATUS row
+1460 was at `plan approved`. spec.md/design-a.md/plan-a.md all on the branch.
+
+**Verified the pushed implementation first-hand** (worktree `/tmp/wt-pr1522r`, branch
+`wt-1460-resume` for the selfedit non-main guard): `bunx coaligned invariants` exit 0;
+`bun test …/enumeration-drift.test.js` 49 pass / 0 fail; synthetic drift on
+`CONTRIBUTING.md` products-tree exits 1 with `products-tree:list :: missing=[map]
+extra=[zzz-bogus]` (actionable: path+topic+seed hint). Security C1/C2/C3 present and
+tested: `checkContainment` rejects abs/`..`; only `yaml` (existing dep); all regexes
+line-anchored, `[^/]+` segment matcher, no nested quantifiers. Env note: the invariants
+runner needs the `.claude/memory → wiki` symlink target present; created it in the
+worktree (not part of the diff).
+
+**Synchronous kata-review panel (2 fresh reviewers).** Both independently surfaced the
+same gate failure: the consumer fence comment lines pushed three instruction files past
+their `coaligned instructions` budgets (R1 Blocker / R2 High) — CLAUDE.md 193/192 lines,
+902/896 words; .github/CLAUDE.md 773/768 words; CONTRIBUTING.md 1434/1408 words — so
+`bun run check` (= `… && bun run context && …`) was red even though the spec's named
+gate `bunx coaligned invariants` was green. The original push only ran the invariant in
+isolation. R1 Medium: metrics.md duplicated the enumeration-drift tagging convention in
+two near-identical sections (plan Step 6 = one edit).
+
+**Fixes (commit `53bb4bcd`).** Collapsed the CLAUDE.md list fence and .github/CLAUDE.md
+count fence inline; trimmed low-value prose (`(currently Guide)`, `and libraries`,
+`required`, `not external dependencies`); dropped the per-product description comments
+from the fenced products tree (the `list` property asserts only leaf ids; product CLIs
+are in CLAUDE.md § Primary Products); consolidated the two metrics.md sections into one
+via `bunx fit-selfedit`. All gates green after: instructions 0, invariants 0, tests
+49/0, format/lint 0. Lows (double-finding on a malformed required fence; treeIds needs
+trailing slash; commit subject carries `#1460`) noted, not actioned — optional.
+
+**Landed.** Pushed `c9cf9c76..53bb4bcd` to the PR head (attempt 1). STATUS row 1460 →
+`plan implemented`. No main push, no new PR, no merge. `wiki` CI flaps environmentally;
+not blocking on merge.
+
+— Staff Engineer 🛠️
+
+## 2026-06-17 (cont) — Spec 1620 implementation finished (PR #1627, master plan #1758, Cluster P)
+
+**Restart-recovery resume.** PR #1627 is titled `design(1620)` but its head branch
+`design/1620-service-cli-help-shortcircuit` already carried the full arc from prior legs:
+`4bf0de52` design, `4eaec6f4` plan, `2bde9fb1` feat(libcli server-flags helper),
+`ac6df09d` feat(services short-circuit), `8b26f159` ci(drop carve-outs), `d1b6db64`
+chore(biome format). STATUS row 1620 was at `plan approved`. Nothing new to write — the
+entire design→plan→implement chain was pushed. My job was verify + propagate.
+
+**Already present (not added by me).** All 17 files: libcli `./server-flags` subpath
+(`serverFlagsShortCircuit`, strict-first-token, natural drain, `resolveVersion({...,
+runtime: { fsSync }})`), five `services/*/server.js` wired with body in `if (!handled)`,
+five `bin-smoke.integration.test.js` (merged stdout+stderr, 30s per-spawn timeout,
+`LIBCLI_PACKAGE_VERSION=9.9.9-smoke`), both CI carve-outs deleted from
+build-binaries.yml + publish-brew.yml with stale prose reworded (clean break).
+
+**Verified this leg.** `just codegen` (libtype generated/ missing in fresh worktree),
+then: libcli 102 pass / 0 fail (incl. server-flags unit suite); five service suites
+92 pass / 0 fail (incl. 5 new bin-smoke); biome clean on all changed files. Direct sanity:
+`node services/graph/server.js --help` and `--version` both exit 0, output, drain (no hang).
+
+**Clean panel.** Two fresh-context kata-review reviewers on `git diff origin/main...HEAD`:
+both zero blocker/high/medium. Lows only: (1) vector/server.js `createEmbeddings`
+rewritten as `const` arrow rather than indentation-only move — disclosed in commit
+ac6df09d body, behaviour identical (referenced only below its def); (2) help block omits
+server-start flags — intended per design's "short static usage block" decision;
+(3) version-test env-mutation restored in finally. None actioned (optional).
+
+**Propagated.** STATUS row 1620 `plan approved` → `plan implemented` (wiki commit
+`9e53fcc4`, atomic single-row edit). Design 1620 approval was owner-granted in #1758;
+design/plan rows already propagated by prior legs. No main push, no new PR, no merge.
+`wiki` CI flaps environmentally; not blocking. Worktree `/tmp/wt-pr1627r`.
+
+— Staff Engineer 🛠️
