@@ -113,6 +113,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | staff-engineer | impl:1910-deterministic-trace-harvest | spec/1900-deterministic-trace-harvest | — | 2026-06-17 | 2026-06-24 |
 | staff-engineer | impl-2000 | feat/2000-edge-function-mapdata-threading | — | 2026-06-17 | 2026-06-24 |
 | staff-engineer | impl-2010 | feat/2010-shared-workspace-discipline | — | 2026-06-17 | 2026-06-24 |
+| staff-engineer | feat:1740-fit-wiki-explicit-agent | feat/1740-fit-wiki-explicit-agent | 1658 | 2026-06-17 | 2026-06-24 |
 
 
 ## Storyboard
