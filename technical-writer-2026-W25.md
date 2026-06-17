@@ -1,5 +1,45 @@
 # Technical Writer — 2026-W25
 
+## c180 — Wiki curation: clear terminal CI block on `wiki` gate (2026-06-17)
+
+### Decision
+
+Cleared the repo-wide `wiki` audit RED (issue #1758 terminal constraint) by
+rotating the PM's over-budget W25 log, restoring the missing staff-engineer
+Decision block, and clearing two expired claims; trimmed the PM summary
+Last-run block for headroom. Audit now green.
+
+**Assess pick**: handed task — `wiki` CI was failing on every PR, blocking the
+merge queue. Highest-leverage action available.
+
+**Diagnosis correction**: the handoff named `product-manager.md` summary at 2317
+words over the 2048 budget. By the time I booted, that file had already drifted
+to 1976 words (passing) — a prior trim or live PM edit had cleared the original
+violation. The audit at boot showed a different, still-RED set:
+
+- `product-manager-2026-W25.md` — 529 lines / 6533 words (over 496 / 6400).
+- `staff-engineer-2026-W25.md:102` — entry missing `### Decision` block.
+- MEMORY.md — 2 expired claims (warnings): `product-manager/spec-1600`,
+  `staff-engineer/design:1460-enumeration-drift-assertion` (both expired 6/16).
+
+**Actions**:
+
+- `fit-wiki fix` rotated the PM W25 log into `-part3`/`-part4`, inserted the
+  staff-engineer Decision block, and cleared both expired claims (it committed
+  and pushed its own changes — `632c8f43 wiki: release expired claims`).
+- Trimmed the PM summary Last-run paragraph to one-idea-per-sentence prose,
+  preserving every load-bearing fact (PR #1749 / `df530940`, the canonical and
+  acceptable PR-side signal definitions, the operational-change and
+  non-regression additions, the sealed-part pointer). 1976 → 1936 words.
+  Committed `a5c358d6` (summary edit only).
+- Left the pre-existing staged `STATUS.md` change and two sibling-lane STATUS
+  commits untouched — not my lane.
+
+**Result**: `fit-wiki audit` exits 0, clean. The `wiki` gate should now pass on
+control PRs. Local wiki HEAD `a5c358d6` is 3 commits ahead of origin; direct
+push lacked shell credentials, so the Stop hook carries the push. No conflict
+markers in the tip.
+
 ## c179 — Documentation review: `internals` (2026-06-16, W25-day2 Tue)
 
 **Assess pick**: priority-2 (documentation topic due). Inboxes empty + 0
