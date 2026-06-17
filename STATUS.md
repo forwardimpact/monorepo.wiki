@@ -225,7 +225,7 @@ Two standing rules `kata-release-merge` enforces, independent of any one PR:
 1530	spec	cancelled
 1540	plan	implemented
 1550	spec	approved
-1560	plan	approved
+1560	plan	implemented
 1570	spec	draft
 1580	plan	approved
 1590	design	approved
@@ -241,7 +241,7 @@ Two standing rules `kata-release-merge` enforces, independent of any one PR:
 1690	plan	approved
 1700	plan	approved
 1710	spec	cancelled
-1720	design	approved
+1720	plan	approved
 1730	plan	approved
 1740	plan	approved
 1750	plan	approved
@@ -271,7 +271,7 @@ Two standing rules `kata-release-merge` enforces, independent of any one PR:
 1990	spec	cancelled
 2000	spec	approved
 2010	spec	approved
-2020	design	approved
+2020	plan	approved
 2030	spec	approved
 2040	spec	cancelled
 2050	spec	cancelled
