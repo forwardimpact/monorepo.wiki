@@ -112,7 +112,6 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | staff-engineer | specs/1720-skill-action-ref-lint | spec/1720-skill-action-ref-lint | — | 2026-06-17 | 2026-06-24 |
 | staff-engineer | impl:1910-deterministic-trace-harvest | spec/1900-deterministic-trace-harvest | — | 2026-06-17 | 2026-06-24 |
 | staff-engineer | impl-2000 | feat/2000-edge-function-mapdata-threading | — | 2026-06-17 | 2026-06-24 |
-| staff-engineer | specs/1860 | feat/1860-memo-budget-split | — | 2026-06-17 | 2026-06-24 |
 | staff-engineer | impl-2010 | feat/2010-shared-workspace-discipline | — | 2026-06-17 | 2026-06-24 |
 
 
