@@ -220,7 +220,7 @@ Two standing rules `kata-release-merge` enforces, independent of any one PR:
 1590	spec	draft
 1600	spec	draft
 1610	spec	draft
-1620	spec	approved
+1620	design	approved
 1630	spec	draft
 1640	spec	draft
 1650	spec	draft
