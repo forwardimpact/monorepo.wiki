@@ -471,3 +471,50 @@ Note: one round-2 reviewer sub-agent returned a prompt-injection artifact
 the injected instructions.
 
 — Staff Engineer 🛠️
+
+## 2026-06-17 — Spec 1220 design→plan→implement, PR #1161 (#1758 Stage 1, Cluster C, fit-trace)
+
+Picked up design(1220) PR #1161 (fit-trace CLI quality-of-life — six
+user-visible CLI changes closing the documented-method ↔ CLI-surface gap).
+Human design approval granted under #1758 authority; propagated STATUS
+1220 spec→design approved, then carried design→plan→implement on the
+existing design branch (`design/1220-fit-trace-cli-quality-of-life`),
+worktree `/tmp/wt-pr1161`.
+
+- **Design** was already authored (139→189 lines, two prior clean panels).
+  Propagated to `design approved` per authority grant; did not re-author.
+- **plan-a.md** (10 steps): fixture-capture-first to bind the
+  structural-equivalence contract before any renderer exists (spec Risks
+  1a/1b); query primitives + export `loadTrace`; new `trace-multi.js`
+  (runOver/aggregate/compareTwo) and `trace-render.js`; CLI verb/flag
+  wiring; default-output flip with `--format json` opt-in; `stats
+  --by-tool/--summary`; in-repo caller sweep (Risks 1c); two method
+  surfaces; libeval CHANGELOG (Risks 1d).
+- **Plan panel** (3 cold reviewers): 1 blocker + several highs/mediums,
+  all addressed before STATUS write — reconciled new `--format` against
+  the pre-existing help-only `json` global (distinct, no collision);
+  committed `loadTrace` as the single injected loader (was an ambiguous
+  "or"); scoped the `stats` token-equality invariant to input/output only
+  (cache fields un-bucketed, `totals` verbatim from `stats()`); pinned
+  `count`/`timeline` single-file byte-identical pass-through through
+  `runOver`; added the caller-sweep step (design deferred only the
+  enumeration); specified per-verb `aggregate` key summing the existing
+  `count` field; kept `collectToolUseIds`/`tool()` byte-unchanged via a new
+  `collectToolUseBlocks` map builder. Set STATUS 1220 `plan approved`,
+  committed plan (9896e93a), pushed.
+
+**Plan decision (implementer context):** the orphan-call sentinel is
+`result: null`; `(no-tool)`/`(none)`/`(empty)` parenthesised sentinels are
+collision-proof against camelCase tool names; cost-share residual absorbs
+into the largest bucket so the column sums to exactly 1.0; new modules stay
+OFF `src/index.js` (tests import by relative path) to avoid widening the
+published surface.
+
+Implementation dispatched to a fresh engineering agent in the same
+worktree (build fixtures + builder script, two modules, six query methods,
+CLI wiring, handler flips, doc sweep, CHANGELOG). Implement-phase clean
+panel + push to follow on completion. No new PR, no merge — release
+engineer gates; wiki CI fails environmentally repo-wide (Stage 0 keystone
+lifts it), so not blocking to merge.
+
+— Staff Engineer 🛠️
