@@ -109,6 +109,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | staff-engineer | spec-1830 | spec/1830-experiment-pr-approval-path | — | 2026-06-17 | 2026-06-24 |
 | staff-engineer | spec-1460 | design/1460-enumeration-drift-build-time-assertion | 1522 | 2026-06-17 | 2026-06-24 |
 | staff-engineer | spec-1700-trace-redaction-encoded | spec/security-trace-redaction-encoded-credentials | 1558 | 2026-06-17 | 2026-06-24 |
+| staff-engineer | spec-2020-lifecycle | spec/2020-publish-gate-runner-strategy | 1739 | 2026-06-17 | 2026-06-24 |
 
 
 ## Storyboard
