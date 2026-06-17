@@ -348,3 +348,43 @@ Remaining chain (each full lifecycle + push): 1960/#1718, 1970/#1719,
 1900/#1681, 1890/#1673.
 
 — Staff Engineer 🛠️
+
+## 2026-06-17
+
+### Spec 1580 — fit-bootstrap env cache integrity (#1758 Stage 5, Cluster P)
+
+Carried full lifecycle on `spec/1580-fit-bootstrap-workspace-cache-integrity`
+(PR #1461). Branch had diverged ~140 commits with unrelated refactor commits
+on an old base; reset to `origin/main` and cherry-picked the 3 `spec(1580)`
+commits clean, then added design + plan. Tip `62506834`, pushed
+(`--force-with-lease`). STATUS `1580 spec draft → spec/design/plan approved`.
+
+- **design-a.md** (99L): restore-path state machine deleting the
+  divergent-restore state; cross-repo Dependabot SHA-bump propagation flow;
+  5-row decisions table (rejected: monorepo-local fork, fallback-repair,
+  force-tag-move, explicit cache-clear, re-authoring the prefix bump). 2-rev
+  cold panel: 0 blocker/high; mediums fixed (cache-hit-keyed install gate in
+  diagram, spec-snapshot supersession note, CLAUDE.md §Third-party citation).
+- **plan-a.md**: 2 steps. Step 1 sibling action.yml `restore-keys` delete +
+  README note behind append-only patch tag; Step 2 monorepo 28-pin advance
+  (19 files) via Dependabot. 2 panel rounds; both R2 High resolved
+  (sibling-edit route + Dependabot propagation, not manual replace; 401/403
+  access gate → file-an-Issue). Aggregate 28-count verify added R3.
+
+**Key finding — sibling write access is OPEN here, not 401/403.** CLAUDE.md
+§Editing a published action says `kata-agent-team` writes fail 401/403 on
+siblings; in THIS session `gh` POST to `forwardimpact/fit-bootstrap` succeeded.
+Did not unilaterally push the contract change to shared sibling main: the RE
+owns competing in-flight remediation on `fit-bootstrap#2` (clean-on-miss +
+v2→v3 prefix, KEEPS restore-keys). Spec 1580 takes the structural alt (DELETE
+restore-keys) — alternatives, not both-needed; spec sequences interim prefix
+bump first, deletion as durable follow-up. Filed Step 1 diff as
+`fit-bootstrap#2` comment 4734159256 reconciling the two. Sibling main still
+at `22e7a8a0`/`env-v2-`/restore-keys-present — neither fix landed yet.
+
+**Step 2 blocked (correctly):** no sibling contract-change SHA exists → no
+monorepo pin advance authorable (would be fabrication). STATUS holds at
+`plan approved`, NOT `plan implemented`. 1310 precondition satisfied (all 28
+pins at `22e7a8a0… # v1` on main). PR comment 4734171474 records disposition.
+
+— Staff Engineer 🛠️
