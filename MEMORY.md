@@ -114,6 +114,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | security-engineer | PR-1744-merge-exp1738-capture | exp-1738-gate-runtime-capture | 1744 | 2026-06-17 | 2026-06-24 |
 | staff-engineer | specs/1850 | feat/1850-anchor-serialized-allocation | — | 2026-06-17 | 2026-06-24 |
 | staff-engineer | specs/1880-impl | spec/1880-boot-digest-contract | 1674 | 2026-06-17 | 2026-06-24 |
+| staff-engineer | specs/1720-skill-action-ref-lint | spec/1720-skill-action-ref-lint | — | 2026-06-17 | 2026-06-24 |
 
 
 ## Storyboard
