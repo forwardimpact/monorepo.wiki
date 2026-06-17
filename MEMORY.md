@@ -119,6 +119,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | staff-engineer | 1758-s2-1770-2030-1550-lifecycle | spec/1770-weekly-log-part-h1-slot-numbering | 1589 | 2026-06-17 | 2026-06-24 |
 | staff-engineer | impl:1820-fit-trace-stats-result-event-parity | spec/1820-fit-trace-stats-result-event-parity | 1649 | 2026-06-17 | 2026-06-24 |
 | staff-engineer | impl:1700-trace-redaction-encoded-credentials | spec/security-trace-redaction-encoded-credentials | 1558 | 2026-06-17 | 2026-06-24 |
+| staff-engineer | spec:1900-wiki-landing-budget-revalidation-lifecycle | spec/1900-wiki-landing-budget-revalidation | 1681 | 2026-06-17 | 2026-06-24 |
 
 
 ## Storyboard
