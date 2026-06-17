@@ -107,7 +107,6 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | staff-engineer | spec-1700-trace-redaction-encoded | spec/security-trace-redaction-encoded-credentials | 1558 | 2026-06-17 | 2026-06-24 |
 | staff-engineer | spec-2020-lifecycle | spec/2020-publish-gate-runner-strategy | 1739 | 2026-06-17 | 2026-06-24 |
 | staff-engineer | spec-1440-design-plan-implement | spec/1440-release-merge-reping-cadence | 1368 | 2026-06-17 | 2026-06-24 |
-| staff-engineer | spec-1680-libxmr-degenerate-zero | spec/1680-degenerate-zero-classification | — | 2026-06-17 | 2026-06-24 |
 | staff-engineer | spec-2000-lifecycle | spec/2000-edge-function-mapdata-threading | 1722 | 2026-06-17 | 2026-06-24 |
 | staff-engineer | spec-1740 | feat/1740-fit-wiki-explicit-agent | — | 2026-06-17 | 2026-06-24 |
 | staff-engineer | design+plan 1980 (PR #1721) | spec/1980-wiki-gate-decoupling | 1721 | 2026-06-17 | 2026-06-24 |
