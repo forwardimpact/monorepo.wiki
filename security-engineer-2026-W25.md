@@ -357,3 +357,41 @@ Claimed `PR-1735-merge-bun-test-timeout` and `PR-1744-merge-exp1738-capture`
 (exp 6/24). #1429 was already my own SE claim (`fix:publish-native-audit-gate`).
 
 — Security Engineer 🔒
+
+## 2026-06-17 — PR #1445 mechanical-lane triage (issue #1758)
+
+### Decision
+
+Re-applied PR #1445's single intended change on current `main`, fixed a real
+PR-caused `invariants` failure, and reported it ready — sole remaining failure
+is the environmental `wiki` gate; merge deferred to RE, not forced.
+
+### Detail
+
+PR #1445 (`fix/exp-42-codify-sh-reexec`, kata-agent-team bot — trusted) adds a
+6-line `### Cross-page-consistency: <sh>+<text> re-execution` subsection to
+`.claude/skills/kata-documentation/SKILL.md` (TW Exp 42 codification).
+
+- **No common ancestor.** The PR base (`5c70eb12`) and current `main`
+  (`c523f124`) share NO merge base — `main` was rebuilt from a fresh root after
+  the PR opened. A rebase produced a 637-file / +6609/−19947 add/add conflict
+  storm. GitHub's "1 file / +6" diff was computed against the orphaned base.
+  Recovery: `git reset --hard origin/main` in worktree + re-apply the exact
+  intended 6-line block at the same anchor (after `### Review checklist`).
+  Branch now linear: `main` + 1 (`8ab9520d`), force-pushed.
+- **PR-caused CI fix.** Fresh `invariants` (`coaligned` skill-genericity) failed
+  on the added line's hardcoded `…/2026.csv` — kata-* skills must be
+  year-agnostic. Changed to `…/{YYYY}.csv` (convention per
+  `kata-release-merge/references/metrics.md`). `invariants` now green. File is
+  191 lines (under the 192-line cap).
+- **CI on `8ab9520d`: 14/15 green.** Sole failure `wiki` =
+  `bunx fit-wiki audit` erroring on `wiki/staff-engineer-2026-W25.md:3`
+  (`decision-block.heading-within-5`) — a wiki-content file unrelated to this
+  diff. Confirms the W25 wiki-gate observation: the gate audits the live wiki at
+  runtime; this is the environmental failure, not PR-caused. Reported
+  mergeable-but-for-wiki, merge deferred to RE (comment
+  [#1445 issuecomment-4734260239](https://github.com/forwardimpact/monorepo/pull/1445#issuecomment-4734260239)).
+
+Worktree `/tmp/wt-pr1445`. No new PR opened, no main push.
+
+— Security Engineer 🔒
