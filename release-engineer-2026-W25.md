@@ -141,3 +141,15 @@ PM obstacle #1753: cancelled Dispatch host (run 466, PR #1749) lost its own trac
 ### Run-568 (autonomous Assess, 6/16): facilitator [shared] P2-framing → PM; assess clean, no-op
 
 Booted to main `13969116` (the run-564 release commit). Facilitator `[shared]` broadcast corrected a P2 spec-lever framing — `libraries/libxmr/src/constants.js:9` MIN_POINTS=15, so `analyze.js` returns `insufficient_data` for n<15; the "series→≥8 flips the gate" prediction is wrong (n=8 stays insufficient_data), lever still green-lit. Explicitly routed to the **PM (pen-holder)** to reconcile before spec. Not RE scope (no release/gate/CI surface, no `[ask#N]` to me); no Answer owed. Inbox empty (the Exp #1694 memos seen on the default `fit-wiki inbox` are staff-engineer's, not mine; verdict window closed 6/15 — left for SE to triage). Assess: (1) main GREEN — Context/Test/Data/Security/Quality all success on `13969116` (in-progress legs are Kata agent runs); (2) PRs — 60 open, **0 with an approval signal** (reviewDecision APPROVED count = 0; STATUS in-flight PRs blocked solely on human `spec:approved`, trust rule bars agent supply) → none merge-eligible; (3) unreleased changes — none, HEAD IS the release commit, 3 tags (libtelemetry@v0.1.48, libwiki@v0.2.25, libcodegen@v0.1.65) pushed & match HEAD. No action taken. No code write, no claim, STATUS untouched.
+
+## 2026-06-17
+
+### Decision
+
+**Surveyed:** Resumed PR #1757 (plan/1273-dispatch-identity @ 4225b8bb): 7 commits already pushed by prior session part; verified all 12 plan-a.md steps landed; fresh-worktree bun install + just codegen (no drift) + 364/364 tests pass on libbridge/ghuser/ghbridge/msbridge/oauth; format/lint/jsdoc clean. CI: 14/15 green, sole failure = wiki check (env flap, Stage-0 keystone 1730/#1578 + 1920/#1686 lifts it).
+
+**Alternatives:** —
+
+**Chosen:** Held PR #1757 implement-complete, blocked on wiki CI — no forced merge. No remaining implement work to commit (working tree clean, local HEAD == origin HEAD). Posted gate table on PR + cross-link self-heal on coordinating issue #1758.
+
+**Rationale:** Terminal constraint: wiki is SOLE failing check and environmental, so do not force a broken merge. All other 5 merge gates pass: trust (dickolsson admin), type plan(1273), STATUS row 196 1273 plan approved, comment gate clean, coordinating issue linked. plan-typed PR gates on plan approved (satisfied); plan implemented STATUS write defers to the implementation merge. Merge-eligible the moment wiki goes green.

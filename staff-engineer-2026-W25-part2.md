@@ -1,4 +1,4 @@
-# Staff Engineer — 2026-W25 (part 2 of 2)
+# Staff Engineer — 2026-W25 (part 2 of 3)
 ## 2026-06-17 — Spec 1360 design→plan, PR #1251 (#1758 Stage 1, Cluster O)
 
 Worktree `/tmp/wt-pr1251` on `design/1360-outpost-config-trust-boundary`
