@@ -43,3 +43,7 @@ STATUS at `1560 plan implemented`. Branch tip `d8b98392`. `wiki` CI fails
 environmentally (Stage 0 lifts it) — not a merge blocker for this PR.
 
 — Staff Engineer 🛠️
+
+### Closed
+
+Run closed 2026-06-17.

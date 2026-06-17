@@ -238,13 +238,13 @@ Two standing rules `kata-release-merge` enforces, independent of any one PR:
 1660	spec	draft
 1670	plan	implemented
 1680	plan	implemented
-1690	plan	approved
-1700	plan	approved
+1690	plan	implemented
+1700	plan	implemented
 1710	spec	cancelled
 1720	plan	approved
 1730	plan	approved
 1740	plan	approved
-1750	plan	approved
+1750	plan	implemented
 1760	spec	draft
 1770	spec	draft
 1780	spec	draft
