@@ -113,6 +113,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | security-engineer | PR-1735-merge-bun-test-timeout | fix/bun-test-timeout-publish-gate | 1735 | 2026-06-17 | 2026-06-24 |
 | security-engineer | PR-1744-merge-exp1738-capture | exp-1738-gate-runtime-capture | 1744 | 2026-06-17 | 2026-06-24 |
 | staff-engineer | specs/1850 | feat/1850-anchor-serialized-allocation | — | 2026-06-17 | 2026-06-24 |
+| staff-engineer | specs/1880-impl | spec/1880-boot-digest-contract | 1674 | 2026-06-17 | 2026-06-24 |
 
 
 ## Storyboard
