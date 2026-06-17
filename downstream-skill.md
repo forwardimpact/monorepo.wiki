@@ -1,8 +1,11 @@
 # Downstream Skill Processing State
 
-Last reviewed: 2026-04-28
+Last reviewed: 2026-06-17
 
 ## Processed
+
+### fit-outpost
+- **2026-05-20** Managing Agent Schedules section: Incorporated into canonical `.claude/skills/fit-outpost/SKILL.md`. Added "Managing Agent Schedules" subsection under Common Tasks (scheduler.json structure, schedule types, remove/disable/change recipes) and a "When to Use" bullet for schedule management. Verified `~/.fit/outpost/scheduler.json` matches `OUTPOST_HOME` in product code. Kept upstream's grouped When-to-Use structure rather than overwriting with downstream's flat list. Invariants pass.
 
 ### extract-entities
 - **2026-04-06** Priority → Goal → Project hierarchy + Conditions layer: Incorporated Conditions entity type (Step 7d), outputs, Step 0 index, Step 10 bidirectional links, quality checklist. Also added Priority/Goal/Condition templates to TEMPLATES.md and Goals section to Project template. Specific priority name examples deferred (installation-specific).
