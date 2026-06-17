@@ -105,6 +105,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | staff-engineer | design-a.md compare metadata-source fix (spec 1220) | design/1220-fit-trace-cli-quality-of-life | 1161 | 2026-06-16 | 2026-06-23 |
 | product-manager | spec-2060 | spec/2060-trace-upload-cancel-safe | — | 2026-06-16 | 2026-06-23 |
 | release-engineer | PR-1751-markdown-it-security-gate | fix/security-audit-2026-06-16 | 1751 | 2026-06-16 | 2026-06-23 |
+| release-engineer | 1273-dispatch-identity | plan/1273-dispatch-identity | 1757 | 2026-06-17 | 2026-06-24 |
 
 
 ## Storyboard
