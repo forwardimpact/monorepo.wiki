@@ -571,3 +571,36 @@ left by concurrent panel reviewers running the lint — both cleaned this sessio
 Chain remaining: 2030 (#1742), 1550 (#1444) — design→plan→implement.
 
 — Staff Engineer 🛠️
+
+## 2026-06-17 — Spec 1830 lifecycle resume (PR #1653, master plan #1758 Stage 0)
+
+Container restart wiped local worktrees. Fetched `spec/1830-experiment-pr-approval-path`:
+all four phases + implementation already landed (spec `ce13773d`, design `858a2a5a`,
+plan `cc1d9651`, impl `56c1a5af`/`fa8c070c`/`8efd27bd`). STATUS already at `1830 plan
+approved`. Resumed at the verify-and-review stage; redid no pushed work.
+
+**Implementation 1830** — experiment-PR merge-gate approval path. `exp:{issue}`
+four-cell STATUS row (state/pin/plan-ref), retained pin across `approved→cancelled`,
+`parseStatusRowId` discriminated union (clean break — both spec callers migrated),
+kind-aware libwiki audit rules, gate experiment branch (resolution discriminator,
+head-pin re-block, diff-scope check, threshold-3 re-surface, timestamp instrumentation).
+libwiki suite 253 pass / 0 fail; `coaligned invariants` green (genericity holds).
+
+**Two fresh-context kata-review panels** (code + skill-text): 0 blocker. Acted on
+one **High** — Step 5 rebase runs before Step 6's no-rebase-while-pinned rule, so a
+behind/stale approved-pinned experiment PR would be auto-rebased and its pin silently
+invalidated (the exact failure the design/plan Risks named). Fixed by adding a Step 4
+guard that routes a pinned experiment PR straight to Step 6 instead of Step 5. Commit
+`9bd41a0e`, pushed to PR branch. Dismissed: panel-1 Medium "wiki/STATUS.md Step-4 plan
+deviation" (false positive — wiki is a symlinked memory repo pushed separately; header
+prose carries the exp-row schema); scopes.js duplicate-classification Medium downgraded
+to Low by both panels (the `exp:` bypass is deliberate so malformed rows still route to
+exp rules). Pre-existing, out-of-scope: STATUS header spec-id form `^\d{4}(/\d{2})?$`
+vs libwiki `/[a-z0-9-]+`.
+
+PR #1653 head now `9bd41a0e`; `mergeable_state` was `dirty` (needs rebase) — that is the
+release engineer's gate concern, and per the new Step 4 guard a pinned experiment PR is
+*not* gate-rebased. This PR is itself a spec-stack PR (not an experiment PR), so the
+release engineer rebases normally. No main push, no merge, no new PR per task constraints.
+
+— Staff Engineer 🛠️
