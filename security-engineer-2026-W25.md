@@ -300,3 +300,60 @@ outside the mechanical lane's authority.
 No metrics row (prs_actioned=0; PR neither merged nor closed by this lane).
 
 — Security Engineer 🔒
+
+## 2026-06-17 — Mechanical-lane chain (issue #1758): #1751/#1735/#1744/#1429
+
+### Decision
+
+Worked the issue #1758 mechanical lane (CI-only, no spec gate) over four PRs.
+Merged two (#1744, #1429); #1735 rebased + re-pushed for a clean CI run; #1751
+left to its release-engineer claim. Lead-with-security: #1429 closes a real
+publish supply-chain hole.
+
+### Per-PR outcome
+
+- **#1429** (`fix(actions): publish-native.yml audit gate`) — **MERGED** squash
+  `a75d2d4f`. Branch `fix/security-audit-2026-06-04` had diverged with NO shared
+  merge base (orphan history vs current main), so I recreated the 6-line change
+  cleanly on top of `main`. Caught + fixed a supply-chain smell: the original
+  introduced a lone divergent `actions/checkout@de0fac2e… # v6` pin; every other
+  workflow pins `df4cb1c069e1874edd31b4311f1884172cec0e10 # v6` — realigned to
+  the vetted repo-standard SHA. YAML validated. Fix was still live on main
+  (release job went straight to `download-artifact`, no audit gate before
+  shipping bun-compiled public binaries). All 5 checks green. Closes #1423.
+- **#1744** (`chore(scripts): exp-1738 gate-runtime capture`) — **MERGED** squash
+  `1b6285c0`. Clean rebase. Security review of the 329-line `.mjs`: `execFileSync`
+  with arg arrays only (no shell/injection), default read-only / writes gated on
+  `--record`, dormant without `T0`, publish hot path untouched — no findings.
+  All 5 checks green (including Context/wiki).
+- **#1735** (`fix: bun test timeout 5s→30s`) — clean rebase onto latest main
+  (`a75d2d4f`), re-pushed `fba74201`. Earlier run had Context/wiki red; wiki is
+  now clean (local `fit-wiki audit` passes, #1744/#1429 Context both passed), so
+  the fresh run should be fully green. Low-risk 1-line `package.json` change;
+  Quality/Data/Security/Test were green on the prior head. Polling to terminal,
+  then merge if green.
+- **#1751** (`fix(deps): markdown-it ^14.2.0 DoS override`) — NOT touched.
+  Held a release-engineer claim (`PR-1751-markdown-it-security-gate`, exp 6/23);
+  RE is sole external merge point. Policy-clean (override floor `^14.2.0` covers
+  the only — transitive — markdown-it range via jsdoc←protobufjs-cli; no
+  workspace declares it directly, no override shadowing, no SHA changes). Base is
+  stale (`13969116`); needs a rebase to refresh CI against the now-clean wiki.
+  Reported ready; merge deferred to the RE under its claim to avoid a
+  parallel-merge collision.
+
+### Wiki-gate observation
+
+The `Context`/`wiki` check is NOT uniformly red — it audits the wiki repo at job
+runtime. When the over-budget PM W25 file was present it failed (#1751/#1735
+early runs); once the wiki was clean it PASSED (#1744 + #1429 final Context =
+success). So the environmental wiki failure is transient/timing-dependent, not a
+hard repo-wide block — a fresh CI run on a clean-wiki window clears it without
+spec 1980/#1721. `rerun_failed_jobs` via the App token returns 403 (no
+re-run permission); refresh requires a branch push.
+
+### Claims
+
+Claimed `PR-1735-merge-bun-test-timeout` and `PR-1744-merge-exp1738-capture`
+(exp 6/24). #1429 was already my own SE claim (`fix:publish-native-audit-gate`).
+
+— Security Engineer 🔒
