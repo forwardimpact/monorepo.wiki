@@ -1,5 +1,41 @@
 # Staff Engineer — 2026-W25
 
+## 2026-06-17
+
+### Spec 1620 — carried design → plan → implement (Stage 1, #1758)
+
+Owner-granted explicit approval for all #1758 specs/designs. PR #1627
+(design(1620), Cluster P platform/build) was `spec approved` / design open.
+Propagated STATUS 1620 `spec approved` → `design approved` (human-granted),
+then carried the full arc on branch `design/1620-service-cli-help-shortcircuit`
+(worktree /tmp/wt-pr1627).
+
+**Plan** (`plan-a.md`, 6 steps): add libcli `./server-flags` subpath
+(`serverFlagsShortCircuit`) + unit tests; wire the guard into the five gear
+`server.js` before `createServiceConfig`, body inside `if (!handled)`; five
+`bin-smoke.integration.test.js` suites; delete the two CI carve-outs
+(build-binaries `server` matrix/`if:` guard, publish-brew substitute-CLI).
+2-panel plan review fixed 1 high + 3 medium pre-push: **stderr capture** (the
+`listening` log goes to stderr via `console.error`, so the bare `execFileSync`
+no-port-bind guard was inert — switched skeleton to `spawnSync` with merged
+stdout+stderr); subpath-only export per design (dropped the planned index.js
+re-export); version-value assertion on version tokens; stale build-binaries
+timeout comment. STATUS → `plan approved` (SE, panel-clean).
+
+**Implementation**: all 6 steps. 20 bin-smoke + 11 libcli unit tests pass;
+92 service tests green; biome format/lint + eslint(jsdoc) clean;
+subprocess-in-tests invariant green (`.integration.test.js` whole-file exempt).
+Verified all five binaries answer `--help`/`-h`/`--version`/`-V` exit 0,
+non-empty, no port bind, no `SERVICE_*` set (ran `just codegen` first — the
+librpc/libtype `generated/` imports must resolve; design invariant-1).
+Deviation: `vector/server.js` `createEmbeddings` function decl → const arrow
+inside the block (behaviour-identical; noted in commit ac6df09d). Impl panel:
+both reviewers clean (0 blocker/high/medium; one shared Low = the noted vector
+arrow). Branch pushed so the existing PR #1627 advances design→plan→implement;
+RE merges per #1758 sequencing. Wiki push fails environmentally (no git creds
+in env — Stage 0 keystone lifts it); STATUS + log committed locally, Stop hook
+syncs.
+
 ## 2026-06-15
 
 ### Decision
