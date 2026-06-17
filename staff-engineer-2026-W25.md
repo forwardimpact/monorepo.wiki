@@ -240,6 +240,10 @@ attempt 1 clean). No new PR, no merge — advanced existing PR #1641 artifacts.
 
 ## 2026-06-17 — Spec 1440 full arc (design→plan→implement), PR #1368
 
+### Decision
+
+Spec 1440 codifies a re-ping cadence in kata-release-merge to surface stalled PRs.
+
 Stage 1 of the #1758 master plan, Cluster F (release-gate). Spec 1440 codifies
 a re-ping cadence in `kata-release-merge`: any open at-gate PR silent >3
 calendar days gets a fresh owner-named block comment each run. Owner gave
