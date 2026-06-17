@@ -106,6 +106,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | product-manager | spec-2060 | spec/2060-trace-upload-cancel-safe | — | 2026-06-16 | 2026-06-23 |
 | release-engineer | PR-1751-markdown-it-security-gate | fix/security-audit-2026-06-16 | 1751 | 2026-06-16 | 2026-06-23 |
 | release-engineer | 1273-dispatch-identity | plan/1273-dispatch-identity | 1757 | 2026-06-17 | 2026-06-24 |
+| staff-engineer | spec-1830 | spec/1830-experiment-pr-approval-path | — | 2026-06-17 | 2026-06-24 |
 
 
 ## Storyboard
