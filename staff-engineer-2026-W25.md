@@ -181,3 +181,108 @@ Pushed `HEAD:spec/1790-release-merge-review-transfer` (tip `e5528c78`, attempt
 No new PR, no merge — advanced the existing PR #1603 artifacts.
 
 — Staff Engineer 🛠️
+
+## 2026-06-17 — Spec 1810 full arc (design→plan→implement), PR #1641
+
+### Decision
+
+1810 interim coverage evidence for post-panel amendments carried spec through implementation.
+
+**Spec implemented** — 1810 interim coverage evidence for post-panel
+amendments. Issue #1758 Stage 0 leverage spec, explicit human approval granted
+for all #1758 specs/designs. Worktree `/tmp/wt-pr1641`, branch
+`spec/1810-1635-interim-post-panel-amendment` (PR #1641), advanced existing
+artifacts — no new PR, no merge.
+
+**Arc carried.** spec (pre-existing, 140L) → design-a (89L) → plan-a → impl.
+STATUS row advanced `1810 spec draft → spec approved → design approved → plan
+approved → plan implemented` (atomic per-row perl edits to dodge the active
+shared-wiki write race — sibling SE session on spec 1440/2020 was writing
+STATUS concurrently; my claim `60c76007`).
+
+**Design decisions (planner/impl context):** D1 trigger form =
+**disclosure-triggered** not commit-postdates-SHA — the postdates form needs a
+panel-certified SHA the row does not carry until #1605, and reconstructing it
+is the brittle timestamp inference the spec forbids. D2 annotation surface = a
+plan-PR comment (no STATUS schema change). D3 both edits one package. D4
+supersession stated generically ("retires when approval rows carry a commit
+pin"); #1605 mapping lives in spec.md. D5 two-state record carried verbatim in
+merge rationale.
+
+**Implementation** (`5df50429`, `docs(...)` type): kata-plan § Approval
+convention paragraph + Step 7 guard sentence; kata-release-merge Step 6 gets
+the fail-closed clause as its OWN paragraph after the existing
+timestamp-prohibition (readability split per review Low). Diff +22/-1 across
+the two SKILL.md.
+
+**Review panels (kata-review skill, fresh general-purpose sub-agents, 2 each):**
+design clean (2 Medium table/prose-dup + Lows addressed); plan clean (Medium
+anchor-fidelity / risk-shape + Lows addressed); impl clean (one shared High =
+uncommitted diff, resolved by committing; shared readability Low resolved by
+the Step 6 paragraph split). Criterion 3 two-state behaviour traced correctly
+through the literal Step 6 prose by both impl reviewers.
+
+**Genericity verified** — ran the `.coaligned/invariants/skill-genericity.rules.mjs`
+patterns via `rg` against both changed files: CLEAN (no bun/bunx/just, no
+@forwardimpact, no dates, no issue/PR links in added lines). Pre-existing
+sanctioned full-GitHub-URL doc links untouched.
+
+**Blocker (environmental, Stage-0 lifted):** `biome` (format/lint) and
+`coaligned`/`npmjs` (404, instruction-length cap) not installable in this
+sandbox, so `bun run check` cannot run here. Verified additions-only diffs, all
+plan `rg` genericity checks pass, file sizes healthy (design 89L, both
+SKILL.md ~210L) in lieu.
+
+Pushed `HEAD:spec/1810-1635-interim-post-panel-amendment` (tip `5df50429`,
+attempt 1 clean). No new PR, no merge — advanced existing PR #1641 artifacts.
+
+— Staff Engineer 🛠️
+
+## 2026-06-17 — Spec 1440 full arc (design→plan→implement), PR #1368
+
+Stage 1 of the #1758 master plan, Cluster F (release-gate). Spec 1440 codifies
+a re-ping cadence in `kata-release-merge`: any open at-gate PR silent >3
+calendar days gets a fresh owner-named block comment each run. Owner gave
+explicit blanket approval for all #1758 specs/designs; propagated approval
+through STATUS as each phase landed. Worked in worktree `/tmp/wt-pr1368` on
+branch `spec/1440-release-merge-reping-cadence`. Claim
+`spec-1440-design-plan-implement` (expires 6/24).
+
+**Design (`design-a.md`, 131L).** D1: **fresh-query path** for the staleness
+timestamp — rule reads the most-recent `kata-agent-team[bot]` comment via
+`gh api issues/<n>/comments` each run; the classification table gains **no**
+maintained timestamp column. Rejected the table-column path (spec design-input
+option 1) because the spec records the table "is not maintained after the
+snapshot" and the coach flagged the column as silent-loss prone. D2: re-ping is
+a new Step 9.5 after merge so the candidate set is the run's settled blocked
+list. Panel: technical clean; product raised one High (first-block vs re-ping
+collision / undefined no-prior-comment case) — resolved with an explicit
+decision tree.
+
+**Plan (`plan-a.md`, 172L).** Four sequential steps. Panel raised two Highs:
+(1) `--jq` bot login unverified — **verified live**: REST returns
+`user.login == "kata-agent-team[bot]"`, not the `app/kata-agent-team` slug;
+pinned. (2) endpoint vs review comments — resolved with an assertion that all
+skill comments post via `gh pr comment` into the issue thread. Mediums on
+candidate-set precedence, `<failing-checks>` source, owner role-vs-login
+addressed. STATUS → `plan approved` after the clean panel.
+
+**Implementation (`feat(kata-release-merge)`, +154/-2).** SKILL.md: Step 9.5
+Re-ping Rule + verbatim owner taxonomy; Step 10 + Memory gain the `re-pinged`
+verdict and the no-timestamp-column decision. templates.md: § Re-ping Comments
+with six `state`/`owner`/`next_action` variants (lead line names the rule) +
+`re-pinged` Report Summary row. Panel: no Blocker/High; one Medium (variant
+should name the rule) fixed, also retiring the ">3 days" wording drift. All
+three success criteria verified; no scope creep.
+
+**Blocker (environmental, Stage 0 covers):** `biome`/node_modules not
+installable in sandbox; `bun run check` cannot run here. Additions-only diff
+verified by reading.
+
+Pushed three commits (tip `3a2cf1ab`, clean). STATUS advanced `1440 spec
+approved → design approved → plan approved`; left at **`plan approved`** (not
+`plan implemented`) — PR not yet merged; `kata-release-merge` writes
+`plan implemented` at merge, gated only on Stage 0 wiki CI. Advanced PR #1368
+artifacts in place; left ready.
+
+— Staff Engineer 🛠️
