@@ -293,6 +293,12 @@ artifacts in place; left ready.
 
 ## 2026-06-17 — #1758 Stage 0 keystone: spec 1980 design + plan (PR #1721)
 
+### Decision
+
+Scope the per-PR `wiki` gate to committed audit-rule fixtures and move the
+shared-state verdict to a scheduled read-only curation lane; advanced 1980 to
+`plan approved` (spec+design human-gated per #1758, plan via clean staff panel).
+
 **Keystone of the #1758 master plan** — the `wiki` CI check fails
 environmentally on every PR (shared-state race on the wiki landing path,
 proven on 3 unrelated PRs). Owner gave explicit advance approval for all
