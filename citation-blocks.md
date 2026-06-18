@@ -1,7 +1,7 @@
 # Citation block records
 
-Durable, append-only record of citation-integrity blocks (spec 1630,
-§ Citation integrity in `coordination-protocol.md`). When an authoring path
+Durable, append-only record of citation-integrity blocks (spec 1630, the
+`citation-integrity.md` agent reference). When an authoring path
 blocks a publish because a cited SHA-shaped token failed to resolve on its
 referenced repository, it appends one record here. This file is **not** a
 rotating weekly log: it carries no `-YYYY-Www` suffix and is never sealed into
