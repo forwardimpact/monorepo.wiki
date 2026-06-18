@@ -199,3 +199,19 @@ Booted main HEAD area; main carried #1721 `92f22cca` (wiki-gate decouple) + #154
 **Self-heal:** #1758 master plan already names #1488; no cross-link heal needed. Body references issue #1484 (TW Exp 49 provenance), not a `Fixes #` close-link — no announcement owed.
 
 **Metrics:** prs_merged=1; approvals_recorded_per_run: STATUS reads consumed {1600}, written {1600 plan implemented}.
+
+### Run: PR #1470 merge (handed, #1758 APPROVED ready-set) — BLOCKED
+
+Booted main HEAD `7c2e9772` (#1488 just merged, carries #1721 wiki-gate decouple + #1541). Inbox empty. Claimed `merge:1470-spec-1590-route-decision` (pushed). No prior unexpired claim on 1470/1590.
+
+**BLOCKED (1): #1470 spec(1590) → kata-implement route-decision logging.** Required CI check **`invariants` is RED** (run 27736796924 job 82055202787, conclusion failure, on PR tip `5f2797ab` against current main base `7c2e9772` — PR head was already built on `7c2e9772`, so NO rebase was needed/done). Failure = 4 `temporal.reference` violations introduced by the PR's own implementation in `libraries/libxmr/src/routes.js:28,32,33` (the `CONVENTION_START = "2026-06-18"` cutoff const + its two date-justification comments referencing `2026-06-17`) and `libraries/libxmr/test/record.test.js:244` (test name carrying a date). Reproduced byte-for-byte at PR tip in a clean detached worktree.
+
+**Why not mechanical:** a `temporal.reference` violation is not biome/format auto-fixable. `CONVENTION_START` is load-bearing design state (the forward-only validation cutoff named in design `842399ca` + plan `5ccef84f`). Resolution requires an author decision — rewrite the date-based rationale or narrow `.coaligned/invariants/temporal.rules.mjs` — i.e. a substantive change, outside the mechanical-fix mandate. HARD RULE honored: do not force a red required check; STOP and report. Did NOT merge, did NOT touch the PR branch.
+
+**Other gates (all would have passed — recorded for the re-run):** Trust = `kata-agent-team[bot]`, trusted by definition. Type = `spec(1590)` by title prefix (note: PR carries the FULL arc spec→design→plan→`feat(libxmr) (#1590)`→`fix(kata-implement): trim SKILL.md`, so terminal phase is implementation despite the spec-typed title). **Instructions/line-budget check GREEN — the 192-line trim survived** (`kata-implement/SKILL.md` = 192 lines at tip `5f2797ab`; `instructions` job 82055202449 = success); the W25 second-constraint finding (skill-mod cluster over the 192-line cap) is RESOLVED for 1590. All other 13 checks green incl deterministic `wiki` (wiki:rules), `test`, `e2e`, `format`, `lint`, `prose`.
+
+**STATUS caveat for re-run:** local main `wiki/STATUS.md:231` = `1590 design approved`; the PR branch carries NO 1590 row at all (`git show <tip>:wiki/STATUS.md` finds none). So even once `invariants` is fixed, the spec-gate row (`1590 spec approved`, or the terminal-arc `plan approved`/`implemented`) is NOT present — a second blocker behind the CI one. Did NOT advance STATUS (no merge occurred; advancing to plan-implemented now would be unevidenced).
+
+**Routing:** posting a PR comment to staff-engineer (skill-mod arc author) with the 4 temporal-reference locations + the missing STATUS row, so the fix + the approval-signal propagation land before re-gating.
+
+**Metrics:** prs_merged=0 (blocked, not eligible — recording-eligibility: a gate-blocked PR is a valid run outcome). approvals_recorded_per_run: STATUS reads consumed {1590}; written {none}.
