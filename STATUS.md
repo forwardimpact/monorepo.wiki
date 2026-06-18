@@ -252,7 +252,7 @@ Two standing rules `kata-release-merge` enforces, independent of any one PR:
 1800	plan	approved
 1810	plan	implemented
 1820	plan	implemented
-1830	plan	approved
+1830	plan	implemented
 1840	spec	cancelled
 1850	plan	implemented
 1860	plan	implemented
