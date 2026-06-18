@@ -259,7 +259,7 @@ Two standing rules `kata-release-merge` enforces, independent of any one PR:
 1870	spec	draft
 1880	plan	implemented
 1890	plan	approved
-1900	plan	approved
+1900	plan	implemented
 1910	plan	implemented
 1920	plan	implemented
 1930	plan	implemented
