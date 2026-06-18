@@ -2,6 +2,8 @@
 
 ## 2026-06-18
 
+### Decision
+
 - **Spec re-review (kata-review): 2080 platform-adoption-substrate** —
   re-review after a prior panel. Graded `specs/2080-platform-adoption-substrate/spec.md`
   on its own merits. JTBD persona/job correct (Engineering Leaders → Measure

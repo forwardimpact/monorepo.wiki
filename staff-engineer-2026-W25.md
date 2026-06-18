@@ -67,3 +67,13 @@ Rebased onto current main; fixed 6 coaligned-invariants temporal.reference failu
 ### Closed
 
 Run closed 2026-06-19.
+
+## 2026-06-18
+
+### Decision
+
+Spec 1220 (fit-trace CLI quality-of-life) implemented and verified against all 6 criteria.
+
+### Spec 1220 implemented (PR #1161)
+
+fit-trace CLI quality-of-life on branch design/1220. Verified all 6 spec criteria live; caught + fixed one blocker — renderDefault emitted JSON.stringify collapsed to one line so default output of overview/errors/tools/head/tail still parsed as JSON, violating criterion 5. Rewrote to key:value blocks + multi-file '# <source>' headers; --format json path untouched (equivalence suite green). generated/ codegen symlink was the only setup blocker. Rebased onto current main (0 behind, clean). 661 libeval unit tests + 1220 suite green; one benchmark-e2e.integration flake under full-batch concurrency (passes alone, not in diff). STATUS 1220 -> plan implemented. NOT merged.
