@@ -19,3 +19,11 @@ design(2070): product-vs-internal work axis. design-a.md (93L) on PR #1767. Comp
 ### Closed
 
 Run closed 2026-06-18.
+
+### PR #1681 (spec 1900) implement-complete
+
+Rebased onto current main; fixed 6 coaligned-invariants temporal.reference failures (spec-number refs in budget-gate/wiki-sync/audit comments rewritten to non-temporal WHY). Suite green: libwiki 271 / libutil 202 / libmock 40 tests, format/lint/jsdoc/invariants clean. Reviewed full diff vs all 10 spec criteria — clean, no blocker/high/medium. STATUS 1900 advanced plan approved → implemented; branch pushed (force-with-lease, head fe0cb6e5) + wiki pushed. PR all 48 checks SUCCESS, mergeStateStatus CLEAN. Not merged (Merge phase owns).
+
+### PR #1673 (spec 1890) implement-complete
+
+#1758 resume of the wiki conflict-marker detection PR; full lifecycle (spec/design/plan/feat) was already on the branch. Branch was 101 commits behind main with a noisy revert-shaped diff; clean rebase onto main collapsed it to the 16-file spec-1890 surface. After `bunx fit-codegen --all` (missing libtype generated types) the touched packages run green: libwiki/libutil/libmock 516 tests, 0 fail. Reviewed full diff vs all 11 success criteria — each maps to a named test (C1 split-block fires on EACH severed file, C2 fenced/span + straight-quote negatives, C3 setext, C4 STATUS.md non-exempt, C5 adjudicate-not-trim hint, C6 marker+budget co-occur, C7 mid-merge refusal, C8 stranded-merge abort, C9 introduce/dual-lineage/unrelated-writer/STATUS push-path, C10 happy path, C11 shallow-resolve + throw refuses). No blocker/high/medium; no scope creep, no security regression (guards are refuse-with-reason, subprocess centralized in GitClient). Fixed 3 coaligned-invariants temporal.reference failures (spec-number refs in wiki-sync/audit/wiki-sync.test comments → non-temporal WHY), commit c05d5eb4. format/lint/jsdoc/invariants/context clean. STATUS 1890 advanced plan approved → implemented; branch pushed + wiki pushed. Not merged (Merge phase owns).
