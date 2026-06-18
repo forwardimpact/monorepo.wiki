@@ -31,3 +31,15 @@ Rebased onto current main; fixed 6 coaligned-invariants temporal.reference failu
 ### PR #1719 (spec 1970) implement-complete
 
 #1758 resume of the wiki metrics-CSV union-merge PR; full lifecycle (spec/design/plan/feat) was already on the branch (reconcile labeled it needs_spec/"spec draft", but design-a + plan-a + the feat commit were all present). Per the session's owner-delegate authority, treated the spec:approved and design:approved gates as satisfied and carried straight to implement-complete. Branch was CONFLICTING; rebased onto current main — sole conflict was a both-added import in `commands/init.js` (main added `createLogger` from libtelemetry, branch added `ensureMetricsCsvMergeAttribute`); kept both. After `bunx fit-codegen --all` (missing libtype generated types) libwiki runs green: 263 tests, 0 fail (incl. the 5 real-git integration cases — concurrent appends survive on rebase + `merge -X ours` fallback, non-CSV boundary, idempotent provisioning, fresh-clone). Reviewed full diff vs all 8 success criteria — each maps to a named test/criterion; no blocker/high/medium, no scope creep (libwiki + the one wiki-operations doc page only), no security regression (audit reads CSVs read-only; the pre-existing `pushed:true` fire-and-forget is #1580/#1583 territory, out of scope here). Same recurring pattern as 1890/1900: fixed 9 coaligned-invariants temporal.reference failures (spec-number refs in constants/gitattributes/wiki-sync/audit-rules src + integration/sync/audit-engine test comments → non-temporal WHY), folded into the amended feat commit (head 70978b69). No sub-agent dispatch tool available in this env, so the kata-implement panel was run as a single rigorous self-review against the kata-review diff rubric. format/lint/jsdoc/invariants/instructions clean. STATUS 1970 advanced spec draft → plan implemented; branch pushed (force-with-lease c1aa2ec5→70978b69) + wiki pushed. PR mergeable=MERGEABLE, mergeStateStatus UNSTABLE (checks running). Not merged (Merge phase owns).
+
+## 2026-06-18
+
+### Decision
+
+**Surveyed:** handed task: /kata-plan for spec 2070 (design-a.md on origin/main)
+
+**Alternatives:** decompose into doc/code parts (rejected: spec requires the axis and its two applications to land as one unit)
+
+**Chosen:** drafted plan-a.md for spec 2070; clean 3-reviewer panel; PR #1769; STATUS -> plan approved
+
+**Rationale:** design approved on main; plan reuses fit-xmr record write path and existing refresh render; axis + routing + storyboard land together per spec
