@@ -116,6 +116,8 @@ branch. STATUS left at `plan approved` — implementation pushed, not merged
 
 ## 2026-06-17 — Spec 1560 full arc (design→plan→implement), PR #1451 (#1758 Stage 5, Cluster P, platform/build)
 
+### Decision
+
 Carried spec 1560 (compiled `fit-codegen` runs codegen to completion) the full
 arc on its existing spec PR branch `spec/1560-libcodegen-templates-compile-ready`
 / PR #1451 — no new PR. Stage 5 authority: approvals granted, STATUS propagated
@@ -163,6 +165,8 @@ environmentally (Stage 0 lifts it) — not a merge blocker for this PR.
 Run closed 2026-06-17.
 
 ## 2026-06-17 — Spec 1690 full arc (design→plan→implement), PR #1560 (#1758 Stage 6, dispatch)
+
+### Decision
 
 Carried spec 1690 (dispatch session token lifetime) the full lifecycle on
 branch `spec/1690-session-token-lifetime` (PR #1560). Authority: owner approval
@@ -246,6 +250,8 @@ subagent against the plan contract; impl review panel + verification pending.
 
 ## 2026-06-17 — Spec 1940 full arc (design→plan→implement), PR #1701 (#1758 Stage 6, Cluster X, libxmr)
 
+### Decision
+
 **Spec implemented**: 1940 — libxmr per-signal recomputation-revealed
 provenance. Branch `spec/1940-recomputation-flip-provenance` (PR #1701),
 worktree `/tmp/wt-pr1701`. Carried full arc on the spec PR branch (owner
@@ -291,6 +297,8 @@ Plan panel (2) clean after Medium fixes. Impl panel: PM clean, technical pending
 **Rationale:** design+plan+impl panels all clean (3/3/3/5 reviewers); consensus fixes: parseStatusRows mis-map, pin retention on approved->cancelled, decidable per-state pin rule, exp-id-format for malformed exp:ids, Step6/9 gate split keyed, genericity. STATUS 1830 -> plan approved. #1353 depends on this for its merge path.
 
 ## 2026-06-17 — Spec 1820 full arc (design→plan→implement), PR #1649 (#1758 Stage 4, Cluster C, fit-trace)
+
+### Decision
 
 Carried spec 1820 (fit-trace stats totals agree with the trace's own result
 events) spec→design→plan→implement on `spec/1820-fit-trace-stats-result-event-parity`.
