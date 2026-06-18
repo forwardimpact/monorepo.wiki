@@ -43,3 +43,19 @@ Rebased onto current main; fixed 6 coaligned-invariants temporal.reference failu
 **Chosen:** drafted plan-a.md for spec 2070; clean 3-reviewer panel; PR #1769; STATUS -> plan approved
 
 **Rationale:** design approved on main; plan reuses fit-xmr record write path and existing refresh render; axis + routing + storyboard land together per spec
+
+## 2026-06-19
+
+### Decision
+
+**Surveyed:** handed task — drive PR #1383 (spec 1490) to implement-complete; reconcile = needs_implement / plan approved. Full lifecycle + feat commit `b3d8c14f` already on branch.
+
+**Alternatives:** rework the contract inline into the profile body to satisfy SC#10's literal single-file count (rejected — the L3 72L/448w budget is a hard CI invariant and the profile has no headroom); return the spec to draft (rejected — owner session-authority approves the spec/design and the L4-reference structure preserves every behavioural criterion).
+
+**Chosen:** accept the prior session's documented deviation (L4 reference linked from profile Step 4); verify all 10 criteria; advance STATUS 1490 → plan implemented; push the branch.
+
+**Rationale:** the deviation is forced by an enforced repo invariant and is the canonical COALIGNED progressive-disclosure pattern; behavioural contract is complete and CI-green.
+
+### PR #1383 (spec 1490) implement-complete
+
+#1758 resume of the RE Assess carry-forward clearance step; reconcile labeled it needs_implement / plan approved. Full lifecycle (spec/design/plan) + feat commit `b3d8c14f` were already on `spec/1490-re-assess-carry-clearance`. Verified all 10 success criteria against profile Step 4 + the new L4 reference `.claude/agents/references/carry-forward-clearance.md` (positive carry definition; surface-resolution rule stated inline incl. the `memory-protocol.md` designation lookup + `wiki/release-engineer.md § Message Inbox` undesignated default; recurring-carry `**Recurrences**: ≥ 2` evaluable from the surface alone; reconciliation clears entries whose `**Referenced surface**:` landed on `main`; data-deficient restore-or-route, never skip; counter-bump prohibition; 3-destination closed routing set). Routing labels `needs-spec` + `agent:product-manager` confirmed present (plan Risk #2 cleared). **DEVIATION** (documented in commit + PR gate comment, resolved by owner session-authority): design/plan said inline-in-profile-body, but the L3 agent-profile budget is a hard 72L/448w cap (`libcoaligned/src/instructions.js:171`) and the profile is already at 72L/440w; a faithful 7-clause body measured 79L, infeasible. The contract therefore lives in an L4 reference (192L cap; the file is 68L) the profile step links to. Every behavioural criterion is preserved; only the literal SC#10 single-file count yields to the hard invariant. After `bun install`: format / lint (one pre-existing broken-symlink warning under `.claude/memory`, unrelated) / jsdoc / invariants / context (`coaligned instructions` + `jtbd`) all green. The `wiki` check is red only because the worktree has no sibling wiki dir (environment artifact; non-blocking per directive). No `Agent`/`Task` sub-agent-spawn tool exists in this env and OPERATIONAL bars fan-out, so the kata-implement panel ran as a single rigorous self-review against the kata-review diff rubric: 0 blocker, 0 high; 1 medium = the `§ Message Inbox` `**Recurrences**:` / `**Referenced surface**:` field formalization (SC#9, plan Step 2) left as an out-of-diff residual for the surface owner (release-engineer) — editing another agent's live operational memory mid-flight is a memory-protocol boundary, and the file is at 1998w over its own Exp #1672 ≤1870w floor; 1 low = the SC#10 forced deviation above. STATUS 1490 advanced plan approved → implemented. Branch pushed; not merged (Merge phase owns).

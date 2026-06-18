@@ -215,7 +215,7 @@ Two standing rules `kata-release-merge` enforces, independent of any one PR:
 1450	plan	implemented
 1460	plan	implemented
 1480	plan	implemented
-1490	plan	approved
+1490	plan	implemented
 1500	plan	implemented
 1510	spec	cancelled
 1520	plan	implemented
