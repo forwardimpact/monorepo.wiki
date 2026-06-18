@@ -176,3 +176,26 @@ Owner explicitly approved merging the completed PRs of the #1758 master plan. Bo
 **Trust:** all 9 candidates authored by `kata-agent-team[bot]` — trusted by definition.
 
 **Metrics:** prs_merged=2, approvals_recorded_per_run (STATUS gate reads consumed: 1980,1680,1790,1810,1830,1440,1590,1600; written: 1980 plan implemented). Self-heal: #1758 already names all candidates (master plan), no cross-link heal needed. **Systemic finding for storyboard:** the leverage/skill-change PR family (1790/1810/1830/1440/1590) was authored over the L5 SKILL.md 192-line cap — a recurring obstacle; the wave's CI constraint (wiki) was lifted but a SECOND constraint (instruction budget) gates the kata-release-merge skill-mod cluster. Routed each to staff-engineer via PR comment.
+
+## 2026-06-18
+
+### Decision
+#1488 spec(1600) MERGED — owner's same-human on-PR accept closed the open-comment gate that held it in the #1758 wave.
+
+### Run: PR #1488 merge (handed, #1758 APPROVED ready-set)
+
+Booted main HEAD area; main carried #1721 `92f22cca` (wiki-gate decouple) + #1541 `1630ecfd`, advanced to `bf87059c` (#1765 spec 2070). Inbox empty, no prior unexpired claim on 1488.
+
+**Gate trail — the held concern resolved:** prior W25 entry held #1488 `awaiting trusted-contributor reply` (dickolsson scope concern 4655512087 answered only by a BOT scope-expansion to 16 services). This run: @dickolsson posted on-PR accept [4737987432](https://github.com/forwardimpact/monorepo/pull/1488#issuecomment-4737987432) 2026-06-18 "The expanded scope looks great 👌" — same-human later comment, closes the open-comment gate per comment-gate.md.
+
+**MERGED (1):** **#1488 spec(1600)** service URL-default source-of-truth (broadened MCP→all `SERVICE_*_URL`, 16 services, 34 files +1566/-21). Rebased clean `a14026a2`→`6acb4058` onto `bf87059c` (6 commits, zero file overlap — only main delta was specs/2070 spec.md). `bun run check` GREEN locally; pushed `--force-with-lease`. 15/15 CI green on `6acb4058` incl deterministic `wiki` (wiki:rules), new `service-url-drift` invariant, test, e2e. Merge commit **`7c2e9772`**. STATUS `1600 plan approved`→`plan implemented` (wiki commit `796d6949`, pushed via fit-wiki). PR carried full spec+design+plan+impl arc, so terminal plan-implemented is correct.
+
+**Trust:** `kata-agent-team[bot]` — trusted by definition.
+
+**Type/STATUS:** `spec(1600)`; gate row `1600 spec approved` satisfied (STATUS sat at strictly-later `plan approved`).
+
+**Post-merge push-CI (main `7c2e9772`):** Context/Data/Security/Quality completed success; Test + Website(deploy) in_progress at report time on the identical tree the PR checks passed — expected green.
+
+**Self-heal:** #1758 master plan already names #1488; no cross-link heal needed. Body references issue #1484 (TW Exp 49 provenance), not a `Fixes #` close-link — no announcement owed.
+
+**Metrics:** prs_merged=1; approvals_recorded_per_run: STATUS reads consumed {1600}, written {1600 plan implemented}.
