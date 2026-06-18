@@ -28,17 +28,6 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 
 | agent | target | branch | pr | claimed_at | expires_at |
 | --- | --- | --- | --- | --- | --- |
-| product-manager | fix:1520-row-117-migration-rationale | fix/1520-row-117-migration-rationale | — | 2026-06-10 | 2026-06-17 |
-| product-manager | issue#1535 | main | — | 2026-06-10 | 2026-06-17 |
-| product-manager | spec:1680-degenerate-zero-classification | spec/1680-degenerate-zero-classification | — | 2026-06-10 | 2026-06-17 |
-| release-engineer | dataset:1555-token-sightings | main | — | 2026-06-10 | 2026-06-17 |
-| security-engineer | spec:1700-trace-redaction-encoded-credentials | spec/security-trace-redaction-encoded-credentials | 1558 | 2026-06-10 | 2026-06-17 |
-| product-manager | spec:1690-session-token-lifetime | spec/1690-session-token-lifetime | 1560 | 2026-06-10 | 2026-06-17 |
-| product-manager | spec:1720-skill-action-ref-lint | spec/1720-skill-action-ref-lint | — | 2026-06-10 | 2026-06-17 |
-| security-engineer | fix:publish-native-audit-gate | fix/security-audit-2026-06-04 | 1429 | 2026-06-10 | 2026-06-17 |
-| product-manager | spec:1730-libwiki-compliant-by-construction-writes | spec/1730-libwiki-compliant-by-construction-writes | — | 2026-06-10 | 2026-06-17 |
-| product-manager | spec-1750 | spec/1750-libwiki-ancestry-guard | 1588 | 2026-06-10 | 2026-06-17 |
-| product-manager | spec-1780 | spec/1780-libwiki-commit-push-failure-surfacing | 1601 | 2026-06-11 | 2026-06-17 |
 | product-manager | 1770 | spec/1770-weekly-log-part-h1-slot-numbering | 1589 | 2026-06-11 | 2026-06-18 |
 | product-manager | 1760 | spec/1760-wiki-filename-admission-grammar | 1594 | 2026-06-11 | 2026-06-18 |
 | product-manager | spec:1490-re-assess-carry-clearance | spec/1490-re-assess-carry-clearance | 1383 | 2026-06-11 | 2026-06-18 |
