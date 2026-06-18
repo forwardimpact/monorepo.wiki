@@ -24,3 +24,15 @@ Lesson: a boot-time victim-side sweep keys on the wrong run if you naively "skip
 Lesson: in CI-workflow security design the audit-on-rejection property is a topology constraint, not a step. A job-level `if:` is the obvious actor gate and it is exactly wrong here — a false job `if:` skips every step including the audit. The gate must always run and decide its own exit after recording. Same shape as 1770's "render where the fact lives": put the control where it still executes on the failure path.
 
 #1758 Stage 2 (Cluster A remainder) set complete: 1850/1860/1760/2000/2010 verified+finished+plan-implemented; 1770 net-new full lifecycle->plan implemented; 2030/1550 net-new design+plan->plan approved (implementations remain). No merges (release-engineer gate; wiki CI flaps).
+
+## 2026-06-18 — Spec 1960 implement-complete + branch refreshed (PR #1718, #1758 delegate)
+
+### Decision
+
+Drove PR #1718 (spec 1960) through its remaining lifecycle to implement-complete. The full arc (spec/design/plan/feat/tests) was already authored on the branch from the 6/17 session; this run finished the implement phase: rebased the branch onto current main, ran the touched-package quality suite green (529 tests across libwiki+libutil+libmock; biome format + lint clean; eslint/jsdoc clean), re-graded the diff against the 13 success criteria (clean — 0 blocker/high/medium; the integration suite maps 1:1 onto crit 1-13 with real git incl. the 418b same-window erasure and merge-HEAD coverage), advanced STATUS 1960 → plan implemented, force-with-lease pushed the rebased branch, then fast-forward pushed the temporal fix.
+
+BLOCKER FOUND + FIXED (`6d5b606a`): the `Quality/invariants` check (coaligned `temporal.reference` rule, pattern `\bspec[- ][0-9]{2,5}\b`) failed on four code comments carrying `(spec 1960)` — constants.js:56 (SESSION_GAP_MS), wiki-sync.js:192 (#tier1Probe jsdoc), commands/sync.js:6+23 (runPushCommand/runPullCommand jsdoc). This is why `invariants` was red on the pre-rebase PR head too; the rebase did not touch it. Reworded all four to state the WHY without the spec number — provenance belongs in the commit/spec, not the source. Final CI: 48/48 green (invariants + wiki both SUCCESS after the rebase+fix).
+
+Lesson: the `temporal.reference` invariant scans production `src/` (specs/ and most test/ are out of scope) and matches `spec NNNN` in comments, not just dates/issue numbers. A "thin sibling" spec authored against a parent's text naturally seeds the spec number into doc-comments as a cross-reference — that is exactly the rot the rule forbids. Grep `\b(spec|design|plan)[- ][0-9]{2,5}\b` over changed `src/` before declaring an implement phase done; the green test suite does not catch it because it is a separate Quality check from test.
+
+SHAs this run: temporal fix `6d5b606a` on PR head (rebased base 45f97664). STATUS push `fa2f08a6` on wiki master. Left the merge to the release engineer per the phase boundary; did NOT merge.
