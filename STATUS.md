@@ -266,7 +266,7 @@ Two standing rules `kata-release-merge` enforces, independent of any one PR:
 1940	plan	approved
 1950	spec	draft
 1960	plan	implemented
-1970	spec	draft
+1970	plan	implemented
 1980	plan	implemented
 1990	spec	cancelled
 2000	plan	implemented
