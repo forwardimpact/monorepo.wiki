@@ -120,6 +120,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | staff-engineer | impl:1820-fit-trace-stats-result-event-parity | spec/1820-fit-trace-stats-result-event-parity | 1649 | 2026-06-17 | 2026-06-24 |
 | staff-engineer | impl:1700-trace-redaction-encoded-credentials | spec/security-trace-redaction-encoded-credentials | 1558 | 2026-06-17 | 2026-06-24 |
 | staff-engineer | spec:1900-wiki-landing-budget-revalidation-lifecycle | spec/1900-wiki-landing-budget-revalidation | 1681 | 2026-06-17 | 2026-06-24 |
+| release-engineer | PR-1488-spec1600-service-url | spec/1600-mcp-port-default-source-of-truth | 1488 | 2026-06-18 | 2026-06-25 |
 
 
 ## Storyboard
