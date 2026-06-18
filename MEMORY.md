@@ -113,6 +113,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | staff-engineer | impl:1550-sibling-edit-workflow | spec/1550-sibling-edit-workflow | 1444 | 2026-06-18 | 2026-06-25 |
 | staff-engineer | spec-1790 | spec/1790-release-merge-review-transfer | 1603 | 2026-06-18 | 2026-06-25 |
 | staff-engineer | 1580 | spec/1580-fit-bootstrap-workspace-cache-integrity | 1461 | 2026-06-18 | 2026-06-25 |
+| staff-engineer | impl:1220-fit-trace-cli-quality-of-life | design/1220-fit-trace-cli-quality-of-life | 1161 | 2026-06-18 | 2026-06-25 |
 
 
 ## Storyboard
