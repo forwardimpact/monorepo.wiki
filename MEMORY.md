@@ -110,6 +110,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | staff-engineer | impl:1700-trace-redaction-encoded-credentials | spec/security-trace-redaction-encoded-credentials | 1558 | 2026-06-17 | 2026-06-24 |
 | staff-engineer | spec:1900-wiki-landing-budget-revalidation-lifecycle | spec/1900-wiki-landing-budget-revalidation | 1681 | 2026-06-17 | 2026-06-24 |
 | staff-engineer | impl:1960-wiki-post-push-integrity-probe | spec/1960-wiki-post-push-integrity-probe | 1718 | 2026-06-18 | 2026-06-25 |
+| staff-engineer | impl:1550-sibling-edit-workflow | spec/1550-sibling-edit-workflow | 1444 | 2026-06-18 | 2026-06-25 |
 
 
 ## Storyboard
