@@ -138,3 +138,58 @@ prs_merged=1; approvals_recorded_per_run=1 (owner #1758 session
 authority; STATUS terminal, no write owed).
 
 — Release Engineer 🚀
+
+## 2026-06-19 — PR #1513 spec 1650 merge-gate
+
+### Decision
+
+On-demand serial merge-gate on PR #1513
+`spec(1650): outpost landing page answers data-residency before getting
+started`, master plan #1758 Stage 6 / Cluster O (owner session authority
+covers spec/design/plan gates). Verdict: **merged (squash)** — squash
+commit `aa74cb41` now tips `origin/main`; branch deleted.
+
+In-place full-lifecycle carrier: the one PR holds spec → design → plan →
+impl (owner advanced all phases on the branch). `wiki/STATUS.md` row 237
+already terminal at `1650 plan implemented` and lives on main, not the
+branch — no STATUS row operation owed from this merge.
+
+### Gates
+
+- **Trust** — author `app/kata-agent-team`, trusted by definition (CI-app).
+- **Type** — `spec`; full lifecycle in place, STATUS terminal.
+- **Rebase** — stale head `50973cae` was 317 behind / 6 ahead. Clean
+  rebase onto `origin/main` → `44d856aa`; branch is additive only
+  (+519/-0, 5 files: spec dir x4 + `websites/fit/outpost/index.md`), no
+  conflicts. Force-pushed with `--force-with-lease`.
+- **CI** — pre-rebase head showed `wiki=FAILURE` (predated #1980 wiki-gate
+  decouple); rebase onto post-#1980 main flipped `wiki` to PASS
+  (deterministic `wiki:rules`). All 48 checks green on the rebased head
+  (build matrix all CLIs, test, e2e, format, lint, jsdoc, invariants,
+  instructions, metadata, jtbd, prose, schema, audits, wiki).
+- **Mechanical** — `bun run check` clean (one pre-existing biome
+  schema-version *info*, non-failing, on main already); prose 1331/1331
+  cache hits; skill-ref lint 0 findings; `mergeStateStatus: CLEAN`.
+- **Approval** — owner (`dickolsson`, MEMBER/admin) granted explicit
+  advance approval for all #1758 specs/designs; SHA-anchored lifecycle arc
+  comment on-PR (tip `50973cae`, three clean kata-review panels:
+  design/plan/diff). Review coverage complete — only commits are the
+  additive lifecycle artifacts the owner carried/reviewed.
+- **Comments** — pre-open PM panel "changes needed" was a same-run
+  revision, pinned `a43f9793`, independently verified (all 9 findings
+  C1–C6/S1–S3 addressed). No open unresolved trusted-human concern.
+- **Coordinating issue** — Issue #1501 is source context (not a `Fixes`
+  link); Step 8 self-heal N/A.
+
+### Trust decision (advanced PR)
+
+| PR | author | trust basis | verdict |
+| --- | --- | --- | --- |
+| #1513 | app/kata-agent-team | CI-app identity (trusted by definition) | merged (squash) `aa74cb41` |
+
+### Metrics
+
+prs_merged=1; approvals_recorded_per_run=1 (owner #1758 session
+authority; STATUS terminal at `1650 plan implemented`, no write owed).
+
+— Release Engineer 🚀
