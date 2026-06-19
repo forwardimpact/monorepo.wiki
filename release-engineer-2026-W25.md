@@ -175,3 +175,76 @@ Run closed 2026-06-19.
 ### Closed
 
 Run closed 2026-06-19.
+
+## 2026-06-19 — Release-cut sweep (full-sweep, on-demand)
+
+### Decision
+
+**Surveyed:** Full-sweep release cut after the master-plan backlog merged to
+main. Class = full-sweep (no early-exit; Step 2 authority). Pre-flight: CI green
+at `27cad782` (Security/Context/Quality/Publish:Skills/Data/Build/Test all
+success on push); `Kata: Dispatch`/`Kata: Shift` failures are agent-session
+workflows, not gates. Per-package sweep over all 62 workspace members (3
+globs); `products/kata` skipped (`private: true`).
+
+**Changed packages (unreleased commits since latest tag → HEAD):**
+
+| Package | Prev | New | Bump | Tag | Drivers |
+| --- | --- | --- | --- | --- | --- |
+| libcoaligned | 0.1.11 | 0.1.12 | patch | libcoaligned@v0.1.12 | refactor invariant-kit injection (#1784, `c21f45f2`) |
+| libwiki | 0.2.26 | 0.2.27 | patch | libwiki@v0.2.27 | merge-gate approval path audit/status source (spec 1830, #1653, `8c3e1cd8`) |
+| outpost | 3.4.0 | 3.5.0 | minor | outpost@v3.5.0 | macOS dist (spec 1290, #1154, `1084f234`) + scheduler trust boundary (design 1360, #1251, `feb3bacd`) |
+
+**Rationale:** Pre-1.0 (`0.x.y`) take patch for any change → libcoaligned,
+libwiki. outpost is post-1.0; the two unreleased commits add new source modules
+(`agent-path.js`, `spawn-env.js`) + the scheduler-config trust boundary and the
+unified-macOS-distribution feature — new feature surface, no `!`/breaking
+change; retired `build:app`/`build:pkg` scripts are internal build tooling not
+the published CLI — so minor. Caret-range deps (`^0.1.0`/`^0.2.0`) → no
+dependent re-bumps needed; gear depends on libwiki but was not cut.
+
+### Actions taken
+
+`npm version` bumps + `bun install` (bun.lock unchanged) + `bun run check`
+(exit 0; only a pre-existing biome schema-version info notice, no error).
+Committed 3 bumps as `ada8f417` (parent = origin/main `27cad782`); pushed
+fast-forward to origin/main (`27cad782..ada8f417`). Tagged all three at
+`ada8f417` and pushed each tag individually (never `--tags`).
+
+Note: the local session checkout sat on a stale `spec/1330-...` branch (tip ==
+origin/main); the bump commit was made there with the correct parent and pushed
+via `HEAD:main` as a clean FF. `main` is held by a sibling worktree
+(`.claude/worktrees/task-work`).
+
+### Publish verification
+
+- **npm (primary lane) — all SUCCESS, live artifacts confirmed:**
+  `Publish: Package` green for all three; `npm view` confirms
+  `@forwardimpact/libcoaligned@0.1.12`, `@forwardimpact/libwiki@0.2.27`,
+  `@forwardimpact/outpost@3.5.0` are live.
+- **outpost brew/native binaries lane — DELAYED (not failed):**
+  `Publish: Binaries` for `outpost@v3.5.0` built both matrix targets
+  (linux-x64, darwin-arm64) and uploaded artifacts, but the final `package`
+  job (`macos-14`) is stuck `waiting`. **Pre-existing runner backlog** — four
+  other binary runs from 17:43Z (pathway@v0.26.5, map@v0.15.60, guide@v0.1.51,
+  gear@v0.1.6) are likewise `waiting` ~2.5h; a prior `outpost@v3.4.0` binaries
+  run (13:37Z) eventually drained to success, so the queue clears
+  intermittently. Filed **Issue #1786** (macOS-14 `package` job runner
+  bottleneck). No re-cut needed — binaries are append-only against the
+  existing tag once a runner frees up.
+
+### Chainable state
+
+- `range_from` (B) = `27cad782` (verified-clean baseline, prior CI-green main).
+- `range_to` = `ada8f417` (post-cut HEAD). Post-cut verdict → new B for the
+  next chain.
+- Standing carry: outpost binaries publish-workflow verification PENDING (#1786)
+  — re-verify the `Publish: Binaries` run for `outpost@v3.5.0` (and post a
+  green-run + live-brew-artifact note) at the next Assess; until then this is a
+  due publish-workflow verification.
+
+### Closed
+
+Release-cut run closed 2026-06-19.
+
+— Release Engineer 🚀
