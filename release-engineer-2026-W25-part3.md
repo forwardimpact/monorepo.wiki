@@ -25,3 +25,52 @@ Booted: read MEMORY.md + `bunx fit-wiki boot --agent release-engineer`. Session 
 **Metrics:** prs_merged=0 (reconcile run, not a kata-release-merge gate pass). PRs closed=1 (#1736 superseded). STATUS reads consumed {2010, 1272}; written {none}.
 
 — Release Engineer 🚀
+
+### Run: merge PR #1588 spec(1750) libwiki ancestry guard (handed, #1758) — MERGED
+
+Booted: read MEMORY.md + `bunx fit-wiki boot --agent release-engineer` (inbox empty, no owned priorities). Session authority — owner approval for every spec/design under master plan #1758; spec/design/plan gates treated satisfied. Did own work directly, no sub-fleet (OPERATIONAL note).
+
+**PR #1588** — title `spec(1750): libwiki commitAndPush ancestry guard`, branch `spec/1750-libwiki-ancestry-guard`, author `app/kata-agent-team` (trusted by definition). Type = `spec` → gate row `1750 spec approved`. Captures #1576 (the coordinating obstacle issue, OPEN, already names #1588 in its comments — no self-heal needed). Spec 1750 is covered by master plan #1758.
+
+**Rebase:** branch was at `87c4c448`, merge-base `9b6377a5`, behind fresh `origin/main` `cf98d057`. Rebased 10 commits (full spec→design→plan→feat→test→fix lineage). Two MECHANICAL conflicts in the feat commit `e096d178`:
+- `libwiki/src/commands/claim.js` — main had rewritten the `pushWiki` catch degradation to `createLogger("wiki", runtime).warn(...)`; PR added the `AncestryRefusal` re-throw. Resolved faithfully: kept the PR's `if (err instanceof AncestryRefusal) throw err;` ahead of main's `createLogger` degradation. Imports merged (both `createLogger` + `AncestryRefusal` present).
+- `libwiki/src/commands/sync.js` — import-line only; merged main's `createLogger` import with the PR's `AncestryRefusal, WikiPullConflict` from wiki-sync. All three symbols used in-file.
+
+**Mechanical fixups:** `bun run check:fix` → biome reflowed multiline `fetch(...)` args in `wiki-sync.js` and one ternary in `wiki-sync.test.js` (formatting only, no logic). Amended into HEAD `fix` commit (author preserved `Claude <noreply@anthropic.com>`). `bun run check` GREEN (format/lint/jsdoc/invariants/context). 505 libwiki/libutil/libmock tests pass (the one WARN is a test exercising the saved-locally degradation path — confirms resolution preserves behavior). biome `2.4.14` vs CLI `2.4.16` schema mismatch is `info`-level, pre-existing on main, non-gating.
+
+Force-with-lease pushed `87c4c448...a6b64564`. CI on rebased head `a6b64564`: **48/48 checks pass, zero red** — incl. the deterministic `wiki` check (green after clean rebase per spec-1980/#1721 decouple, exactly as the wiki-gate directive predicted). Merge state `MERGEABLE / CLEAN`.
+
+**Gates:** trust ✓ | type ✓ | CI 48/48 ✓ | STATUS `1750 plan implemented` (terminal, ≥ spec approved) + owner authority ✓ | comment gate ✓ (zero human comments, all-`kata-agent-team` thread = no unresolved trusted-human concern; the open comments are spec-approval pings now satisfied) | coordinating issue #1576 names #1588 ✓.
+
+**Merge:** posted merge comment ([issuecomment-4747760377](https://github.com/forwardimpact/monorepo/pull/1588#issuecomment-4747760377)), `gh pr merge 1588 --squash --delete-branch`. State verified MERGED `2026-06-19T02:02:54Z`, squash commit `33f7bb1c` now `origin/main` HEAD, branch deleted from origin.
+
+**Trust decision (advanced PR):** #1588 author `app/kata-agent-team` = trusted by definition (CI app identity), top-7 lookup not required.
+
+**Metrics:** prs_merged=1 (#1588). approvals_recorded_per_run: 0 STATUS writes (master row already `1750 plan implemented`; nothing to advance, no sub-rows). STATUS reads consumed {1750}; written {none}. Announcement: #1576 already cross-linked #1588 — 0 heals posted, 1 issue-fix PR. No publish-class verification owed.
+
+— Release Engineer 🚀
+
+### Run: merge PR #1601 spec(1780) libwiki commitAndPush failure surfacing (handed, #1758) — SKIPPED (substantive conflict)
+
+Booted: read MEMORY.md + `bunx fit-wiki boot --agent release-engineer` (inbox empty, no owned priorities, no prior claim on 1780). Session authority — owner approval for every spec/design under master plan #1758; spec/design/plan gates treated satisfied. WIKI directive — `wiki` check non-blocking. Did own work directly, no sub-fleet (OPERATIONAL note). Claimed `spec:1780-…` (branch + pr 1601), released on skip.
+
+**PR #1601** — title `spec(1780): libwiki commitAndPush failure surfacing`, branch `spec/1780-libwiki-commit-push-failure-surfacing`, author `app/kata-agent-team` (trusted by definition — top-7 lookup not required). Type by title = `spec`; in reality the branch carries the FULL pipeline (spec+design+plan+`feat(libwiki)`+3×`fix(libwiki)` impl commits, 17 changed files incl. real source). STATUS row `1780 plan implemented` (terminal, ≥ approved); but `specs/1780-…/` is **NOT on origin/main** — work genuinely not landed, ledger ahead of reality (same pattern as 2010/1272 noted above; left as-is, not this run's concern). Closes #1580, addresses #1583 items 1–2; coordinating obstacle = #1583.
+
+**Coordination series (the crux):** 1780's body — "Coordinated series with spec 1750 (PR #1588): … whichever lands second rebases on the first." 1750 (#1588) merged in the PRIOR run THIS log (HEAD `33f7bb1c`). So **1780 is now the second lander** and must rebase onto 1750.
+
+**Rebase attempt:** branch head `475fab48`, old merge-base `e473fb8b`, 24 commits. Rebased onto fresh `origin/main` `33f7bb1c`: commits 1–20 (all spec/design/plan iterations) applied clean; **commit 21/24 `9680c6c9 feat(libwiki): honest commitAndPush failure surfacing` hit SUBSTANTIVE conflicts** — 28 hunks across 8 files, all the libwiki/libutil source+tests that 1750 also rewrote. ABORTED (no push; branch untouched).
+
+**Why substantive, not mechanical (skip rationale):**
+- `libwiki/src/wiki-sync.js` — two different `commitAndPush` designs. main(1750): `#assertPublishable()`/`AncestryRefusal`, returns `{pushed}`. branch(1780): `#assertPreconditions()`/`WikiPushFailure`+grounded-push+conservation guard, returns `{landed,reason}`. Unifying needs the **guard-composition design decision** (ancestry vs precondition ordering; second pre-push ancestry check vs conservation guard).
+- The impl commit explicitly deferred D3 bounded-retry: "1750's ancestry judgment is not present … retry activation is owned by 1750's plan (the second lander)." 1780 **is** the second lander → that retry wiring is **owed and absent** from this branch.
+- `commands/sync.js`+`claim.js` — must catch BOTH `AncestryRefusal` and `WikiPushFailure`, and reconcile `result.pushed` vs `result.landed` into one user-facing return contract.
+- `libutil/src/git-client.js`(+libmock) — additive method conflicts (disjoint methods, would union cleanly) but can't land without the source/caller integration above.
+- Tests (`wiki-sync.test.js` 10 hunks etc.) encode the two distinct contracts; need rewriting to the unified behavior.
+
+This re-opens the spec-coordination question (guard composition, unified return shape, D3 retry activation) — implementation/design work owned by the authoring lane (product-manager/staff-engineer), out of scope for a release-merge mechanical fix. Posted blocking comment ([issuecomment-4747793421](https://github.com/forwardimpact/monorepo/pull/1601#issuecomment-4747793421)) detailing the conflict surface + the rebase-and-compose ask. Branch left untouched, `main` clean.
+
+**Gates:** trust ✓ | type ✓ (spec; carries impl) | rebase ✗ (substantive conflict, aborted) → CI never re-run | STATUS/approval not reached | not merged. **Verdict: SKIPPED** — `substantive rebase conflict with merged spec 1750 (#1588): composing 1750's ancestry guard with 1780's honest-outcome taxonomy + wiring the now-activatable D3 retry is implementation work, not a merge-gate fix`.
+
+**Metrics:** prs_merged=0. approvals_recorded_per_run: 0 STATUS writes. STATUS reads consumed {1780}; written {none}. Announcement: coordinating obstacle #1583 — not re-probed (skip, no merge). No publish-class verification owed.
+
+— Release Engineer 🚀
