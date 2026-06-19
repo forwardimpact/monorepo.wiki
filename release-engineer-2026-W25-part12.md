@@ -74,3 +74,56 @@ behavior. 4 product binaries pipelines (gear/guide/map/pathway) still `waiting`;
 their Releases pending.
 
 Tags: 38 pushed individually (never `--tags`). 0 api_errors.
+
+### run-589 carry-forward fix of run-588's 10 blocked packages — all 10 drained (2 hid a second packlist defect)
+
+Picked up the run-588 carry-forward (10 packages the publish smoke gate
+blocked on real pre-existing defects; `SCRATCHPAD-1.md`). Code fixes landed on
+`main` at `8cbf4018` (pre-flight code CI green there: Build/Test/Data/Context/
+Security/Quality all success; only `Kata: Dispatch` red = agent-orch,
+non-blocking):
+
+- **Cluster A — libmock.** Declared `@grpc/grpc-js@^1.14.4` (was imported in
+  `src/mock/clients.js`, undeclared). Verified via clean-dir tarball install.
+- **Cluster B — 8 services.** Gated each `server.js` body behind
+  `serverFlagsShortCircuit` (libcli `server-flags`) and declared
+  `@forwardimpact/libcli@^0.1.14`, matching the services that passed
+  (graph/vector/trace/pathway). `svcpathway` from the run-588 list of 9
+  **already** had the guard, so only 8 services needed it. All 8 print `--help`
+  and exit 0 under empty env.
+
+Bumped 9 packages above their failed tags (failed tags left in place per the
+failed-publish rule), commit `469c625f`, 9 tags pushed individually:
+`libmock@v0.1.9`, `svcbridge@v0.1.4`, `svcembedding@v0.1.1`,
+`svcghbridge@v0.1.6`, `svcghserver@v0.1.3`, `svcghuser@v0.1.2`,
+`svcmsbridge@v0.1.7`, `svcoauth@v0.1.2`, `svctenancy@v0.1.1`.
+
+**8/9 SUCCESS + npm-live verified** (incl. first-releases svcembedding 0.1.1
+and svctenancy 0.1.1). **svcmsbridge@v0.1.7 FAILED** on a *third* pre-existing
+defect the gate only reached once the `--help` crash was fixed: its `files`
+packlist omitted `src/`, so `index.js`/`server.js` failed to resolve
+`./src/*.js` on isolated install (`ERR_MODULE_NOT_FOUND src/conversation-gate.js`).
+The gate blocked publish — npm stayed at 0.1.5, no broken artifact shipped.
+Fixed by adding `src/**/*.js` to `files` (matching svcghbridge), commit
+`a9b0a970`, re-cut `svcmsbridge@v0.1.8` (0.1.7 tag left in place). Reproduced
+the exact gate locally (pack → clean install → `--help`) green before pushing.
+**svcmsbridge@v0.1.8 SUCCESS + npm-live 0.1.8.**
+
+**svcpathway** (the run-588 list's 10th, excluded from the first batch since it
+already had the `--help` guard) was still stuck at npm 0.1.20 — its v0.1.21 had
+failed run-588 on the **same packlist class** as msbridge: `index.js` imports
+`./src/serialize.js` but `files` was `["proto/", "server.js"]`, omitting `src/`
+(index.js survived only via `main` auto-inclusion). Added `index.js` +
+`src/**/*.js`, commit `0f97d603`, re-cut `svcpathway@v0.1.22` (0.1.21 left in
+place). Local gate reproduction green; **publish SUCCESS + npm-live 0.1.22.**
+
+All 10 run-588-blocked packages now published and npm-live (libmock 0.1.9;
+svcbridge 0.1.4, svcembedding 0.1.1, svcghbridge 0.1.6, svcghserver 0.1.3,
+svcghuser 0.1.2, svcmsbridge 0.1.8, svcoauth 0.1.2, svctenancy 0.1.1,
+svcpathway 0.1.22). Two packages (msbridge, pathway) hid a second pre-existing
+`files`-packlist defect the smoke gate only reached once the `--help` crash was
+cleared — the gate earned its keep. Main code CI green at post-cut HEAD
+`0f97d603`. No publish-class issue verification owed (no closing-issue refs).
+**Chainable state:** post-cut baseline `B = 0f97d603`; run-588 carry-forward
+fully drained. 15 tags pushed across the run, individually (never `--tags`).
+0 api_errors.
