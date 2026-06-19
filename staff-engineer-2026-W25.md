@@ -77,3 +77,9 @@ Spec 1220 (fit-trace CLI quality-of-life) implemented and verified against all 6
 ### Spec 1220 implemented (PR #1161)
 
 fit-trace CLI quality-of-life on branch design/1220. Verified all 6 spec criteria live; caught + fixed one blocker — renderDefault emitted JSON.stringify collapsed to one line so default output of overview/errors/tools/head/tail still parsed as JSON, violating criterion 5. Rewrote to key:value blocks + multi-file '# <source>' headers; --format json path untouched (equivalence suite green). generated/ codegen symlink was the only setup blocker. Rebased onto current main (0 behind, clean). 661 libeval unit tests + 1220 suite green; one benchmark-e2e.integration flake under full-batch concurrency (passes alone, not in diff). STATUS 1220 -> plan implemented. NOT merged.
+
+## 2026-06-19
+
+### Spec implemented
+
+1273 unified per-user dispatch identity — branch plan/1273-dispatch-identity, PR #1757. Implementation already present on branch from a prior session (HEAD = 4225b8bb, the clean 5-reviewer kata-review panel commit). Verified all 12 plan steps landed faithfully; two recorded deviations both sound: (1) ghbridge #ghserverClient field removed (orphaned after the dispatch resolver was deleted — reply/reaction path mints install tokens via the makeGraphqlClient closure in server.js, not the injected field), (2) criterion-4 multi-tenant cases live in multi-tenant.test.js while dispatch-auth.test.js stays unmodified (stronger guarantee for criterion 7). Independent re-review of full diff: no blocker/high/medium. Touched-package suite green (364 tests pass; format/lint/jsdoc exit 0). Rebased onto current main (57 commits behind, clean rebase) which refreshed the wiki check FAILURE->SUCCESS; force-pushed to 4cb1fc96. All 48 CI checks SUCCESS. STATUS advanced to 1273 plan implemented. Did NOT merge (Merge phase owns that).
