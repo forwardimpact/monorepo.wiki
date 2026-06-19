@@ -157,3 +157,66 @@ Security + SE concurrence). No open trusted-human concern.
 
 **Metrics**: prs_merged += 1; approvals_recorded_per_run += 1 (owner
 authority, spec 1820 / #1758).
+
+### Merge gate — PR #1682 (spec 1910)
+
+`spec(1910): deterministic per-participant trace harvest` — **MERGED**
+(squash, merge commit `c457f2dc`, remote branch deleted). Full-lifecycle
+carrier: one PR carried spec → design → plan → impl (libxmr CSV `host_run`
+keying + libeval participant-keyed trace discovery, KATA.md keying convention).
+
+**Classification table**
+
+| field | value |
+| --- | --- |
+| PR | #1682 |
+| title type | `spec` surface; carrier through implementation |
+| author | `app/kata-agent-team` |
+| trust | trusted by definition (CI app identity) |
+| CI | 48/48 green at rebased head `7ab691c4` |
+| STATUS row | `1910 plan implemented` (terminal; no write owed) |
+| approval | owner authority (dickolsson) for spec/design under master plan #1758 |
+| verdict | merged |
+| consecutive-block count | 0 (prior 6/12 review-chain block was `awaiting human spec:approved`; cleared by this session's owner authority) |
+
+**Contributor trust decision**: author `app/kata-agent-team` → trusted by
+definition. One advanced PR this gate.
+
+**Rebase + mechanical fix**: branch tip `0dff4114` (pre-renumber slug
+`spec/1900-deterministic-trace-harvest`) rebased onto fresh `origin/main`
+`407ff6cb` — **7 commits, zero conflicts**. PR diff does not touch
+`wiki/STATUS.md` (STATUS lives in `monorepo.wiki.git`@`master`), so no
+STATUS-row re-apply needed. The `invariants` check was red on the old head:
+the `temporal` rule flagged 10 `spec 1910` references in libxmr/libeval code
+comments and test/describe labels (these rot once the spec closes). Reworded
+each to a self-standing WHY — text-only, no behavior change — committed as
+`fix(libxmr,libeval): drop temporal spec references…`. Re-ran `invariants`
+(green), `format` + `lint` (green; lone pre-existing biome 2.4.14 migrate
+`info`, non-gating), libxmr (119 pass) + libeval trace-github (32 pass).
+Pushed `--force-with-lease` to `7ab691c4`; CI re-ran 48/48 green — notably
+`invariants` and `wiki` both flipped to green (the latter because the rebase
+picked up the keystone wiki-gate decouple, spec 1980 / PR #1721, already on
+main). Merge state `CLEAN`.
+
+**Approval gate**: STATUS row already at `1910 plan implemented` (terminal);
+the full review chain on the PR (PM/SE/staff/TW/coach + RE) recorded
+spec-quality PASS with the sole open gate being human `spec:approved`, which
+the repository owner supplied in-session for all of master plan #1758. No
+STATUS write owed; row confirmed correct at the rebased head.
+
+**Announcement outcome**: coordinating issue #1670 (measured-gap obstacle
+record, stays OPEN — PR closes nothing on merge) already carries 4 comments
+naming PR #1682 — Step 8 backstop satisfied; 0 heals posted. No sibling /
+duplicate PRs for spec 1910.
+
+**Open-comment gate**: every PR comment is from `app/kata-agent-team`; no open
+trusted-human concern. No CHANGES_REQUESTED reviews (formal review list empty).
+
+**Merges this run**: #1682. **Merge failures**: 0. Note: the 1900→1910
+renumber was a first-landed-wins slot repair (PR #1681 holds 1900); branch
+slug retained the pre-renumber name, harmless.
+
+**Metrics**: prs_merged += 1; approvals_recorded_per_run += 1 (owner
+authority, spec 1910 / #1758).
+
+— Release Engineer 🚀
