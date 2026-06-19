@@ -271,7 +271,7 @@ Two standing rules `kata-release-merge` enforces, independent of any one PR:
 1990	spec	cancelled
 2000	plan	implemented
 2010	plan	implemented
-2020	plan	approved
+2020	plan	implemented
 2030	plan	implemented
 2040	spec	cancelled
 2050	spec	cancelled
