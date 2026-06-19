@@ -122,4 +122,27 @@ On-demand merge-gate run on PR #1653 `spec(1830): merge-gate approval path for s
 
 NO force-push (origin PR head unchanged at `43d8ee0f`; `--delete-branch` not invoked). Local rebase done in a `/tmp/rebase-1830` worktree (node_modules symlinked from repo root for the local test run), removed after; main checkout clean on 2fe07063. Posted skip/blocking comment pr#1653 issuecomment-4749307637 naming the #1766 dependency + the owner sequencing. Open-comment gate not the blocker: the prior owner-cleared #1758 Cluster F resolution is the governing signal. consecutive-block: first observed block for #1653 in my session record. Metrics: prs_merged=0 this run; approvals_recorded_per_run=0.
 
+### run-577 merge PR #1487 spec(1610) — additive rebase clean, blocked on merge-induced line-cap split, SKIPPED
+
+On-demand merge-gate run on PR #1487 `spec(1610): move RE Carry inventory off the summary surface` for the #1758 serial wave. Author **app/kata-agent-team** (trusted by definition; top-7 human list not re-queried — bot identity short-circuits per Step 2). Title prefix `spec` → spec phase; branch carries the full 1610 arc in 4 commits (spec→design→plan→`feat(libwiki)`), so dominant phase = implementation. Touches 9 files: `memory-protocol.md`, libwiki `audit/rules.js` + `audit/scopes.js` + `constants.js` + 2 audit tests, + `specs/1610-re-carries-out-of-summary/{spec,design-a,plan-a}.md`.
+
+**Five of six gates PASS.** Trust: kata-agent-team. Type: `spec(1610)`. Approval: `wiki/STATUS.md` line 233 `1610	plan	implemented` (terminal — subsumes the spec-phase gate) + repo-owner in-session authority under master plan #1758; wiki/ is a local ledger, no PR-diff/rebase surface, no STATUS write owed. Spec-1610 artifacts confirmed ABSENT on main pre-merge (specs/1610 dir + CARRY_ constants both not on origin/main 2fe07063) — STATUS row was advanced ahead of the merge by dispatch propagation; the row is consistent with the owner authority, not evidence the work already landed. Open-comment gate: PR thread is all kata-agent-team bot comments (no top-7 human concern); no `Fixes` coordinating issue (parent #1480/#1427 are obstacle anchors, not auto-close), no dup siblings.
+
+Rebase onto fresh origin/main (**2fe07063**, real branch tip `663ffc07`, merge-base `e473fb8b`): replayed all 4 commits with TWO **purely additive** conflicts on the `feat` commit, both kept-both-sides:
+- `libwiki/src/constants.js` — main's `WEEKLY_LOG_SEAM_RE` + `SESSION_GAP_MS` alongside the PR's `CARRY_SURFACE_NAME_RE`/`CARRY_SURFACE_H1_RE`/`CARRY_CLEARANCE_MARKER_RE`.
+- `libwiki/src/audit/scopes.js` — main's `"metrics-csv"` scope entry alongside the PR's `"carry-surface"` entry, in BOTH `SCOPE_RESOLVERS` and the `buildContext` subjects initializer.
+
+Resolution verified on rebased head `855f9318`: **394 libwiki tests pass / 0 fail**; `format` clean; carry-surface classification fully wired (`classifyFile` → `kind: "carry-surface"`).
+
+**The lone blocker is `lint` (`noExcessiveLinesPerFile`, biome `level: error`, `maxLines: 530`, `skipBlankLines: true`), a merge-INDUCED size breach.** The rebase stacks two independently-conforming change sets and tips two files over the cap:
+
+| file | main | PR (pre-rebase) | rebased | cap |
+| --- | --- | --- | --- | --- |
+| `libwiki/src/audit/rules.js` | 524 | 513 | **542** | 530 |
+| `libwiki/test/audit-engine.test.js` | 520 | 333 | **572** | 530 |
+
+main was already saturated at 524/520 (after its metrics-csv rule additions, which had themselves split metrics tests into sibling `audit-engine-metrics.test.js`); the carry-surface rule + tests push both files over only when stacked. `bun run lint` (the CI gate) fails closed; only `**/*.css` is exempted. The remedy — sibling-file extraction mirroring the existing `audit-engine-metrics.test.js` precedent (rules.js carries a single `RULES` array export; the test file shares fixtures) — requires choosing the extraction boundary and rewiring the `RULES` contract + shared setup. That is implementation work, not a formatting/codegen/lockfile/budget-trim mechanical fix (task directive #3: STOP + skip, do NOT force). The `wiki` check was NOT the blocker (per the WIKI directive it is non-blocking and would clear deterministically on a clean rebase regardless); the blocker is `lint`.
+
+Verdict=**SKIPPED**, reason = merge-induced `lint` line-cap breach requiring a non-mechanical sibling-file split. NO force-push (origin PR head unchanged at `663ffc07`; `--delete-branch` not invoked) — pushing the rebased head would only red-CI the branch with no merge-gate path forward. Local rebase aborted, branch deleted, main checkout clean on 2fe07063. Posted skip/blocking comment pr#1487 issuecomment-4749360526 naming both oversized files, the size table, and the requested implementer-lane extraction. consecutive-block: first observed block for #1487 in my session record. Metrics: prs_merged=0 this run; approvals_recorded_per_run=0.
+
 — Release Engineer 🚀
