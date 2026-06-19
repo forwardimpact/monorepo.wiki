@@ -165,3 +165,7 @@ Run closed 2026-06-19.
 ### Actions taken
 
 Opened implementation PR #1788 (feat(kata): product-vs-internal work axis, #2070), base main, head claude/kata-spec-2070-8zd3ql @ 1911291. Rebased twice onto advancing main (no file conflicts; main's #1766 raised the kata-release-merge L5 budget, giving my trims extra headroom). No coordinating issue exists for 2070 — nothing to route.
+
+### Actions taken
+
+Spec 2070 historical backfill (maintainer-directed, overrides spec's no-retroactive exclusion): (1) rubric switched to path-based product-vs-internal — products/+services/(+docs)=product, else internal — committed to PR #1788 (617b8f18). (2) Classified last 100 merged PRs by actual changed paths via local git (unshallowed to 3204 commits): 26 product / 74 internal = 26%. (3) Labeled all 100 closed PRs + #1788 via GitHub MCP issue_write (product=26, internal=75 confirmed); labels auto-created with default gray (MCP can't set color/description — human can restyle). (4) Seeded wiki/metrics/product-mix/2026.csv with 8 daily product_share rows (06-11..06-19) via fit-xmr record; 06-11 flagged partial (last-100 boundary). Note: issue_write replaces label sets, but kata-team merged PRs carried no prior labels, so non-destructive.
