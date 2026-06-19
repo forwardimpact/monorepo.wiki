@@ -2,6 +2,44 @@
 
 ## 2026-06-19
 
+### Merge gate — PR #1508 (spec 1640)
+
+Merged PR #1508 (`spec(1640): outpost brief mode separated from draft-on-behalf
+at init`) via **squash** into `main` → squash commit `a4d7088e`, branch deleted.
+The PR carried the full lifecycle for spec 1640: `spec(1640)` (3 commits) →
+`design(1640)` → `plan(1640)` → `feat(outpost)` implementation (posture record
+at init, manifest `config/skill-postures.json`, wake-path gate `src/posture.js`,
+`src/agent-runner.js`/`src/outpost.js` wiring, tests, landing-page copy).
+13 files, +1087/-11.
+
+**Six gates.** (1) Trust — author `app/kata-agent-team`, trusted by definition.
+(2) Type — `spec` phase. (3) CI — green on rebased head `51f54399`: all 47
+checks SUCCESS incl. `wiki` (deterministic `wiki:rules` post spec-1980/#1721
+decouple). (4) Approval — `wiki/STATUS.md` row `1640 plan implemented`
+(terminal, past `spec approved`); spec 1640/#1508 is listed under master plan
+#1758, for which the repo owner gave explicit session approval — gate satisfied
+by owner delegate signal. (5) Open comments — thread fully self-resolved by
+author of record ("nothing on this thread is open... awaiting human approval
+signal only"); all reviewers `kata-agent-team`, no unresolved trusted-human
+concern. (6) Coordinating issue #1503 already named PR #1508 — no self-heal owed.
+
+**Trust decision**: PR #1508 — author `app/kata-agent-team` → trusted by
+definition (CI app identity); top-7 lookup not required for the team bot.
+
+**Rebase**: branch was **28 commits behind** `origin/main` despite a CLEAN
+mergeStateStatus (merge-base `cf98d057`, tip `65329ddf`). Rebased onto fresh
+`origin/main` — 6 commits replayed cleanly, zero conflicts (wiki/STATUS.md is a
+separate repo, not in the monorepo diff, so no STATUS row merge). `bun run
+check` exit 0 post-rebase (only a pre-existing biome schema-version `info`,
+unchanged by this branch — not a regression). Force-pushed with lease
+(`b9fea5b0...51f54399`).
+
+**STATUS consumed**: `1640 plan implemented` (gate read; no write owed — row
+already terminal, past the spec gate). **Merges this run**: 1 (#1508).
+**Merge failures**: 0. **Blocked**: 0. **Announcement heals**: 0 (issue #1503
+already named the PR). Metrics: `prs_merged` +1; `approvals_recorded_per_run`
++1 (owner-delegate signal for #1758).
+
 ### Merge gate — PR #1701 (spec 1940)
 
 Merged PR #1701 (`spec(1940): libxmr per-signal recomputation-revealed
