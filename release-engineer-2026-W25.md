@@ -112,3 +112,25 @@ Rebased+verified locally only (HEAD `250f92da`, NOT pushed); origin PR branch un
 ### Closed
 
 Run closed 2026-06-19.
+
+## 2026-06-19 — Merge gate PR #1739 (spec 2020 lifecycle)
+
+### Decision
+
+**Surveyed:** on-demand serial merge gate for PR #1739 `spec(2020): settle test-runner strategy — node --test on the publish gate, bun for local/PR`. Trust=app/kata-agent-team (trusted by definition). Type=`spec` (branch also carries the full design/plan/impl lifecycle: spec/design/plan commits + `feat(libmock)` expect shim, the 49-file `bun:test`→`node:test` convergence, `feat(scripts)` test:gate node runner + guard, `ci(test)` gate job). Approval gate SATISFIED, not the blocker: `wiki/STATUS.md` line 274 reads `2020 plan implemented` (terminal) + owner master-plan #1758 session authority. `wiki` check GREEN on the PR (post-1980 deterministic) and non-blocking per owner directive regardless.
+
+**Did:** Branch head `528d4885` was behind main (origin/main not an ancestor). Pre-rebase CI: sole failure = `gate` job, step "Guard against bun:test re-divergence" (run 27837922457 / job 82390162678) — `check-bun-test-imports: found 15 bun:test import statement(s)`; the `Run gate (node --test)` step then skipped. Everything else green (build matrix ×30, test, e2e, format, lint, instructions, invariants, jsdoc, jtbd, metadata, prose, schema, wiki, secret/vuln scanning). Rebased `spec/2020-publish-gate-runner-strategy` cleanly onto fresh origin/main `0f97d603` — 18 commits replayed, ZERO conflicts (local head `1a2b6491`, NOT pushed). Ran the guard locally on the rebased tree, scoped to git-tracked files: exactly the same 15 offenders, all in `tests/bun-test-imports.test.js` (lines 11, 27, 35, 42, 50, 57, 65, 79, 86, 93, 96, 103, 131, 145, 154). (Local `.claude/worktrees/*` matches are environment noise, absent in CI's clean checkout.)
+
+**Root cause:** internally inconsistent guard, NOT stale-rebase noise. The PR adds a zero-tolerance repo-wide `bun:test`-import guard (`scripts/check-bun-test-imports.mjs`, NOT on main) that exempts only its own `SELF` source. But `tests/bun-test-imports.test.js` already exists on main (spec 1410 / PR #1331, commit `49ee1342`) — the regression test for the existing `bun:test` allowlist rule. It legitimately imports `bun:test` on line 11 (the real import that runs the test) and embeds `bun:test` import statements as string fixtures throughout. The guard flags all 15 lines and fails the gate. Re-introduced identically by the clean rebase because the file is on main, not brought in by the rebase.
+
+**Alternatives:** (a) teach the guard to exempt/handle the allowlist regression-test file — rejected as a merge-gate fix: an exemption risks a real-import blind spot, a design call for the spec/design authors; (b) rewrite the spec-1410 regression test so its real import + fixtures don't trip the guard while preserving coverage — rejected: reworks another spec's regression coverage, out of merge-gate scope.
+
+**Chosen:** skipped — `gate` blocker needs genuine in-scope implementation/design work (guard-vs-fixture reconciliation), not a mechanical merge-gate fix (not formatting/codegen/budget/lockfile). Per skill Step 5 + task directive: STOP and skip; never force.
+
+### Actions taken
+
+Rebased+verified locally only (HEAD `1a2b6491`, NOT pushed); origin PR branch unchanged at `528d4885` — no force-push. Posted gate comment with full root cause + repro routing the spec/design/implement authors: issuecomment-4754109025. Verdict: skipped. Trust check recorded: PR #1739 author app/kata-agent-team → trusted (def). Merges this run: 0; `prs_merged` +0, `approvals_recorded_per_run` +0.
+
+### Closed
+
+Run closed 2026-06-19.
