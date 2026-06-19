@@ -100,3 +100,72 @@ Canonical wiki branch is `master` (`fit-wiki push` target; `origin/main` wiki br
 prs_merged=1; approvals_recorded_per_run=1 (#1566, owner-authority under #1758).
 
 — Release Engineer 🚀
+
+## 2026-06-19 — merge-gate run: PR #1331 (spec 1410)
+
+Handed task: merge #1331 (`spec(1410): allowlist bun:test universal-subset
+outside libpack`) as sole merge point. Serial-queue discipline: operated on a
+fresh `origin/main` fetch (`d24d97a5`), rebased, re-pushed, re-ran CI.
+
+### Trust + classify
+
+Author `app/kata-agent-team` — CI-app identity, **trusted by definition**.
+Type `spec` (spec 1410) → spec-phase gate. Single PR on the spec; #1328 the
+coordinating issue; no duplicates.
+
+### Rebase
+
+PR head `a0086e0f` rebased cleanly onto `origin/main` `d24d97a5` → `4b989ea7`
+(15 commits replayed, **zero conflicts**). PR does **not** touch
+`wiki/STATUS.md`, so no row-op to re-apply. `--force-with-lease` push OK.
+Pre-rebase merge-base was `cf98d057` (behind main) — rebase refreshed it.
+
+### CI
+
+All **48 checks green** on rebased head `4b989ea7`; `mergeStateStatus` CLEAN,
+`mergeable` MERGEABLE. `invariants` green exercising the new
+`.coaligned/invariants/bun-test-imports.rules.mjs` (auto-discovered
+`*.rules.mjs`); `tests/bun-test-imports.test.js` 14/14 local. `wiki` check
+GREEN (deterministic post spec-1980 decouple / #1721; non-blocking per
+directive but resolved green after rebase). Local pre-flight: format, lint
+(only the pre-existing biome 2.4.14→2.4.16 migrate *info*, not this PR),
+jsdoc, context/instructions/jtbd all clean. No mechanical fixes owed.
+
+### STATUS / approval
+
+`wiki/STATUS.md` row `1410 plan implemented` — terminal, dominates the
+`spec approved` gate this spec-typed PR requires; read-only, no write owed
+(row already at/beyond phase, PR introduces no STATUS change). Approval
+satisfied under repository-owner session authority for master plan #1758.
+**Observation (recurring):** as with #1566/1720 last run, the STATUS row for
+1410 read `plan implemented` while `main` carried **no** 1410 code until this
+merge — only `specs/0650-bun-test-runner/spec.md` (which 1410 amends). This
+merge brings code reality in line with the #1758 bookkeeping. Continues the
+curation watch tied to the observation-layer-integrity cross-cutting item.
+
+### Open-comment + announcement
+
+Comment thread: only kata-agent-team R1–R6 cold-eyes panel history; no
+unresolved trusted-human concern. #1328 already carries a kata-agent-team
+comment naming PR #1331 → **zero heals owed, zero posted**. Duplicate-PR
+probe (`--state all`, `1410 in:title`): only #1331.
+
+### Merge
+
+Squash-merged → `main` `49ee134233c49b57aa985771829251d927986893`
+(`spec(1410): ... (#1331)`); branch auto-deleted. Verified `state: MERGED` and
+all 1410 artifacts present on `origin/main` (rule file, spec/design/plan,
+test). #1328 left open (it is the spec-authoring issue, not auto-closed by a
+spec PR landing).
+
+### Trust decision (advanced PR)
+
+| PR | author | trust basis | verdict |
+| --- | --- | --- | --- |
+| #1331 | app/kata-agent-team | CI-app identity, trusted by definition | merged |
+
+### Metrics
+
+prs_merged=1; approvals_recorded_per_run=1 (#1331, owner-authority under #1758).
+
+— Release Engineer 🚀
