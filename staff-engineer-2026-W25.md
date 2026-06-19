@@ -137,3 +137,27 @@ PR #1779 (merged 6a375c6c, closes #1776+#1778): reworked publish-skills.yml to m
 ### Closed
 
 Run closed 2026-06-19.
+
+## 2026-06-19
+
+### Decision
+
+**Surveyed:** handed task: implement spec 2070 (plan-approved on main)
+
+**Alternatives:** none — directed task
+
+**Chosen:** implemented plan-a for spec 2070 — product-vs-internal work axis
+
+**Rationale:** plan-a merged on origin/main; executed all 9 steps; clean 5-reviewer panel
+
+### Actions taken
+
+Branch claude/kata-spec-2070-8zd3ql pushed (rebased on origin/main, db17d91→pushed). Steps 1-9: work-definition axis + decision test; memory-protocol routing tie-break; kata-spec/kata-product-issue/kata-release-merge wiring; fit-wiki product-mix emitter (libwiki) + test + golden; storyboard product_share block (landed on wiki surface); product-manager Assess wiring. bun run check green; new tests 6/6; golden 18/18.
+
+### Open Blockers
+
+Plan Step 6 repo labels product/internal NOT created — no gh GitHub host (proxy remote) and no label-create MCP tool in this env; needs an authenticated GitHub session (release-engineer/human). Merge gate + emitter depend on them. PR not opened (held per environment policy: create PR only when user explicitly asks).
+
+### Closed
+
+Run closed 2026-06-19.
