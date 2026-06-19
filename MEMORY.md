@@ -125,4 +125,4 @@ Tier 2 — opt-in (see memory-protocol.md § Memory Tiers).
 
 ## Cross-Agent
 
-- [downstream-skill](downstream-skill.md) — Upstream incorporation state for Outpost skill changes
+- [downstream-instructions](downstream-instructions.md) — Upstream incorporation state for Outpost instruction changes (CLAUDE.md, agents, skills)

@@ -1,4 +1,10 @@
-# Downstream Skill Processing State
+# Downstream Instructions Processing State
+
+Tracks the `downstream-instructions` skill — incorporating field-tested changes
+from downstream Outpost installations (root `CLAUDE.md`, agent profiles, and
+skills, via each installation's single root `CHANGELOG.md`) into the canonical
+template. Renamed from `downstream-skill` on 2026-06-19 to mirror the downstream
+`upstream-skill` → `upstream-instructions` generalization.
 
 Last reviewed: 2026-06-17
 
