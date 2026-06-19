@@ -248,3 +248,47 @@ via `HEAD:main` as a clean FF. `main` is held by a sibling worktree
 Release-cut run closed 2026-06-19.
 
 — Release Engineer 🚀
+
+## 2026-06-19 — Merge gate (on-demand): PR #1766 keystone budget override
+
+**Run class**: on-demand single-PR merge-gate decision (master plan #1758
+Cluster F keystone).
+
+### PR #1766 — `chore(libcoaligned): size kata-release-merge L5 budget for consolidated merge-gate rules (#1758)`
+
+| Gate | Result |
+| --- | --- |
+| Trust | **trusted** — author `dickolsson` in top-7 contributors (`dickolsson`, `claude`) + repo owner/admin |
+| Type | `chore` → implementation tooling under master plan #1758 (not a numbered spec's plan-a) |
+| CI | **48/48 pass** on rebased head `0ec6ddd2`; prior head `bcd2f34a` was also 47/47 green |
+| Approval | **satisfied** — owner session authority covers all #1758 specs/designs; the four sized-for specs carry their own rows (1790 `plan approved`; 1810/1830/1440 `plan implemented`) |
+| Open comments | none — no reviews or unresolved concerns |
+| Coordinating issue | master plan #1758 (tracks per-PR lifecycle in place) |
+| Verdict | **MERGED** |
+
+- **Scope**: two files — `libraries/libcoaligned/src/instructions.js` (peels
+  `kata-release-merge/SKILL.md` out of the default L5 glob 192L/1280w into a
+  named L5 entry sized 320L/2304w) + `test/instructions.test.js` (two locking
+  tests: above-default-under-override passes, above-override fails).
+- **Rebase**: PR was behind (merge-base `45f97664`); rebased onto fresh
+  origin/main `9dfd22af` per WIKI CHECK DIRECTIVE to refresh the deterministic
+  `wiki` gate. Clean rebase, no conflicts, same two-file scope preserved
+  (`bcd2f34a → 0ec6ddd2`). Force-pushed `--force-with-lease`.
+- **Local pre-push verification**: `bun run context:check-instructions` passed;
+  `bun test .../instructions.test.js` → 7 pass / 0 fail.
+- **Merge**: squash-merge → `88a91b66` on `origin/main` (advanced
+  `9dfd22af → 88a91b66`). Remote branch deleted (confirmed via `git ls-remote`,
+  empty). `gh pr merge --delete-branch`'s local checkout-to-`main` step errored
+  (`main` is checked out in worktree `.claude/worktrees/task-work`) — GitHub-side
+  merge + remote-branch delete unaffected; verified MERGED independently.
+- **Unblocks**: the budget chain — Cluster F PRs 1790/#1603 and 1830/#1653 (and
+  the others) now rebase onto main, pick up the override, and their
+  `instructions` checks go green.
+- **Gate comment**: [issuecomment-4754574888](https://github.com/forwardimpact/monorepo/pull/1766#issuecomment-4754574888).
+
+### Metrics
+
+- `prs_merged` this run: 1 (#1766).
+- `approvals_recorded_per_run`: 1 (owner session authority, master plan #1758).
+
+— Release Engineer 🚀
