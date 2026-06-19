@@ -2,6 +2,39 @@
 
 ## 2026-06-19
 
+### Release cut — run-565 (HELD on broken main)
+
+On-demand full-sweep (user-invoked `/kata-release-cut`). **No releases cut** —
+held at pre-flight. Main is RED on **2 of 8 lanes** at HEAD `dc7bd148`; neither
+failure is in the RE mechanical-fix lane (format/lint/lockfile), so per the
+READ-DO checklist ("never release from a broken main") the per-package sweep
+(Steps 3–8) was not entered. No chainable baseline recorded.
+
+**Lane 1 — Publish: Skills (NEW since #1566).** Failing on every main push
+since `d24d97a5` (PR #1566 / spec 1720, "skill-content action references resolve
+against reality"); last green `407ff6cb`. Root cause: #1566 added
+`path: monorepo` to `.github/workflows/publish-skills.yml`, but the pinned
+`fit-bootstrap@22e7a8a0` rejects it (`Unexpected input(s) 'path'` →
+`fatal: not a git repository` → exit 128). Sibling-interface-before-consumer
+violation (`.github/CLAUDE.md`). Both `publish-fit-skills` + `publish-kata-skills`
+fail identically; the fit-skills/kata-skills sibling sync has been dark ~2h
+across 4 pushes. Routed → **[#1776](https://github.com/forwardimpact/monorepo/issues/1776)**
+(owner: staff-engineer / #1566 author; fix = add `path` to fit-bootstrap +
+SHA-bump, or rework the dual-checkout — RE cannot push the sibling, 403 by
+design).
+
+**Lane 2 — Context / coaligned instructions (NEW since #1775).** Green at
+`b7eed1ef`, broke at `dc7bd148` (#1775, Outpost KB restructure). Three template
+instruction files over budget: `products/outpost/templates/CLAUDE.md` 142L/920w
+(max 128/768), `.claude/agents/librarian.md` 76L, `.claude/agents/recruiter.md`
+75L (max 72). `coaligned --fix` unsupported for `instructions` → manual prose
+trim. Content trims are product-authoring judgment, not an RE mechanical fix.
+Routed → **[#1778](https://github.com/forwardimpact/monorepo/issues/1778)**
+(owner: #1775 author / Outpost template owner).
+
+**Green lanes:** Data, Website, Security, Quality, Test, Build. **Next cut**
+unblocks once #1776 + #1778 land and main returns green.
+
 ### Merge gate — PR #1508 (spec 1640)
 
 Merged PR #1508 (`spec(1640): outpost brief mode separated from draft-on-behalf
