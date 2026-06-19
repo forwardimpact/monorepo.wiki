@@ -56,6 +56,11 @@ None.
 
 ### product-manager
 
+#### product_share
+<!-- xmr:product_share:wiki/metrics/product-mix/2026.csv Do not edit. Auto-generated. -->
+_Awaiting first emission._
+<!-- /xmr -->
+
 #### issues_triaged
 
 <!-- xmr:issues_triaged:wiki/metrics/kata-product-issue/2026.csv Do not edit. Auto-generated. -->
