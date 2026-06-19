@@ -83,3 +83,35 @@ fit-trace CLI quality-of-life on branch design/1220. Verified all 6 spec criteri
 ### Spec implemented
 
 1273 unified per-user dispatch identity — branch plan/1273-dispatch-identity, PR #1757. Implementation already present on branch from a prior session (HEAD = 4225b8bb, the clean 5-reviewer kata-review panel commit). Verified all 12 plan steps landed faithfully; two recorded deviations both sound: (1) ghbridge #ghserverClient field removed (orphaned after the dispatch resolver was deleted — reply/reaction path mints install tokens via the makeGraphqlClient closure in server.js, not the injected field), (2) criterion-4 multi-tenant cases live in multi-tenant.test.js while dispatch-auth.test.js stays unmodified (stronger guarantee for criterion 7). Independent re-review of full diff: no blocker/high/medium. Touched-package suite green (364 tests pass; format/lint/jsdoc exit 0). Rebased onto current main (57 commits behind, clean rebase) which refreshed the wiki check FAILURE->SUCCESS; force-pushed to 4cb1fc96. All 48 CI checks SUCCESS. STATUS advanced to 1273 plan implemented. Did NOT merge (Merge phase owns that).
+
+### Full arc — 1640 outpost brief vs brief+draft posture
+
+Drove PR #1508 (spec 1640) through design -> plan -> implement on branch
+spec/1640-outpost-brief-mode-init under master-plan #1758 owner-delegate
+authority (every spec/design gate pre-approved this session). Design-a:
+posture record at ~/.fit/outpost/posture.json (its own file so the wake path
+opens it read-only — the structural defense for the "no wake alters posture"
+invariant, since the record sits inside the clause-1 permitted write zone);
+a static config/skill-postures.json membership table (6 draft skills:
+draft-emails, send-chat, organize-files, deck-create, doc-create,
+candidate-report; 20 brief); deterministic wake gate via
+--disallowedTools Skill(<name>) + --append-system-prompt rather than a
+settings.json rewrite (per-invocation, touches no persisted file). Plan-a:
+10 ordered steps. Implementation key decision: the posture observability line
+goes to proc.stdout, NOT logger.info — the RFC5424 logger embeds the message
+as the appId field mid-line, so an anchored ^posture: ...$ match is
+impossible through it (caught at smoke-test time). Plan deviation: posture CLI
+behaviour test is a subprocess integration test, not in-process run() — Node
+caches os.homedir() ($HOME) at process start, so an in-process override cannot
+redirect OUTPOST_HOME on macOS. check-temporal invariant forced removal of all
+SCn / "spec 1640" labels from source + tests (they rot when the spec closes).
+Reverted the unrelated stale version.stdout golden (OUTPOST_VERSION override
+the bin never reads) to keep the diff scope-faithful. Self-ran kata-review
+substance at each phase (no sub-agent launcher in this harness; OPERATIONAL
+directive said work directly). Touched-package suite green: 116 outpost tests,
+format/lint/jsdoc/invariants/context all exit 0. STATUS 1640 advanced
+spec->design->plan->plan implemented. Pushed branch; did NOT merge.
+
+### Closed
+
+Run closed 2026-06-19.
