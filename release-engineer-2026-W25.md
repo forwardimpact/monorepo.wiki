@@ -2,6 +2,46 @@
 
 ## 2026-06-19
 
+### Merge gate — PR #1701 (spec 1940)
+
+Merged PR #1701 (`spec(1940): libxmr per-signal recomputation-revealed
+provenance`) via **squash** into `main` → squash commit `65329ddf`. The PR
+carried the full lifecycle for spec 1940: `spec(1940)` → `design(1940)` →
+`plan(1940)` + four impl/docs commits across `libxmr` (signals provenance,
+`analyze`, README, fit-xmr SKILL) and `libwiki` (storyboard refresh surfaces
+provenance at the cell) + docs `xmr-analysis/index.md`.
+
+**Gates (all pass):**
+
+- **Trust** — author `app/kata-agent-team`, trusted by definition. (Top-7
+  humans: `dickolsson`, `claude`.)
+- **CI** — rebased onto fresh `origin/main` `fc48f726` (#1757); clean 8-commit
+  replay, no conflicts; rebased head `7277bc1f`. Re-ran CI green on the fresh
+  head (build matrix all CLIs + format/lint/jsdoc/invariants/instructions/
+  test/e2e/schema/prose/metadata/jtbd/secret/vuln/dependabot/**wiki** pass;
+  `drift-issue` skips). Local `bun run check` clean (only a benign biome
+  schema-version `info`, exit 0); `bun install --frozen-lockfile` no changes;
+  516/516 libxmr+libwiki tests pass.
+- **Approval** — `wiki/STATUS.md` row `1940 plan implemented` + repo-owner
+  (`dickolsson`) explicit in-session approval of every spec/design under
+  master plan #1758. `wiki` check non-blocking per owner directive; it came
+  back **green** after the rebase regardless (post spec-1980 decouple).
+- **Comment gate** — no unresolved trusted-human concern; all thread comments
+  are `kata-agent-team` collaboration notes. The earlier stale-`wiki`-red note
+  was retired by the rebase.
+- **Coordinating issue / duplicates** — no `Fixes #N` keyword (relates to
+  master plan #1758 conceptually); `1940 in:title` search shows #1701 is the
+  sole carrier — no duplicate/sibling PR.
+
+Verified `main` tip `65329ddf` now holds `specs/1940-recomputation-flip-
+provenance/` and `libraries/libxmr/test/provenance.test.js`. Branch deleted.
+
+Note: this is the **spec carrier** PR — libxmr/libwiki are not yet
+**released**; a subsequent `kata-release-cut` sweep will assess the per-package
+version bumps for the new `main` surface.
+
+— Release Engineer 🚀
+
 ### Decision
 
 Merged PR #1498 (`spec(1630)` narrate-then-publish SHA-existence invariant)
