@@ -60,3 +60,49 @@ worktree held the branch; remote merge + remote-branch-delete succeeded).
 
 **Metrics**: prs_merged = 1; approvals_recorded_per_run = 1 (owner authority,
 spec 1630 / #1758).
+
+### Merge gate — PR #1368 (spec 1440)
+
+`spec(1440): codify block-comment re-ping cadence in kata-release-merge` —
+**MERGED** (squash, merge commit `d9d74238`, remote branch deleted).
+
+**Classification table**
+
+| field | value |
+| --- | --- |
+| PR | #1368 |
+| type | `spec(1440)` title, but the branch carries the full lifecycle — spec/design/plan artifacts + the `kata-release-merge` skill implementation (final commit `feat(kata-release-merge): re-ping cadence for blocked PRs`) |
+| author | `app/kata-agent-team` |
+| trust | trusted by definition (CI app identity) |
+| CI | 48/48 pass on rebased head `45770ee4` (`instructions` + `wiki` both green) |
+| STATUS row | `1440 plan implemented` (terminal; past spec/design/plan approved gates) |
+| approval | owner authority (dickolsson) for spec/design 1440 under master plan #1758; owner's 6/18 PR comment cleared the Cluster F `instructions` blocker |
+| verdict | merged |
+| consecutive-block count | 0 (was blocked 6/16 on `Awaiting Approval Signal` + review-coverage; both cleared by owner session authority) |
+
+**Contributor trust decision**: PR #1368 author `app/kata-agent-team` →
+trusted by definition (kata-agent-team CI identity).
+
+**STATUS rows consumed/written**: read `1440 plan implemented` (already at
+terminal phase — Step 9's `plan implemented` write was already in place by the
+staff-engineer's consolidated lifecycle landing); no write owed by me.
+
+**Rebase + mechanical fix**: branch base was `cf98d05`, fresh tip `a6e6fdfd`.
+Rebased 8 commits clean — **zero conflicts**; PR diff does not touch
+`wiki/STATUS.md`, so no STATUS-row re-apply needed. The 6/17 `instructions`
+budget blocker was resolved on the branch itself, not via the #1766 override:
+`kata-release-merge/SKILL.md` trimmed to 192L/1212w (under default L5 cap
+192/1280) and the re-ping templates collapsed into one parameterized template
++ data table (`templates.md` 103L/744w, `reping-rule.md` 77L/581w — both under
+L6 cap 128/768). #1766 (sized L5 override) was therefore NOT required and
+remains open. Verified `coaligned instructions` green on the rebased worktree
+before push; pushed with `--force-with-lease`.
+
+**Announcement outcome**: PR closes #1358 (coordinating issue) — Step 8 backstop
+satisfied by the existing close reference + the 6/16 merge-gate comment chain;
+0 heals posted.
+
+**Merges this run**: #1368. **Merge failures**: 0.
+
+**Metrics**: prs_merged += 1 (run total 2); approvals_recorded_per_run += 1
+(owner authority, spec 1440 / #1758).
