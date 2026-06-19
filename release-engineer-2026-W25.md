@@ -59,3 +59,27 @@ Trust: author app/kata-agent-team, trusted by definition (sole external merge po
 ### Closed
 
 Run closed 2026-06-19.
+
+## 2026-06-19
+
+### Decision
+
+**Surveyed:** PR #1487 (spec 1610, RE Carry surface off summary budget); author app/kata-agent-team (trusted by definition); HEAD commit feat(libwiki) = implementation PR bundling spec/design/plan/impl; STATUS row 1610 already 'plan implemented'; session owner authority satisfies spec/design approval gates
+
+**Alternatives:** Force the file split from the merge gate (rejected: out-of-scope, risks the new carry-surface logic); merge ignoring lint (rejected: lint is a blocking gate, only wiki is non-blocking)
+
+**Chosen:** skipped — clean rebase onto origin/main e9600201 (3 additive conflicts resolved in constants.js/scopes.js/memory-protocol.md, libwiki audit tests 39/39 green), but rebase introduces a blocking lint failure: biome noExcessiveLinesPerFile on audit/rules.js (553>530) and test/audit-engine.test.js (572>530); no autofix
+
+**Rationale:** Getting under the 530-line cap is a structural module split (extract a rule subset + re-wire exports; split the test along a behavior boundary) = implementation/design work owned by the authoring lane, not a mechanical merge-gate repair. Per kata-release-merge Step 5 / task instruction, STOP not force. Origin PR branch left untouched (never pushed); blocked comment posted (issue-comment 4752197925) with the exact findings and unblock path. wiki check non-blocking per session directive; lint is the real blocker.
+
+## 2026-06-19
+
+### Decision
+
+**Surveyed:** trust/type/CI/mechanical-readiness/approval/comments gates for PR #1384 (spec 1500)
+
+**Alternatives:** (1) Force the budget by trimming hazard/predicate prose at the gate — rejected: authoring decision, out of merge-gate scope. (2) Merge the pre-rebase head — rejected: stale base, would break main's instructions gate on landing. (3) Skip with blocked comment for the implementing agent — chosen.
+
+**Chosen:** SKIPPED — blocked at mechanical-readiness gate: post-rebase instructions budget overage (SKILL.md 201/192 lines, 1514/1280 words)
+
+**Rationale:** Author app/kata-agent-team trusted by definition; STATUS '1500 plan implemented' satisfies the spec-approved gate (owner authority covers #1758). Rebased onto fresh origin/main e9600201; one SKILL.md Edge Cases/Hazards conflict resolved in favour of PR intent (hazard set a-h subsumes main's condensed pointer). PR authored to fit (191/1123 at branch head fc3ce890); main's new Step 2 Discriminator-Predicate + When-to-Use rewrite, stacked with the hazard adds, tipped the rebased file over by 9 lines/234 words. Compressing dense skill prose is authoring judgement (the recorded second-landing headroom constraint, #1613 x specs 1500/1800), not a mechanical merge-gate fix. All other checks green; wiki non-blocking.

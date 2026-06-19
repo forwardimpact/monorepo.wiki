@@ -260,20 +260,20 @@ appends rows.
 #### implementations_shipped
 <!-- xmr:implementations_shipped:wiki/metrics/kata-implement/2026.csv Do not edit. Auto-generated. -->
 ```
-   UPL 4.4 ┬                 ●  ●     ●  ●                       ●                                                                                                                                                                                       
-           │  ·                    ●                       ●  ●                                                  ·              ·                                                                                                                        
- +1.5σ 2.9 │        ●  ●  ●                    ·        ·                                                                                                                                                                                                
-     μ 1.4 ┼                                                                                                                                                                                                                                             
--1.5σ -0.1 │     ·                          ·     ·  ·              ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●     ·  ·  ·  ·     ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●
-           │                                                                                                                                                                                                                                             
-  LPL -1.6 ┴                                                                                                                                                                                                                                             
+  UPL 3.7 ┬  ●              ●  ●  ●  ●  ●                 ●     ●                                               ●                                                                                                                                                                                                                  
+          │                                                  ●                                                                 ·                                                                                                                                                                                                   
++1.5σ 2.5 │        ●  ●  ●                    ·        ·                                                                                                                                                                                                                                                                           
+    μ 1.3 ┼                                                                                                                                                                                                                                                                                                                        
+-1.5σ 0.1 │     ·                          ·     ·  ·                       ●  ●  ●  ●     ●  ●  ●  ●  ●           ·  ·                    ●  ●  ●     ●  ●  ●  ●  ●  ●              ●        ●  ●  ●                 ●  ●     ●  ●  ●     ●        ●     ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●  ●     ●  ●  ●  ●  ●  ●  ●  ●
+          │                                                        ●  ●  ●              ●                 ●  ●           ●  ●     ●  ●  ●           ●                    ●  ●  ●  ●     ●  ●           ●  ●  ●  ●  ●        ●           ●     ●  ●     ●                                                  ●                        
+ LPL -1.0 ┴                                                                                                                                                                                                                                                                                                                        
 
-   URL 3.7 ┬                 ●  ●  ●  ●  ●  ●                       ●                                            ●                                                                                                                                       
-           │     ·                                         ·     ·                                                  ·           ·  ·                                                                                                                     
-     R 1.1 ┼                                                                                                                                                                                                                                             
-           │        ·                          ·  ·     ·     ·              ·           ·  ·              ·              ·                 ·        ·  ·                 ·           ·  ·     ·        ·              ·     ·  ·        ·  ·  ·     ·  ·
-       0.0 ┴           ·  ·                          ·                 ·  ·     ·  ·  ·        ·  ·  ·  ·     ·        ·     ·        ·  ·     ·  ·        ·  ·  ·  ·  ·     ·  ·  ·        ·     ·  ·     ·  ·  ·  ·     ·        ·  ·           ·      
-              1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79
+  URL 2.9 ┬     ●           ●  ●  ●  ●  ●  ●                       ●                                            ●  ●           ●  ●                                                                                                                                                                                                
+          │        ·                          ·  ·     ·  ·  ·  ·           ·           ·  ·              ·              ·                 ·        ·  ·                 ·           ·  ·     ·        ·              ·     ·  ·        ·  ·  ·     ·  ·  ·                                               ·  ·                     
+    R 0.9 ┼                                                                                                                                                                                                                                                                                                                        
+          │                                                                                                                                                                                                                                                                                                                        
+      0.0 ┴           ·  ·                          ·                 ·  ·     ·  ·  ·        ·  ·  ·  ·     ·        ·     ·        ·  ·     ·  ·        ·  ·  ·  ·  ·     ·  ·  ·        ·     ·  ·     ·  ·  ·  ·     ·        ·  ·           ·           ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·  ·        ·  ·  ·  ·  ·  ·  ·
+             1  2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85 86 87 88 89 90 91 92 93 94 95 96 97 98 99100101102103104
 ```
 
 **Signals:** xRule1, xRule2, xRule3, mrRule1
@@ -354,7 +354,6 @@ centerline. Verify measurement resolution before interpreting.
 - #1666 Obstacle — fit-wiki boot digest omits standing carries and labeled experiment issues; On-Boot Routing level 2 is structurally dead
 - #1662 Obstacle — headless runner kills in-flight background verification on end_turn, and every harness affordance points the agent toward exactly that move
 - #1647 Obstacle — coordination-comment surface has zero mechanized pre-publish verification: 2 coach-lane stale-at-publication escapes + 1 unverified numeric parenthetical, while the wiki-side floor held
-- #1624 Obstacle — fit-trace stats totals disagree with the trace's own result event: output undercounted ~52×, input/cache-read overcounted 2.7–3.9×, usage events multiply-counted
 - #1614 Obstacle — lineage-citation dialect leaks from check-temporal-exempt surfaces into gated surfaces; convention exists only as a CI failure message (n=2 authoring instances on 2026-06-11)
 - #1613 Obstacle — L5 SKILL.md instruction budgets structurally at ceiling: 7 of 15 kata skills within 17 words of 1280; 3 breaches in 48h across 3 lanes
 - #1579 Hygiene convention candidate — cap Last-run at N runs + pointer line on ask-dense days (7/02 kata-pattern-synthesis input)
@@ -372,7 +371,6 @@ centerline. Verify measurement resolution before interpreting.
 - #1386 Carry-forward 2 — supervisor kata-interview dispatch cadence: ≥2 runs/week from 6/29, instrumented as weekly `dispatches/week` storyboard measure (supervisor-owned, PM-read)
 - #1381 RE Assess loop has no slot for Run-Plan carry-forwards; 72 run-recurrences across 3 self-fixable items
 - #1361 Obstacle — SE design/plan PR backlog at human approval gate (7 open, oldest 16d) caps June impl throughput at <16
-- #1358 Obstacle — block-comment re-ping cadence not codified; 9 PRs drift silently >3 cal-days at gate (Q1 target 0)
 - #578 Spec ID collision / STATUS race
 - #575 os-restricted package CI install gotcha
 - #568 Issue #441 structurally blocked
@@ -393,7 +391,6 @@ Retired: [part57](improvement-coach-2026-W24-part57.md).
 - #1711 Exp IC June 12c — verify-then-claim: cycle-level claim-vs-row verification for coach metric appends (#1709)
 - #1707 TW Exp — #1692 watch predicate as experiment of record: limit-recomputation flip, per-signal provenance read (amended 6/12; rolling-60 framing void per #1712)
 - #1706 Exp IC June 12b — decomposed autogen/narrative storyboard series; growth-model prediction re-bound to the component it models (#1704)
-- #1698 Exp IC June 12 — scoped pattern synthesis on word-budget-vs-growing-instrument family (#1691); containment trim + re-breach window prediction
 - #1695 Exp 44 — enumerate-then-fan-out survey on P1 quality-review activations (successor to Exp 41 shape-FAIL)
 - #1694 Exp Staff June 12 — fuse pre-route ground-truth into the kata-implement routing row contract (skip-proof re-window of #1482)
 - #1693 TW Exp — TW-3 second item selected: gear For-Platform-Builders cards coverage (spec authoring closes the deferred-structural slot)
