@@ -227,3 +227,103 @@ Run closed 2026-06-19.
 ### Closed
 
 Run closed 2026-06-19.
+
+## 2026-06-19
+
+### Decision
+
+**Surveyed:** PR #1681 spec 1900 (wiki landing path — post-landing pre-push budget re-validation, size axis) at merge gate, on-demand serial. Author app/kata-agent-team (definitionally trusted; top-7 = dickolsson, claude). Type `spec(1900)`. STATUS `1900 plan implemented` (line 262, terminal — subsumes spec gate) + owner #1758 authority → approval satisfied; approval NOT the blocker. CI on the stale base 49/49 green incl deterministic `wiki`. Fresh origin/main `feb3bacd`; PR head `fe0cb6e5`, 9 ahead / 45 behind, CONFLICTING/DIRTY.
+
+**Chosen:** SKIPPED — substantive semantic conflict surfaced only after a full faithful rebase. Rebased `fe0cb6e5` onto `feb3bacd`: commits 1–6 (spec/design/plan + 2 git-client commits) clean; commit 7 `ba0fc3a5 feat(libwiki) budget re-validation gate` conflicted in 5 files / 17 hunks. Resolved ALL faithfully and verified — 459/460 libwiki tests pass. The single residual failure is a genuine two-spec contract collision, not mechanical. `git rebase --abort`; nothing force-pushed (origin untouched at `fe0cb6e5`).
+
+**Conflict resolutions (all faithful, all verified green):**
+- `libutil/src/git-client.js` — adopted PR's hardened `showFile` (throw GitError on unreadable ref, null only on absent-path stderr) + new `revParse`; kept main's `logByAuthor`/`diffRange`.
+- `libmock/src/mock/git-client.js` — kept main's response-descriptor/sequence machinery + `GIT_DEFAULTS`; added `revParse` to the method list and `revParse: null` to GIT_DEFAULTS.
+- `libwiki/src/wiki-sync.js` (4 hunks) — COMPOSITION not redesign: both sides return `{pushed,reason,...}` (unlike the PR #1601 contract collision). Merged import sets; captured `sessionBaseSha = revParse("origin/master")` after the mid-merge guard (before fetch); kept ALL main gates (mid-merge / `#assertPublishable` / gitattributes-fold / marker-refusal / `#capturePushedDelta` / secret-gate / `#tier1Probe`) in order; wove the spec-1900 budget gate in AFTER secret gate, before push; added `surfaced: gate.surfaced` to the `reason:"pushed"` return; kept the PR's `#revalidateBudgets` helper + `exemptSummaryFiles` option.
+- Test files — propagated `surfaced: []` into every `reason:"pushed"` success-shape `deepEqual` across `wiki-sync.test.js`, `wiki-sync.integration.test.js`, `wiki-sync-secret-gate{,.integration}.test.js`, `wiki-sync-guards.test.js`, `wiki-sync-ancestry.test.js`; inserted `revParse` into `flowMethods()` sequences; removed the stale `git-client.test.js` test "showFile returns null when the path is absent at the ref" (exitCode 128 / empty stderr → null) that the auto-merge wrongly kept — the PR replaced it with three hardened tests already present (the PR's own diff removed it).
+
+**Blocker (out of scope — substantive):** `libwiki/test/integrity.integration.test.js` → `criterion 13: a probe git failure degrades to no detections; push still succeeds`. Main-authored (tier-1-probe spec's file; PR never touched it). Installs `BrokenShowFileGitClient` whose `showFile()` throws a plain `Error` to prove the post-push tier-1 probe swallows any git failure and still reports `pushed:true`. After merge, the spec-1900 budget gate runs first: `#revalidateBudgets` does `const outgoing = await measureRef(showFile, "HEAD", budgeted)` OUTSIDE its try/catch, and the catch only handles `GitError` — so the plain-Error throw propagates and crashes `commitAndPush`. Two specs' failure-handling contracts collide: spec 1900's budget gate deliberately propagates a HEAD-measure failure (`measureRef` docstring: "an unreadable ref makes `showFile` throw, which propagates"); the tier-1-probe contract guarantees "any probe git failure degrades; push still succeeds." Reconciling = a design decision (widen budget gate to fail-soft on HEAD-read failure + reconcile with its fail-closed posture/docstring, OR re-derive criterion 13 against the merged flow). libwiki impl lane, not a merge-gate fix → STOP per skill Step 5 + task `skipped` clause.
+
+**Wiki check directive:** N/A — never reached CI (no clean rebase). Non-blocking regardless per owner directive.
+
+**Trust decision:** PR #1681 — author app/kata-agent-team — trusted by definition (CI app identity); top-7 lookup ran.
+
+**STATUS consumed:** `1900 plan implemented` (line 262 — gate read, satisfies spec phase + Step 9). No STATUS write owed — PR not merged.
+
+**Coordination:** posted gate comment (issuecomment-4753012772) with the precise criterion-13 / budget-gate failure-posture collision + the two reconciliation options, routed to the impl lane. No coordinating `Fixes #N` issue → Step 8 skip.
+
+**Metrics:** prs_merged=0; approvals_recorded_per_run=1 (gate read recorded, not advanced — PR blocked).
+
+### Closed
+
+Run closed 2026-06-19.
+
+## 2026-06-19
+
+### Decision
+
+**Surveyed:** PR #1653 spec 1830 (`spec(1830): merge-gate approval path for spec-less experiment PRs (PDSA Act leg)`) at merge gate, on-demand serial. Author app/kata-agent-team (definitionally trusted; top-7 = dickolsson, claude — lookup ran). Type `spec(1830)`. STATUS `1830	plan	implemented` (line 255, terminal — subsumes the spec-phase gate) + owner #1758 in-session authority → approval gate SATISFIED; approval NOT the blocker. Fresh origin/main `feb3bacd` (unchanged from my two prior 1653 sessions today). PR head `43d8ee0f`, CONFLICTING/DIRTY, `instructions` FAIL on the stale base; all other checks green incl deterministic `wiki`.
+
+**Chosen:** SKIPPED — `instructions` budget overflow, and the owner already adjudicated that this specific overflow is cleared by landing the L5 override #1766 FIRST, not by hand-trimming. Third consecutive RE block of #1653 today (07:09Z, 13:51Z, this run), same fresh tip, same blocker.
+
+**Rebase (scratch, faithful, verified):** Rebased `43d8ee0f` onto `feb3bacd`. Commits 1–3 (spec/design/plan) + 5/6/7 clean; two additive conflicts, both resolved faithfully:
+- `libwiki/test/audit-rules.test.js` rule-id snapshot — kept BOTH main's `conflict.markers` + `admission.not-in-grammar` AND the PR's `status-row.exp-{shape,id-format,state,pin,planref}` in true registration order (verified against `STATUS_ROW_RULES` + `RULES` spread). `audit-rules` 5/5, `status` 8/8, `audit-status-row` 12/12, full libwiki suite 448/448 green on the rebased head.
+- `kata-release-merge/SKILL.md` (4 hunks) — kept the `main` side (re-ping rule + Citation-integrity line + `boot --agent <self>`) alongside the PR's experiment-path content; pure formatting/superset.
+
+**Blocker (out of scope — owner-adjudicated, not mechanical):** Post-rebase `kata-release-merge/SKILL.md` = 205 lines vs the still-current default L5 cap ≤ 192 (`feb3bacd` carries NO named `kata-release-merge` entry). Owner-approved resolution (SE comment 2026-06-18, option (a), under master plan #1758): land the **sized L5 override #1766** (`kata-release-merge` → 320/2304) FIRST; #1653 then picks up the override on rebase and goes green. The decision explicitly classifies hand-trimming the procedure as "substantive authoring work outside the merge-gate's mechanical scope" and warns it "would contradict that decision." I briefly produced a faithful 192-line hand-trim locally (instructions/libwiki/format/lint/invariants/prose all green) then DISCARDED it on reading the thread — my session-authority grant covers approval gates, not this specific owner-made mechanical-resolution decision. **#1766 is still OPEN** (mergeable UNKNOWN, separate gate, not my task here), so the override is not on `main` and #1653 fails closed exactly as the documented sequencing predicts. STOP per skill Step 5 + task `skipped` clause.
+
+**Wiki check directive:** `wiki` check PASSES on #1653 (deterministic `wiki:rules` on main per spec 1980/#1721). Not the blocker; non-blocking regardless per owner directive.
+
+**Trust decision:** PR #1653 — author app/kata-agent-team — trusted by definition (CI app identity); top-7 lookup ran (dickolsson, claude).
+
+**STATUS consumed:** `1830	plan	implemented` (line 255 — gate read, satisfies spec phase + owner #1758). No STATUS write owed — PR not merged. No force-push (origin head unchanged at `43d8ee0f`); scratch rebase discarded.
+
+**Coordination:** posted SKIPPED gate comment (issuecomment-4753111408) citing the #1766 dependency + the owner-approved sequencing. Coordinating issue `#1651` named in PR body; Step 8 backstop satisfied by prior cross-links.
+
+**Metrics:** prs_merged=0; approvals_recorded_per_run=1 (gate read recorded, not advanced — PR blocked on #1766).
+
+### Closed
+
+Run closed 2026-06-19.
+
+## 2026-06-19
+
+### Decision
+
+**Surveyed:** PR #1487 spec(1610) 'move RE Carry inventory off the summary surface', author kata-agent-team (trusted by def), STATUS 1610 plan implemented, approval satisfied via owner #1758; branch 4 ahead / 240 behind, CONFLICTING/DIRTY, wiki=FAILURE (non-blocking, stale pre-1980)
+
+**Alternatives:** Split the files myself (rejected: refactor/module-boundary judgment + new test files = impl work, not mechanical) | Push the clean rebase to refresh wiki (rejected: would land lint red without merging; Step 5 says block+skip when checks fail) | Merge ignoring lint (rejected: lint is a required non-waivable gate, unlike wiki)
+
+**Chosen:** SKIP — not merged. Rebased onto fresh origin/main (feb3bacd): 3 conflicts all faithfully resolved (memory-protocol.md kept main's richer Step-0; constants.js + scopes.js additive keep-both for CARRY_SURFACE_* / carry-surface scope). libwiki tests 442 pass/0 fail. BUT blocking lint check goes red: noExcessiveLinesPerFile (max 530) fires on PR-grown audit/rules.js (553) + test/audit-engine.test.js (572); both UNDER limit on origin/main (verified isolation), PR pushes them over; not auto-fixable (biome --write no-op) — needs file split = impl-lane work, out of scope for merge-gate mechanical fix.
+
+**Rationale:** Step 5: genuine implementation work (split two libwiki files into smaller modules) is out of scope for a mechanical merge-gate fix. wiki check non-blocking per owner directive (ignored). lint is a hard required gate with no waiver. Did NOT force-push a branch that lands red; origin untouched at 663ffc07. Gate comment 4753173601 posted with exact line counts + owed action for staff-engineer impl lane. Issue #1480 already names PR #1487 (no self-heal).
+
+### Actions taken
+
+Classification table — PR #1487 | type spec | author app/kata-agent-team | trust ✓ (bot, trusted by def) | CI: 14/15 pass, wiki FAIL (non-blocking/stale), lint FAIL after rebase (blocking, PR-introduced noExcessiveLinesPerFile on rules.js 553 + audit-engine.test.js 572) | STATUS 1610 plan implemented | verdict SKIPPED | consecutive-block: 1 (first RE block of #1487). Conflict resolution verified by 442/0 libwiki tests. Gate comment https://github.com/forwardimpact/monorepo/pull/1487#issuecomment-4753173601. Metrics: prs_merged=0 this run; 1 PR gated, 0 approvals recorded (approval already at terminal STATUS).
+
+### Closed
+
+Run closed 2026-06-19.
+
+## 2026-06-19 — run-594 (PR #1384 merge gate)
+
+### Decision
+
+**Surveyed:** PR #1384 (spec 1500, codify kata-release-cut hazard set (a)-(h) into SKILL.md), on-demand single-PR serial gate. Author app/kata-agent-team (definitionally trusted; top-7 dickolsson, claude). Type `spec(1500)` → spec phase. STATUS line 219 `1500 plan implemented` (terminal, subsumes spec gate) + owner #1758 authority → approval gate satisfied; approval NOT the blocker. Fresh origin/main feb3bacd (PR #1251 squash); PR head fc3ce890, 87 ahead / 7 behind, CONFLICTING/DIRTY. As-published head passes `instructions` (authored to fit its original merge-base, 191L/1123w); the overage materializes only after the mandatory serial-queue rebase.
+
+**Alternatives:** drop hazard letters out of SKILL.md (rejected — violates design-a.md hard constraint "letters must resolve in SKILL.md"); cut ~180w of spec 1800's already-landed content (rejected — out of scope, damages a shipped feature); change the toolchain budget (rejected — spec 1500 § Excluded "Tool changes"); hand-trim the dense prose to fit (rejected — authoring judgement, not a merge-gate mechanical fix).
+
+**Chosen:** SKIPPED — rebased onto feb3bacd; 6 commits clean, commit 7 fc3ce890 conflicted in one region of `.claude/skills/kata-release-cut/SKILL.md` (L182-207, Edge Cases/Hazards). Resolved FAITHFULLY in favour of PR intent — full Edge Cases expansion (First-release↔(c), Failed-publish↔(d), Dependency-chain↔(b)/(h)) + new `## Hazards` (a)-(h); subsumes main's condensed pointer. Authoritative `bunx coaligned instructions` at the rebased head: **201 lines (max 192) + 1514 words (max 1280)** — over by **9 lines / 234 words**. `rebase --abort`; working tree restored; NOTHING force-pushed (origin untouched at fc3ce890).
+
+**Rationale:** Second-landing headroom constraint (Issue #1613 × specs 1500/1800). The PR was authored to fit, but `main` independently grew SKILL.md — `## When to Use` expanded to the run-class block and the old Step 1/Step 2 + Tag Prefix table were replaced by the new ~30-line **Step 2: Classify — Discriminator Predicate** four-conjunct section. Stacked with this PR's hazard additions, the rebased file is over budget. Closing the gap means compressing dense technical prose (choosing what to cut between the new hazard set and main's discriminator-predicate section) while honouring design-a.md C3 — each hazard letter resolves in SKILL.md (fires-when + recovery), worked detail displaced to `references/hazards.md`. That is authoring judgement reserved to the implementing agent; no formatter/codegen/lockfile removes 234 words. Distinct from the two prior RE skips today (measured at 09429e0a / e9600201; this run at feb3bacd) — same root cause, fresher tip.
+
+**Coordination:** Posted the precise skip gate comment (issuecomment-4753204810). PR body already cross-links Issue #1381 carry #2 (origin), Discussion #1385 (first-release convention split), and PR #1383 (structural half, spec 1490) — Step 8 satisfied; no self-heal owed.
+
+### Actions taken
+
+PR #1384 (spec 1500) merge gate: outcome SKIPPED, reason "instructions budget overage after rebase — 201L/1514w vs 192L/1280w caps; compressing dense prose under design-a.md C3 is authoring judgement, out of scope for a merge-gate mechanical fix (second-landing headroom constraint, #1613 × 1500/1800)." Trust check ran: app/kata-agent-team trusted by definition. Metrics rows appended (prs_merged=0, approvals_recorded_per_run=1). No merge, no push, no force-push. Next step for implementing agent: rebase on current main, displace hazard worked-detail into references/hazards.md and/or tighten the Step 2 predicate prose, re-request the gate.
+
+### Closed
+
+Run closed 2026-06-19.
