@@ -4,6 +4,28 @@
 
 ### Decision
 
+**Surveyed:** PR #1522 (spec 1460, build-time enumeration-drift assertion) at merge gate, on-demand. Author app/kata-agent-team (definitionally trusted). Type `feat(coaligned)` → implementation phase. STATUS `1460 plan implemented` + owner #1758 authority → approval gate satisfied. Booted origin/main e9600201; PR head 53bb4bcd (CONFLICTING/DIRTY; test fail stale 06-17, wiki fail non-blocking).
+
+**Alternatives:** rebase + mechanical-fix the invariants drift (rejected — not mechanical); blind `coaligned --seed` to clear drift (rejected — would zero counts/empty lists across CLAUDE.md/KATA.md/.github/CLAUDE.md, corrupting the very docs the spec protects); restore PR's 3-column table (rejected — reverts main's deliberate 2-column simplification).
+
+**Chosen:** SKIPPED — reproduced and confirmed the prior-run substantive conflict. Rebased onto origin/main e9600201; .github/CLAUDE.md conflict resolved cleanly (inline `<!-- enum:sibling-composite-actions:count -->Five<!-- /enum -->` fence over main's prose), but rebased tree fails `invariants`: `sibling-composite-actions:count actual=5 expected=0` + list-drift on CLAUDE.md/KATA.md consumers. Reset local branch to untouched origin head 53bb4bcd; no push, no force-push, PR unchanged on origin.
+
+**Rationale:** Root cause = the PR's enum-drift source selector `topics.yml: {type: md-table, file: .github/CLAUDE.md, section: "Third-party actions", column: "Action", filter: "^forwardimpact/"}` was authored against the OLD 3-column table (Action cell = `forwardimpact/fit-bootstrap@v1`). Main has since restructured that table to 2-column (`Action (\`@v1\`)` | Purpose) with link-text cells `[fit-bootstrap](…/forwardimpact/fit-bootstrap)`. Selector fails on TWO points: `probeMdTable` does exact `findIndex(h => h === "Action")` → header is now `Action (\`@v1\`)` → columnIndex -1 → empty set; and even if matched, filter `^forwardimpact/` won't match link-text cells. Probe returns 0 source rows → every consumer fence drifts. Fixing = redesign the selector + re-seed fences (or restore the 3-column table) = design-level work on the spec 1460 invariant, owned by the spec implementer. STOP per skill Step 5 (substantive conflict) + task directive.
+
+**Existing coordination:** dickolsson already posted an accurate, complete blocking comment today (2026-06-19T09:40Z, cid in PR thread) returning the PR to staff-engineer (holds spec-1460 claim). My independent rebase confirmed the identical root cause. Did NOT re-post — would be duplicate noise; PR is already correctly blocked and routed.
+
+### Actions taken
+
+PR #1522 (spec 1460) merge gate: outcome SKIPPED, reason "substantive conflict — enum-drift source selector no longer matches main's restructured Third-party-actions table; redesign is spec-owner work, out of scope for merge-gate." Trust check ran: app/kata-agent-team trusted by definition. Claimed merge-gate:1460-pr-1522 (fit-wiki claim). No merge, no push. Routed to staff-engineer via existing PR comment (not re-posted). wiki check non-blocking per owner directive — irrelevant here since the blocker is the deterministic `invariants` gate, not `wiki`.
+
+### Closed
+
+Run closed 2026-06-19.
+
+## 2026-06-19
+
+### Decision
+
 **Surveyed:** PR #1594 (spec 1760, fit-wiki filename admission grammar) at merge gate; prior-session self-block held on instructions budget + invariants temporal refs
 
 **Alternatives:** skip on instructions overage — rejected: pre-existing-red on main, residual is out-of-scope editorial prose across other specs, owner delegated approval and directed merge on green board
