@@ -102,7 +102,6 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | staff-engineer | impl:1220-fit-trace-cli-quality-of-life | design/1220-fit-trace-cli-quality-of-life | 1161 | 2026-06-18 | 2026-06-25 |
 | staff-engineer | impl:1940-recomputation-flip-provenance | spec/1940-recomputation-flip-provenance | 1701 | 2026-06-19 | 2026-06-26 |
 | release-engineer | merge-gate spec 1890 (#1673) | spec/1890-wiki-conflict-marker-detection | 1673 | 2026-06-19 | 2026-06-26 |
-| release-engineer | PR #1764 spec 2010 | feat/2010-shared-workspace-discipline | 1764 | 2026-06-19 | 2026-06-26 |
 
 
 ## Storyboard
