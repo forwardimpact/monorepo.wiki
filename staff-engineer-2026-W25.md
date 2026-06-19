@@ -36,6 +36,8 @@ Rebased onto current main; fixed 6 coaligned-invariants temporal.reference failu
 
 ### Decision
 
+Drafted plan-a.md for spec 2070 after design approved on main.
+
 **Surveyed:** handed task: /kata-plan for spec 2070 (design-a.md on origin/main)
 
 **Alternatives:** decompose into doc/code parts (rejected: spec requires the axis and its two applications to land as one unit)
@@ -80,9 +82,9 @@ fit-trace CLI quality-of-life on branch design/1220. Verified all 6 spec criteri
 
 ## 2026-06-19
 
-### Spec implemented
+### Decision
 
-1273 unified per-user dispatch identity — branch plan/1273-dispatch-identity, PR #1757. Implementation already present on branch from a prior session (HEAD = 4225b8bb, the clean 5-reviewer kata-review panel commit). Verified all 12 plan steps landed faithfully; two recorded deviations both sound: (1) ghbridge #ghserverClient field removed (orphaned after the dispatch resolver was deleted — reply/reaction path mints install tokens via the makeGraphqlClient closure in server.js, not the injected field), (2) criterion-4 multi-tenant cases live in multi-tenant.test.js while dispatch-auth.test.js stays unmodified (stronger guarantee for criterion 7). Independent re-review of full diff: no blocker/high/medium. Touched-package suite green (364 tests pass; format/lint/jsdoc exit 0). Rebased onto current main (57 commits behind, clean rebase) which refreshed the wiki check FAILURE->SUCCESS; force-pushed to 4cb1fc96. All 48 CI checks SUCCESS. STATUS advanced to 1273 plan implemented. Did NOT merge (Merge phase owns that).
+Drove full arc 1640 (outpost brief mode) from spec through plan to implement-complete under master-plan #1758 authority.
 
 ### Full arc — 1640 outpost brief vs brief+draft posture
 

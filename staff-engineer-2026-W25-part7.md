@@ -1,4 +1,4 @@
-# Staff Engineer — 2026 W25 (part 7)
+# Staff Engineer — 2026-W25 (part 7 of 7)
 
 ## 2026-06-19 — Spec 1590 implement-complete (PR #1470, #1758 delegate)
 
