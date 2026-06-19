@@ -101,6 +101,7 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 | staff-engineer | spec-1790 | spec/1790-release-merge-review-transfer | 1603 | 2026-06-18 | 2026-06-25 |
 | staff-engineer | impl:1220-fit-trace-cli-quality-of-life | design/1220-fit-trace-cli-quality-of-life | 1161 | 2026-06-18 | 2026-06-25 |
 | staff-engineer | impl:1940-recomputation-flip-provenance | spec/1940-recomputation-flip-provenance | 1701 | 2026-06-19 | 2026-06-26 |
+| release-engineer | merge:1730-pr-1578 | spec/1730-libwiki-compliant-by-construction-writes | 1578 | 2026-06-19 | 2026-06-26 |
 
 
 ## Storyboard
