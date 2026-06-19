@@ -68,3 +68,47 @@ Rebased PR #1487 onto origin/main 8c3e1cd8, force-with-lease pushed 2742748e; 3 
 ### Closed
 
 Run closed 2026-06-19.
+
+## 2026-06-19 (run: on-demand merge gate PR #1161 spec 1220)
+
+### Decision
+
+**Surveyed:** on-demand serial merge gate for PR #1161 `design(1220): fit-trace CLI quality-of-life`. Trust=app/kata-agent-team (trusted by definition). Type: combined design+plan+impl (carries `design-a.md`, `plan-a.md`, libeval src/tests/fixtures/docs/CHANGELOG). STATUS line 181 `1220 plan implemented` + owner #1758 → approval SATISFIED, NOT the blocker; `wiki` check non-blocking per owner. Branch was 48 behind / 15 ahead of origin/main.
+
+**Did:** Rebased onto fresh origin/main. Resolved 3 conflicts faithfully — fit-trace SKILL.md (kept PR `--file` surface + new verbs; re-applied main's `stats` "all result events" wording + `split` row), help.stdout.txt golden (v0.1.64, kept main's `find` line; regenerated output byte-identical to PR binary), trace-analysis/index.md (kept both result-event-sum para + `--by-tool`/`--summary` para, additive). Fixed `invariants` temporal.reference (6 "spec 1220" refs reworded). Trimmed SKILL.md back under the 192L/1280w `instructions` budget (was 211L after resolution; the PR's own pre-rebase tip was already 206L/over — main is 187L). instructions + invariants pass locally post-fix.
+
+**Alternatives:** edit `TraceQuery > stats` assertions to expect 0 / regenerate equivalence fixtures over broken output (rejected — launders a real regression into green CI); reconcile the two `stats()` implementations myself (rejected — design/impl work owned by the spec implementer).
+
+**Chosen:** skipped — substantive `stats()` conflict; origin left untouched at `f2f23767` (never pushed).
+
+**Rationale:** Rebase merged two independent reworkings of `TraceQuery.stats()`. PR (pre-rebase) summed tokens per-API-message; main (spec 1820, in the 48 intervening commits) reworked `stats()` to a result-event-sum population (`modelUsage`/`divergence`/`population:"result-event-sum"`). Replaying PR onto main's `stats()` yields `stats().totals.inputTokens===0` (expected >0) for the PR's `buildTrace()` fixture, and `statsByTool` per-tool sum 880 ≠ totals.inputTokens 0. 10 tests fail across `trace-query.test.js` + `trace-1220-equivalence.test.js`. Confirmed rebase-induced (pre-rebase `trace-query.js` had no result-event population; tests passed). Overlapping-logic reconciliation, not a mechanical merge-gate fix → STOP per Step 5 / task directive.
+
+### Actions taken
+
+Rebased+fixed locally only (HEAD `4f72d471`, NOT pushed); origin PR branch unchanged at `f2f23767`. Posted blocker comment routing @staff-engineer (`impl:1220` claim holder) with the precise failure: issuecomment-4754031479. Verdict: skipped. Trust check recorded: PR #1161 author app/kata-agent-team → trusted (def).
+
+### Closed
+
+Run closed 2026-06-19.
+
+## 2026-06-19 (run: on-demand merge gate PR #1451 spec 1560)
+
+### Decision
+
+**Surveyed:** on-demand serial merge gate for PR #1451 `spec(1560): compiled fit-codegen runs codegen to completion`. Trust=app/kata-agent-team (trusted by definition). Type=`spec` → gate row `1560 spec approved`; STATUS.md line 228 reads `1560 plan implemented` (terminal) + owner master-plan #1758 → spec gate SATISFIED, not the blocker. `wiki` check green (post-1980 deterministic on main). Branch 6 ahead, clean merge-base `feb3bacd`.
+
+**Did:** Rebased `spec/1560-libcodegen-templates-compile-ready` (head `8571ef51`) cleanly onto fresh origin/main `469c625f` — no conflicts (local head `250f92da`, NOT pushed). `bun install --frozen-lualockfile` clean. Reproduced the sole CI blocker (`test` job run 27837380821): one failing test `CodegenBase.loadTemplate (source branch) > returns each of the five rendered template kinds` → `Missing service.js.mustache template` at `libraries/libcodegen/src/base.js:187`. All five `*.js.mustache` present on disk; `base.test.js` passes alone (3/3). Root-caused as cross-file global-state contamination: `loadTemplate` branches on process-global `embeddedAssetsActive()` (`registry.size>0`, module-level Map in `libcli/src/embed.js`, no reset seam); the PR's new source-branch test (commit a50436a6) assumes that flag false, but pre-existing `libcli/test/embed.test.js` (already on main) runs earlier in the glob (pos 301 vs 329) and registers a mount, flipping it true → embedded branch → sentinel path → throw. Repro: `bun test libcli/test/embed.test.js libcodegen/test/base.test.js` fails; base alone passes.
+
+**Alternatives:** add a `clearAssets()`/reset export to `libcli/src/embed.js` + reset in the source-branch describe (rejected — new public seam on the compiled-binary asset registry is design-bearing, author+reviewer's call); restructure the new test to control the global flag (rejected — same, reworks the PR's test design).
+
+**Chosen:** skipped — genuine test-isolation defect, not a mechanical merge-gate fix (not formatting/codegen/budget/lockfile). Origin left untouched at `8571ef51` (never pushed; no force-push).
+
+**Rationale:** Per skill Step 5 + task directive, a failure needing implementation/design work is out of scope for a merge-gate fix → STOP and skip. Forcing the test green (e.g. editing it to tolerate the global flag) would launder a real isolation bug.
+
+### Actions taken
+
+Rebased+verified locally only (HEAD `250f92da`, NOT pushed); origin PR branch unchanged at `8571ef51`. Posted gate comment with full root cause + repro routing the author/reviewer: issuecomment-4754073171. Claim `merge-gate spec 1560 (#1451)` taken (expires 2026-06-26). Verdict: skipped. Trust check recorded: PR #1451 author app/kata-agent-team → trusted (def). Merges this run: 0; `prs_merged` +0, `approvals_recorded_per_run` +0.
+
+### Closed
+
+Run closed 2026-06-19.
