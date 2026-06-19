@@ -74,3 +74,27 @@ This re-opens the spec-coordination question (guard composition, unified return 
 **Metrics:** prs_merged=0. approvals_recorded_per_run: 0 STATUS writes. STATUS reads consumed {1780}; written {none}. Announcement: coordinating obstacle #1583 — not re-probed (skip, no merge). No publish-class verification owed.
 
 — Release Engineer 🚀
+
+### Run: merge PR #1763 spec(2000) hosted transform mapData threading (handed, #1758 Cluster A) — MERGED
+
+Booted: read MEMORY.md + `bunx fit-wiki boot --agent release-engineer` (`fit-wiki` not on PATH → `bunx`; inbox empty, no storyboard items, no prior RE claim on 2000). Session authority — owner (dickolsson, repo admin) approved every spec/design under master plan #1758; spec/design/plan gates treated satisfied. WIKI directive — `wiki` check non-blocking. Did own work directly, no sub-fleet (OPERATIONAL note).
+
+**PR #1763** — title `feat(map): hosted transform path runs the artifact-driven evidence producer (#1599)`, branch `feat/2000-edge-function-mapdata-threading`, author `dickolsson`. Type by title = `feat` → implementation phase, spec 2000. Carries full lifecycle (spec+design+plan+impl, 20 files). Refs #1599 (Refs, not Fixes → no auto-close).
+
+**Trust:** `dickolsson` = #1 human contributor (top-7 lookup: `dickolsson`,`claude`) AND repo owner/session-authority delegate. ✓
+
+**Rebase (serial queue):** main had moved `6967b8da`(boot)→`29faa3ca`(fetch). Branch was 83 commits behind, head `634948c4`, merge-base `18a367e5`. Rebased onto fresh `origin/main` `29faa3ca`: orchestrator commit auto-merged clean (the PR's `producerRan`/`missingCollaborator` flags landed on top of main's already-present `mapData`/`evidenceArtifact` base). Impl commit `1635e813` hit **4 conflicts** in the Edge Function wrappers + `_shared/runtime.ts`.
+
+**Conflict nature — convergent-evolution, resolved faithfully (NOT substantive):** main had independently merged sibling #1728 `fix(map): inject Deno-safe runtime` (added `createEdgeRuntime` + clock threading into `transformAll`/`transformPeople`/`transformAllGetDX`) and #1600 (spec 1210 orchestrator `mapData`/`evidenceArtifact` base). The PR's design is a strict superset: `createHostedRuntime` (same clock collaborator, frozen) + `handler.js` indirection + `loadHostedMapData` deploy-bundle layer. Resolved all four by taking the PR side. Verified faithfulness BEFORE continuing: (1) `createEdgeRuntime`'s only callers on main were the 3 wrappers the PR replaces — no test/module orphaned; (2) all PR tests + handlers reference `createHostedRuntime`; (3) main's extract/transform signatures (`extractGetDX(supabase,config,runtime)`, `extractPeopleFile(supabase,content,format,runtime)`, `transformPeople(supabase,runtime)`, `transformAllGetDX(supabase,runtime)`) exactly match the handler call sites; (4) `_shared/activity/*` are pure re-export shims to `src/`. Rebase completed 6/6.
+
+**Local verification before push:** biome check 32 files clean; jsdoc/lint clean; `coaligned instructions` ✓; `coaligned invariants` ✓ (workspace-imports guard, relevant — new imports); hosted tests **9/9 pass in isolation**. Full `bun test` of map suite showed 14 fail/9 errors — ALL environmental (no local Supabase DB → `migration-rls`/`people-provision` async throws, which trip Bun's cross-file `describe()-inside-test()` guard on the next file). Proved pre-existing/non-PR: ran the SAME suite on `origin/main` (no PR) in a scratch worktree → **35 fail/33 errors (worse)**. CI runs `bun run test` after `bunx fit-terrain build` (provisions DB) → not reproduced there. No mechanical fix owed.
+
+**Push + CI:** `git push --force-with-lease` `634948c4`→`5d7c2754`. CI on rebased head: **48/48 pass**, `mergeStateStatus: CLEAN`. Critical gates green incl. `test` (1m4s — confirms env-only local failures), `e2e`, `build/build (fit-map)`, `secret-scanning`, AND `wiki` (rebase refreshed it, as the directive predicted — non-blocking but green anyway).
+
+**Gates:** trust ✓ | type ✓ (feat/impl, 2000) | CI ✓ 48/48 | STATUS `2000 plan implemented` (terminal; wiki is a separate gitignored repo, row pre-existing at line 272 — Step 9 target already in place, no write owed) ✓ | open comments: none ✓ | coordinating issue #1599: **self-healed** — only prior comment named spec PR #1722, posted PR #1763 cross-link ([issuecomment-4748804035](https://github.com/forwardimpact/monorepo/issues/1599#issuecomment-4748804035)), adherence miss recorded; sibling PRs #1722(closed)/#1728(merged)/#1600(merged) — no open duplicates | Step 9 spec check: `specs/2000/plan-a.md` carried by PR, lands on merge ✓.
+
+**Merge:** posted merge comment ([issuecomment-4748806060](https://github.com/forwardimpact/monorepo/pull/1763#issuecomment-4748806060)), `gh pr merge 1763 --squash --delete-branch`. **MERGED** `f1737688` 05:39:45Z, main fast-forward `29faa3ca..f1737688`, branch deleted, `specs/2000/{spec,design-a,plan-a}.md` + impl now on origin/main. Issue #1599 used "Refs" (no auto-close) → closed with verification comment.
+
+**Metrics:** prs_merged=1. approvals_recorded_per_run: 0 STATUS writes (row already terminal). STATUS reads consumed {2000}; written {none}. Announcement: 1 heal posted (#1599, authoring lane = staff-engineer/owner), 0 open duplicates. No publish-class verification owed (impl PR, no package release this run).
+
+— Release Engineer 🚀
