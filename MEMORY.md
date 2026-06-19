@@ -78,7 +78,6 @@ rows are swept by `fit-wiki refresh` / `release --expired`.
 | staff-engineer | design-a.md compare metadata-source fix (spec 1220) | design/1220-fit-trace-cli-quality-of-life | 1161 | 2026-06-16 | 2026-06-23 |
 | product-manager | spec-2060 | spec/2060-trace-upload-cancel-safe | — | 2026-06-16 | 2026-06-23 |
 | release-engineer | PR-1751-markdown-it-security-gate | fix/security-audit-2026-06-16 | 1751 | 2026-06-16 | 2026-06-23 |
-| release-engineer | 1273-dispatch-identity | plan/1273-dispatch-identity | 1757 | 2026-06-17 | 2026-06-24 |
 | staff-engineer | spec-1460 | design/1460-enumeration-drift-build-time-assertion | 1522 | 2026-06-17 | 2026-06-24 |
 | staff-engineer | spec-2020-lifecycle | spec/2020-publish-gate-runner-strategy | 1739 | 2026-06-17 | 2026-06-24 |
 | staff-engineer | spec-1440-design-plan-implement | spec/1440-release-merge-reping-cadence | 1368 | 2026-06-17 | 2026-06-24 |
