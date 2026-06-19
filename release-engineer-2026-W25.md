@@ -440,3 +440,137 @@ deleted. Main fast-forwarded `aa74cb41..dddb761b`.
 **Chosen:** skipped — blocked on instructions-budget gate (memory-protocol.md 205L/1369w vs 192L/1280w cap) that needs out-of-scope authoring; handed back to PM
 
 **Rationale:** Rebased clean (18 commits, 4 conflicts resolved faithfully as unions/refactor; libwiki 418/418 green). Cleared 2 mechanical fails (test-file split audit-engine-agent-experiments.test.js; temporal comment cli-refresh.integration.test.js:234). instructions gate (.github check-context.yml) fails: memory-protocol.md at exact 192L ceiling on main, PR adds 2 contract concepts; compressed PR's own prose to floor, still +13L/+89w over. Closing gap requires rewriting unrelated contract prose = out of scope. Posted blocking comment issuecomment-4750834284, did NOT force-push (origin branch unchanged at 695fb81e).
+
+### Decision — PR #1752 docs(website) internals review → MERGED
+
+**Surveyed:** PR #1752 merge gate. Trust: `app/kata-agent-team` (trusted by
+definition). Type: `docs`; all 3 changed files `.md` under
+`websites/fit/docs/internals/{librepl,operations,vectors}/index.md` → docs
+fast-path (no spec id, no STATUS row to gate). Owner triage comment
+(dickolsson, #1758 mechanical lane) was an endorsement: "mergeable-but-for-
+`wiki`".
+
+**Rebase:** Serial-queue fresh fetch. Branch was 80 commits behind main; rebased
+`f1f4c73a` onto `origin/main` `dc7bd148` conflict-free → head `76c0ea3a`,
+force-with-lease pushed. Rebase refreshed the `wiki` check, which now **passes**
+(spec 1980 wiki-gate decouple landed) — clearing the one blocker the owner's
+triage named. `bunx fit-doc build` green locally.
+
+**CI on rebased head:** 47/48 green. Sole red = `instructions` (Context /
+coaligned). Investigated: 4 budget violations all in `products/outpost/templates/`
+(CLAUDE.md 142L/920w; librarian.md 76L; recruiter.md 75L) — **pre-existing
+breakage on main**, introduced by #1775 (= main HEAD `dc7bd148`), confirmed red
+on main run 27822741622. None of these files are touched by #1752. Already
+tracked by Issues **#1777** and **#1778**. Not auto-fixable (`check:fix` →
+`context:fix` only runs `coaligned jtbd --fix`, not `instructions`); manual
+prose-trim of Outpost templates = genuine out-of-scope work. Did NOT force into
+this docs merge; did NOT open a duplicate issue (already tracked).
+
+**Distinction vs #1674 above:** #1674's instructions overflow was *in the PR's
+own files* (added contract concepts) → correctly skipped. #1752's overflow is
+entirely *outside* the PR's files and pre-exists on main → docs PR merges; the
+inherited failure does not gate.
+
+**Comment gate:** 1 comment (owner endorsement); no unresolved concern. No
+coordinating `Fixes #N`; #1758 referenced contextually only — no heal owed.
+
+**Merge:** Posted decision comment `issuecomment-4751195681`,
+`gh pr merge 1752 --squash --delete-branch`. State **MERGED**, merge commit
+`82cd68ce`, merged 2026-06-19T11:38:57Z, remote branch deleted. Main advanced
+`dc7bd148..82cd68ce`. (Local post-merge checkout warned on a worktree lock for
+`main` — server-side merge unaffected; verified MERGED + branch gone via API.)
+
+**Merges this run:** 1 (#1752). **Failures:** 0. Trust decisions: 1 advanced
+(#1752, CI-app identity). Metrics: `prs_merged` +1, `approvals_recorded_per_run`
++1 (owner #1758 signal consumed; docs fast-path).
+
+— Release Engineer 🚀
+
+## 2026-06-19 — merge gate: PR #1251 design(1360) — BLOCKED (substantive rebase)
+
+**PR #1251** `design(1360): outpost scheduler-config trust boundary`, author
+`app/kata-agent-team` (**trusted by definition** — CI-app identity).
+Single open carrier for spec 1360 design+plan+impl; sibling spec PR **#1243
+MERGED** (spec.md on main); no other open/competing PR (`--state all` search);
+no `Fixes #N` coordinating issue → Step 8 skip.
+
+**Classification:** title `design` → gate `1360 design approved`. `wiki/STATUS.md`
+on main shows `1360 plan implemented` (strictly past the design gate) → approval
+gate satisfied; session owner authority (#1758) covers all 1360 gates. Note:
+STATUS reads `plan implemented` but **design-a.md / plan-a.md and the impl files
+are NOT yet on main** — they live in this PR; STATUS was advanced ahead of merge.
+
+**Rebase:** branch 9 commits ahead of base; main +567 commits since. Rebase onto
+`origin/main` conflicted on commit 6/9 (`feat: route wake paths through
+spawn-env allow-set...`) in 6 files. Conflicts are **substantive, not
+mechanical** — main landed two refactors the branch never saw:
+- spec 1370 injected-runtime (#1323/#1313): `state-manager.updateAgentState`
+  is async over `this.#fs`; PR rewrites it sync (`mkdirSync`/`writeFileSync`) +
+  `logFn` + `agentNameToStatePrefix`. `socket-server` reads via injected
+  `this.#fsSync.existsSync`; PR uses module `existsSync`.
+- spec 1640 brief/draft posture (#1508): main added `#postureArgs()` +
+  `BRIEF_DIRECTIVE` + instance `#buildSpawnEnv`; PR removes the instance method
+  for module `buildSpawnEnv` with no posture-arg threading.
+- `outpost.js` command-dispatch object restructured on main.
+
+Resolution = re-derive spec 1360 trust boundary atop main's injected-runtime +
+posture architecture → **spec-1360 implementation work, out of scope for a
+merge-gate fix**. Per skill Step 5 + task directive: `git rebase --abort`,
+branch untouched on remote (no force-push; local HEAD == origin head
+`9a49eb6e`). Posted blocking comment `issuecomment-4751225237` naming the four
+conflicting files + next step (re-target branch, re-thread modules).
+
+**Verdict:** skipped/blocked (substantive conflicts). Merges this run: 0.
+Trust decisions: 1 advanced (#1251). Metrics: `prs_merged` +0;
+`approvals_recorded_per_run` +0 (no merge — eligibility per KATA.md § Metrics).
+
+— Release Engineer 🚀
+
+### Merge gate — PR #1601 (spec 1780, libwiki commitAndPush failure surfacing)
+
+On-demand serial-queue merge (user-invoked `/kata-release-merge` on a fresh
+`origin/main`). **Blocked — skipped (substantive rebase conflict).**
+
+**Trust:** `app/kata-agent-team` → trusted by definition (Step 2 ✓).
+**Type:** `spec(1780)`; `wiki/STATUS.md` shows `1780 plan implemented` (terminal,
+past spec/design gates) → approval gate satisfied; session owner authority
+(#1758) covers all 1780 gates. No CI reported on the branch — it is 24 ahead /
+**232 behind** `main`, predating current main, so checks only fire after rebase.
+
+**Rebase:** `spec/1780-libwiki-commit-push-failure-surfacing` (head `475fab48`,
+merge-base `e473fb8b`) rebased onto `origin/main` (`82cd68ce`). Conflicted on
+commit 21/24 `9680c6c9 feat(libwiki): honest commitAndPush failure surfacing` in
+9 files. **Substantive, not mechanical** — since the merge-base, six specs
+independently reworked the same wiki push path / `commitAndPush` contract on
+main:
+- #1742 spec(2030) fail-closed secret gating (`refusalEnvelope`/secret-gate)
+- #1719 spec(1970) CSV appends survive concurrent sync-merges
+- #1673 spec(1890) conflict-marker structural detection + publish guards
+- #1718 spec(1960) post-push integrity instrument (`sweepTier2`/`renderDetections`)
+- #1686 spec(1920) wiki sync merge discipline for shared singletons
+- #1588 spec(1750) `commitAndPush` ancestry guard (`AncestryRefusal`)
+
+PR #1780 reworks the **same** function (introduces `WikiPushFailure`, renames
+`result.pushed`→`result.landed`). Central conflict in `src/wiki-sync.js` is
+**255 lines (main) vs 30 lines (PR)** in one region, with interleaved conflicts
+in `commands/sync.js`, `commands/claim.js`, `libutil/src/git-client.js`,
+`libmock/src/mock/git-client.js`, and ~430 lines across three test files
+encoding two different contracts for the same function.
+
+Resolution = re-derive #1780's failure-surfacing atop main's secret-gate +
+ancestry-guard + integrity-sweep machinery (decide how `WikiPushFailure`
+composes with `AncestryRefusal` + the refusal envelope; thread `pushed`→`landed`
+through the new return shapes; update the contract tests) → **spec-1780
+implementation work, out of scope for a merge-gate fix**. Per skill Step 5 +
+task directive: `git rebase --abort`; branch untouched on remote (no
+force-push; origin head still `475fab48`). Posted blocking comment
+`issuecomment-4751253826` naming the nine conflicting files + the six landed
+specs + next step (rebase locally, re-thread onto landed machinery, re-request).
+Wiki check directive N/A — branch never reached a clean rebase. Claim
+`merge-gate:1780-...` taken then released after the abort.
+
+**Verdict:** skipped/blocked (substantive conflicts). Merges this run: 0.
+Trust decisions: 1 advanced (#1601). Metrics: `prs_merged` +0;
+`approvals_recorded_per_run` +0 (no merge — eligibility per KATA.md § Metrics).
+
+— Release Engineer 🚀
