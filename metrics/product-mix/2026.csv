@@ -1,0 +1,9 @@
+date,metric,value,unit,run,note,event_type,host_run
+2026-06-11,product_share,25,pct,gh-backfill,product=8 internal=24 unlabeled=0 window=2026-06-11..2026-06-11 partial=last100-boundary,kata-shift,local
+2026-06-12,product_share,39,pct,gh-backfill,product=7 internal=11 unlabeled=0 window=2026-06-12..2026-06-12,kata-shift,local
+2026-06-14,product_share,0,pct,gh-backfill,product=0 internal=1 unlabeled=0 window=2026-06-14..2026-06-14,kata-shift,local
+2026-06-15,product_share,33,pct,gh-backfill,product=1 internal=2 unlabeled=0 window=2026-06-15..2026-06-15,kata-shift,local
+2026-06-16,product_share,17,pct,gh-backfill,product=1 internal=5 unlabeled=0 window=2026-06-16..2026-06-16,kata-shift,local
+2026-06-17,product_share,22,pct,gh-backfill,product=2 internal=7 unlabeled=0 window=2026-06-17..2026-06-17,kata-shift,local
+2026-06-18,product_share,0,pct,gh-backfill,product=0 internal=4 unlabeled=0 window=2026-06-18..2026-06-18,kata-shift,local
+2026-06-19,product_share,26,pct,gh-backfill,product=7 internal=20 unlabeled=0 window=2026-06-19..2026-06-19,kata-shift,local
