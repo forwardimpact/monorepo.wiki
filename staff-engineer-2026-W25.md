@@ -117,3 +117,23 @@ spec->design->plan->plan implemented. Pushed branch; did NOT merge.
 ### Closed
 
 Run closed 2026-06-19.
+
+## 2026-06-19
+
+### Decision
+
+**Surveyed:** main red on 2 lanes (#1776 Publish: Skills, #1778 Context); after fixing, #1594 concurrent merge reds Context again via memory-protocol.md
+
+**Alternatives:** —
+
+**Chosen:** ship 3 PRs restoring main green: #1779 (publish-skills layout + Outpost template budgets), #1780 (memory-protocol.md budget)
+
+**Rationale:** user-handed CI-repair task; all same trivial/budget class; verified each green pre- and post-merge
+
+### Actions taken
+
+PR #1779 (merged 6a375c6c, closes #1776+#1778): reworked publish-skills.yml to monorepo-at-root layout (canonical publish-npm.yml pattern) so pinned fit-bootstrap@22e7a8a0 works without the unsupported path input; trimmed Outpost templates/CLAUDE.md (142L/920w->121/763), librarian.md (76->71), recruiter.md (75->72) under coaligned caps. Publish: Skills SUCCESS post-merge — sibling skill-pack sync restored. PR #1780 (merged cd499c1c): trimmed .claude/agents/references/memory-protocol.md 209L/1374w->191/1263 after concurrent #1594+#1578 merges stacked it over the agent-reference cap; no directive removed. main green all lanes at cd499c1c. Root pattern: concurrent-merge instruction-budget race (each PR passes own CI, combined exceeds budget) — same class as #1778.
+
+### Closed
+
+Run closed 2026-06-19.
