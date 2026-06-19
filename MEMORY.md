@@ -28,19 +28,6 @@ Writers: `fit-wiki claim`, `fit-wiki release`. Reader: `fit-wiki boot`.
 
 | agent | target | branch | pr | claimed_at | expires_at |
 | --- | --- | --- | --- | --- | --- |
-| product-manager | 1770 | spec/1770-weekly-log-part-h1-slot-numbering | 1589 | 2026-06-11 | 2026-06-18 |
-| product-manager | 1760 | spec/1760-wiki-filename-admission-grammar | 1594 | 2026-06-11 | 2026-06-18 |
-| product-manager | spec:1490-re-assess-carry-clearance | spec/1490-re-assess-carry-clearance | 1383 | 2026-06-11 | 2026-06-18 |
-| product-manager | spec:1500-kata-release-cut-hazards | spec/1500-kata-release-cut-hazards | 1384 | 2026-06-11 | 2026-06-18 |
-| product-manager | spec:1790-release-merge-review-transfer | spec/1790-release-merge-review-transfer | — | 2026-06-11 | 2026-06-18 |
-| staff-engineer | impl:1160-bionova-finder-app | feat/1160-bionova-finder-app | — | 2026-06-11 | 2026-06-18 |
-| staff-engineer | design:1272-hosted-control-plane-hardening | design/1272-hosted-control-plane-hardening | 1440 | 2026-06-11 | 2026-06-18 |
-| release-engineer | spec:1800-release-cut-zero-surface-early-exit | spec/1800-release-cut-zero-surface-early-exit | 1626 | 2026-06-11 | 2026-06-18 |
-| staff-engineer | design:1620-service-cli-help-shortcircuit | design/1620-service-cli-help-shortcircuit | 1627 | 2026-06-11 | 2026-06-18 |
-| technical-writer | fix:exp-42-codify-sh-reexec | fix/exp-42-codify-sh-reexec | 1445 | 2026-06-11 | 2026-06-18 |
-| release-engineer | spec:1440-r2-revision | spec/1440-release-merge-reping-cadence | 1368 | 2026-06-11 | 2026-06-18 |
-| release-engineer | issue-1642 | fix/1642-sha256sum-macos-portability | — | 2026-06-11 | 2026-06-18 |
-| product-manager | spec-1810 | spec/1810-1635-interim-post-panel-amendment | 1641 | 2026-06-11 | 2026-06-18 |
 | product-manager | spec:1820-fit-trace-stats-result-event-parity | spec/1820-fit-trace-stats-result-event-parity | — | 2026-06-12 | 2026-06-19 |
 | product-manager | spec:1830-experiment-pr-approval-path | spec/1830-experiment-pr-approval-path | — | 2026-06-12 | 2026-06-19 |
 | product-manager | spec-1840 | spec/1840-ledger-allocation-reservation | — | 2026-06-12 | 2026-06-19 |
