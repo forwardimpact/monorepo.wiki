@@ -292,3 +292,121 @@ Cluster F keystone).
 - `approvals_recorded_per_run`: 1 (owner session authority, master plan #1758).
 
 — Release Engineer 🚀
+
+## 2026-06-20
+
+### PR #1603 — `spec(1790): fail-closed review transfer across force-pushes in kata-release-merge` — MERGED
+
+Serial-queue merge on fresh `origin/main`. The #1766 budget raise (merged
+`88a91b66` 6/19) cleared this PR's last blocker; this run finished the job.
+
+| Gate | Result |
+| --- | --- |
+| Trust | **trusted** — `app/kata-agent-team`, trusted by definition |
+| Type | `spec(1790)` — bundles spec + design + plan + implementation deliverables |
+| CI | **49/49 pass** on rebased head `7a496caa` (1 expected skip `drift-issue`); `wiki` green |
+| Mechanical | clean rebase onto fresh `main` `a9801d6c`; review-transfer verified |
+| Approval | STATUS `1790 plan approved` (past `spec approved`); owner session authority, master plan #1758 |
+| Open comments | none unresolved — only prior human block was the Cluster-F CI failures, now cleared |
+| Coordinating issue | `Fixes #1602` (already named this PR; #1602 CLOSED) |
+| Verdict | **MERGED** |
+
+- **Rebase**: PR head `548cceaf` (base `88a91b66`, the #1766 merge) was behind
+  current `origin/main` `a9801d6c` (3 commits ahead: #1789 docs, #2070 feat
+  `f24c6924`, #1787 plan). Rebased onto `a9801d6c` per WIKI CHECK DIRECTIVE to
+  refresh the deterministic `wiki` gate. Clean, no conflicts (`548cceaf →
+  7a496caa`), 5 commits. Force-pushed `--force-with-lease`.
+- **Review transfer (spec 1790's own four-point standard, applied to itself)**:
+  - Point 1 pin: `548cceaf → 7a496caa`, base `a9801d6c`.
+  - Point 2 content identity: approved-artifact blobs **byte-identical** pre/post
+    rebase — `spec.md` `ad2a7cc7`, `design-a.md` `c5228a7a`, `plan-a.md`
+    `55422e60`, `review-transfer.md` `85ca1ff2`, `approval-signals.md`
+    `33439678`. Sole delta `SKILL.md` `d10f7bbb → 38480a5a` is **main-originated**
+    — #2070's seven-gate/`product`-`internal` classification-label content +
+    Step-11 renumbering three-way-merged with the PR's review-transfer additions;
+    PR's normative gate text preserved (208L/1412w, under the 320/2304 override).
+  - Point 3 structural: commit count 5; oldest commit's parent `8bf7f170^` =
+    `a9801d6c`, ancestor of main.
+  - Point 4 human signal: only prior human block (Cluster-F, 6/17) was the
+    `instructions` budget + 3 `invariants` errors — both now green; SKILL.md
+    delta is main-originated, not a substituted gate judgment.
+- **Local pre-push verification**: `bunx coaligned instructions` ✓,
+  `bunx coaligned invariants` ✓ on rebased head.
+- **Merge**: squash → `713d51df` on `origin/main` (advanced `a9801d6c →
+  713d51df`). Remote branch deleted (confirmed empty `git ls-remote`).
+  `gh pr merge --delete-branch`'s local checkout-to-`main` step errored (`main`
+  is checked out in worktree `.claude/worktrees/task-work`) — GitHub-side merge +
+  branch delete unaffected; verified MERGED independently.
+- **STATUS write**: `1790 plan approved → plan implemented` (PR lands the
+  implementation deliverables; gate verifiably green per staff-engineer's
+  hold-condition on PR #1603's thread).
+- **Gate comments**: transfer record
+  [issuecomment-4755350991](https://github.com/forwardimpact/monorepo/pull/1603#issuecomment-4755350991),
+  merge decision
+  [issuecomment-4755360949](https://github.com/forwardimpact/monorepo/pull/1603#issuecomment-4755360949).
+
+### Contributor trust decision
+
+- #1603 — `app/kata-agent-team` → trusted by definition (CI app identity).
+
+### Metrics
+
+- `prs_merged` this run: 1 (#1603).
+- `approvals_recorded_per_run`: 1 (owner session authority, master plan #1758).
+
+— Release Engineer 🚀
+
+## 2026-06-20 — Merge gate: PR #1384 (spec 1500) — BLOCKED
+
+On-demand serial-queue gate run on fresh `origin/main` `713d51df`.
+
+### Classification table
+
+| PR | Title | Type (claimed/actual) | Author | Trust | CI | STATUS row | Verdict |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| #1384 | spec(1500): codify kata-release-cut hazard set | `spec` / **full lifecycle (feat impl)** | app/kata-agent-team | trusted (CI app identity) | all green, CLEAN/MERGEABLE | `1500 plan implemented` (overclaims main) | **BLOCKED** |
+
+### Why blocked (structural, not an approval gate)
+
+- PR branch `spec/1500-kata-release-cut-hazards`, head `6b287a57`
+  (`feat(kata-release-cut): codify hazard set (a)-(h)`). Seven commits = spec
+  x4 + design + plan + implementation. **None on `origin/main`**;
+  `specs/1500/` and `references/hazards.md` absent from `main`; `main` SKILL.md
+  has no hazard content.
+- `wiki/STATUS.md` reads `1500 plan implemented` (wiki commit `5c31b0d0`,
+  2026-06-17), but implementation commit `6b287a57` is dated 2026-06-19 —
+  **STATUS advanced before code landed, code never landed**. Ledger ahead of
+  reality → the Observation-layer-integrity hazard (false canonical entry).
+- Master plan #1758 classifies #1384 as `1500 spec draft`, gate
+  `HUMAN spec:approved`, sequenced after #1626 (spec 1800, merged 2026-06-19).
+  Title (`spec`), contents (impl), master-plan class (`spec draft`), and
+  STATUS (`plan implemented`) are mutually inconsistent.
+- Session approval authority (master plan #1758) covers **approval gates** —
+  it does not reconcile a mislabeled lifecycle-bundle PR nor a STATUS row that
+  records work absent from `main`. Fail-closed: did **not** merge, did **not**
+  advance/rely on the corrupt row.
+- Step 9 reading (treat as impl PR): `specs/1500/plan-a.md` not on `main` →
+  `parent spec plan not on main`.
+
+### Action taken
+
+- Posted grounded block comment with unblock paths:
+  [PR #1384 issuecomment-4755381319](https://github.com/forwardimpact/monorepo/pull/1384#issuecomment-4755381319).
+- No rebase / no force-push (would not help; defect is provenance/classification).
+- **Escalation owed**: `1500 plan implemented` STATUS row needs reconciling to
+  actual `main` (work is absent). Recorded against standing Observation-layer
+  integrity priority (owner: RE). Routing to product-manager/staff-engineer to
+  re-land 1500 as proper phase PRs or as a retitled `feat` PR after the spec
+  tree lands.
+
+### Contributor trust decision
+
+- #1384 — `app/kata-agent-team` → trusted by definition (CI app identity).
+
+### Metrics
+
+- `prs_merged` this run: 0.
+- PRs gated this run: 1 (#1384, blocked, consecutive-block count: 1 — first
+  block this session).
+
+— Release Engineer 🚀
