@@ -10,6 +10,53 @@ Last reviewed: 2026-06-19
 
 ## Processed
 
+### 2026-06-19 wave — KB restructure for shared-filesystem distribution
+
+One changelog entry (renamed + modified). Incorporated in full across template +
+CLI + canonical skill + product docs:
+
+- **KB restructure (incorporated):** `knowledge/`→`Knowledge/`, `drafts/`→
+  `Drafts/`, and `knowledge/Briefings/` promoted to a root personal `Briefings/`;
+  explicit personal-root vs. shared-`Knowledge/` model (only `Knowledge/` is
+  shared over a synced filesystem; KBs are no longer Git repos). General
+  improvement — applies to all installations.
+  - **Template (~250 `knowledge/` + ~29 `drafts/` refs):** ordered sed across all
+    six agents and ~30 skill files (incl. draft-emails `.mjs` scripts'
+    `Drafts/handled`/`Drafts/ignored`) under `templates/.claude/`. Order matters:
+    `knowledge/Briefings`→`Briefings` **before** `knowledge/`→`Knowledge/`.
+  - **Template CLAUDE.md:** rewrote intro + "Workspace Layout" → "Workspace Layout
+    & Sharing" (new tree, personal/shared model, not-Git note, `fit-outpost` CLI
+    installs/updates); chief-of-staff briefings → root `Briefings/`; cache section
+    "notes, drafts, and briefings". Kept template's entity set (Candidates/
+    Priorities/ Conditions/ Roles/) — did **not** adopt downstream's installation-
+    specific `Prospects/`/`Onboarding/`.
+  - **Seed dir:** `git mv templates/knowledge/Briefings/.gitkeep` → root
+    `templates/Briefings/.gitkeep`.
+  - **CLI:** `kb-manager.js` init now scaffolds `Knowledge/{People,Organizations,
+    Projects,Topics}` + root `Briefings`; `socket-server.js` `#resolveBriefingFile`
+    reads `<kb>/Briefings`; strengthened kb-manager init test to assert new dirs.
+  - **Canonical `fit-outpost/SKILL.md`:** Knowledge Base Initialization section
+    describes the scaffolded `Knowledge/` graph + personal `Briefings/`; fixed the
+    stale `drafts/` entry in the cache diagram (drafts are KB content, added
+    `teams_chat/`).
+  - **Consistency (Step 5), beyond the three named surfaces:** the published guides
+    `websites/fit/docs/products/knowledge-systems/{index,meeting-prep}/index.md`
+    documented the old `knowledge/` layout and would have contradicted the new
+    CLI — renamed and rewrote the workspace tree. While there, dropped the stale
+    `USER.md` line from the tree (removed from the template in the 2026-06-17
+    identity wave; docs were never updated). **Note:** these docs carry broader
+    drift from prior waves; a full kata-documentation pass is still warranted.
+
+Verification: 98 outpost tests pass (incl. new init-structure assertions), biome
+clean, invariants pass, `fit-doc build --src=websites/fit` clean, no residual
+lowercase `knowledge/`/`drafts/` KB-path refs.
+
+**Deferred:** the changelog's separate `upstream-instructions` Git-dependency-drop
+entry (change detection from session memory instead of `git log`). It is part of
+the same synced-filesystem move but concerns the downstream skill's own procedure;
+the template's `upstream-instructions` skill is a different surface and was not in
+scope for this task. Re-evaluate next sync.
+
 ### 2026-06-19 wave — drop Goals entity + Priorities awareness in all agents
 
 Three changelog entries (two dated 2026-06-19, one 2026-06-18). Incorporated two,
