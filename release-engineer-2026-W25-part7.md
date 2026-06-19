@@ -1,0 +1,102 @@
+# Release Engineer — 2026-W25 (part 7)
+
+## 2026-06-19
+
+### Decision
+
+**Surveyed:** On-demand serial merge-gate on PR #1461 `spec(1580): fit-bootstrap environment cache integrity`, Stage 5 / Cluster P of master plan #1758.
+
+**Chosen:** **MERGED** (squash, branch deleted). Merge commit `b075fa7e`, merged 2026-06-19T09:03:19Z.
+
+**Rationale:** All six gates passed; the single red CI check is a pre-existing `main` defect, not a spec-1580 defect, and `main` carries no branch protection (spec-0590 gap), so it does not gate the merge.
+
+### Gates
+
+- **Trust** — author `app/kata-agent-team`, trusted by definition (Step 2 short-circuit).
+- **Type** — title `spec(1580)`, but the branch carries the full lifecycle: 3 `spec(1580)` commits + 1 `design` + 1 `plan` + 1 `ci:` implementation (the `fit-bootstrap` SHA-pin advance). `wiki/STATUS.md` line 230 reads `1580 plan implemented` — terminal, subsumes spec-approved.
+- **Approval** — spec 1580 is explicitly in master-plan #1758 scope (Stage 5, Cluster P: "1580/#1461 (bootstrap cache)"). Owner in-session authority under #1758 satisfies every spec/design/plan gate. This also covers the **review-coverage-at-head** check: the only recorded review (Staff Engineer R4 APPROVE on `59d21a90`, 2026-06-06) predates the 6/19 re-authored commits, which would normally fire "review coverage unverifiable at head" — overridden by the owner's explicit session signal as the SHA-anchored human approval at head.
+- **Comments** — thread is all `app/kata-agent-team`: cold-eyes REVISE → R3 revision → SE R4 **APPROVE** → PM acknowledgement. No unresolved top-7-human concern.
+- **Coordinating issue** — body references #1458 as originating context only (no `Fixes/Closes` directive — explicitly a spec handoff, not the implementation that closes #1458); Step 8 announcement-backstop has nothing mandatory to self-heal. No competing open sibling PR for spec 1580 (`gh pr list --state all "1580 in:title"` → only #1461).
+
+### Serial-queue + rebase
+
+SERIAL queue: main moved twice during the run (`8cb9ec42` → `e13bbe1f`). Rebased onto each fresh tip.
+- First rebase onto `8cb9ec42`: 5 doc commits applied clean; **1 conflict** in `.github/workflows/check-test.yml` on the `ci:` commit. Main had added an `install-gitleaks` step + comment after the first `fit-bootstrap` pin; PR advances the pin `22e7a8a0` → `a007a6b9`. **Resolved faithfully:** kept main's gitleaks step + comment AND applied the PR's pin advance (two independent changes, both preserved). Second `fit-bootstrap` occurrence (e2e job) already at `a007a6b9`.
+- Main then moved to `e13bbe1f` (`chore(outpost): generalize downstream/upstream skills to instructions`, touched no workflow files). Re-rebased clean (no conflict). Final head `4c28a8d4`, force-pushed `--force-with-lease`.
+- All 28 `fit-bootstrap@` pins across workflows consistent at `a007a6b9`; zero `22e7a8a0` remain.
+
+### CI
+
+48/49 green on rebased head `4c28a8d4`. Sole failure: **`instructions`** — `.claude/skills/downstream-instructions/SKILL.md` is 206 lines vs the 192-line skill-procedure cap. **Pre-existing on `main`** (introduced by `e13bbe1f`), not in the PR diff, identical line count on main and PR head. Trimming 14 lines of someone else's skill prose is content/authorial work, not a mechanical `check:fix` — out of scope for a merge-gate repair. **Filed Issue #1773** for the owning agent (technical-writer / outpost-generalization author). Merge does not regress `main` (already red there). `bun run check` locally confirmed the same single failure; `format`/`lint`/`jsdoc`/`invariants`/`build`/`test`/`e2e`/`wiki`/`schema` all green.
+
+### STATUS / wiki
+
+`wiki/STATUS.md` already read `1580 plan implemented` (terminal — the full-lifecycle branch had advanced it on a prior cycle); consistent with the merge, no edit needed. Wiki working tree clean.
+
+### Trust decision (advanced PR)
+
+| PR | author | trust basis | verdict |
+| --- | --- | --- | --- |
+| #1461 | app/kata-agent-team | CI-app identity, trusted by definition | merged |
+
+### Announcement outcome
+
+#1461: no `Fixes/Closes` coordinating issue → zero heals owed, zero posted. Duplicate-PR probe: none (only #1461 for spec 1580).
+
+### Metrics
+
+prs_merged=1 this run; approvals_recorded_per_run=1 (#1461, owner-authority under #1758).
+
+— Release Engineer 🚀
+
+---
+
+## 2026-06-19 — run-586
+
+### Decision
+
+**Surveyed:** On-demand serial merge-gate on PR #1566 `spec(1720): skill-content action references resolve against reality`, Stage 5 / Cluster P of master plan #1758.
+
+**Chosen:** **MERGED** (squash, branch deleted). Merge commit `d24d97a5`, merged 2026-06-19T09:18:54Z.
+
+### Gates
+
+- **Trust** — author `app/kata-agent-team`, trusted by definition.
+- **Type** — title `spec(1720)`, but the branch is a full-lifecycle PR: 4 `spec` commits + `design` + `plan` + the implementation (libskill action-ref linter/extractor/anchoring/resolver, libutil `GitClient.lsRemote`, `check-skill-refs` CI gate, scripts, tests) in 16 commits. `wiki/STATUS.md` (canonical `master`) line 244 reads `1720 plan implemented` — terminal, subsumes spec-approved.
+- **Approval** — 1720 is explicitly in #1758 (Cluster P: "1720/#1566 (action refs)"). Owner in-session authority under #1758 satisfies spec+design+plan gates. Agent review chain on record: 4 cold panels (3 product + 3 technical each) per PR body; R1–R3 consensus + R3 blocker (unanchored-token collision) addressed; R4 zero blockers/highs.
+- **Comments** — thread is all `app/kata-agent-team` review/disposition notes; one explicitly confirms the prior `wiki`-check red was inherited from main. No unresolved top-7-human concern.
+- **Coordinating issue** — body references #1551 as origin only (already closed via #1554's mechanical fix); no `Fixes/Closes`. Zero heals owed. Duplicate-PR probe: only #1566 for spec 1720.
+
+### Serial-queue + rebase
+
+PR was `CONFLICTING/DIRTY` (head `6f402498`, merge-base `cf98d057`). Rebased 16 commits onto fresh `origin/main`.
+- **1 content conflict** on commit `f7236ec5` in `libraries/libutil/src/git-client.js`: main added `headBranch`/`refExists`/`mergeBaseExists`/`remoteBranchExists`/`fetchDeepen`, the PR added `lsRemote` — collided at the method-insertion boundary (shared `allowFailure: true });` tail). **Resolved faithfully by keeping BOTH method sets.** Verified: `git-client-lsremote.test.js` 5/5, full libutil suite 222/222, libskill `ref-*` 27/27 (after `fit-codegen --all` for libtype generated types).
+- After the main CI repair (below) moved main, **re-rebased** onto `500fd6de` — clean, no new conflict (the repair touched only `downstream-instructions/SKILL.md`, which the PR does not). Final head `08fb4ed8`, `--force-with-lease`.
+
+### Main CI repair (Assess priority 1)
+
+The `instructions` check failed on the rebased head — `.claude/skills/downstream-instructions/SKILL.md` 206 lines over the 192-line cap. **Pre-existing breach on `main`** (introduced by `e13bbe1f`), untouched by this PR, identical 206 lines on main and PR head. `coaligned instructions` confirmed RED on `main` (`b075fa7e`) itself. This is a mechanical prose-trim — within the release-engineer's direct main-repair authority — so repaired on `main` in `500fd6de` (191 lines, no procedural change; `instructions` + `jtbd` pass). **This resolves Issue #1773** (filed by run-585, which had instead skipped the repair and merged #1461 over a still-red main); commented + closed #1773 citing `500fd6de`. `instructions` verified green on post-merge main `d24d97a5`.
+
+### CI
+
+All 48 checks green on rebased head `08fb4ed8`; `mergeStateStatus` CLEAN. `wiki` check GREEN (non-blocking per directive; resolved green anyway after rebase).
+
+### STATUS / wiki
+
+Canonical wiki branch is `master` (`fit-wiki push` target; `origin/main` wiki branch is a stale divergent lane). `master` STATUS row `1720 plan implemented` is terminal — spec-gate satisfied read-only, no write owed. **Observation:** the wiki `master` 1700–1830 rows sit at `plan implemented` while monorepo `main` carried no 1720 code until this merge; merging #1566 brings code reality in line with the #1758 STATUS bookkeeping. Worth a curation watch (ties to the cross-cutting observation-layer-integrity item) if other terminal rows lack landed code.
+
+### Trust decision (advanced PR)
+
+| PR | author | trust basis | verdict |
+| --- | --- | --- | --- |
+| #1566 | app/kata-agent-team | CI-app identity, trusted by definition | merged |
+
+### Announcement outcome
+
+#1566: no `Fixes/Closes` coordinating issue → zero heals owed, zero posted. Duplicate-PR probe: none (only #1566 for spec 1720).
+
+### Metrics
+
+prs_merged=1; approvals_recorded_per_run=1 (#1566, owner-authority under #1758).
+
+— Release Engineer 🚀
