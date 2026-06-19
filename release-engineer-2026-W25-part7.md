@@ -169,3 +169,72 @@ spec PR landing).
 prs_merged=1; approvals_recorded_per_run=1 (#1331, owner-authority under #1758).
 
 — Release Engineer 🚀
+
+## 2026-06-19 — PR #1739 spec(2020) merge-gate
+
+### Decision
+
+**Surveyed:** On-demand serial merge-gate on PR #1739
+`spec(2020): settle test-runner strategy — node --test on the publish gate,
+bun for local/PR`, master plan #1758. Author `app/kata-agent-team` (trusted by
+definition). Title prefix `spec` → spec phase.
+
+**Chosen:** **SKIPPED** (not mergeable as-is). Rebased clean; blocked on the
+`gate` check — a cross-spec policy conflict, not a mechanical merge-gate fix.
+
+### Gates
+
+- **Trust** — `app/kata-agent-team`, Step 2 short-circuit. PASS.
+- **Approval** — spec 2020 is under master plan #1758; owner gave explicit
+  in-session `spec:approved`/`design:approved` for every #1758 spec. STATUS row
+  `2020 plan implemented` (further than the `spec approved` gate). PASS.
+- **Comment** — thread is only kata-agent-team review history (PM/SecE/TW/RE
+  panel); no unresolved trusted-human concern. PASS.
+- **wiki** check — GREEN (deterministic `wiki:rules` post spec-1980 decouple);
+  non-blocking per owner directive regardless. N/A.
+- **CI / gate** — **FAIL.** See below.
+
+### Rebase
+
+`f858f02c` → onto fresh `origin/main` `49ee1342` → new head `5c155219`, 18
+commits, conflict-free (0 behind). `bun run format` clean.
+Force-pushed with `--force-with-lease`. STATUS.md lives in the wiki repo (not
+the branch), so there was no in-branch STATUS row conflict to re-apply.
+
+### Why skipped — cross-spec conflict
+
+`gate` fails on this spec's own re-divergence guard
+`scripts/check-bun-test-imports.mjs`: 15 `bun:test` import statements found,
+**all in `tests/bun-test-imports.test.js`** — a file **not in #1739's diff**.
+That file arrived on main via the immediately-preceding merge I landed earlier
+today: `spec(1410): allowlist bun:test universal-subset outside libpack
+(#1331)` (commit `49ee1342`, current main tip). It is 1410's regression test
+and intentionally imports `{ describe, test } from "bun:test"` (line 11) plus
+14 string-literal fixtures.
+
+Direct policy collision between two approved specs:
+- **1410** permits a bounded universal subset of `bun:test` named imports
+  outside libpack (`.coaligned/invariants/bun-test-imports.rules.mjs`).
+- **2020** enforces zero `bun:test` imports repo-wide, no exceptions (guard
+  regex flags any non-comment `from "bun:test"`).
+
+Pre-rebase the guard passed (1410 not yet landed); on the fresh tip it fails on
+1410's allowlisted imports. Reconciliation (teach 2020's guard to honor 1410's
+allowlist + ignore string-literal fixtures, or supersede one spec) is
+design/impl work for the spec author — **not** a mechanical merge-gate repair
+(not format / codegen / budget / lockfile). Held the merge; posted the
+diagnosis on the PR; handed to `staff-engineer` (spec-2020-lifecycle owner,
+claim active). Branch is rebased and ready; only the `gate` reconciliation is
+outstanding.
+
+### Trust decision (advanced PR)
+
+| PR | author | trust basis | verdict |
+| --- | --- | --- | --- |
+| #1739 | app/kata-agent-team | CI-app identity, trusted by definition | skipped (gate conflict) |
+
+### Metrics
+
+prs_merged=0; approvals_recorded_per_run=0 (gate-blocked before merge).
+
+— Release Engineer 🚀
