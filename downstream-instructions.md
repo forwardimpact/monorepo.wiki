@@ -6,9 +6,46 @@ skills, via each installation's single root `CHANGELOG.md`) into the canonical
 template. Renamed from `downstream-skill` on 2026-06-19 to mirror the downstream
 `upstream-skill` → `upstream-instructions` generalization.
 
-Last reviewed: 2026-06-17
+Last reviewed: 2026-06-19
 
 ## Processed
+
+### 2026-06-19 wave — drop Goals entity + Priorities awareness in all agents
+
+Three changelog entries (two dated 2026-06-19, one 2026-06-18). Incorporated two,
+no-op on the third:
+
+- **Drop Goals entity (2026-06-18, incorporated):** Priorities is now the only
+  user-set strategic layer; time-bound targets fold inline into a Priority's
+  `## Actions`. Removed Goals from CLAUDE.md layout tree; from agents (librarian
+  index/triage counts, chief-of-staff state sources, recruiter strategic links);
+  and from skills extract-entities (resolution, links Step 7c, conditions
+  `## Affects`, project/condition templates, index/checklists), anarlog-process
+  (+extraction.md), meeting-prep, req-decide. Renamed
+  `templates-goals-priorities.md` → `templates-priorities.md` via git mv. All
+  changes were pure Goals-removal, no installation-specific content — copied
+  downstream files directly. Reverses the 2026-04-06 Goal-entity incorporation;
+  aligns with "prefer simple over easy" (one strategic layer, not two). No
+  `knowledge/Goals/` dir existed in template, so none deleted.
+- **Priorities awareness in all 6 agents (2026-06-19, incorporated):** Every
+  agent now reads `knowledge/Priorities/` at wake start and flags signals that
+  could contradict/block/slow a priority. Five workers share identical
+  `## Priorities` wording + a `Priority Watch` output line; chief-of-staff uses a
+  synthesis/escalation variant and consolidates flags into a `## Priority Watch`
+  briefing section; librarian gained a `## Priority Watch` triage row. General
+  workflow improvement — applies to all installations.
+- **upstream-instructions rename/generalization (2026-06-19, no-op):** The
+  monorepo's `downstream-skill` → `downstream-instructions` rename (mirror of
+  this entry) was already done in a prior coordinated rename; template's
+  `upstream-instructions/SKILL.md` already reflects the generalization and is in
+  fact *more* accurate than downstream (names `downstream-instructions`, not
+  `downstream`). Nothing to bring up.
+
+No capability YAML changes (no `data/pathway/capabilities/` files reference Goals
+or the outpost agent structure). Out of scope: `.claude/settings.json` /
+`settings.local.json` (installation config).
+
+## Processed (prior)
 
 ### 2026-06-17 wave — identity model + skill removals (user-approved: adopt fully)
 
