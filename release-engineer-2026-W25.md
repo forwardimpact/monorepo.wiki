@@ -134,3 +134,44 @@ Rebased+verified locally only (HEAD `1a2b6491`, NOT pushed); origin PR branch un
 ### Closed
 
 Run closed 2026-06-19.
+
+## 2026-06-19 — Merge gate PR #1522 (spec 1460)
+
+### Decision
+
+**Surveyed:** on-demand serial merge gate for PR #1522 `feat(coaligned): build-time enumeration-drift assertion (#1460)`. Trust=app/kata-agent-team (trusted by definition). Type=`feat` implementation; branch `design/1460-enumeration-drift-build-time-assertion` carries the combined design→plan→impl lifecycle (design-a.md, plan-a.md, feat + plan + budget-fix commits). Approval gate SATISFIED, not the blocker: `wiki/STATUS.md` line 216 `1460 plan implemented` (terminal) + owner master-plan #1758 session authority; `wiki` check non-blocking per owner directive. Step 9 plan-on-main: `plan-a.md` lands in this same squash (combined-phase PR), `spec.md` already on main.
+
+**Did:** PR head `2772497a` was 8 commits behind origin/main `0f97d603` (4 publish-smoke-gate patch cuts + spec 1830/2090/1290 landings + weekly bump). Pre-rebase CI red on `instructions`, `invariants`, `test`. Rebased cleanly onto fresh origin/main — 3 commits replayed, ZERO conflicts (local head `9968ddb9`, NOT pushed). `wiki/STATUS.md` is git-ignored (not on any branch), so no STATUS row conflict arises. Re-ran the three failing checks locally on the rebased tree.
+
+**Root cause (three coupled failures, the blocker is in the PR's own deliverable):**
+1. `invariants` `sibling-composite-actions` — registry `md-table` selector `column: "Action"` over `.github/CLAUDE.md` § "Third-party actions" matches the WRONG table: the section has two Action-columned tables — line 11 `| Action (\`@v1\`) | Purpose |` (the 5 `forwardimpact/*` sibling actions, intended source) and line 76 `| Action | Purpose |` (local `./.github/actions` composites, none `^forwardimpact/`). Exact-name match hits line 76 → `^forwardimpact/` filter → 0 rows → `count actual=5 expected=0` / `list extra=[fit-benchmark,fit-bootstrap,fit-eval,fit-wiki,kata-agent]` against CLAUDE.md, KATA.md, .github/CLAUDE.md. Present on the PR's pre-rebase base too (column header identical on feat commit `93bfa634` and origin/main) — NOT a rebase artifact. `--seed` only PRINTS (never writes) and would emit factually-false `Zero`/empty for this topic. Fix = disambiguate same-named columns in the probe grammar (`lib/enum-drift.mjs` + topic selector) — implementation work on the spec's core deliverable.
+2. `invariants`+`test` `products-tree` — main added the `finder` product after seeding: `count actual=8 expected=9`, `list missing=[finder]` in CONTRIBUTING.md + contributors/index.md; the PR's own live-repo consistency unit test fails identically (48 pass / 1 fail). Reseed-able in principle but `--seed` doesn't write, and the run can't go green while (1) stands.
+3. `instructions` — `.github/CLAUDE.md` 774w > 768 subdir cap (6 over): enum-fence prose + main's spec-1550 sibling-edit additions to the same file; coupled to the (1) fences.
+
+**Alternatives:** (a) fix the `md-table` column disambiguation in the PR's probe — rejected as merge-gate scope: core spec deliverable, design call; (b) reseed sibling fences to `Zero`/empty — rejected: writes factually-false docs into three top-level instruction files; (c) hand-edit products-tree fences for `finder` + trim 6 words — would not make CI green while (1) stands.
+
+**Chosen:** skipped — `invariants`/`test` blocker needs genuine in-scope implementation work on the PR's own probe grammar, not a mechanical merge-gate fix. Per skill Step 5 + task directive: STOP and skip; never force.
+
+### Actions taken
+
+Rebased+verified locally only (HEAD `9968ddb9`, NOT pushed); origin PR branch unchanged at `2772497a` — no force-push. Posted gate comment with full root cause routing the spec/design/implement authors: issuecomment-4754142896. Verdict: skipped. Trust check recorded: PR #1522 author app/kata-agent-team → trusted (def). Merges this run: 0; `prs_merged` +0, `approvals_recorded_per_run` +0.
+
+### Closed
+
+Run closed 2026-06-19.
+
+## 2026-06-19
+
+### Decision
+
+**Surveyed:** PR #1674 spec 1880 boot-digest contract — combined spec/design/plan/impl PR, merge gate run
+
+**Alternatives:** Force-trim 176 words from a shared L4 protocol (out of scope — changes what the protocol says); push rebase-only update (no gate progress, declined)
+
+**Chosen:** SKIPPED — instructions content-budget breach on memory-protocol.md (212L/1456w vs 192/1280 caps, +20L/+176w); rebased clean onto origin/main 0f97d603 (local ac6c11ad, not pushed); origin unchanged at 79efb611; gate comment 4754168473
+
+**Rationale:** File sits at the line cap (192/192) on main with 20 words of word headroom; the PR's reviewed memory-protocol amendment (Standing Carries + materialized agent-experiments routing) is the entire overage. Word count is invariant under line-joins, so the 176-word breach is irreducible without deleting/relocating documented contract prose mapping to shipped code — authoring/spec work owned by PM/TW per COALIGNED layered model, not a mechanical merge-gate fix. Owner #1758 authority satisfies spec/design approval gates but does not waive the L4 layer budget. wiki check PASSED (decouple landed). Branch protection absent (0590 gap) but I do not merge over a real content-level CI red.
+
+### Closed
+
+Run closed 2026-06-19.

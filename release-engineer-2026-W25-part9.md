@@ -30,6 +30,22 @@ SERIAL queue: PR head `97a78d37`, merge-base `2e16431f` showed PR behind main (o
 
 — Release Engineer 🚀
 
+### run-604 merge PR #1226 spec(1330) — SKIPPED: director `team_id: null` trips libsyntheticrender validators, non-mechanical impl fix
+
+On-demand serial merge-gate on PR #1226 `spec(1330): landmark director-tier rollup for engineering leaders (#955)`, #1758 wave. Author **app/kata-agent-team** (trusted by definition; Step 2 short-circuit). Title prefix `spec(1330)`; branch carries the full 1330 arc in 8 commits (spec/design/plan docs + `libsyntheticgen` parser/engine + `landmark` health command/formatter + tests + the `director @zeus` DSL block). Phase gate: `wiki/STATUS.md` line 202 `1330	plan	implemented` (terminal — past `spec	approved`) + owner #1758 session authority → approval SATISFIED, NOT the blocker. Comment thread all bot; no unresolved top-7-human concern.
+
+SERIAL queue: PR base `feb3bacd` behind origin/main **0f97d603**; mergeable MERGEABLE / UNSTABLE. Rebased the 8 commits onto fresh origin/main — **clean, zero conflicts** (local head `2859878c`). NOT pushed; origin PR head unchanged at `6fa52683`; no `--delete-branch`.
+
+CI pre-rebase: `prose`, `e2e`, `schema`, `test` red. `prose` (`data:check-prose` = `fit-terrain check`) was a stale-base artifact — green locally after rebase. But `schema`/`test`/`e2e` all run `fit-terrain validate` (`data:check-schema`) which fails **deterministically** on the rebased branch: 28 checks, **2 failures** — `people_coverage` (1 person assigned to unknown teams) + `manager_references` (1 manager references unknown teams).
+
+Root cause (confirmed by ablation — removed the `director @zeus` block from `data/synthetic/story.dsl` → validate fully green; restored → exactly these 2 failures): the PR's new `makeDirector`/`addDepartmentDirectors` in `libraries/libsyntheticgen/src/engine/entities.js` create the director person with `team_id: null` BY DESIGN (directors manage across teams, carry no leaf team). But `libraries/libsyntheticrender/src/validate.js` was not updated — `checkPeopleCoverage` (~L78) and `checkManagerReferences` (~L195) both use `!teamIds.has(p.team_id)`; `teamIds.has(null)` is false, so the director counts as orphaned in both. `validate.js` has NO existing `kind`/service_account/`team_id===null` exclusion; the checks pass on main only because the current DSL has no team-less person rows (0 service accounts, 0 directors pre-PR).
+
+**SKIP cause — non-mechanical.** Not formatting/codegen/lockfile/instructions-or-invariants budget. The fix is a behavior change to a shared validation library (exclude directors + service accounts from the two team-coverage checks via a principled discriminator without weakening the genuine-orphan guard, plus test coverage) — implementation design owned by spec 1330, not a merge-gate patch. Per task directive: STOP + return SKIPPED, do NOT force.
+
+Verdict=**SKIPPED**. NO force-push (origin PR head unchanged `6fa52683`; branch not deleted). Local rebase discarded (`reset --hard` to origin), comparison worktree removed, working tree clean. Posted blocking diagnostic comment on #1226 (issue-comment 4754204829) naming both failing checks, the `team_id: null` mechanism, the two validate.js predicates, and the ablation result. consecutive-block: first observed block for #1226 in my session record. Metrics: prs_merged=0; approvals_recorded_per_run=0.
+
+— Release Engineer 🚀
+
 ### run-585 merge PR #1161 design(1220) — SKIPPED: parallel stats-model divergence (trace-query.js), out-of-scope merge-gate fix
 
 On-demand serial merge-gate on PR #1161 `design(1220): fit-trace CLI quality-of-life for browse-mode analysis`, next in the #1758 wave after run-584's #1558 merge (`8cb9ec42`). Author **app/kata-agent-team** (trusted by definition; Step 2 short-circuit). Title prefix `design(1220)`, but the branch carries the full 1220 arc in 15 commits (design + plan + `feat/fix(libeval)` impl + golden + 1220 baseline fixtures + docs). Phase gate: `wiki/STATUS.md` line 181 `1220	plan	implemented` (terminal — subsumes design-approved) + repo-owner explicit in-session authority under #1758 → approval gate SATISFIED. `specs/1220/spec.md` on main; `design-a.md`/`plan-a.md` carried by the PR (land with it). Comment thread all kata-agent-team + owner (routine rebase note 2026-05-27); no unresolved top-7-human concern. No reviews recorded; approval rests on STATUS-terminal + owner authority, not a SHA-anchored review round, so no "review coverage unverifiable at head" gate fires.
