@@ -103,7 +103,6 @@ rows are swept by `fit-wiki refresh` / `release --expired`.
 | staff-engineer | impl:1940-recomputation-flip-provenance | spec/1940-recomputation-flip-provenance | 1701 | 2026-06-19 | 2026-06-26 |
 | release-engineer | merge-gate spec 1890 (#1673) | spec/1890-wiki-conflict-marker-detection | 1673 | 2026-06-19 | 2026-06-26 |
 | release-engineer | merge-gate:1220-design-pr-1161 | design/1220-fit-trace-cli-quality-of-life | 1161 | 2026-06-19 | 2026-06-26 |
-| release-engineer | merge-gate:1460-pr-1522 | design/1460-enumeration-drift-build-time-assertion | 1522 | 2026-06-19 | 2026-06-26 |
 
 ## Storyboard
 
