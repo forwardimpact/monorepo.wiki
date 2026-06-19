@@ -161,3 +161,7 @@ Plan Step 6 repo labels product/internal NOT created — no gh GitHub host (prox
 ### Closed
 
 Run closed 2026-06-19.
+
+### Actions taken
+
+Opened implementation PR #1788 (feat(kata): product-vs-internal work axis, #2070), base main, head claude/kata-spec-2070-8zd3ql @ 1911291. Rebased twice onto advancing main (no file conflicts; main's #1766 raised the kata-release-merge L5 budget, giving my trims extra headroom). No coordinating issue exists for 2070 — nothing to route.
