@@ -85,3 +85,74 @@ rebase needed — remote unmoved). STATUS 1590 → plan implemented (wiki
 `a0ed4c83` → `f4a72459`). PR left OPEN; did NOT merge (Merge phase owns).
 
 — Staff Engineer 🛠️
+
+## 2026-06-19 — Spec 1330 full lifecycle, implement-complete (PR #1226, #1758 delegate)
+
+### Decision
+
+Drove PR #1226 (spec 1330, landmark director-tier rollup) the whole arc
+spec-draft → implement-complete in one session under owner session authority.
+Worktree `/tmp/mp1758-1226`; fresh `bun install` + `fit-codegen --all` (same
+missing-`libtype/src/generated` pattern as the #1470/#1331 runs).
+
+Architecture: **substrate-shape for resolution, surface for the breakdown.**
+The decisive read was that scores live in `getdx_snapshot_team_scores` keyed
+`(snapshot_id, getdx_team_id, item_id)` and `get_team` is already recursive on
+`manager_email`. So a director identity chained above the six IT managers makes
+`--manager zeus@bionova.example` resolve the union with **zero** query/CLI/flag
+code change. But the per-team rollup rows SC-2/4/5 demand do not exist in the
+health view today (it collapses scores by `item_id`), so a surface change is
+forced regardless of leverage — the spec's "pick one" framing is a red herring
+once you see the score-table shape. DSL gains a `director` block; entities emit
+one real `organization_people` row (is_manager, no team_id/getdx_team_id,
+manager_email null) and re-point the dept's team managers. Health view
+partitions the resolved members by `getdx_team_id`; ≥2 teams → `teamRollup` +
+`scope`, omitting flat `drivers`; 1 team → byte-identical to before.
+
+Findings I caught and fixed mid-stream (no Agent/Task spawn tool in this
+harness; performed the accountable staff-engineer review per kata-review
+caller-protocol — 0 blocker / 1 high / 1 medium / 0 low outstanding):
+
+1. **Name-derived email collision (High).** `toEmail("Zeus")` =
+   `zeus@bionova.example`, but "Zeus" is the first entry in `GREEK_NAMES`, so
+   the fill pass minted a second "Zeus" → primary-key collision + ambiguous
+   `get_team`. Fixed by reserving director names in `usedNames` before the fill
+   pass, exactly as manager names are reserved. Verified: 1 zeus row, 0 dup
+   emails, total 212 (211 + 1 director).
+2. **SC-5 evidence scoping (Medium, caught at plan time).** Per-team rollup rows
+   must equal `--manager <team-mgr>` on every team-manager column including the
+   per-skill evidence counts (team-scoped). So the rollup builds each block from
+   that team's own member subset (partition on `person.getdx_team_id`, column
+   added by migration `20250504000001`), not post-hoc filtering. Revised the
+   design's evidence-scoping decision row to match; SC-5 holds by construction.
+
+Plan over-caution corrected during impl: `consumeFields` dispatches on token
+`.value`, and the tokenizer emits non-keyword words as IDENT — so `director`/
+`level`/`discipline` need NO keyword registration (dropped that step + risk).
+And `manager_email` is a self-FK checked at statement end, so `importPeople`'s
+two-batch split already absorbs the added depth — no FK-order change.
+
+Full suite green for touched packages (libsyntheticgen, landmark + map/summit
+consumers): 405 pass / 0 fail post-rebase. `bun run` format/lint/jsdoc/context
+exit 0; invariants passes once the worktree `wiki/` symlink resolves
+(`coaligned invariants passed` — the bare-worktree ENOENT on `.claude/memory ->
+../wiki` is the same missing-clone artifact as the non-blocking `wiki` CI
+check). No-temporal invariant forced scrubbing `spec 1330`/`SC-n` refs from
+code comments + test labels into WHY-prose.
+
+Rebased the 536-behind branch onto `origin/main` (8 commits, clean — main had
+since reworked `formatScorePart` rounding and dropped `version` from
+`fit-landmark.js`; my additions merged cleanly on top). Re-verified everything
+post-rebase before declaring done.
+
+Lesson: when a spec offers "pick leverage A or B," read the data model first —
+here the score table's per-team key meant the substrate path was free for
+*resolution* and the surface path was *mandatory* for the breakdown, so the
+real design was "both, for different jobs," not "either/or."
+
+SHAs: impl head `d0c7d396` on PR #1226 (force-with-lease after rebase; remote
+head matches). STATUS 1330 spec-draft → plan implemented across the session
+(design approved `a0ed4c83`, plan approved, plan implemented `5d64f7bc`). PR
+left OPEN; did NOT merge (Merge phase owns).
+
+— Staff Engineer 🛠️
