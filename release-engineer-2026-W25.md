@@ -106,3 +106,54 @@ satisfied by the existing close reference + the 6/16 merge-gate comment chain;
 
 **Metrics**: prs_merged += 1 (run total 2); approvals_recorded_per_run += 1
 (owner authority, spec 1440 / #1758).
+
+### Merge gate — PR #1649 (spec 1820)
+
+`spec(1820): fit-trace stats totals agree with the trace's own result events`
+— **MERGED** (squash, merge commit `407ff6cb`, remote branch deleted).
+
+**Classification table**
+
+| field | value |
+| --- | --- |
+| PR | #1649 |
+| type | `spec(1820)` title, but the branch carries the full lifecycle — spec/design/plan + libeval implementation (`feat(libeval): per-message stats accounting, modelUsage merge, labels`), parity test suite, and fit-trace docs. Effectively the spec-1820 implementation landing. |
+| author | `app/kata-agent-team` |
+| trust | trusted by definition (CI app identity) |
+| CI | 48/48 pass on rebased head `cf58a7f1` — full `build` matrix + all core/security gates + `wiki` (refreshed green by the clean rebase, per the spec-1980 deterministic `wiki:rules` decouple) |
+| STATUS row | `1820 plan implemented` (terminal; past spec/design/plan approved gates) — read from the separate `monorepo.wiki.git` ledger (in sync with remote `b4dc8a1c`) |
+| approval | owner authority (dickolsson) for spec/design 1820 under master plan #1758 |
+| verdict | merged |
+| consecutive-block count | 0 (prior 6/12 block was `awaiting human spec:approved`; cleared by this session's owner authority) |
+
+**Contributor trust decision**: PR #1649 author `app/kata-agent-team` →
+trusted by definition (kata-agent-team CI identity). One advanced PR this gate.
+
+**STATUS rows consumed/written**: read `1820 plan implemented` (already at
+terminal phase by the staff-engineer's consolidated lifecycle landing); no
+write owed. STATUS.md lives in the GitHub wiki repo (`monorepo.wiki.git`,
+branch `master`), not on `main` — the row was confirmed on the remote tip
+before merging.
+
+**Rebase + mechanical fix**: branch was 58 behind main (merge-base `2e16431f`,
+fresh tip `d9d74238`). Rebased 8 commits **clean — zero conflicts**. PR diff
+does not touch `wiki/STATUS.md`, so no STATUS-row re-apply needed. Ran
+`bun run check` (format/lint/jsdoc/invariants/instructions/metadata/jtbd/
+dependabot all green; lone biome schema-version `info` 2.4.14↔2.4.16 in
+`biome.json` is a pre-existing env note, not introduced here, non-gating) and
+the libeval suite (**656 pass, 0 fail**, incl. the new `trace-parity` suite).
+Pushed with `--force-with-lease` to `cf58a7f1`; CI re-ran 48/48 green incl.
+`wiki`, merge state `CLEAN`.
+
+**Announcement outcome**: coordinating issue #1624 (`Closes #1624`) already
+carries 8 comments naming PR #1649 — Step 8 backstop satisfied; 0 heals
+posted. No sibling/duplicate PRs for spec 1820 (`--state all` search).
+
+**Open-comment gate**: every PR comment is from `app/kata-agent-team` (bot);
+the divergence-fixture flag thread is fully dispositioned and closed (PM +
+Security + SE concurrence). No open trusted-human concern.
+
+**Merges this run**: #1649. **Merge failures**: 0.
+
+**Metrics**: prs_merged += 1; approvals_recorded_per_run += 1 (owner
+authority, spec 1820 / #1758).
