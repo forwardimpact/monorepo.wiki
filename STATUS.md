@@ -193,7 +193,7 @@ Two standing rules `kata-release-merge` enforces, independent of any one PR:
 1270/05	plan	implemented
 1271	plan	implemented
 1272	plan	approved
-1273	plan	approved
+1273	plan	implemented
 1280	plan	implemented
 1290	plan	implemented
 1300	plan	implemented
