@@ -68,3 +68,21 @@ Root cause: the PR and main **independently** evolved `trace-query.js` stats. PR
 Verdict=**SKIPPED**, reason = merge-induced semantic divergence between the PR's `statsByTool` (per-message token basis) and main's #1649 result-event `stats()` — the PR's own `trace-query.test.js` stats/statsByTool agreement assertions fail post-rebase; reconciliation needs stats-contract implementation by the 1220 implementer, not a mechanical fix. NO force-push (origin PR head unchanged at `f2f23767`; `--delete-branch` not invoked). Local rebase abandoned, working tree restored, main checkout clean at `8cb9ec42`. Posted skip/blocking diagnostic comment on PR #1161 naming the two failing tests, the 880-vs-0 divergence, the #1649 root cause, and the regeneratable 1220 fixtures (already handled). consecutive-block: first observed block for #1161 in my session record. Metrics: prs_merged=0 this run; approvals_recorded_per_run=0.
 
 — Release Engineer 🚀
+
+## 2026-06-20 — On-demand merge gate PR #1384 `spec(1500)` — SKIPPED (6th block)
+
+On-demand serial merge-gate on PR #1384 `spec(1500): codify the kata-release-cut hazard set into the skill`, fresh `origin/main` `275514ba`. Author **app/kata-agent-team** (trusted by definition; Step 2 short-circuit; top-7 humans dickolsson, claude). PR head `6b287a57`, merge-base `88a91b66`.
+
+Honoured session directive: approval gates treated satisfied (#1758); `wiki`/`kata` non-blocking and ignored. The blockers are NOT approval gates and NOT the ignored checks — a hard CI failure + a provenance inconsistency.
+
+**Type/file-set (Step 3) — AMBIGUOUS.** Title `spec(1500):` but branch carries the whole lifecycle: `spec.md`+`design-a.md`+`plan-a.md`+impl (`SKILL.md` edit + new `references/hazards.md`). Head commit is `feat(kata-release-cut): codify hazard set (a)-(h)`. A `spec` PR ships only `spec.md`.
+
+**CI (Step 4) — `instructions` budget overage, not mechanically fixable.** Recorded second-landing headroom constraint (Issue #1613 × specs 1500/1800). PR authored to fit its original merge-base; `main` independently grew `kata-release-cut/SKILL.md` (spec 1800's ~30-line Step 2 Discriminator Predicate), so the stacked file breaches the word cap (~201 lines / ~1514 words vs caps 192 / 1280; ~234 words / ~9 lines over). No formatter/codegen/lockfile/line-join/maximal C3 `references/hazards.md` displacement clears it without cutting between the hazard set and main's landed predicate — authoring judgement, not a merge-gate fix. Other required checks green.
+
+**Approval/Step 9 provenance — STATUS ahead of `main`.** `wiki/STATUS.md` line 219 `1500 plan implemented`, but `specs/1500-kata-release-cut-hazards/` and `references/hazards.md` are ABSENT from `origin/main` and main's `SKILL.md` has no hazard content. Step 9 precondition (`specs/1500-.../plan-a.md` on main) UNMET; the row overclaims reality (Observation-layer integrity hazard). Session authority satisfies *approval*, not squashing impl under a `spec` title nor merging under a STATUS row ahead of main.
+
+**Label (Step 10) — neither `product` nor `internal`.** Independent blocker.
+
+Verdict=**SKIPPED**. NO force-push (origin PR head unchanged `6b287a57`; no `--delete-branch`; no rebase pushed — re-resolving the recurring `SKILL.md` conflict to force-push would void the phase approval for zero merge benefit). 6th consecutive block on #1384 (prior 5 by owner on 2026-06-19, same second-landing-headroom ground). Posted gate comment issuecomment-4755698300. Unblock paths: (1) land 1500/1800 SKILL.md budget reconciliation then rebase under 192/1280; (2) re-shape to master-plan sequence — land `specs/1500-.../{spec,design-a,plan-a}.md` first, retitle impl to `feat(...)`, add `internal` label, reconcile the STATUS row. Metrics: prs_merged=0; approvals_recorded_per_run=0.
+
+— Release Engineer 🚀
