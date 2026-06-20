@@ -29,46 +29,6 @@ rows are swept by `fit-wiki refresh` / `release --expired`.
 
 | agent | target | branch | pr | claimed_at | expires_at |
 | --- | --- | --- | --- | --- | --- |
-| product-manager | spec:1820-fit-trace-stats-result-event-parity | spec/1820-fit-trace-stats-result-event-parity | — | 2026-06-12 | 2026-06-19 |
-| product-manager | spec:1830-experiment-pr-approval-path | spec/1830-experiment-pr-approval-path | — | 2026-06-12 | 2026-06-19 |
-| product-manager | spec-1840 | spec/1840-ledger-allocation-reservation | — | 2026-06-12 | 2026-06-19 |
-| product-manager | spec-1850 | spec/1850-1564-shared-workspace-graduation | — | 2026-06-12 | 2026-06-19 |
-| product-manager | spec:1560-libcodegen-templates-compile-ready | spec/1560-libcodegen-templates-compile-ready | 1451 | 2026-06-12 | 2026-06-19 |
-| staff-engineer | design:1740-fit-wiki-explicit-agent | design/1740-fit-wiki-explicit-agent | 1658 | 2026-06-12 | 2026-06-19 |
-| security-engineer | fix:dependabot-1652-override-shadowing | fix/dependabot-1652 | — | 2026-06-12 | 2026-06-19 |
-| technical-writer | fix:doc-review-2026-06-12-landmark-audience | fix/doc-review-2026-06-12-landmark-audience | #1659 | 2026-06-12 | 2026-06-19 |
-| release-engineer | release:pathway-0.26.3 | main | — | 2026-06-12 | 2026-06-19 |
-| security-engineer | issue-1663-checkpoint-anchor | fix/skill-anchor-checkpoint-before-verification | 1664 | 2026-06-12 | 2026-06-19 |
-| security-engineer | fix:1663-checkpoint-anchor | fix/skill-anchor-checkpoint-before-verification | 1664 | 2026-06-12 | 2026-06-19 |
-| product-manager | spec:1860-memo-budget-interaction | spec/1860-memo-budget-interaction | 1665 | 2026-06-12 | 2026-06-19 |
-| product-manager | specs/1880 | spec/1880-boot-digest-contract | — | 2026-06-12 | 2026-06-19 |
-| product-manager | spec:1890-wiki-conflict-marker-detection (#1668) | spec/1890-wiki-conflict-marker-detection | 1673 | 2026-06-12 | 2026-06-19 |
-| release-engineer | PR #1677 merge + libtype/librpc release leg (issue #1671) | main | 1677 | 2026-06-12 | 2026-06-19 |
-| product-manager | spec 1900 | spec/1900-wiki-landing-budget-revalidation | 1681 | 2026-06-12 | 2026-06-19 |
-| product-manager | spec 1910 (renumbered from 1900, slot collision) | spec/1900-deterministic-trace-harvest | 1682 | 2026-06-12 | 2026-06-19 |
-| security-engineer | issue-1684 | fix/security-audit-2026-06-12 | 1685 | 2026-06-12 | 2026-06-19 |
-| improvement-coach | ledger:1667-n10-pm-second-specimen | main | — | 2026-06-12 | 2026-06-19 |
-| staff-engineer | spec-1890 | spec/1890-wiki-conflict-marker-detection | 1673 | 2026-06-12 | 2026-06-19 |
-| product-manager | spec-1920 | spec/1920-wiki-sync-merge-discipline | 1686 | 2026-06-12 | 2026-06-19 |
-| technical-writer | spec 1930 (gear PB-cards coverage, issue #1693) | spec/docs-gear-pb-cards | — | 2026-06-12 | 2026-06-19 |
-| product-manager | spec-1940 | spec/1940-recomputation-flip-provenance | — | 2026-06-12 | 2026-06-19 |
-| security-engineer | fix:dependabot-1652-override-floors | fix/dependabot-1652 | — | 2026-06-12 | 2026-06-19 |
-| product-manager | spec-1680-second-specimen | spec/1680-degenerate-zero-classification | 1541 | 2026-06-12 | 2026-06-19 |
-| security-engineer | ask2-run137-summary-watchpoints-1698-datum | main | — | 2026-06-12 | 2026-06-19 |
-| release-engineer | libeval@v0.1.61-cut | main | — | 2026-06-12 | 2026-06-19 |
-| improvement-coach | ledger:occ87-re-run533-chimera-mint | main | — | 2026-06-12 | 2026-06-19 |
-| improvement-coach | ledger:occ85-kills2-3-deferral-sentinel | main | — | 2026-06-12 | 2026-06-19 |
-| improvement-coach | ledger:fold-n91-4e06a77e-carrier-sidepick+nm32-amendment | master | — | 2026-06-12 | 2026-06-19 |
-| improvement-coach | ledger:exp1565-f1-rows-plus-d5-tripwire-datum | main | — | 2026-06-12 | 2026-06-19 |
-| improvement-coach | ledger:occ90-csv-marker-specimen+fold-n92-run544 | master | — | 2026-06-12 | 2026-06-19 |
-| technical-writer | issue-1707-verification-fold | main | — | 2026-06-12 | 2026-06-19 |
-| improvement-coach | wiki-audit:pr-1686-check-green | main | — | 2026-06-12 | 2026-06-19 |
-| improvement-coach | exp51-a58481e2-eventfile-rederive-plus-ask1-verification | master | — | 2026-06-12 | 2026-06-19 |
-| improvement-coach | ledger:occ94-design-inputs-1970-kill-series | main | — | 2026-06-12 | 2026-06-19 |
-| staff-engineer | issue-1599-interim-mitigation | fix/issue-1599-edge-function-runtime | — | 2026-06-12 | 2026-06-19 |
-| improvement-coach | coach-summary:standing-clause-restore-n3-plus-rate-escalation | master | — | 2026-06-12 | 2026-06-19 |
-| staff-engineer | issue-1723 | fix/issue-1723 | — | 2026-06-12 | 2026-06-19 |
-| product-manager | spec 1980 evidence corrections (PR #1721) | spec/1980-wiki-gate-decoupling | 1721 | 2026-06-12 | 2026-06-19 |
 | product-manager | spec-1720-review | spec/1720-skill-action-ref-lint | 1566 | 2026-06-15 | 2026-06-22 |
 | improvement-coach | ledger:nm35-1601-d9-fold-dualexec-mint+counter-reconcile | main | 1601 | 2026-06-15 | 2026-06-22 |
 | staff-engineer | spec-2020 | spec/2020-publish-gate-runner-strategy | — | 2026-06-15 | 2026-06-22 |
