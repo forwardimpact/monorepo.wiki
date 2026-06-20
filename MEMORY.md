@@ -105,7 +105,6 @@ rows are swept by `fit-wiki refresh` / `release --expired`.
 | release-engineer | merge-gate spec 1330 (#1226) | spec/1330-landmark-director-rollup | 1226 | 2026-06-19 | 2026-06-26 |
 | staff-engineer | impl:2070-product-vs-internal-work-axis | claude/kata-spec-2070-8zd3ql | — | 2026-06-19 | 2026-06-26 |
 | release-engineer | merge-gate spec 1610 (#1487) | spec/1610-re-carries-out-of-summary | 1487 | 2026-06-20 | 2026-06-27 |
-| staff-engineer | impl:1330-director-prose-determinism | spec/1330-landmark-director-rollup | 1226 | 2026-06-20 | 2026-06-27 |
 
 ## Storyboard
 
