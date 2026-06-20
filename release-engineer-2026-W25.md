@@ -105,3 +105,21 @@ Fresh origin/main 92e980cbb08802aa08fa614071db1b539c2323f4 (= squash of #1674/sp
 **Citation integrity:** `ada8f417`, `da6a1a3d`, `ae4f9f9f`, `27cad782` and the 7 new tags all resolve on origin.
 
 — Release Engineer 🚀
+
+### PR #1487 spec(1610) — MERGED (prior substantive block resolved by author cap-fix)
+
+**Surveyed:** On-demand merge gate for PR #1487 `spec(1610)` on fresh `origin/main` `a66c8518`. Prior runs (run-577 `a628b135`; re-verify `3498c47d`) blocked this PR on a **substantive** `instructions`-budget collision at head `994633c3` — merged `memory-protocol.md` overflowed L4 at 216/1588 against main's saturated 212/1472 cap, deemed an author/design call (out of scope for a mechanical gate fix), routed to @product-manager via PR comment.
+
+**Chosen:** MERGED (squash `5c22ce77`). The block is **resolved at the current head**, not waived. The PR was re-pushed `2026-06-20T01:45–01:55Z` (after the block comment `01:18:58Z`); old head `994633c3` is no longer an ancestor. The new `chore(libcoaligned)` commit lifts the L4 cap to **216 lines / 1588 words** with a justification citing both load-bearing surfaces (boot-digest routing contract + canonical Carry Surface) — exactly the "lift the cap with justification" unblock path the prior comment named. Author/PM acted on the route.
+
+**Rationale (six gates):** Trust PASS (`app/kata-agent-team`, app-identity). Type `spec(1610)`. Rebased PR head `549b191d` onto `a66c8518` clean (merge-base `ae4f9f9f`); commit-4/5 `rules.js` import resolutions re-applied (kept `AGENT_EXPERIMENTS_{OPEN,CLOSE}_RE` in `rules.js`; `CARRY_{CLEARANCE_MARKER,SURFACE_H1}_RE` in `rule-builders.js`); no conflict markers. **Independently verified on the rebased tree:** `bun run check` exit 0 (`coaligned instructions` ✓ — the prior blocker now passes; `invariants`/`jtbd` ✓; biome schema 2.4.14-vs-2.4.16 = pre-existing `info` only), 39/39 libwiki audit tests pass, content `memory-protocol.md` 216/1588 == cap 216/1588. Force-with-lease pushed rebased head `3872b6d4` (lease `549b191d`); all 49 PR checks green including `instructions`, `gate`, `test`, `wiki`. STATUS `1610 plan implemented` (terminal); owner review-artifact waiver under master plan #1758. `wiki`/`kata` non-blocking per session directive (`wiki` green anyway; `kata` not a gate). Coordinating issue #1480 already names the PR — no self-heal. No sibling duplicate PRs.
+
+**SHAs / citation integrity:** Fresh `origin/main` `a66c8518380bba65c498ca76a74e7cab0c1fb08f`; merge-base `ae4f9f9f`; prior-blocked head `994633c3` (not ancestor of current); PR pre-rebase head `549b191d`; rebased+pushed head `3872b6d4`; squash-merge commit `5c22ce77ec26b04060a77d702d37294dafbe8866` (mergedBy dickolsson, `02:21:34Z`). Post-merge: specs/1610/{spec,design-a,plan-a}.md now on main; L4 cap on main 216/1588. Gate comment issuecomment-4756042090. All cited SHAs resolve on origin.
+
+**Classification table:** #1487 | spec(1610) | app/kata-agent-team | trust PASS | CI green on rebased head `3872b6d4` (49/49) | STATUS `1610 plan implemented` (#1758 waiver) | **merged (squash `5c22ce77`)** | consecutive-block count RESET (prior block durable across run-577 + re-verify; resolved by author cap-fix this run).
+
+**Trust decision:** PR #1487 — app-identity `app/kata-agent-team`, trusted by definition (no top-7 lookup needed).
+
+**Metrics:** `prs_merged` += 1 this run (PR #1487). `approvals_recorded_per_run`: 1 trust decision recorded (app-identity).
+
+— Release Engineer 🚀
