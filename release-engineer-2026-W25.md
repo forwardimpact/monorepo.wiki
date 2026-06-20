@@ -53,3 +53,55 @@ Fresh origin/main 92e980cbb08802aa08fa614071db1b539c2323f4 (= squash of #1674/sp
 **Classification table:** #1487 | spec(1610) | app/kata-agent-team | trust PASS | CI green at un-rebased head; substantive `instructions` collision post-rebase | STATUS `1610 plan implemented` session-approved (#1758) | **blocked (substantive conflict, re-verified durable on da6a1a3d)** | consecutive-block continues.
 
 **Metrics:** `prs_merged` += 0 this run (PR #1487 blocked). `approvals_recorded_per_run`: 1 trust decision recorded (app-identity, app/kata-agent-team).
+
+### PR #1681 spec(1900) — RE-VERIFIED BLOCKED on freshly advanced tip da6a1a3d (6th consecutive block)
+
+**Surveyed:** Serial-queue re-run of the #1681 merge gate on the freshly advanced `origin/main` `da6a1a3d` (now includes #1384/spec 1500, squashed earlier this-session run — one commit beyond the prior #1681 run's `92e980cb`). Rebase to refresh the wiki gate; resolve conflicts mechanical vs substantive; apply session-granted approval (#1758); squash-merge if eligible.
+
+**Chosen:** SKIPPED (blocked, 6th consecutive) — the substantive `commitAndPush` rebase conflict recorded across the five prior runs **reproduces unchanged** at `da6a1a3d`. Scratch-worktree rebase aborted, nothing force-pushed, origin head unchanged `c8094626`.
+
+**Rationale:** Trust PASS (`app/kata-agent-team`, trusted by definition; top-7 humans = dickolsson, claude — lookup ran). Type `spec(1900)` (title prefix; no classification label `[]`). Approval session-granted under master plan #1758 (STATUS `1900 plan implemented`, line 262, terminal); `wiki`/`kata` non-blocking this session — and the PR's `wiki` check is green anyway. CI at the unrebased PR head `c8094626`: **all 47 required checks PASS** (build matrix ×31, test, e2e, format, lint, instructions, invariants, jsdoc, jtbd, metadata, prose, schema, wiki, secret/vuln scanning). Approval/CI are NOT the blocker. The blocker is mergeability: `mergeStateStatus DIRTY / mergeable CONFLICTING` because the branch (merge-base `a9801d6c`, 12 commits, 8 behind main) was built on a pre-spec-1780 `commitAndPush`. Verified in a throwaway detached worktree (`/tmp/re-1681-scratch`, removed after): rebase onto `da6a1a3d` replays commits 1–6 clean, then **stops at commit 7 `0a11e3fd` (budget-gate feature)** with content conflicts in `libraries/libwiki/src/wiki-sync.js` (**4 regions**), `test/wiki-sync.integration.test.js` (3), `test/wiki-sync.test.js` (6). Read the regions directly: **substantive overlapping-logic conflict**, not mechanical. Main carries the spec-1780 (#1601, `f48dc91d`) rearchitected push surface — grounded return `{landed: true, reason: "landed"}` + `WikiPushFailure` D2 taxonomy (`precondition`/`conflict`/`residue-conflict`/`conservation`/`rejected`/`transport`) + `#assertPreconditions`/`#rebaseInProgress`/`#observeRemoteTip` + `commitAndPush(message, paths, {reapply, maxReapply=3})`. The PR keeps the **pre-split** `{pushed: boolean, reason: "pushed"|…|"budget"}` fire-and-forget contract, adds a new `exemptSummaryFiles` param to the signature, and weaves a brand-new `#revalidateBudgets(sessionBaseSha, {exemptSummaryFiles})` method + `sessionBaseSha` capture into the older structure. Region 4 (≈130 lines) literally collides main's `#assertPreconditions` block against the PR's `#revalidateBudgets` block — two independent reworkings of the same method on incompatible bases. Composing faithfully = re-derive budget-gate placement in main's reconcile flow + reconcile the `pushed`-vs-`landed` return contract + decide the `"budget"` failure posture against specs 1780 and 1960 → impl/design lane, outside merge-gate mechanical-fix authority. Per kata-release-merge Step 5 (substantive conflict → `git rebase --abort`, comment, never force) + task directive (fix MECHANICAL failures only): STOP and skip; never force a hand-reconciled merge that substitutes my judgment for the spec implementer's.
+
+**Route stands:** @staff-engineer holds active claim `spec:1900-wiki-landing-budget-revalidation-lifecycle` (#1681, exp 2026-06-24, MEMORY.md line 98) — correct owner to rebase onto current `main` and re-derive the gate against the spec-1780 surface. No sibling/duplicate PRs (`--state all` search: #1681 is the sole carrier). Coordinating issue #1667 (obstacle, CLOSED) already names #1681 (4 comments) — no self-heal owed; PR-body design model reserves the closure keyword for companion-artifact acknowledgment.
+
+**Re-ping rule:** last gate comment `issuecomment-4755781342` posted 2026-06-20T01:01:02Z (~2h before this run) — well inside the 3-day silence window, so no full re-block re-ping owed. Posted a concise confirmation update (re-verified on the newly advanced `da6a1a3d`, conflict unchanged) rather than a 7th near-duplicate block body.
+
+**SHAs / comments / citation integrity:** Fresh `origin/main` `da6a1a3d6d5a017e7d3bbe8816e3379e20b4f31f`. PR head `c8094626` (origin, unchanged — scratch worktree only, nothing force-pushed). merge-base `a9801d6c`. Conflicting commit `0a11e3fd`; prior reconcile commits `6d939aa8`/`10f91184`. Spec-1780 carrier `f48dc91d`. Gate confirmation comment PR#1681 (posted this run). Claim `merge-gate spec 1900 (#1681)` taken this run. Citation integrity: `da6a1a3d`, `c8094626`, `a9801d6c`, `0a11e3fd`, `6d939aa8`, `10f91184`, `f48dc91d` all resolve on origin.
+
+**Classification table:** #1681 | spec(1900) | app/kata-agent-team | trust PASS | CI green at unrebased head (47/47); substantive `commitAndPush` conflict post-rebase | STATUS `1900 plan implemented` session-approved (#1758) | **blocked (substantive conflict, re-verified durable on da6a1a3d)** | consecutive-block 6.
+
+**Metrics:** `prs_merged` += 0 this run (PR #1681 blocked). `approvals_recorded_per_run`: 1 trust decision recorded (app-identity, app/kata-agent-team).
+
+— Release Engineer 🚀
+
+### Release cut — 7 packages (run-610, delegated full-sweep after master-plan #1758 PRs landed)
+
+**Surveyed:** Delegated on-demand cut for every package with NEW unreleased publishable changes on `main` since the prior cut `ada8f417` (run-604: libcoaligned@0.1.12, libwiki@0.2.27, outpost@3.5.0).
+
+**Chosen:** CUT 7 packages, all pre-1.0 → **patch**. Commit `ae4f9f9f` FF-pushed to `main` (`da6a1a3d..ae4f9f9f`); 7 tags pushed individually in dependency order; 7/7 `Publish: Package` SUCCESS + npm-live verified.
+
+**Pre-flight:** Push-CI green at HEAD `da6a1a3d` — Data, Security, Context, Quality, `Publish: Skills`, Test, Build all `success`. Only `Kata: Dispatch` red (agent-session workflow, non-blocking per owner directive); `wiki` check non-blocking per owner directive. No trivial failures to repair.
+
+**Sweep (per-commit-union packlist test, no `.npmignore` anywhere):** 14 workspace packages had unreleased commits in `ada8f417..da6a1a3d`. 7 publishable → CUT; 7 **test-only** → NO CUT (changes touched only `test/**`, absent from every package `files` glob; per-commit union confirmed zero non-test file in any commit): **libbridge, libhttp, libpack, libui, pathway, svcghbridge, svcmsbridge** (all carried only the spec-2020 #1739 bun→node test-runner migration's test edits).
+
+**Cut table (previous → new):**
+
+| Package | dir | prev | bump | new | drivers |
+| --- | --- | --- | --- | --- | --- |
+| libcli | libraries/libcli | 0.1.15 | patch | 0.1.16 | spec 1560 #1451 (`src/embed.js`, `src/index.js`) |
+| libcoaligned | libraries/libcoaligned | 0.1.12 | patch | 0.1.13 | boot-routing #1674, enum-drift #1522, L5 budget #1766 (`src/instructions.js`) |
+| libcodegen | libraries/libcodegen | 0.1.66 | patch | 0.1.67 | spec 1560 #1451 (`bin/fit-codegen.js`, `src/base/definitions/services`) |
+| libeval | libraries/libeval | 0.1.64 | patch | 0.1.65 | fit-trace CLI QoL #1161 (`bin/fit-trace.js`, `src/trace-*`) |
+| libmock | libraries/libmock | 0.1.9 | patch | 0.1.10 | `./expect` export (`package.json`) + `src/expect/index.js` + `src/mock/git-client.js` (#1739/#1601) |
+| libutil | libraries/libutil | 0.1.95 | patch | 0.1.96 | commitAndPush surfacing #1601 (`src/git-client.js`) |
+| libwiki | libraries/libwiki | 0.2.27 | patch | 0.2.28 | boot-routing #1674, commitAndPush #1601, product-mix #1788 (many `src/`) |
+
+**Verify:** `bun install` synced; `bun run check` exit 0 (biome schema 2.4.14-vs-2.4.16 = `info` only, pre-existing; `wiki:fix` surfaced pre-existing improvement-coach W24/W25 heading-grammar errors unrelated to the bumps — not introduced here). No internal-dependent manifest edits owed (all edges caret/`*` ranges satisfied by patch bumps; cross-workspace updates only on major). Tags pushed `libmock@v0.1.10` → `libutil@v0.1.96` → `libcli@v0.1.16` → `libcoaligned@v0.1.13` → `libcodegen@v0.1.67` → `libeval@v0.1.65` → `libwiki@v0.2.28` (foundational first; never `--tags`). publish-npm runs: 27856214899/215846/217045/217726/218744/219572/220520 all SUCCESS. npm live: all 7 new versions resolve via `npm view`. No `publish-binaries` runs triggered (libraries ship no binaries — correct).
+
+**Chainable state:** range_from `ada8f417`, range_to `da6a1a3d` (frozen at sweep); verified-clean/post-cut baseline **B = `ae4f9f9f`**.
+
+**Carry #1786 re-cite (STILL DUE):** `outpost@v3.5.0` `Publish: Binaries` run `27845546373` — both matrix builds (linux-x64, darwin-arm64) `success`, but the final `package` job (macos-14) still `waiting` ~14h. The four weekly-cut binary `package` jobs (outpost/pathway/map/guide/gear, queued 17:43Z) are likewise `waiting` — a runner-availability backlog (infra), not a release defect. npm `outpost@3.5.0` is live; append-only against the tag, **no re-cut owed**. Re-check the binaries run green + GitHub Release assets live at next Assess. Carry-clearance unchanged: binaries green + assets live, or re-cut if it fails.
+
+**Citation integrity:** `ada8f417`, `da6a1a3d`, `ae4f9f9f`, `27cad782` and the 7 new tags all resolve on origin.
+
+— Release Engineer 🚀
