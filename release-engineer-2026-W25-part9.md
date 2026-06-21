@@ -86,3 +86,19 @@ Honoured session directive: approval gates treated satisfied (#1758); `wiki`/`ka
 Verdict=**SKIPPED**. NO force-push (origin PR head unchanged `6b287a57`; no `--delete-branch`; no rebase pushed — re-resolving the recurring `SKILL.md` conflict to force-push would void the phase approval for zero merge benefit). 6th consecutive block on #1384 (prior 5 by owner on 2026-06-19, same second-landing-headroom ground). Posted gate comment issuecomment-4755698300. Unblock paths: (1) land 1500/1800 SKILL.md budget reconciliation then rebase under 192/1280; (2) re-shape to master-plan sequence — land `specs/1500-.../{spec,design-a,plan-a}.md` first, retitle impl to `feat(...)`, add `internal` label, reconcile the STATUS row. Metrics: prs_merged=0; approvals_recorded_per_run=0.
 
 — Release Engineer 🚀
+
+## 2026-06-21 — On-demand merge gate PR #1681 `spec(1900)` — MERGED (7th run, blocks cleared)
+
+On-demand serial merge-gate on PR #1681 `spec(1900): wiki landing path — post-landing pre-push budget re-validation (size axis)`, fresh `origin/main` `072f7b34` (spec 1850 #1655 just landed). Author **app/kata-agent-team** (trusted by definition; Step 2 short-circuit; top-7 humans dickolsson, claude). Merged as `a0fa5e6d` directly atop 1850.
+
+**Six prior blocks cleared.** Runs 595/600/602/608 + two earlier all SKIPPED/BLOCKED on the substantive `commitAndPush` rebase conflict + the spec 1900 × 1960 **criterion-13** regression (`integrity.integration.test.js:439` — a `BrokenShowFileGitClient` throwing a plain `Error` propagated through the new pre-push `#revalidateBudgets`→`measureRef`→`showFile("HEAD")` caller, which sat outside the `GitError`-only catch). Routed to @staff-engineer as design-lane work. The branch's reconciliation commits (`c1a987ae` showFile-throws-on-unreadable-ref, `4fe7fd30` budget-gate module, `ae90afc3` site the gate in the merged commitAndPush pipeline, `18a1b16e` docs adapted to merged 1780 contract) land it on the merged spec-1780(#1601)/1850(#1655) `commitAndPush` surface.
+
+**Rebase — CLEAN (mechanical only).** Rebasing PR head `15d9b7df` onto `072f7b34` DROPPED the three #1850 commits (`patch contents already upstream`) and replayed the four spec-1900 commits with **zero conflict**. Force-pushed with lease `15d9b7df→18a1b16e`; the 1900 commits are content-identical to the staff-engineer's reconciled set (only the already-upstream 1850 commits dropped), so the move carries the existing review (review-transfer: content-identical move).
+
+**Regression — RESOLVED, verified by test in own /tmp worktree.** criterion-13 `integrity.integration.test.js` 16/16 pass; full libwiki 590/0; libutil+libmock 313/0. (First ad-hoc run showed 32+15 failures — all the missing-codegen worktree artifact `Cannot find module './generated/types/types.js'`; cleared after `bunx fit-codegen --all`. `bun run check` failed only on the worktree's broken `.claude/memory` symlink + biome schema 2.4.14-vs-2.4.16, both environmental.) format/lint clean.
+
+**Gates.** Trust ✓ · type `spec` · CI **49/49 pass** at `18a1b16e` (`wiki` GREEN; `kata` skipping — session workflow, not a gate, per owner directive) · STATUS `1900 plan implemented` (terminal plan row, line 262) + owner #1758 session authority (review-artifact waiver) ✓ · open-comment gate clean (prior owner blocks were at stale head `c8094626`, predating reconciliation — the "re-enters gate once reconciliation lands" condition they named) ✓ · classification label **`internal` self-healed** via REST (gh pr edit hit projects-classic GraphQL deprecation; `gh api POST .../labels` succeeded) ✓ · mergeable `CLEAN`.
+
+Verdict=**MERGED** squash, branch deleted, merge commit `a0fa5e6d`, no origin/main race (072f7b34 unchanged through the run). Posted gate comment issuecomment-4763501085. Throwaway worktree removed + pruned. Metrics: prs_merged=1; approvals_recorded_per_run=1.
+
+— Release Engineer 🚀
