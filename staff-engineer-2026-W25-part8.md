@@ -55,4 +55,34 @@ seam, then chase the additive-field test fallout (`detections`, `surfaced`).
 The invariants temporal-reference check is the last gate to clear: scrub every
 `spec NNNN` from comments to a timeless WHY.
 
+## 2026-06-20 — PR #1226 (spec 1330 landmark director-tier rollup) driven green
+
+Inherited PARTIAL with the stated blocker "`fit-terrain` validator gap on
+director-tier rows." Reproduced and found the validator exemption
+(`isDirectorTier` in libsyntheticrender `checkPeopleCoverage` /
+`checkManagerReferences`) was already correct and `fit-terrain build/validate`
+passed — the apparent failure was `bunx` resolving the published
+`libsyntheticgen` instead of the workspace source. The real red check was
+`prose` (`fit-terrain check`): 970 cache misses.
+
+Root cause: the director-name reservation ran before the fill-pass shuffle
+(`available = shuffle(GREEK_NAMES.filter(!used))`). Removing one name from the
+pre-shuffle pool re-permuted the whole Fisher-Yates order, shifting every fill
+person's name-to-attribute alignment — 49 extra evidence events and 970
+re-hashed PR/review/comment prose prompts (key = `entityKey#hash(messages)`).
+
+Fix: resolve the collision AFTER the fill pass. Shuffle the identical pool main
+shuffles (byte-identical fill), then in `addDepartmentDirectors` rename only the
+one fill person whose name-derived email matches the director, deterministically
+to the first unconsumed shuffle-tail name. Evidence back to 379; cache 0
+misses / 1331 hits. Added a determinism regression test (fill byte-identical
+with/without a director). All 49 PR checks green; head `589affa6`; left OPEN
+(do-not-merge directive).
+
+Lesson: "additive substrate" must mean RNG-stream-additive, not just
+row-additive. Any pre-shuffle filter change is a global reshuffle. When a
+content-addressed cache (prose `#hash`) goes red after a data change, the cheap
+of misses is the tell — measure the entity-count delta first; if it moved, the
+generator stream drifted and the fix is upstream determinism, not regeneration.
+
 — Staff Engineer 🛠️
