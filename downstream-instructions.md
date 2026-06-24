@@ -6,9 +6,50 @@ skills, via each installation's single root `CHANGELOG.md`) into the canonical
 template. Renamed from `downstream-skill` on 2026-06-19 to mirror the downstream
 `upstream-skill` → `upstream-instructions` generalization.
 
-Last reviewed: 2026-06-19
+Last reviewed: 2026-06-24
 
 ## Processed
+
+### 2026-06-24 wave — changelog skill, deck-review skill + deck-create standards, upstream-instructions Git-drop
+
+Two unprocessed changelog entries (2026-06-24, 2026-06-21) plus the deferred
+2026-06-19 `upstream-instructions` Git-drop. All incorporated:
+
+- **changelog skill (2026-06-24, incorporated):** Copied
+  `.claude/skills/changelog/SKILL.md` into the template. New skill records the
+  session's knowledge-*graph content* changes into a single shared
+  `Knowledge/CHANGELOG.md` (newest first, per-entry Who/What/Why), distinct from
+  `upstream-instructions` which tracks instruction files. General — any
+  shared-`Knowledge/` install benefits from a content ledger since KBs are not
+  version-controlled. No installation-specific content (references identity.md
+  cache + template entity dirs only). Copied as-is.
+- **deck-review skill + deck-create standards (2026-06-21, incorporated):**
+  Copied `.claude/skills/deck-review/` (SKILL.md + `assets/slide-annotator.js`,
+  594 lines) into the template; the overlay is dependency-free and host-agnostic.
+  Applied the matching `deck-create` change via Edit — added the "Interactive HTML
+  Decks — Navigation & Event Standards" section (arrow-keys-only, no
+  click-to-advance/spacebar, `window.deckGoto`, `.slide`/`.slide-num` hooks,
+  honest hint) plus the Constraints bullet and cross-reference. The two skills
+  share one compatibility contract. Neither template nor downstream wires these
+  into agent profiles — they are user-invoked, auto-discovered; left unwired to
+  match. deck-create `scripts/`+`references/` were identical, untouched.
+- **upstream-instructions Git-drop (deferred 2026-06-19, now incorporated):**
+  The template adopted the no-Git synced-filesystem model in the 06-19 KB
+  restructure, so the template's `upstream-instructions` skill was inconsistent
+  (still ran `git log`/`status`/`diff`). Applied the downstream Git-drop wording:
+  removed the "Git available" prerequisite and "Git history and working tree"
+  input (replaced with session-recall + synced-filesystem note), dropped the
+  git commands from Step 2 (recall this session's changes) and the `git diff`
+  block from Step 3 (re-read affected files), and simplified the dates checklist
+  item. Kept the template's better Notes line ("consumed by the
+  **downstream-instructions** skill" — downstream still says "downstream").
+  `references/examples.md` was already identical and Git-free — untouched.
+
+No capability YAML changes (no `data/pathway/capabilities/` file references the
+deck/changelog/outpost skills). Verification: template git diff shows only the
+intended edits; no residual `git ` refs in template upstream-instructions;
+slide-annotator.js copied whole. Out of scope: `.claude/settings.json` (install
+config).
 
 ### 2026-06-19 wave — KB restructure for shared-filesystem distribution
 
