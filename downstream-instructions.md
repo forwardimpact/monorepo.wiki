@@ -10,6 +10,47 @@ Last reviewed: 2026-06-24
 
 ## Processed
 
+### 2026-06-24 wave — person-identify rename + new person-lookup skill
+
+One unprocessed changelog entry (2026-06-24, top of CHANGELOG — renamed +
+added). Incorporated in full:
+
+- **identify-user → person-identify (rename, incorporated):** `git mv` the
+  template skill dir; applied the downstream rename diff to SKILL.md (frontmatter
+  `name` + description sibling pointer, `# Person Identify` title, script-path
+  reference) and the script's cache banner. The old "look up someone else"
+  footnote now points to `person-lookup` instead of describing a manual
+  `sAMAccountName` swap. General discoverability improvement — establishes a
+  `person-*` family (self vs. anyone). These are skills, not agents, so the
+  job-title naming convention does not apply.
+- **person-lookup (new skill, incorporated, generalized):** Copied SKILL.md +
+  `scripts/lookup.sh` (resolve ANY person from free-text email/name via the
+  Global Catalog forest-wide, ANR + substring fallback, 0/1/many handling,
+  Employee/Contact/Vendor classification, silent-partial-result retry, no cache
+  write). General — any corporate-AD install benefits, and the template already
+  commits to the AD/Kerberos model via `person-identify`. **Generalized two
+  installation-specific bits:** the hardcoded `OU=XOV` vendor-OU branch became a
+  documented, empty-by-default `VENDOR_OU_PATTERN` variable (the OU convention is
+  org-specific; external Contacts are still detected generically via
+  `objectClass=contact`); and the `pfizer.com` / real-name examples became
+  `example.com` / "Jane Doe" to match the template's `person-identify` style.
+- **Reference updates (incorporated):** renamed `identify-user` →
+  `person-identify` in the five sibling skills that name it (anarlog-process,
+  extract-entities, req-track, req-workday, changelog) and in template CLAUDE.md
+  (User Identity section). For consistency beyond the template (Step 5), also
+  renamed it in product source that names the skill: `src/kb-manager.js`
+  onboarding message and `pkg/macos/conclusion.html` step. The changelog's scope
+  listed `sync-teams`, but neither template nor downstream sync-teams names the
+  skill — no change there.
+
+No capability YAML changes (no `data/pathway/capabilities/` file references these
+skills). No agent profiles reference them. Verification: 136 outpost tests pass,
+biome clean, both scripts pass `bash -n`, zero residual `identify-user` refs in
+the monorepo (excl. node_modules). **Pre-existing bug noted, not fixed:**
+`pkg/macos/conclusion.html` hardcodes the downstream `~/Documents/Personal/` path
+in the skill command — a downstream path leaked into upstream packaging,
+unrelated to this rename.
+
 ### 2026-06-24 wave — changelog skill, deck-review skill + deck-create standards, upstream-instructions Git-drop
 
 Two unprocessed changelog entries (2026-06-24, 2026-06-21) plus the deferred
