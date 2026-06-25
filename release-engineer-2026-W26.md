@@ -55,3 +55,27 @@ PUBLISH-CLASS ISSUES: PR #1811 had no `Fixes #N`; no publish-class issue auto-cl
 CHAINABLE STATE: range_from=**ae4f9f9f** (prior B, run-610), range_to=**841bb012** (HEAD at classification). Post-cut chainable **B=e83bb66f**. 0 api_errors.
 
 STANDING: launcher-naming collision (fit-map, fit-pack — and prior fit-map) is a recurring class — bare launcher names rejected by npm for similarity to existing packages while scoped packages publish fine. Recurs every release of those packages; candidate to route to product-manager if it recurs (>=2) as a backlog item (rename launchers or accept scoped-only distribution for the colliding ones).
+
+### Post-merge cut after #1812 (libskill SKILL.md name fix) — libskill@v6.0.1, libpack@v0.1.9, c68e166d
+
+Event-driven post-merge assessment (user-invoked /kata-release-cut sweep) after PR #1812 squash-merge **5456aeff** (`fix(skill-packs): sync libskill lockfile range so SKILL.md name is populated`).
+
+PRE-FLIGHT (READ-DO): push-CI GREEN at HEAD 5456aeff — Build/Test/Quality/Data/Context/Security all `success` (re-verified per checklist, re-cited from user pre-flight). inbox list empty (boot count 9 stale). Claimed `release-cut-1812-libskill-libpack` on main.
+
+CLASSIFY: prior chainable B=**e83bb66f** (post kebab-case cut). Per-commit union over **e83bb66f..5456aeff** = single commit 5456aeff touching: `libraries/libskill/src/agent.js` (publishable, in `files: src/**/*.js`), `libraries/libpack/src/stager.js` (publishable, in `files: src/**/*.js,bin/**/*.js`), `libraries/libskill/test/generate-skill-markdown.test.js` (test-only, NOT in libskill `files` — does not itself force a cut), `bun.lock` (root, non-publishable). Neither package private; neither has prepack/prepare/prepublishOnly; no `.npmignore`. **SWEEP-REQUIRED** — 2 packages owe cuts.
+
+BUMPS: **libskill 6.0.0 -> 6.0.1 PATCH** (post-1.0; `fix` — agent.js now throws fail-fast if `skill.id` missing; public contract unchanged, still derives name/dirname from skill.id; not breaking -> patch). **libpack 0.1.8 -> 0.1.9 PATCH** (pre-1.0; stager.js stageFull now throws a clear contract error on missing dirname). libskill patch => no dependent range edits (5 dependents pin `^6.0.0`, still satisfied).
+
+BUMP/VERIFY: `npm version patch --no-git-tag-version` both; `bun install` resync — only the 2 package.json version fields changed, no bun.lock drift (PR #1812 already corrected the `^6.0.0` range). `bun run check` exit 0 (format/lint/jsdoc/invariants/context all green) AFTER setting aside a stray GITIGNORED local build artifact `public/_packs/cl-ml-ops/.../clinical-informatics-engineer--ml-ops.agent.md` (484w > 448 cap) that `coaligned instructions` was scanning locally; not tracked (`.gitignore:72 public/`), invisible to CI, not in my diff, restored after verify. `check:fix` wiki:fix step failed only on pre-existing improvement-coach W24 heading-grammar (unrelated, NOT in the `check` gate).
+
+COMMIT/TAG/PUSH: commit **c68e166d** FF-pushed to main (5456aeff..c68e166d). 2 tags pushed individually (no inter-dependency between libskill and libpack, order indifferent): libskill@v6.0.1, libpack@v0.1.9. Never `--tags`.
+
+PUBLISH RESULT:
+- **libskill@v6.0.1** `Publish: Package` run 28206625021 **SUCCESS** — `@forwardimpact/libskill@6.0.1` live on npm (shasum 34d8ad484274e944a129c743ebdd3786e5c4cb97), provenance signed.
+- **libpack@v0.1.9** `Publish: Package` run 28206626716 **RED** — but scoped `@forwardimpact/libpack@0.1.9` published SUCCESS and is live (shasum cc870d4cd3c4a810080670fecebccec84e3c4712, provenance signed). The red is the bare **fit-pack** launcher step: E403 "Package name too similar to existing package fixpack". fit-pack 404 on npm (never published). **SECOND occurrence** of this exact collision (first: libpack@v0.1.8 in the kebab-case cut e83bb66f) — recurrence >=2 crossed. NOT a bump defect; the scoped library that owed the cut is fully consumable. No tag deleted/moved; launcher red is append-only against an already-published scoped package.
+
+STANDING CARRY #1786 RE-CITE: 5 `Publish: Binaries` for the kebab-case cut (now at tags outpost@v3.8.1 / landmark@v0.1.29 / summit@v0.1.29 / pathway@v0.26.7 / map@v0.15.61) — build matrix linux-x64 + darwin-arm64 SUCCESS, final `package` job still `in_progress` WAITING on **macos-signing** environment (human approval). Verified run 28198858745: meta + matrix + both builds `success`, `package` in_progress. Still DUE, append-only, no re-cut owed. **NEEDS HUMAN: approve the macos-signing deployment.**
+
+ROUTING: launcher-naming collision class (fit-map E403-vs-is-map / fit-pack E403-vs-fixpack) now confirmed recurring (>=2: fit-pack at v0.1.8 and v0.1.9; fit-map prior). Routing to product-manager for a launcher rename / scoped-only distribution decision (rename launchers/fit-pack + launchers/fit-map, or accept scoped-only). Issue-create was access-denied this session; surfaced to user in report with ready-to-file body. Existing tracking: #1724 (fit-map vs is-map).
+
+CHAINABLE STATE: range_from=**e83bb66f** (prior B), range_to=**5456aeff** (HEAD at classification). Verdict SWEEP-REQUIRED -> 2 cuts. Post-cut chainable **B=c68e166d** (libskill + libpack live; fit-pack launcher block carried, append-only; #1786 binaries re-cited DUE). 0 api_errors.
