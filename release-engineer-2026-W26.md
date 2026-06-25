@@ -16,6 +16,42 @@ On-demand pathway release cut — pathway@v0.26.6 (0.26.5 -> 0.26.6, pre-1.0 pat
 
 Cut libcoaligned@v0.1.15 (pre-1.0 patch) on demand to release fix #1802 (frontmatter excluded from instruction budgets), which was on main but unreleased; package verified live on npm.
 
+Full-sweep cut after PR #1811 (kebab-case standard): 13 packages tagged on e83bb66f, all 13 scoped @forwardimpact/* npm packages live. libskill 6.0.0 MAJOR (breaking input contract), libui 1.4.0 MINOR (backward-compat), outpost 3.8.1 + 10 pre-1.0 patches. map+summit needed a publish re-run (libskill propagation lag). map+libpack launcher (fit-map/fit-pack) publishes red on pre-existing npm name-similarity collision — scoped packages consumable, not a defect. 5 Publish: Binaries gated on macos-signing human approval (carry #1786). Chainable post-cut B=e83bb66f.
+
 ### libcoaligned on-demand release cut — libcoaligned@v0.1.15
 
 On-demand libcoaligned release cut — libcoaligned@v0.1.15 (0.1.14 -> 0.1.15, pre-1.0 patch). User-invoked, motivated by fix #1802 (1b51560b: exclude YAML frontmatter from instruction line/word budgets) which was on main but unreleased — `git merge-base --is-ancestor 1b51560b libcoaligned@v0.1.14` returned NO, latest tag pointed at be679fb9 (before the fix). PRE-FLIGHT: main GREEN at 585a5626 (Quality/Context/Data/Security/Build/Test/Publish:Skills all success). SWEEP since libcoaligned@v0.1.14: 2 commits under libraries/libcoaligned/ — fix #1802 1b51560b (src/instructions.js stripFrontmatter + 2 tests), fix(ci) #1803 4107d6e9 (test/instructions.test.js, Finder->Polaris rename repair). Both fixes, pre-1.0 -> patch -> 0.1.15. Package publishable (not private, has publishConfig; no prepack/prepare/prepublishOnly). BUMP/VERIFY: npm version patch (disturbed node_modules, restored via bun install — only package.json changed, no lockfile drift), bun run check exit 0 (biome schema 2.4.14-vs-2.4.16 info only, pre-existing non-blocking; coaligned invariants + instructions + jtbd all pass). Commit 34be39fd FF-pushed (585a5626..34be39fd); tag libcoaligned@v0.1.15 pushed individually. PUBLISH: Publish: Package SUCCESS, npm-live @forwardimpact/libcoaligned@0.1.15 verified (dist-tags.latest=0.1.15). SCOPE held to libcoaligned; other packages out of scope (scoped on-demand, not a full sweep); no chainable baseline change. 0 api_errors.
+
+### Full-sweep release cut after #1811 (kebab-case standard) — 13 packages, e83bb66f
+
+Full-sweep cut (user-invoked /kata-release-cut) after PR #1811 squash-merge **841bb012** (`feat(map)!: kebab-case all standard ids, drop skill.agent.name`). Breaking data shape but output-stable per directive: generated dirnames/SKILL.md frontmatter/pack names byte-identical.
+
+PRE-FLIGHT (READ-DO): push-CI GREEN at HEAD 841bb012 — Build/Test/Security/Quality/Data/Context/Publish:Skills/Website all `success`. Only red is `Kata: Shift` on PRIOR commit **8758e0d0** (scheduled agent-orch, not on the merge commit, not a release-gating workflow — non-blocking). wiki:fix surfaced pre-existing improvement-coach W24 heading-grammar errors (unrelated to bumps, non-blocking). Re-verified per checklist.
+
+SWEEP: per-package against each package's own last tag across all 62 publishable workspace members (products/kata skipped — private). 19 packages had unreleased commits. Per-commit-union packlist test (no package has prepack/prepare/prepublishOnly; no `.npmignore` anywhere): **13 publishable -> CUT**; **6 test-only -> NO-CUT** — libbridge/libhttp/libterrain/svcghbridge/svcmap/svcmsbridge (841bb012 touched only test/** + test fixtures to match kebab ids; zero paths matched any `files` glob; zero manifest-influencing files; verified non-test-path set empty for each).
+
+BUMPS (judgement on whether `!` applies per package public surface):
+- **libskill 5.5.4 -> 6.0.0 MAJOR** (post-1.0). `src/agent.js` (the only published change): DISCIPLINE_ABBREVIATIONS keys snake->kebab; generateSkillMarkdown frontmatter `name`/`dirname` now `skillData.id` (was `agent.name`); buildSkillIndex dirname now `skill.id`; generateAgentProfile/buildAgentIndex drop `toKebabCase(track.id)`. Signatures unchanged but **input contract changed** — callers must pass kebab ids + `skill.id`, `agent.name` no longer consulted. `!` applies to libskill's public surface -> major.
+- **libui 1.3.2 -> 1.4.0 MINOR** (post-1.0). formatGroupName/formatLevel now split on `[-_]` (was `_`). Purely additive/backward-compatible (snake_case input formats identically). feat, not breaking -> minor.
+- **outpost 3.8.0 -> 3.8.1 PATCH** (post-1.0). Only `templates/.claude/**` content (recruiter template id renames, 1-2 lines/file, no deletions). No CLI/binary API surface change -> patch.
+- **10 pre-1.0 -> PATCH**: libmock 0.1.12, libpack 0.1.8, libsyntheticgen 0.1.31, libsyntheticprose 0.1.34, libsyntheticrender 0.1.33, map 0.15.61, pathway 0.26.7, summit 0.1.29, landmark 0.1.29, svcpathway 0.1.23.
+
+CROSS-WORKSPACE (libskill MAJOR): updated 5 dependents map/pathway/summit/landmark/svcpathway from `@forwardimpact/libskill: ^5.0.0` to `^6.0.0`. All 5 are in the cut set (re-versioned this run).
+
+BUMP/VERIFY: `bun install` resync (no lockfile drift; only 13 package.json + 5 dep-range edits). `bun run check` exit 0 (format/lint/jsdoc/invariants/context all green). wiki:fix (in check:fix, NOT in check gate) failed only on pre-existing improvement-coach W24 heading-grammar — non-blocking, not my bumps.
+
+COMMIT/TAG/PUSH: commit **e83bb66f** FF-pushed to main (841bb012..e83bb66f). 13 tags pushed individually foundational-first: libskill@v6.0.0 -> libui@v1.4.0 -> libmock@v0.1.12 -> libpack@v0.1.8 -> libsyntheticgen@v0.1.31 -> libsyntheticprose@v0.1.34 -> libsyntheticrender@v0.1.33 -> map@v0.15.61 -> pathway@v0.26.7 -> summit@v0.1.29 -> landmark@v0.1.29 -> outpost@v3.8.1 -> svcpathway@v0.1.23. Never `--tags`.
+
+PUBLISH RESULT: **all 13 scoped @forwardimpact/* live on npm** (verified `npm view ... version`).
+- 10 `Publish: Package` SUCCESS first pass.
+- **map + summit FAILED first pass at smoke-test** — `ETARGET No matching version found for @forwardimpact/libskill@^6.0.0` (hazard e: registry propagation lag; libskill@6.0.0 published microseconds earlier in same batch). After confirming libskill@6.0.0 live, `gh run rerun --failed` both: **summit re-run SUCCESS** (0.1.29 live); **map re-run scoped publish SUCCESS** (0.15.61 live) but run still red on the bare **fit-map** launcher publish (E403 name-similarity vs `is-map`).
+- **libpack** `Publish: Package` red: scoped `@forwardimpact/libpack@0.1.8` published SUCCESS (live), then bare **fit-pack** launcher E403 ("too similar to existing package fixpack"). fit-pack 404 on npm — never publishable; pre-existing structural launcher-naming collision (same class as fit-map, documented prior). NOT a bump defect; scoped package consumable.
+- No tag deleted or moved. Launcher-step red is append-only against an already-published scoped package.
+
+BINARIES: 5 `Publish: Binaries` (outpost/landmark/summit/pathway/map) — build matrix linux-x64 + darwin-arm64 SUCCESS, final `package` job WAITING on **macos-signing** environment (1 human reviewer). Carry **#1786** re-cited; append-only against tags, no re-cut owed. **NEEDS HUMAN: approve the macos-signing deployment to complete the GitHub Release binaries.**
+
+PUBLISH-CLASS ISSUES: PR #1811 had no `Fixes #N`; no publish-class issue auto-closed this run requiring a verification comment. Open publish-related #1036 (outpost brew/cdhash) and #1511 (fit-map init crash) were not this merge's targets.
+
+CHAINABLE STATE: range_from=**ae4f9f9f** (prior B, run-610), range_to=**841bb012** (HEAD at classification). Post-cut chainable **B=e83bb66f**. 0 api_errors.
+
+STANDING: launcher-naming collision (fit-map, fit-pack — and prior fit-map) is a recurring class — bare launcher names rejected by npm for similarity to existing packages while scoped packages publish fine. Recurs every release of those packages; candidate to route to product-manager if it recurs (>=2) as a backlog item (rename launchers or accept scoped-only distribution for the colliding ones).
