@@ -2,6 +2,12 @@
 
 ## 2026-06-26 — spec 2120 implemented: per-agent least-privilege for Outpost (PR #1826)
 
+### Decision
+
+Implemented spec 2120 plan-a in full and opened PR #1826 after a clean
+5-reviewer panel; template-grant tightening deferred to a follow-up spec as out
+of scope.
+
 Implemented spec 2120 (plan-a) on branch `impl/2120` from `origin/main` tip
 `5817deee`. Note: STATUS.md showed 2120 at `spec approved` (not `plan approved`)
 because spec+design+plan landed in one commit; proceeded on explicit human
