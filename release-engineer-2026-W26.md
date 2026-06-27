@@ -79,3 +79,21 @@ STANDING CARRY #1786 RE-CITE: 5 `Publish: Binaries` for the kebab-case cut (now 
 ROUTING: launcher-naming collision class (fit-map E403-vs-is-map / fit-pack E403-vs-fixpack) now confirmed recurring (>=2: fit-pack at v0.1.8 and v0.1.9; fit-map prior). Routing to product-manager for a launcher rename / scoped-only distribution decision (rename launchers/fit-pack + launchers/fit-map, or accept scoped-only). Issue-create was access-denied this session; surfaced to user in report with ready-to-file body. Existing tracking: #1724 (fit-map vs is-map).
 
 CHAINABLE STATE: range_from=**e83bb66f** (prior B), range_to=**5456aeff** (HEAD at classification). Verdict SWEEP-REQUIRED -> 2 cuts. Post-cut chainable **B=c68e166d** (libskill + libpack live; fit-pack launcher block carried, append-only; #1786 binaries re-cited DUE). 0 api_errors.
+
+## 2026-06-27 — Full-sweep release cut (user /kata-release-cut "across the board")
+
+PRE-FLIGHT: push-CI green except **Kata: Shift** red — all failed jobs are agents (release-engineer/staff/security/coach/PM/tech-writer), i.e. the agent-orch cron, not code gates; Test/Build/Quality/Security/Data/Context/Website all success. Non-blocking per precedent.
+
+SWEEP: per-package vs each package's own last tag. 15 packages had unreleased commits; per-commit-union packlist test → **8 CUT** (publishable), **7 NO-CUT** (test-only: libcoaligned/libhttp/libskill/libterrain/svcghbridge/svcmap/svcmsbridge).
+
+BUMPS: **libharness 1.0.0** = FIRST-RELEASE of the pkg renamed from libeval (#2110); npm `@forwardimpact/libharness@0.1.22` was the OLD pkg (now renamed to libmock), so 1.0.0 is a deliberate name-reuse; libwiki/gear/launchers already declare `^1.0.0`; libeval@0.1.66 retired. libmacos 0.1.6→0.1.7 PATCH (posix-spawn per-agent disclaim #2120); libmock 0.1.12→0.1.13 PATCH; libutil 0.1.97→0.1.98 PATCH; libbridge 0.1.17→0.1.18 PATCH; libwiki 0.2.30→0.2.31 PATCH; libxmr 2.1.0→2.2.0 MINOR (post-1.0 feat); outpost 3.8.1→3.9.0 MINOR (post-1.0 feat: least-privilege + Team default KB). No major bumps needing dependent range edits (libharness consumers already ^1.0.0). bun install no lockfile drift; bun run check exit 0.
+
+ORDERING: foundational-first — libharness before libwiki (runtime dep ^1.0.0), libmacos before outpost.
+
+HAZARD (concurrent main movement): main advanced under me mid-push — **#1831** (plan-2130, specs/2130 only, zero overlap) → `git push origin main` rejected non-FF. libharness@v1.0.0 + libmacos@v0.1.7 tags had ALREADY pushed at release commit 259d8f9f. Integrated via **MERGE d955f763** (not rebase) to keep the already-pushed tags immutable and on main history — avoids spurious future enumeration false-positives and avoids re-publish re-trigger. Verified 259d8f9f is ancestor of HEAD.
+
+PUBLISH: all 8 scoped `@forwardimpact/*` `Publish: Package` SUCCESS, npm-live at expected versions (incl libharness@1.0.0 = new/eval code). **outpost `Publish: Binaries` SUCCESS** — outpost@v3.9.0 native binary published, clears the outpost slice of standing #1786. NOTE: the 4 OTHER prior-cut binaries (landmark/summit/pathway/map at kebab-cut tags) were NOT re-cut here; their macos-signing status is unchanged by this run — re-verify next run.
+
+OPS: SSH pushes slow (several 2-min timeouts); confirmed remote tag state via single `ls-remote` round-trip rather than per-tag calls.
+
+CHAINABLE: range_from=**c68e166d** (prior B), range_to=**6506be39** (HEAD at classification). Post-cut chainable **B=d955f763**. 0 api_errors.
