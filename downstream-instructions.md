@@ -6,9 +6,52 @@ skills, via each installation's single root `CHANGELOG.md`) into the canonical
 template. Renamed from `downstream-skill` on 2026-06-19 to mirror the downstream
 `upstream-skill` → `upstream-instructions` generalization.
 
-Last reviewed: 2026-06-24
+Last reviewed: 2026-06-27
 
 ## Processed
+
+### 2026-06-27 wave — Operating Context (Conditions) + sync-teams attachments & V8-16 decoder
+
+Three unprocessed changelog entries (all 2026-06-27). All incorporated:
+
+- **Operating Context / Conditions (CLAUDE.md + 6 agents, incorporated):**
+  Promoted `Knowledge/Conditions/` to a first-class decision input alongside
+  `Knowledge/Priorities/`, defined once in template `CLAUDE.md` as a new
+  `## Operating Context` section (after Ethics, before Voice) and inherited by
+  every session — so plain `claude` sessions get the strategic lens, not just
+  agents. Priorities stay the backbone with **Priority Watch** as the single
+  standing concern; Conditions are constraints that only shape *how* priorities
+  are pursued (no parallel "Condition Watch"). Applied the matching per-profile
+  edits: the five worker agents (postman, concierge, librarian, recruiter,
+  head-hunter) now also read `Knowledge/Conditions/`, point to the CLAUDE.md
+  definition, and add "let the active conditions shape how you act"; the
+  chief-of-staff reads Conditions each wake and lists it under Inputs. General
+  workflow improvement — applies to all installations. Template `CLAUDE.md` now
+  matches downstream exactly. **Left alone:** the recruiter's `forward_deployed`
+  vs template `forward-deployed` example string — installation-specific, not in
+  this changelog entry; template keeps its canonical hyphenated form.
+- **sync-teams attachments doc (SKILL.md, incorporated):** Added an output-
+  conventions bullet and a Limitations bullet stating attachments (files/images)
+  are dropped from the markdown (hosted on SharePoint/OneDrive, not in the local
+  cache) and that the same-named file is usually already in `~/Downloads/` — look
+  there before any SharePoint fetch. General guidance; `~/Downloads/` is a
+  standard path. Applied via Edit.
+- **sync-teams V8 wire-version-16 decoder fix (scripts/idb-reader.mjs,
+  incorporated):** Newer Teams/WebView2 builds (~2026-06-26) write V8 structured-
+  clone **wire version 16** (Node's `v8.deserialize` rejects it) behind a Blink
+  envelope with a new `0xFE` trailer that shifts the payload past the old fixed-
+  offset marker scan, so every post-update message was silently dropped. Replaced
+  the brittle "2nd/any 0xFF within 60/100 bytes" heuristic with a header scan
+  (`0xFF <version> <valid top-level tag>` within a 256-byte prefix) plus a
+  version-tolerant decode (patch version byte down 15→13 and retry; backward
+  compatible for ≤15). The whole script diff was confined to the generic decoder
+  region with no installation-specific content, so copied the downstream file
+  whole. **Upstream note:** `V8_MAX_SUPPORTED_VERSION` (=15) may need bumping as
+  Node's bundled V8 advances; the patch-down range is the durable part.
+
+No capability YAML changes (no `data/pathway/capabilities/` files reference these
+surfaces). Verification: template git diff shows only the 9 intended files; biome
+clean on idb-reader.mjs; `node --check` passes; 178 outpost tests pass.
 
 ### 2026-06-24 wave — person-identify rename + new person-lookup skill
 
