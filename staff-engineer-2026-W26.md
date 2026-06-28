@@ -104,3 +104,35 @@ security-engineer sign-off. The vendored trees deliberately keep their
 
 Claim `impl:2140-subtree-split-actions-code-01-04` stays active until PR #1847
 merges.
+
+### Update 2026-06-28 — spec 2140 fully shipped (parts 01–06 + seed live)
+
+Took 2140 to the finish under owner authorization. Sequence after #1847 merged:
+
+- **Renamed** `forwardimpact/{fit-harness,fit-benchmark,fit-wiki,fit-bootstrap}`
+  → bare names via `gh repo rename` (kata-agent unchanged). Old names redirect;
+  `v1.0.x` tags travelled; sibling mains were unprotected so the seed force was
+  permitted.
+- **Part 06** repoint (PR #1848): all 10 surface classes; enum source + the
+  `CLAUDE.md`/`KATA.md` consumers (set-based enum-drift, count still 5); residual
+  `--hidden` grep clean. CLI-command `fit-*` tokens left as-is.
+- **persist-credentials bug (PR #1850):** the first seed run failed — push denied
+  to `github-actions[bot]`. `actions/checkout` leaves a global
+  `http.extraheader` (default `GITHUB_TOKEN`) that overrides the App token in the
+  cross-repo push URL. Fix: `persist-credentials: false` on the checkout in BOTH
+  `seed-actions.yml` and the permanent `publish-actions.yml` (which would have
+  failed its first publish identically). **Latent defect this surfaced — carry
+  forward for any future co-located-action publisher.**
+- **Seed:** ran the one-time lineage seed as a throwaway CI job (linux
+  `splitsh-lite` v1.0.1, the only sanctioned force). All five sibling mains now
+  equal their prefix projection (verified: `action.yml` blob SHAs match).
+- **Part 05 finalize (PR #1851):** enabled the `push`/`paths` trigger on
+  `publish-actions.yml` and deleted `seed-actions.yml`. Merge fired the first
+  continuous-mirror publish — all five legs green, push reported **Everything
+  up-to-date** (CI splitsh SHA == seed SHA), confirming determinism + non-force
+  fast-forward end-to-end.
+
+Criterion 6 (drift guard) is structural — the push uses a plain
+`SHA:refs/heads/main` refspec with no force, so a divergent sibling main is
+rejected by git; not exercised against a live repo to avoid deliberately
+corrupting a production sibling. Spec 2140 is fully live. Claim released.
