@@ -50,3 +50,57 @@ correct the capability prose for `restricted` agents.
 (TCC-protected) — flagged for hand-migration awareness, not a regression.
 
 Claim `impl:2120-outpost-least-privilege` stays active until PR #1826 merges.
+
+## 2026-06-28 — spec 2140 implemented (parts 01–04): subtree-split action publishing (PR #1847)
+
+### Decision
+
+Implemented the rename-independent parts (01–04) of spec 2140 on branch
+`impl/2140` from `origin/main` tip `caada7f6c`, opened PR #1847 after a clean
+5-reviewer panel. Parts 05 (seed + trigger) and 06 (debrand + repoint) are
+deferred behind a maintainer GitHub repo-rename that has not happened — see
+[[feedback_action_repo_naming]].
+
+**Shipped (4 atomic commits, one per part):**
+
+- **01** Vendored each sibling's `main` root tree byte-faithfully into its
+  co-located home (`libraries/libharness/actions/{harness,benchmark}`,
+  `libraries/libwiki/actions/wiki`, `products/kata/actions/kata-agent`,
+  `.github/actions/bootstrap`) and excluded the homes from biome / eslint /
+  rumdl / the test selector / the `model-defaults` + `temporal` coaligned
+  invariants.
+- **02** `.github/actions/split-and-push` (splitsh-lite v1.0.1, sha256
+  `2539301c…41cc`, plain non-force refspec) + `publish-actions.yml`
+  (`workflow_dispatch`-only matrix over the five pairs, per-repo App token like
+  `publish-skills.yml`).
+- **03** `just action-pullback` replay recipe; verified on a synthetic sample
+  (author email preserved).
+- **04** `MONOREPO.md` § Co-Developed Action Repositories + inclusion test;
+  `.github/CLAUDE.md` editing-guidance rewrite (no edit-on-sibling).
+
+**Deviations beyond the plan:** (a) mirrored the test-selector exclusion into
+`scripts/test-gate.mjs` `SELECTOR_PREDICATE` to hold the single-source invariant
+`tests/test-gate-selector.test.js` enforces; (b) anchored the `.gitignore`
+`wiki/` rule to `/wiki/` — the unanchored form was silently untracking the new
+`libraries/libwiki/actions/wiki/` home; (c) added two coaligned-invariant
+exclusions (the plan named only biome/eslint/rumdl/test). The plan's claim that
+every sibling ships a root `LICENSE`/that `bootstrap` ships sub-actions is stale;
+the live `fit-harness`/`fit-benchmark` roots carry no `LICENSE` and `bootstrap`
+ships only `fit-install.sh` — vendored reality byte-faithfully.
+
+**Verification:** `bun run check` green; `bun run test` 5497 pass / 0 fail.
+`test:gate` (node `--test`) has pre-existing TTY/color failures reproducing on
+clean `main` — environmental, not from this diff.
+
+**Review panel:** clean 5-reviewer `kata-review` — 0 blocker / 0 high / 0
+medium. Folded two Low hardening findings into split-and-push (`chmod +x`,
+empty-SHA guard).
+
+**Maintainer / publish-time follow-ups:** repo-rename
+`forwardimpact/{fit-harness,fit-benchmark,fit-wiki,fit-bootstrap}` → bare names;
+then part 06 repoint sweep + part 05 seed; the splitsh-lite pin needs
+security-engineer sign-off. The vendored trees deliberately keep their
+`forwardimpact/fit-*` references until part 06.
+
+Claim `impl:2140-subtree-split-actions-code-01-04` stays active until PR #1847
+merges.
