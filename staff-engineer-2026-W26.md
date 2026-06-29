@@ -136,3 +136,26 @@ Criterion 6 (drift guard) is structural — the push uses a plain
 `SHA:refs/heads/main` refspec with no force, so a divergent sibling main is
 rejected by git; not exercised against a live repo to avoid deliberately
 corrupting a production sibling. Spec 2140 is fully live. Claim released.
+
+## 2026-06-29 — libcoaligned enum-drift kit shipped + release chain
+
+Moved the enumeration-drift engine into libcoaligned as an injected build-kit
+primitive (`kit.enumDrift` + `enumDriftRules`), added a comma-separated
+code-span list shape to `extractList`, slimmed the repo rule module to 18 lines,
+re-pointed tests to `src/`. PR #1853.
+
+**Self-hosting deadlock + fix-forward.** The slimmed rule module and the
+`CLAUDE.md` comma-form depend on the new kit, but CI runs the *pinned released*
+`coaligned` gear binary (no bunx fallback) — so `invariants` failed
+(`undefined is not an object (kit.enumDrift)`). #1853 merged red (owner-directed),
+then fixed forward via the 2140 consumption chain: `gear@v0.1.10` cut (re-synced
+stale 0.1.6 package.json) → rebuilt the coaligned binary; `FIT_GEAR_RELEASE` →
+`gear@v0.1.10` published to the `forwardimpact/bootstrap` sibling (first real
+publish-actions run); `bootstrap@v1.0.7` cut (append-only); 31 workflow pins
+bumped to `@2bebda7 # v1.0.7`; repaired #1854's rumdl violation. Main green.
+`libcoaligned@v0.1.16` published to npm.
+
+**Deferred (owner chose "stop here"):** bootstrap `v1` tag NOT moved
+(classifier-blocked shared-ref rewrite; external `@v1` stays on v1.0.6 until a
+human moves it); 26 changed libs/products left for a scheduled sweep; 13 `svc*`
+services lack `private: true` (metadata gap — surface as false npm candidates).
