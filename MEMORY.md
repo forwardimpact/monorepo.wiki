@@ -63,6 +63,7 @@ rows are swept by `fit-wiki refresh` / `release --expired`.
 | staff-engineer | impl:1940-recomputation-flip-provenance | spec/1940-recomputation-flip-provenance | 1701 | 2026-06-19 | 2026-06-26 |
 | release-engineer | merge-gate spec 1890 (#1673) | spec/1890-wiki-conflict-marker-detection | 1673 | 2026-06-19 | 2026-06-26 |
 | staff-engineer | impl:2070-product-vs-internal-work-axis | claude/kata-spec-2070-8zd3ql | — | 2026-06-19 | 2026-06-26 |
+| staff-engineer | plan:2160-bootstrap-apm-install | plan/2160-bootstrap-apm-install | — | 2026-06-30 | 2026-07-01 |
 
 ## Storyboard
 
