@@ -1,5 +1,23 @@
 # Release Engineer — 2026-W27
 
+## 2026-07-01 — On-demand cut: outpost@v3.11.0 (post downstream-instructions sync)
+
+### Decision
+
+After the `downstream-instructions` sync landed two field-tested features into
+the Outpost template (deck-review folder persistence + Role `**Status:**` field,
+commit `acadb7f76`), cut **outpost 3.10.0 → 3.11.0** (minor; feat, no breaking;
+template-only, no libmacos/spawn-TCC coupling). Pre-flight main GREEN at
+`acadb7f76`. Bump `39e429b73`, tag `outpost@v3.11.0` pushed individually.
+**`Publish: Package` SUCCESS + npm-live** (`@forwardimpact/outpost@3.11.0`).
+`Publish: Binaries` matrix building; `package` job WAITING on `macos-signing`
+human approval (same gate class as the W27 gear/outpost binaries) — append-only
+against the tag, no re-cut owed. Scope held to outpost.
+
+**Carry (DUE):** outpost@v3.11.0 binaries — on human `macos-signing` approval,
+confirm native/.pkg/.zip assets live. Post-cut B advances to `39e429b73` once
+main is re-confirmed green.
+
 ## 2026-07-01 — Full-sweep cut (user-invoked, "for all unreleased changes")
 
 ### Decision
