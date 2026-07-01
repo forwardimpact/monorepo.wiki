@@ -6,9 +6,52 @@ skills, via each installation's single root `CHANGELOG.md`) into the canonical
 template. Renamed from `downstream-skill` on 2026-06-19 to mirror the downstream
 `upstream-skill` → `upstream-instructions` generalization.
 
-Last reviewed: 2026-06-27
+Last reviewed: 2026-07-01
 
 ## Processed
+
+### 2026-07-01 wave — deck-review folder persistence + Role `**Status:**` field
+
+Two unprocessed changelog entries (both 2026-07-01). Both incorporated:
+
+- **deck-review folder persistence (SKILL.md + assets/slide-annotator.js,
+  incorporated):** The review overlay now remembers the connected deck folder
+  across browser reloads — the File System Access directory handle is stored in
+  IndexedDB (keyed per `cfg.target`), reconnecting silently when the browser
+  still grants access or via a one-click "Reconnect folder" otherwise. General
+  UX improvement; the overlay is dependency-free and host-agnostic with no
+  install-specific content, so copied `slide-annotator.js` whole (594→679 lines,
+  `node --check` clean). Added the matching persistence item to SKILL.md's *Using
+  the overlay* (new item 4, old 4→5), keeping the template's rumdl wrapping —
+  did **not** take the downstream's unwrapped rewrap of the rest of the file.
+- **Role `**Status:**` field + flat `Knowledge/Roles/` (7 skills, incorporated):**
+  Role lifecycle is an explicit `**Status:**` field (`open`/`closed`) on each
+  flat `Knowledge/Roles/*.md` note, not a directory convention; skills look roles
+  up by req number *or* filename substring and treat `closed` roles as read-only.
+  The template already used a flat `Knowledge/Roles/`, so this is purely additive
+  (status field + closed-role handling + substring lookup). Applied the specific
+  guidance to req-track (SKILL.md + references/fields.md), req-screen, req-decide,
+  req-workday (SKILL.md + references/templates.md), extract-entities (SKILL.md +
+  references/recruitment.md), anarlog-follow, meeting-prep. **Consistency add
+  (Step 5):** added a `**Status:** open` line to req-workday's Role-file-stub Info
+  block — neither template nor downstream had it, but the "create stub with
+  `**Status:** open`" instruction needs the field to populate. **Skipped
+  install-specific drift** (not in the changelog scope; template keeps its
+  hyphenated canonical standard IDs): `data-integration`→`data_integration`
+  (req-track), `forward-deployed`→`forward_deployed` (req-screen),
+  `software-engineering`/`data-engineering`/`data-science`→underscored
+  (req-workday templates) — same underscore divergence noted in prior waves; and
+  the `{Role filename}`→`{Req ID} — {Title}` backlink-format tweak (template's
+  placeholder is more general). **Budget note:** the additions breached coaligned
+  line caps (req-track SKILL.md 193>192, req-workday templates.md 129>128 after
+  rumdl reflow); trimmed the added prose to fit — the template enforces
+  instruction-line budgets the downstream does not, so upstream copies must be
+  tighter than the field version.
+
+No capability YAML changes (no `data/pathway/capabilities/` file references these
+skills). Verification: template git diff shows only the 12 intended files;
+`bun run check` passes (rumdl + coaligned budgets green); 181 outpost tests pass;
+`node --check` clean on slide-annotator.js.
 
 ### 2026-06-27 wave — Operating Context (Conditions) + sync-teams attachments & V8-16 decoder
 
