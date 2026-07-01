@@ -5,9 +5,10 @@
 ### Decision
 
 Cut 30 packages (libcoaligned+gear gate-fix chain + 28-pkg sweep); repaired red
-main first; 30/30 scoped `Publish: Package` npm-live; repin to gear@v0.1.13
-deferred pending human `macos-signing` approval, so Context gate stays red until
-then and no clean chainable baseline is recorded.
+main first; 30/30 scoped `Publish: Package` npm-live. After human `macos-signing`
+approval, completed the repin chain (gear@v0.1.13 → bootstrap v1.0.10 → workflow
+SHA repin `afa8c0761`) → **Context GREEN, main fully green, post-cut B=afa8c0761**.
+Only open item: `fit-pack` launcher npm E403 (#1724).
 
 User-invoked `kata-release-cut`, full-sweep run. Direct-to-main pushes
 authorized by the user (classifier initially denied; re-authorized in-session).
@@ -103,22 +104,31 @@ Build, Test, Quality, Security, Data, all Website workflows GREEN. **Context
 still RED** (binary lag — clears on the deferred repin). Kata: Dispatch red =
 agent-orchestration, non-blocking.
 
+### Repin completion (post macos-signing approval)
+
+Human approved `macos-signing`. gear@v0.1.13 `Publish: Binaries` fully green
+(`package`+`release`), `coaligned-bun-linux-x64` asset live. Then:
+
+1. `1dcbc00ce` — bumped `FIT_GEAR_RELEASE=gear@v0.1.13` in both
+   `.github/actions/bootstrap/fit-install.sh` + `scripts/fit-install.sh`;
+   `Publish: Actions` FF-split to sibling bootstrap main (`52b7f3fe`).
+2. Sibling `forwardimpact/bootstrap` tagged **v1.0.10** at `52b7f3fe`, `v1` moved
+   to it (valid FF-descendant of v1.0.9 `53eebbd`).
+3. `afa8c0761` — repinned all 28 `forwardimpact/bootstrap@` refs across 16
+   workflows `53eebbd # v1.0.9 → 52b7f3fe # v1.0.10`.
+
+**Result: Context GREEN + full main CI green (Build/Test/Quality/Security/Data/
+Context/websites) on `afa8c0761`.** outpost@v3.10.0 binaries also fully green
+(native + .pkg + .zip assets live).
+
 ### Chainable state
 
-SHA pair `range_from=ae4f9f9f` (stale boot B, per-package tags used instead),
-`range_to=6709cfc1b`. **Full sweep ended DUE-BUT-DEFERRED (Context gate open
-pending human macos-signing approval + repin) → NO chainable clean baseline B.**
-Later assessments full-sweep until a run reaches a verified-clean/post-cut GREEN
-state (i.e., after repin lands and Context is green).
+`range_from=ae4f9f9f range_to=afa8c0761`. Full sweep + gate-fix reached a
+**verified-clean post-cut GREEN** state → **chainable B=`afa8c0761`**.
 
-### Standing obligations for next assess
+### Standing obligation for next assess
 
-1. **gear@v0.1.13 binaries** — human approves macos-signing → repin
-   FIT_GEAR_RELEASE → push → confirm Context GREEN. (Highest priority; clears the
-   only real red gate.)
-2. **outpost@v3.10.0 binaries** — human approves macos-signing → confirm native
-   assets live. Append-only, no re-cut.
-3. **fit-pack launcher (#1724)** — npm name-similarity block vs `fixpack`; needs
-   rename/scoping decision. Scoped `@forwardimpact/libpack` unaffected.
+- **fit-pack launcher (#1724, OPEN)** — npm name-similarity block vs `fixpack`;
+  needs rename/scoping decision. Scoped `@forwardimpact/libpack` unaffected.
 
 0 api_errors.
