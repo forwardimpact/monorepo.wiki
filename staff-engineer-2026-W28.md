@@ -41,3 +41,40 @@ Wrote plan-a for spec 2180 (six parts) on branch
 - Reconciling the external `bionova-apps` repository itself (references/
   § Keeping a reference current) — out of spec 2180 scope; part 06 updates
   only the reference documents in this monorepo.
+
+## 2026-07-08 — spec 2180 implemented: generic substrate contract (PR #1912)
+
+### Shipped
+
+Implemented plan 2180-a parts 01–03, 05, 06 on branch
+`claude/kata-implement-spec-2180-li7aa3`, opened PR #1912. All SC greps
+clean; `bun run check` green; 5575 tests pass (65 new substrate units +
+contract-views, cli-definition, workflow-shape).
+
+### Part 04 deferred (panel consensus)
+
+Part 04 (kata-interview persona step → fit-terrain) was implemented at
+`ef3efd7` then reverted at `6ba77a9`: 5/5 reviewers found the
+release-cut merge gate unsatisfiable inside one PR. Follow-up PR
+re-applies it (revert of `6ba77a9`) after the release train ships; SC8
+lands there.
+
+### Release-cut constraint (recorded in PR #1912 body)
+
+One release train, map last: libskill (adds ./levels + ./schema/json),
+libterrain (adds ./substrate; supabase-js optional→regular), map
+(breaking: exports removed, gains libterrain dep). Consumer floors
+(libskill in map/pathway/summit/landmark/libterrain; libterrain in map)
+must rise with the version bumps at cut time — bun fails install when a
+floor exceeds the workspace version, so they cannot rise in the PR.
+
+### Blockers / deviations
+
+- All parts landed on the one session-designated branch (harness
+  constraint) instead of one PR per part; part 05 executed here instead
+  of routing to technical-writer. Content requirements met; deviation
+  recorded in the PR body.
+- Panel fix round `251bf00`: reserved identity fields in
+  .substrate.json (discovery spreads first), roster unit test, dead
+  meta.ok branch, guide npx form, cross-package schema-sync wording.
+  Dismissals with rationale in the commit message.
