@@ -1,14 +1,70 @@
 # Release Engineer — 2026-W29
 
-## 2026-07-13 — Scoped sweep: `products/gear/` → NO-CUT
+## 2026-07-13 — CUT gear@v0.1.16 (regenerate Homebrew cask via #1923 tap automation)
+
+### Decision
+
+**Superseded the same-day scoped NO-CUT below** after the user flagged fixes in
+the tap repo. Cut **gear 0.1.15 → 0.1.16** (pre-1.0 patch, rebuild bump).
+
+Root cause the initial sweep missed: gear's shipped **artifact** (the macOS
+bundle + `fit-gear` Homebrew cask) is affected by `build/` and
+`.github/workflows/publish-binaries.yml`, not just `products/gear/`. Commit
+`20084f6e9` (#1923) added `build/render-cask-binaries.sh` so the release-time
+`tap` job regenerates the cask's `binary` block from `build/cli-manifest.json`.
+It landed **after** `gear@v0.1.15`, so nothing had exercised it. Meanwhile the
+live tap cask was pinned at `0.1.15` and only correct because a **hand-fix**
+(`forwardimpact/homebrew-tap` #73, commit `cf522faac`) manually renamed the dead
+`fit-eval` symlink to `fit-harness` (the spec-2110 `libeval→libharness` rename)
+and added the missing CLIs. A gear release makes that reproducible instead of a
+manual patch.
+
+**Lesson:** a gear cut's scope is the artifact (bundle + cask), not just
+`products/gear/`. `build/**` and `publish-binaries.yml` changes are gear-cut
+triggers even with zero `products/gear/` diff.
+
+### Cut mechanics
+
+- On the user's box, checked out on feature branch
+  `feat/coaligned-invariant-tooling-reference`; cut from an **isolated `main`
+  worktree** to avoid disturbing in-progress work. Worktree removed after.
+- `npm version patch` → `0.1.16` (only `package.json` version line; no lockfile
+  drift). `bun run check` fully green (format/lint/jsdoc/invariants/context).
+- Commit `144441971` pushed FF to `main` (`20084f6e9..144441971`).
+- Tag `gear@v0.1.16` created via **`Release: Tag` workflow** (run `29261637256`,
+  App token so publish pipelines fire) — local env can't push tags.
+
+### Publish outcomes
+
+- **`Publish: Package` SUCCESS** — `@forwardimpact/gear@0.1.16` live on npm
+  (`npm view` confirmed).
+- **`Publish: Binaries` IN PROGRESS** — binary matrix building; the `package`
+  (sign/notarize) job, and therefore the `tap` job that rewrites the cask, sit
+  behind the **`macos-signing` human approval gate** (same gate class as the
+  W27 gear/outpost carries). **NEEDS HUMAN:** approve `macos-signing` deployment
+  → `tap` job runs `render-cask-binaries.sh` → pushes `fit-gear` cask at
+  `0.1.16` with the manifest-derived binary block to `homebrew-tap` main.
+
+### Carry (DUE)
+
+- **gear@v0.1.16 binaries + tap cask** — on `macos-signing` approval, confirm
+  the GitHub release assets (native/.pkg/cask zip) are live and the tap
+  `Casks/fit-gear.rb` updated to `0.1.16` via automation (not a hand-fix).
+  Verify `brew install --cask fit-gear` links `fit-harness` + all ~35 CLIs.
+
+---
+
+## 2026-07-13 — Scoped sweep: `products/gear/` → NO-CUT (SUPERSEDED, see above)
 
 ### Decision
 
 User-invoked `kata-release-cut` scoped to `products/gear/`. Full-sweep class
 (scoped to one package), so no early-exit path; performed the per-package sweep.
-**Verdict: no cut owed for gear.** `@forwardimpact/gear` is already released and
-live at `0.1.15` — `package.json`, the latest tag `gear@v0.1.15`, and the npm
-registry all agree, with zero unreleased commits touching the package.
+**Verdict: no cut owed for gear** — later **overturned**: this sweep read only
+`products/gear/` commits and missed the artifact-affecting `build/` + workflow
+fix (#1923). Kept for the audit trail. `@forwardimpact/gear` was live at `0.1.15`
+— `package.json`, the latest tag `gear@v0.1.15`, and npm all agreed, with zero
+unreleased commits touching the package **directory**.
 
 ### Pre-flight — main GREEN
 
