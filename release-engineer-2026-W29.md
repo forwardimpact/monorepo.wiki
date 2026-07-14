@@ -1,5 +1,66 @@
 # Release Engineer — 2026-W29
 
+## 2026-07-14 — CUT gear@v0.1.17 + bootstrap v1.0.13 (fit-install.sh PATH guard fix)
+
+### Decision
+
+Two-channel release of one fix. `fit-install.sh`'s install guard checked
+`"$BIN_DIR/$name" --version` — only whether a copy existed in `~/.local/bin` —
+so a binary already resolvable on PATH (Homebrew, system) did not count and
+every bootstrap reinstalled into `~/.local/bin`, shadowing it. Symptom: after
+`brew install --cask fit-gear`, the session-start hook (`bash …/fit-install.sh`)
+kept reinstalling gear CLIs into `~/.local/bin`, which precedes `/opt/homebrew/bin`
+on PATH, so `which coaligned` never resolved to Homebrew. Fix: guard on
+`command -v "$name"` (resolves anywhere on PATH). Both guards (`install_tool`
+and `install_gear_binary`, identical text) changed.
+
+`fit-install.sh` ships through **two** channels, so the fix needs both released:
+the `bootstrap` sibling action (subtree split of `.github/actions/bootstrap/`)
+and the `gear@v*` release asset (`publish-binaries.yml` uploads the stamped
+`fit-install.sh` for `curl | bash`).
+
+### Mechanics
+
+- On `main` (user had switched the checkout to `main`), clean but for the guard
+  edit. Pre-flight: all six `Check:` gates green on `8ed5e06ba`
+  (`Kata: Shift`/`Storyboard` red = agent-orch crons, non-blocking).
+- Commit `577bf82f` `fix(bootstrap): install a tool only when not already on
+  PATH`; commit `cfa18dd3` `chore(gear): release 0.1.17`. Both FF to `main`
+  (`8ed5e06ba..cfa18dd36`). `bun run check` clean — the one failure was
+  `context:check-metadata` on a **gitignored** `benchmark-runs/**` scratch
+  `package.json` (untracked, invisible to CI; known local-artifact class), not
+  the diff.
+- **Gear:** tag `gear@v0.1.17` at `cfa18dd36` via `Release: Tag` (run
+  `29321097130`). `Publish: Package` SUCCESS → `@forwardimpact/gear@0.1.17`
+  npm-live. `Publish: Binaries` (run `29321120271`) building → **macos-signing
+  human gate** (tap cask + .pkg behind it), same class as prior carries.
+- **Bootstrap:** push triggered `Publish: Actions` subtree split. The workflow
+  went red **only on the `kata-interview` job** (Kata App not installed on that
+  sibling → 404 on `/installation`; pre-existing, unrelated). The **`bootstrap`
+  job SUCCEEDED** → guard fix live on `forwardimpact/bootstrap` main
+  (`01112fad2`, both guards `command -v`). Released via `Release: Tag`
+  `repo=bootstrap tags=v1.0.13` (run `29321161973`): **`v1.0.13` created and
+  `v1` moved to `01112fad2`** (both refs confirmed at that SHA).
+
+### Carry (DUE) + follow-ups
+
+- **gear@v0.1.17 binaries + tap cask** — on `macos-signing` approval, confirm
+  release assets live and tap `Casks/fit-gear.rb` → `0.1.17`.
+- **Monorepo workflow repin** — workflows still SHA-pin `bootstrap` at
+  `52b7f3fe # v1.0.10`. Per `.github/CLAUDE.md`, the bump to `v1.0.13` flows via
+  the **weekly Dependabot SHA-bump PR**, not a manual `v1` move. Not done here.
+  (The user's local session hook already runs the fixed script from `main`, so
+  the reported symptom is resolved independent of the CI repin.)
+- **`FIT_GEAR_RELEASE` default** — still `gear@v0.1.14` (stale, but live/valid);
+  left untouched, orthogonal to the guard fix.
+
+### Chainable state
+
+`range_from=8ed5e06ba range_to=cfa18dd36`. Gear + bootstrap fix shipped;
+gear binaries/tap pending the human gate.
+
+0 api_errors.
+
 ## 2026-07-13 — CUT gear@v0.1.16 (regenerate Homebrew cask via #1923 tap automation)
 
 ### Decision
