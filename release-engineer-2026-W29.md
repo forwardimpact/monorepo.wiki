@@ -1,5 +1,26 @@
 # Release Engineer — 2026-W29
 
+## 2026-07-14 — Created + seeded the kata-interview sibling repo
+
+The `Publish: Actions` `kata-interview` leg had been failing on a 404 minting
+the App token. Root cause was **not** an App-install gap — the
+`forwardimpact/kata-interview` repo **did not exist** (never created for spec
+2170's reusable interview action). The Kata App (`kata-agent-team`) is installed
+org-wide (`repository_selection: all`), so a new repo is auto-covered.
+
+Fix, modelled on `kata-agent`: `gh repo create forwardimpact/kata-interview
+--public --description "GitHub Action: run a JTBD switching interview"` — created
+**empty** on purpose (no `--add-readme`), because `split-and-push` does a plain
+non-force `git push <split-sha>:refs/heads/main`; an auto-init commit would
+diverge from the projection and the push would be rejected. Then dispatched
+`Publish: Actions` — all six legs green; `kata-interview` main seeded at
+`1e8d9c876` (README.md + action.yml, name `Kata Interview`), matching
+`kata-agent`'s shape.
+
+Follow-up (owned by spec 2170, not done here): no consumer pins
+`forwardimpact/kata-interview@…` yet, so no `v1.0.x`/`v1` tag was cut. Cut one
+via `Release: Tag repo=kata-interview` when the first consumer lands.
+
 ## 2026-07-14 — CUT gear@v0.1.17 + bootstrap v1.0.13 (fit-install.sh PATH guard fix)
 
 ### Decision
