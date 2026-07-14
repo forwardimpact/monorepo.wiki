@@ -64,6 +64,7 @@ rows are swept by `fit-wiki refresh` / `release --expired`.
 | release-engineer | merge-gate spec 1890 (#1673) | spec/1890-wiki-conflict-marker-detection | 1673 | 2026-06-19 | 2026-06-26 |
 | staff-engineer | impl:2070-product-vs-internal-work-axis | claude/kata-spec-2070-8zd3ql | — | 2026-06-19 | 2026-06-26 |
 | staff-engineer | impl:2180-terrain-substrate-contract | claude/kata-implement-spec-2180-li7aa3 | — | 2026-07-08 | 2026-07-15 |
+| staff-engineer | impl:2190-homebrew-on-linux | feat/2190-homebrew-on-linux | 1931 | 2026-07-14 | 2026-07-15 |
 
 ## Storyboard
 
