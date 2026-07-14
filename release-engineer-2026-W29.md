@@ -1,5 +1,27 @@
 # Release Engineer — 2026-W29
 
+## 2026-07-14 — CUT kata-interview v1.0.0 + repinned its workflow to the sibling
+
+First release of the newly-seeded sibling. `Release: Tag repo=kata-interview
+tags=v1.0.0 sha=1e8d9c876` → `v1.0.0` created and `v1` moved, both at
+`1e8d9c876`. Then repinned `.github/workflows/kata-interview.yml` from the local
+`./products/kata/actions/kata-interview` reference to
+`forwardimpact/kata-interview@1e8d9c876…da6851fa890d30fd6abbbf4b74692bb # v1.0.0`.
+
+Rationale (user asked for the first-principles case): a *published* action
+should be consumed via its published path so the monorepo dogfoods the actual
+split projection (test-what-you-ship) and honors the interface contract. The
+old `uses: ./` line also had no preceding `actions/checkout`, so it could not
+resolve at runtime — it was a placeholder staged before the sibling existed.
+
+Committed direct to main (user-authorized): `b384ed10`
+(`cfa18dd36..b384ed109`). `bun run check` clean except the known gitignored
+`benchmark-runs/**` scratch `package.json` (invisible to CI). `check-dependabot`
+passes — the pin lives in a workflow under the github-actions root (`/`) scan,
+so Dependabot bumps it like every other sibling; no `dependabot.yml` change.
+Workflow is `workflow_dispatch`-only; not smoke-run (a real interview spawns
+agents + spends API budget).
+
 ## 2026-07-14 — Created + seeded the kata-interview sibling repo
 
 The `Publish: Actions` `kata-interview` leg had been failing on a 404 minting
