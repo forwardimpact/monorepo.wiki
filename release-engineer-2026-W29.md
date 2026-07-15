@@ -1,5 +1,94 @@
 # Release Engineer — 2026-W29
 
+## 2026-07-15 — CUT libpack@0.1.11 + gear@v0.1.18 (fit-pack stage --all) — gear BLOCKED on arm64 bootstrap bug
+
+### Decision
+
+Cut libpack@0.1.11 (npm-live) and tagged gear@v0.1.18 to ship `fit-pack stage
+--all` to CI, but gear produced no assets: the newly-added arm64 Publish:
+Binaries leg fails under pinned bootstrap v1.0.10 (#1936). Held the pin chain
+and did not re-run publish-skills, since the producer shipped nothing.
+
+### Trigger
+
+User: cut gear so CI's pinned `fit-pack` binary picks up `fit-pack stage --all`
+(merged #1934 `4139a89e1`), then advance the pin chain so the `outpost-skills`
+leg of `publish-skills.yml` goes green. That leg failed on the #1934 merge run
+with `Unknown option '--all'` because CI installs `fit-pack` as the pinned
+gear-bundle binary (`FIT_GEAR_RELEASE=gear@v0.1.14`), which predates `--all`.
+
+### Pre-flight + sweep
+
+Main CI green (all six `Check:` gates at `4139a89e1`; only red = the
+`Publish: Skills` `outpost-skills` leg = the reported symptom, and an earlier
+`Kata: Shift` cron). Per-package sweep flagged four dirs; only **libpack** owed
+a cut — publishable paths (`bin/fit-pack.js` + `src/skill-pack.js`) changed.
+NO-CUT for the other three: libcoaligned (test-only, `test/` not in `files`),
+outpost (comment/error-msg-only edits in `pkg/`, not in `files`), kata (private).
+
+### What shipped
+
+- **PR #1935** `chore(libpack): bump to 0.1.11` (pre-1.0 patch) — merged (all 7
+  gates pass; trust `dickolsson` #1 contributor). `dbb4817e1` FF to main.
+- **`Release: Tag`** (run `29429363313`, App token) tagged **both**
+  `libpack@v0.1.11` and `gear@v0.1.18` at `dbb4817e1`.
+- **libpack@0.1.11 npm-live**: scoped `@forwardimpact/libpack@0.1.11` published
+  (provenance sigstore logIndex 2173479918; abbreviated packument + tarball 200
+  confirm live — full-packument `dist-tags.latest` was CDN-lagged locally). The
+  bare `fit-pack` launcher publish E403'd (`too similar to fixpack`) — same
+  **class** as #1724 (`fit-map` vs `is-map`), pre-existing, NOT consumed by CI
+  (CI uses the gear-bundle binary). Not a regressor; not blocking.
+
+### BLOCKER — gear@v0.1.18 produced no assets
+
+`Publish: Binaries` run **`29429387577` FAILED**. All 30 `bun-linux-arm64`
+(`ubuntu-24.04-arm`) legs failed at **"Ensure codegen is current"**:
+`/home/runner/.local/bin/just: cannot execute binary file: Exec format error`
+(exit 126) — an **x64 `just` installed on an aarch64 runner**. arm64 failure
+skipped `package-linux`/`package-macos`/`release`/`tap`, so **no gear@v0.1.18
+release, no binaries, no stamped `fit-install.sh`** exist. The x64 `fit-pack`
+leg built fine (carries `--all`), but the run's overall failure blocks assets.
+
+**Bisect**: `gear@v0.1.17` (run 29321120271) was the last green Publish:
+Binaries — its targets were `["bun-linux-x64","bun-darwin-arm64"]`, no arm64
+Linux. **`435db00f0` (#1931 "Homebrew on Linux", 2026-07-15)** added
+`bun-linux-arm64 → ubuntu-24.04-arm`; that leg has **never** passed. Root cause
+(candidate): pinned `bootstrap@52b7f3fe # v1.0.10` leaves x64 `just` on the arm64
+runner (bootstrap logged "Workspace cache hit … skipping"; no `just` download
+URL). Current `main` `fit-install.sh` `resolve_just()` has correct
+`linux-aarch64` handling (since `e5ecaad31`), so the defect is in v1.0.10's
+cache/PATH-guard reuse on arm64 (`577bf82f5` guard, post-v1.0.10, suspected).
+
+Filed **Issue #1936** with failure + bisect + suggested fix path.
+
+### Pin chain — NOT advanced (held; producer has no assets)
+
+Did NOT touch `FIT_GEAR_RELEASE` in `fit-install.sh` or the `publish-skills.yml`
+bootstrap SHA pin, and did NOT re-run `publish-skills.yml` — a consumer pinned
+ahead of a producer that shipped no assets fails closed. The chain resumes only
+after the arm64 bug is fixed and a fresh gear patch (`gear@v0.1.19`) ships real
+assets. `gear@v0.1.18` tag is spent (append-only; a plain re-tag would rebuild
+with the same broken pinned bootstrap).
+
+### Remaining to green `outpost-skills`
+
+1. Fix arm64 `just` in the bootstrap action; cut a new bootstrap sibling
+   release; bump the `build-binaries.yml`/`publish-binaries.yml` bootstrap SHA
+   pin (Issue #1936). **Needs the arm64-install owner + a human.**
+2. Cut `gear@v0.1.19` carrying the live `libpack@0.1.11`; confirm assets +
+   stamped `fit-install.sh`.
+3. PR: `FIT_GEAR_RELEASE → gear@v0.1.19` in `fit-install.sh`; after the bootstrap
+   sibling re-releases from that push, bump the `forwardimpact/bootstrap@<sha>`
+   pin in `publish-skills.yml`; then re-run `publish-skills.yml`.
+
+### Chainable state
+
+`range_from=afa8c0761 range_to=dbb4817e1`. libpack@0.1.11 CUT + npm-live;
+gear@v0.1.18 tagged but **asset-less** (arm64 bootstrap block, #1936). Not a
+verified-clean baseline — repo-wide sweep due-but-deferred behind #1936.
+
+0 api_errors.
+
 ## 2026-07-14 — CUT kata-interview v1.0.0 + repinned its workflow to the sibling
 
 First release of the newly-seeded sibling. `Release: Tag repo=kata-interview
