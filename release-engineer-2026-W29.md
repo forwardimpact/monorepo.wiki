@@ -290,3 +290,59 @@ This is a single-package scope, not a repo-wide sweep, so it advances no
 repo-wide post-cut baseline B; it is a claim about gear over this range only.
 
 0 api_errors.
+
+## 2026-07-15 — #1936 arm64 release chain (user-handed)
+
+Completed the cross-repo release propagation for the #1936 arm64 binary-build
+fix (root `471a0ad3d`, already on main). Main CI green throughout.
+
+### Two bugs, two bootstrap releases
+
+The #1936 env-cache-key + gear-skip fix unmasked a **second** pre-existing
+arm64 bug, found by capturing the fresh error (did not thrash):
+`resolve_apm` built `apm-linux-aarch64.tar.gz` (from `uname -m`) but MS ships
+`apm-linux-arm64.tar.gz`; the pinned sha was a placeholder → 404 on every
+`ubuntu-24.04-arm` leg. gh/rg/gitleaks/claude arm64 URLs all resolve; only apm.
+
+Order chosen (avoids chicken-and-egg — gear tag can't pin to itself before it
+exists; apm fix must land before any gear cut can succeed on arm64):
+
+1. bootstrap **v1.0.14** (`ccdf5ac7…`) at sibling HEAD (arm64 env fix); moved
+   `v1`. Pin bump all 27 usages/15 files → **PR #1937** merged `d23a3b6d3`.
+2. Cut **gear@v0.1.19** (`8978b003a`, PR #1938) to validate → arm64 legs failed
+   at the apm 404. Dead tag (no assets).
+3. Fix apm arm64 name+sha in `fit-install.sh` (verified sha256 vs live asset
+   locally) → **PR #1939** merged `21595d74d`. Subtree-split OK
+   (sibling `3d474156f8`). bootstrap **v1.0.15** cut, moved `v1`. Pin bump all 27
+   → **PR #1940** merged `85bd6dbca`.
+4. Cut **gear@v0.1.20** (`8b5028ad2`, PR #1941).
+
+### #1936 PROOF — arm64 build GREEN
+
+Run `29435799279` (gear@v0.1.20): **87/87** `binaries / build` legs green,
+incl. **29/29** `bun-linux-arm64`. Zero build failures. **Issue #1936 CLOSED**
+(comment `4983512660`) citing both fix commits + the run.
+
+### BLOCKED — human macos-signing gate
+
+`release` job `needs: package-macos`, which is `waiting` on the `macos-signing`
+GitHub Environment (reviewer @dickolsson; `current_user_can_approve=true` but not
+self-approved — signing is a human decision). Until approved, gear@v0.1.20
+publishes NO assets (`gh release view gear@v0.1.20` → not found). Prior good
+gear@v0.1.17 has 119 assets, so the gate is routine, not novel.
+
+### Step 4 (outpost leg) — DEFERRED behind the gate
+
+`publish-skills.yml` outpost leg already pins bootstrap v1.0.15 (via #1940),
+`clis: fit-pack`. To green it, `FIT_GEAR_RELEASE` (currently `gear@v0.1.14` in
+`fit-install.sh` line 62) must bump to `gear@v0.1.20` — but only AFTER
+v0.1.20 publishes its `fit-pack-bun-linux-x64` asset, else the download 404s.
+That bump is itself a 3rd bootstrap release (v1.0.16) + pin bump + re-run
+publish-skills. Sequenced last, gated on the signing approval. NOT started.
+
+### Chainable state
+
+`range_from=471a0ad3d range_to=8b5028ad2`. Not verified-clean: gear@v0.1.20
+assets unpublished (human gate) and outpost leg still red pending step 4.
+
+0 api_errors.
