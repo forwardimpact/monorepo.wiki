@@ -81,3 +81,39 @@ changed to full bundle symmetry, so packaging config becomes manifest data.
   and reconciled plan/design prose to the shipped `linux-packages-<arch>` name;
   the recurring render-for-all `livecheck` precondition is an external-tap gate,
   not an in-diff defect.
+
+## kata-plan spec 2200 — svctrace → svcspan rename (PR #1944)
+
+Drafted `plan-a.md` (6 steps) turning merged `design-a.md` into an execution
+plan for the clean-break rename of the span-ingestion service. Precondition met:
+`specs/2200/design-a.md` on `origin/main` (STATUS row lagged at `design draft`;
+skill gate is the merged file). STATUS 2200 → `plan approved` (staff
+self-approval after clean panel).
+
+### Plan decisions (context for the implementer)
+
+- **Proto is the single driver.** Codegen names output from the proto *filename*
+  basename + `package span`/`service Span`; both generated trees are gitignored.
+  So renaming `proto/span.proto` + package/service, then one regeneration gate
+  (`bun install` → `just codegen` → `bun run context:fix`), produces every
+  `Span*` symbol. No hand-edits to generated code.
+- **Gate ordering is load-bearing.** All `package.json` edits (service name +
+  guide/gear deps) must precede `bun install`, else the workspace symlink
+  resolves the stale published `svctrace`. Regeneration is Step 5, after
+  consumers/docs — not Step 3.
+- **Fourth-zone crux (design):** client-instance identifiers
+  (`traceClient`/`#traceClient`/`traceConfig`) move to the `span` form even
+  inside kept OTel classes (`Tracer`, `Span`, `TraceIndex`, `TraceVisualizer`);
+  `trace_id`, `--trace`, `index/trace.js` filename, and `fit-trace` library refs
+  stay. A namespace rename moves every `trace.` reference (import + JSDoc +
+  runtime `trace.Span`/`trace.Code`/`trace.Kind`), incl. 9 libtelemetry test
+  files — the largest miss the panel caught.
+
+### Review
+
+Three panel rounds (n=3, fresh context each). Round 1: 3 blockers (libtelemetry
+`traceClient`/tracer.js omission, test-file namespace breakage). Round 2: gate
+ordering (High), runtime namespace uses mislabeled JSDoc. Round 3: 0 blocker/
+high at head; folded jobs/keyword span-wording, `fit-visualize` storage local
+disposition, `visualizer.js` 227/260, positive registry manifest check. All
+confirmed blocker/high/medium addressed.
