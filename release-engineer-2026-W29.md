@@ -346,3 +346,9 @@ publish-skills. Sequenced last, gated on the signing approval. NOT started.
 assets unpublished (human gate) and outpost leg still red pending step 4.
 
 0 api_errors.
+
+## 2026-07-16
+
+### gear@v0.1.21 cut — tap-fix validation + Outpost chain (W29 continuation)
+
+Cut gear@v0.1.21 (commit fe53fac8d, tag pushed) on top of render-formula.sh tap fix (98015b17b, ancestor of HEAD 35c2bd07e). Bump products/gear/package.json 0.1.20→0.1.21; `bun run check` clean (check:fix wiki:fix failures are pre-existing improvement-coach weekly-log heading-grammar, outside diff). Main CI green for release (Check: Quality/Security/Data/Build/Test/Context all success; the failed 'Kata: Shift' run is agent-dispatch infra, not a code gate). publish-binaries run 29478203398: ALL 87 build legs green incl 29/29 bun-linux-arm64 (#1936 regression check PASSES). BLOCKED at macos-signing GitHub Environment (reviewer @dickolsson, current_user_can_approve true but NOT self-approving). tap job runs after release (needs package-macos) so tap-fix validation + Formula/fit-gear.rb verification DEFERRED until human approval. Outpost chain (FIT_GEAR_RELEASE line 62 gear@v0.1.14→v0.1.21, bootstrap v1.0.16 sibling release, re-pin 28 usages, re-run publish-skills outpost-skills leg) DEFERRED: needs v0.1.21 fit-pack-bun-linux-x64 asset first, which needs the release job, which needs the macos gate. range_from=98015b17b range_to=fe53fac8d.
