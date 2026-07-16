@@ -66,6 +66,7 @@ rows are swept by `fit-wiki refresh` / `release --expired`.
 | staff-engineer | impl:2180-terrain-substrate-contract | claude/kata-implement-spec-2180-li7aa3 | — | 2026-07-08 | 2026-07-15 |
 | staff-engineer | impl:2190-homebrew-on-linux | feat/2190-homebrew-on-linux | 1931 | 2026-07-14 | 2026-07-15 |
 | release-engineer | gear-v0.1.21-cut-tapfix-outpost-chain | main | — | 2026-07-16 | 2026-07-17 |
+| staff-engineer | impl:2200-rename-svctrace-svcspan | feat/2200-rename-svctrace-svcspan | — | 2026-07-16 | 2026-07-17 |
 
 ## Storyboard
 
