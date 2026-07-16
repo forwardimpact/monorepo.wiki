@@ -6,9 +6,57 @@ skills, via each installation's single root `CHANGELOG.md`) into the canonical
 template. Renamed from `downstream-skill` on 2026-06-19 to mirror the downstream
 `upstream-skill` → `upstream-instructions` generalization.
 
-Last reviewed: 2026-07-01
+Last reviewed: 2026-07-16
 
 ## Processed
+
+### 2026-07-16 wave — sync-teams: team channels + group-chat fix + teams-model extraction
+
+One unprocessed changelog entry (2026-07-16, top of CHANGELOG). Incorporated in
+full across all four surfaces:
+
+- **Team-channel ingestion + group-chat classification fix + refactor
+  (scripts/idb-reader.mjs, scripts/teams-model.mjs [new], scripts/sync.mjs,
+  SKILL.md; incorporated):** The Teams sync now ingests **team channels**
+  alongside 1:1 and group chats, and fixes a latent bug that misclassified every
+  group chat as a 1:1. General — a real bug fix + a genuine feature + a clean
+  refactor, no installation-specific content in any file (leak-scanned clean: no
+  users/paths/org IDs).
+  - `idb-reader.mjs`: broadened classification from `{conversations, messages}`
+    to four buckets — `conversations`, `channels` (`type:"Space"`), `channelMeta`
+    (`$$entryType` channel-entry/team-and-channel-entry), `messages`; channels
+    checked before conversations. Diff confined to the generic reader region, so
+    **copied whole**.
+  - `teams-model.mjs` (**new**): pure domain module extracted from `sync.mjs` —
+    chat classification (from thread-id suffix: `@unq.gbl.spaces`=1:1,
+    `@thread.v2`=group, `48:`=skip — the unpopulated `isGroup` flag is no longer
+    used, which is the bug fix), channel→team grouping, name resolution, message
+    extraction, deterministic slug de-dup. No I/O, no install-specific content —
+    **copied whole**.
+  - `sync.mjs`: reduced to orchestration + rendering + state; added channel
+    markdown format, a `type` column to the index TSV, generalized system-message
+    filter to drop all `ThreadActivity/*`. **Copied whole.**
+  - `SKILL.md`: applied all channel/data-model/naming content. **Kept the
+    template's fenced `text` code block** (downstream regressed it to an indented
+    block). **Trimmed to fit coaligned budgets** — the field version is 251 lines
+    / 1454 words, over the template's 192-line / 1280-word skill-procedure cap;
+    condensed (dropped the redundant intro conversation-types list, tightened the
+    data-model/name-resolution prose, collapsed the three output-format code
+    blocks to one example + additive notes, removed the now-duplicated
+    attachments Limitation) to **197 lines**, coaligned green. Same
+    template-is-tighter-than-field pattern as the 2026-07-01 wave.
+- **Consistency (Step 5):** template `CLAUDE.md` cache-dir line
+  "`teams_chat/` — Teams 1:1 chats as `.md`" was stale → "Teams chats and team
+  channels as `.md`".
+
+No capability YAML changes (no `data/pathway/capabilities/` file references
+sync-teams). No agent profiles or tests reference these scripts. Verification:
+`node --check` clean on all three scripts; biome + rumdl green; coaligned
+instructions green; a synthetic `buildConversations` smoke test confirmed 1:1 vs
+group classification (the fix), bot-thread skip, channel→team grouping with
+prefixed slugs, name normalization, and subject capture; 181 outpost tests pass.
+**Known gap carried from downstream (documented in SKILL.md Limitations):** stale
+files from prior syncs are not pruned (pending an opt-in `--prune` flag).
 
 ### 2026-07-01 wave — deck-review folder persistence + Role `**Status:**` field
 
