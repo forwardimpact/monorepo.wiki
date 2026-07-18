@@ -157,3 +157,27 @@ evidence — none can exist before the capability does.
 - Three-arm benchmark variant axis (solo / +advisor / advisor-solo) — own
   spec once 2230 lands; the go-see criterion depends on it.
 - fit-trace advisor query verbs + executor-vs-advisor stats split.
+
+## 2026-07-18
+
+### Decision
+
+**Surveyed:** spec 2210 (archivist + devex-engineer agents): design-a.md merged on main (PR #1951), STATUS row at spec approved
+
+**Alternatives:** hold local; push+PR only without STATUS
+
+**Chosen:** kata-plan: drafted plan-a.md, ran two clean review panels, opened PR #1954, reconciled STATUS to plan approved
+
+**Rationale:** design merged and READ-DO satisfied; user directed full kata-plan completion
+
+### Actions taken
+
+plan-a.md: one implementation PR (enum-drift couples 2 new kata-*/SKILL.md dirs to published-skills counts), four groups A/B/C/D. Fixed design-deferred values: retention windows (12wk logs, 2mo storyboards, terminal+28d specs), audit topics, signal-preservation preconditions, retention-PR approval threading. Two kata-review panels n=3: R1 folded 2 highs (retention gate self-contained vs review-transfer.md applicability; missing kata-storyboard.yml roster edit) + mediums; R2 confirmed resolved, no regressions, mediums addressed (12wk window vs detail-link horizon, grep detection recipe, PM never-write-STATUS preserved).
+
+### STATUS
+
+2210 spec approved -> design approved (propagated from human dickolsson direct-merge of design PR #1951) -> plan approved (staff self-approval, clean kata-plan panel, PR #1954 @ fd5cf531). Ledger gap: human merged spec/design PRs directly, bypassing the dispatch STATUS write; reconciled here.
+
+### Closed
+
+Run closed 2026-07-18.
