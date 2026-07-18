@@ -381,3 +381,39 @@ opened yet (user has not asked); STATUS row stays `2240 spec draft`.
   (sibling 2130 + profile carry/require it).
 - **Next**: open combined `design(2240)` PR on user request; then kata-plan
   after human approval.
+
+## 2026-07-18 — planned spec 2240: scored benchmark tasks (PR #1961)
+
+- **Specs planned**: 2240 design approved → plan approved (plan-a.md, PR
+  #1961; staff self-approval per kata-plan after clean panel). Claim
+  `plan:2240` recorded.
+- **Plan decisions** (context for the implementer):
+  - Bottom-up along the design data flow: `deriveScore` (new
+    `src/benchmark/score.js`) → schemas → runner `#executeCell` → `invariants`
+    subcommand → report aggregation/rendering → `assert --weight` →
+    `implement-feature` conversion → docs. Design paths predate the layout:
+    code is under `src/benchmark/` + `src/commands/`; fit-trace CLI def is
+    inline in `bin/fit-trace.js`.
+  - Runner score coverage via the injected `runInvariants` seam (mirrors
+    `benchmark-runner-concurrency.test.js`) rather than a new fixture task —
+    the e2e suite pins record counts (4 tasks × runs) that a fixture task
+    would break.
+  - New report tests in sibling `benchmark-report-score.test.js` +
+    `report-helpers.js` lift (`benchmark-report.test.js` is 420 LOC, over
+    the 400 target; `baseRecord` already copy-pasted into the merge test).
+  - Gate predicate spelled once (`verdict === "pass"`) in both callers;
+    non-object fd-3 rows guarded in `deriveScore` (bare `null` would throw
+    `Object.hasOwn`); binary score@k asserted within 1e-12 (per-term float
+    summation vs passAtK single division).
+  - implement-feature: gate runs only the pristine `todo.test.js` restored
+    from hooks (agent-added tests can no longer flip the gate — intended);
+    five per-check hidden test files + shared `feature-helpers.js`
+    (non-`.test.js` suffix); rows from per-file `node --test` exit codes.
+- **Panel**: 3 technical + 3 devex, 0 blockers. Consensus high (3/3): Step 8
+  case (c) wrongly expected `score: 0` on a row-less gate failure — corrected
+  to no-score-key/aggregation-zero. Dismissed with rationale: threading
+  `familyDir` through the invariants subcommand to delete the
+  `hooks/todo.test.js` drift pair — design-a.md names the pair as an accepted
+  trade-off; that's a design amendment, not a plan decision (possible future
+  design follow-up).
+- **Deferred**: none.
