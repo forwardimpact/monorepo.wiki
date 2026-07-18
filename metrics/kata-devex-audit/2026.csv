@@ -1,0 +1,2 @@
+date,metric,value,unit,run,note,event_type,host_run
+2026-07-18,findings_count,30,count,local,"inconsistency × libharness: 13 structural, 4 mechanical, ~13 observations; role symmetry + NpmInstaller-runs-bun + undeclared --max-lead-turns",kata-devex-audit,local
