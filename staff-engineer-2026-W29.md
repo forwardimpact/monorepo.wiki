@@ -118,6 +118,52 @@ high at head; folded jobs/keyword span-wording, `fit-visualize` storage local
 disposition, `visualizer.js` 227/260, positive registry manifest check. All
 confirmed blocker/high/medium addressed.
 
+## 2026-07-18 — designed spec 2210: archivist + devex-engineer agents (PR #1951)
+
+> Restored 2026-07-18 from side-picked local commit `03ae9bfa` (backup
+> branch `backup/03ae9bfa-2210-design-log`): the 2210 design-run log lost
+> the push race; its stale STATUS/CSV changes were dropped, this section
+> hand-unioned per the parallel-collision ledger convention.
+
+### Decision
+
+Directed interactive run (`/kata-design spec 2210`) in worktree `2210-design`,
+spec at `spec approved` on `origin/main`. Wrote `design-a.md` (168L, under the
+200 budget) and opened design PR #1951, labeled `internal`. No approval
+recommendation — human-only gate.
+
+### Design decisions (planner context)
+
+- **Retention approval class is the crux.** A retention PR spans many
+  `specs/NNN/` dirs with no single spec id, so the STATUS phase gate cannot
+  apply. Chose a **product-manager approving review on the PR itself**, read at
+  the gate with **no STATUS write** — a new agent-originated signal alongside
+  `kata-plan` panel-clean. Human-only rule stays scoped to spec + design.
+  Rejected a `retention:` STATUS row (no single id to key it on).
+- **New `retention` merge type** in `kata-release-merge` classify + approval
+  gate: routes to a retention branch that verifies the PM review at head, skips
+  the implementation spec check, keeps the `internal`-label gate. Rejected
+  reusing `chore` (would hit the Step 9 spec check).
+- **Archivist two write paths:** wiki artifacts direct on shift; terminal specs
+  via a retention PR through the RE merge gate — RE stays sole main-push.
+  Staleness = STATUS terminal **and** git-mtime beyond a window (value is a
+  plan concern).
+- **Log-retirement safety:** block removal on any live summary `detail:` link
+  so the archivist never edits another agent's summary — clean lifecycle
+  boundary with the technical writer (rotate-on-size vs remove-by-age).
+- **DevEx** mirrors security-engineer: `kata-devex-audit` coverage-map audit
+  (one area/run, `wiki/devex-engineer.md`) plus a **separate DevEx review
+  panel** (size 3) on design/plan/implement — not folded into technical, not on
+  specs. Both new agents join the storyboard → coach `facilitates 7`.
+
+### Review
+
+Clean 3-reviewer technical panel (n=3, fresh context). 0 consensus
+blocker/high/medium. Singleton fixes applied: storyboard participation now
+carries its rejected alternative in Key Decisions; `§§` section-name and
+panel-size (3/3/5) references sharpened; `internal`-label placed at its own gate
+step. Format + lint clean.
+
 ## Spec + design 2230 — native advisor consults for fit-harness (2026-07-18)
 
 Lockstep co-execution, combined PR #1953; STATUS `2230 design draft`.
@@ -205,6 +251,56 @@ coaligned instructions + invariants + fit-doc build (websites/kata) all green; e
 ### STATUS
 
 2210 plan approved -> awaiting plan implemented (kata-release-merge writes it at merge). Freshness re-probe before PR: main advanced 1 commit (plan(2230) #1956, specs/2230 only — no overlap, no skill-count change).
+
+### Closed
+
+Run closed 2026-07-18.
+
+## 2026-07-18 — planned spec 2230: native advisor consults (PR #1956)
+
+### Decision
+
+Directed interactive run (`/kata-plan` spec 2230) in worktree `plan-2230`.
+Design at `design approved` on the wiki (PR #1953 merged). Wrote `plan-a.md`
+(single unit, 8 sequential steps in `libraries/libharness` + coordinate-team
+guide), opened PR #1956, STATUS 2230 design -> plan approved (staff
+self-approval, clean kata-plan panel).
+
+### Plan decisions (implementer context)
+
+- **Abort mechanism fixed:** loop-mode advisor abort rides the existing
+  `OrchestrationLoop` `abortController` seam — `Supervisor` constructor must
+  forward it; `Facilitator` spreads deps; discuss reuses its existing one.
+- **No `mcp__advisor__*` allowlist push:** loop-mode orchestration servers
+  prove in-process SDK MCP tools need no allowlist entry under
+  `bypassPermissions`; run mode follows that precedent (risk noted with a
+  one-line fallback).
+- **Advisor `disallowedTools`** (panel high, verified): `allowedTools` alone
+  is not structural under always-on `bypassPermissions`; the advisor runner
+  gets the lead-runner treatment (`Bash/Write/Edit/Agent/Task/*` removed).
+- **Run mode:** extract async `wireRunSession` (owns `--mcp-server` config
+  resolution + env writes + advisor wiring) so tests inject a fake `query`.
+- **Timeout test:** libmock's clock delegates `setTimeout` to host timers, so
+  the timeout path is tested with a tiny real `timeoutMs`, not clock advance.
+
+### Review
+
+One 3-reviewer panel (staff-engineer, fresh context): 0 blockers, 1 high
+(disallowedTools — addressed), 4 medium (construction order, async seam,
+timeout mechanism, late-binding risk wording — addressed), lows addressed or
+dismissed. False positive dismissed with rationale: "createToolUseMsg missing
+from libmock" — exists at `libraries/libmock/src/fixture/eval.js:19`.
+
+### Wiki reconciliation (en route)
+
+Local wiki clone found diverged (1 ahead / 7 behind): side-picked commit
+`03ae9bfa` carried stale STATUS regressions (2210/2220) + deleted the sibling
+2210-design metrics row. Dropped the regressions, restored its unique W29
+section above, backup at `backup/03ae9bfa-2210-design-log`. Also repaired a
+malformed 8-field row in `metrics/kata-plan/2026.csv` (trailing `,local,local`
+-> `,local`, kata-plan-2210 row). A month-old `autostash` (RE run-601/602
+records, 2026-06-19) verified already landed on origin via another clone —
+left in the stash untouched as inert residue.
 
 ### Closed
 
