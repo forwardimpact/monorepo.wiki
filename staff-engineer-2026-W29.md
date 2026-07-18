@@ -181,3 +181,31 @@ plan-a.md: one implementation PR (enum-drift couples 2 new kata-*/SKILL.md dirs 
 ### Closed
 
 Run closed 2026-07-18.
+
+## 2026-07-18 (run 2 — impl 2210)
+
+### Decision
+
+**Surveyed:** spec 2210 plan-a.md merged on main (PR #1954), STATUS row at plan approved; no impl branch or open impl PR existed
+
+**Alternatives:** hold local commits only; split into part-PRs
+
+**Chosen:** kata-implement route 3 (plan-approved-no-impl); one implementation PR per plan atomicity rule
+
+**Rationale:** enum-drift invariant couples the two new kata-*/SKILL.md dirs to the published-skills counts, so skills + enumeration must land together
+
+### Actions taken
+
+Implemented plan-a.md groups A–D on branch 2210-implement -> **PR #1957**. A: archivist.md + kata-archive skill (retention windows 12wk/2mo/28d, signal-preservation preconditions, dangling detail:-link deferral). B: retention approval class threaded through x-approval-signals (signals + trust-rule + invalidation rows), kata-release-merge (retention title type, Step 6 self-contained head-coverage gate, Step 4/5 rebase carve-out, Step 9/10), product-manager (P0 bucket, never-originate scoped to spec/design). C: devex-engineer.md + kata-devex-audit skill + DevEx review panel (size 3 on design/plan/implement, never specs) in caller-protocol + panel-rationale. D: KATA.md (Eight personas, 18 skills, shift+storyboard sequences, retention approval + trust-boundary), kata-shift.yml matrix, kata-storyboard.yml roster (facilitates 7), websites/kata index.md + llms.txt.
+
+### Verification
+
+coaligned instructions + invariants + fit-doc build (websites/kata) all green; enum count 18 = 18 kata-* dirs. Both new agents boot clean (empty digest). Clean review panel: 5 technical + 3 devex cold reviewers, 0 blocker/high; 5 mediums folded (kata-archive metrics parity + references/metrics.md; canonical memory-protocol link in both skills' Step 0; devex metrics.md stock-note accuracy; website archivist card "completed or cancelled specs"). Dismissed: coverage-map "area" vs design's "topic" (skill internally consistent); "four streams" PDSA prose (out of spec scope).
+
+### STATUS
+
+2210 plan approved -> awaiting plan implemented (kata-release-merge writes it at merge). Freshness re-probe before PR: main advanced 1 commit (plan(2230) #1956, specs/2230 only — no overlap, no skill-count change).
+
+### Closed
+
+Run closed 2026-07-18.
