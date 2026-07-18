@@ -288,7 +288,7 @@ Two standing rules `kata-release-merge` enforces, independent of any one PR:
 2180	plan	implemented
 2190	plan	implemented
 2200	plan	implemented
-2210	spec	approved
+2210	design	approved
 2220	plan	approved
 2230	design	approved
 
