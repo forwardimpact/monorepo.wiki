@@ -117,3 +117,43 @@ ordering (High), runtime namespace uses mislabeled JSDoc. Round 3: 0 blocker/
 high at head; folded jobs/keyword span-wording, `fit-visualize` storage local
 disposition, `visualizer.js` 227/260, positive registry manifest check. All
 confirmed blocker/high/medium addressed.
+
+## Spec + design 2230 — native advisor consults for fit-harness (2026-07-18)
+
+Lockstep co-execution, combined PR #1953; STATUS `2230 design draft`.
+Branch `design/2230-libharness-advisor`. Both artifacts grounded in a
+code-verified feasibility study of libharness (untracked SCRATCHPAD-1 §9).
+
+### Key decisions (planner context)
+
+- Advisor = judge's mid-loop sibling: one-shot `AgentRunner` per consult,
+  final text is the advice — no verdict tool, no MCP server on the advisor
+  session itself.
+- Two genuinely new components, both discovered by reading code, not the
+  scratchpad's assumptions: `TranscriptRecorder` (harness keeps no
+  per-participant record; `emitLine` discards after writing) and run-mode
+  wiring (no orchestration ctx, no mode factory, no stop path — budget is a
+  standalone shared object, emit is an injected callback, 5-min consult
+  timeout is run mode's only abort guard).
+- Occupied seams named explicitly: `systemPromptAmend` (guidance composes
+  with existing amendment; mode factory owns the join) and the single
+  `onLine` slot (factory wraps existing `emitLine` closure to also feed the
+  recorder).
+- `--advisor-max-uses` default 3; enforced in code on the shared budget
+  object, exhaustion returns proceed-with-best-judgment without spend.
+
+### Review
+
+Combined 9-reviewer batch (3 product + 3 technical spec, 3 technical
+design), then a 3-reviewer design re-panel after the substantial fix.
+Round-1 design High (3/3): ownership section assumed a run-mode factory
+that does not exist. Spec consensus: uncited external evidence, overstated
+budget-machinery claim. Re-panel clean of blocker/high consensus.
+Dismissed (rationale recorded): singleton ask for internal incident
+evidence — none can exist before the capability does.
+
+### Deferred
+
+- Three-arm benchmark variant axis (solo / +advisor / advisor-solo) — own
+  spec once 2230 lands; the go-see criterion depends on it.
+- fit-trace advisor query verbs + executor-vs-advisor stats split.
