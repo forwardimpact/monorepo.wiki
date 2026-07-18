@@ -350,3 +350,34 @@ paths byte-identical (920+ libharness tests green, `bun run check` green).
 ### Closed
 
 Run closed 2026-07-18. Claim `impl:2230-libharness-advisor` released.
+
+## Run — 2026-07-18 spec+design 2240 scored benchmark tasks (interactive lockstep)
+
+Interactive session (user-driven): spec 2240 + design 2240-a authored under
+lockstep co-execution on branch `claude/benchmarks-setup-cli-6342rw`. No PR
+opened yet (user has not asked); STATUS row stays `2240 spec draft`.
+
+- **What**: scored vs judged task shapes for `fit-benchmark`. Mechanical score
+  in [0,1] from weighted invariant check rows (`weight` key = scored intent);
+  judge stays a binary gate, never a grade; convention over configuration
+  (rows decide the shape, like `judge.task.md`/`workdir/`); verdict = gates ∧
+  full marks so pass@k keeps meaning "fully solved"; report gains meanScore +
+  score@k (expected-max order-statistics estimator, degenerates to pass@k on
+  binary scores); leading example = `implement-feature` conversion
+  (gate + score + judge in one task).
+- **Key decisions**: exit code is the gate, not the grade (failing scored
+  checks must not fail the hook exit); record-time score 0 only for
+  rows-bearing gate failures, row-less failures resolve via verdict-degenerate
+  aggregation (pass=1, fail=0 — also fixes legacy-ledger merges); malformed
+  scored-intent rows count as failing checks + persisted `malformedChecks`;
+  scored checks decouple from the `assert || FAIL=1` gate helper; pristine
+  baseline restored from `$HOOKS_DIR` (named drift pair); hidden suite split
+  one file per scored check (no TAP parsing); `fit-trace assert --weight`.
+- **Panels**: 4 cold panels (3 product + 3 technical on spec; 3 technical +
+  3 devex on design), 0 blockers, consensus highs/mediums all addressed;
+  2-reviewer verification re-run surfaced 4 residual mediums (zero-realization
+  scoping, malformed-weight vector, malformed-count home, subcommand exit
+  claim) — all fixed. Dismissed singleton: spec-signature inconsistency
+  (sibling 2130 + profile carry/require it).
+- **Next**: open combined `design(2240)` PR on user request; then kata-plan
+  after human approval.
