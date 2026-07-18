@@ -352,3 +352,71 @@ assets unpublished (human gate) and outpost leg still red pending step 4.
 ### gear@v0.1.21 cut — tap-fix validation + Outpost chain (W29 continuation)
 
 Cut gear@v0.1.21 (commit fe53fac8d, tag pushed) on top of render-formula.sh tap fix (98015b17b, ancestor of HEAD 35c2bd07e). Bump products/gear/package.json 0.1.20→0.1.21; `bun run check` clean (check:fix wiki:fix failures are pre-existing improvement-coach weekly-log heading-grammar, outside diff). Main CI green for release (Check: Quality/Security/Data/Build/Test/Context all success; the failed 'Kata: Shift' run is agent-dispatch infra, not a code gate). publish-binaries run 29478203398: ALL 87 build legs green incl 29/29 bun-linux-arm64 (#1936 regression check PASSES). BLOCKED at macos-signing GitHub Environment (reviewer @dickolsson, current_user_can_approve true but NOT self-approving). tap job runs after release (needs package-macos) so tap-fix validation + Formula/fit-gear.rb verification DEFERRED until human approval. Outpost chain (FIT_GEAR_RELEASE line 62 gear@v0.1.14→v0.1.21, bootstrap v1.0.16 sibling release, re-pin 28 usages, re-run publish-skills outpost-skills leg) DEFERRED: needs v0.1.21 fit-pack-bun-linux-x64 asset first, which needs the release job, which needs the macos gate. range_from=98015b17b range_to=fe53fac8d.
+
+## 2026-07-18
+
+### Decision
+
+Cut 18 npm packages + 2 composite Actions (bootstrap v1.0.16, benchmark v1.0.5)
+in a full-sweep; all npm artifacts verified live, product signed-binary
+distribution left waiting at the human macos-signing gate.
+
+### Full-sweep — all components incl distributed Actions (user-invoked)
+
+**Pre-flight.** Main RED on `Check: Quality` — `format:md` only (rumdl reflow of
+`.claude/agents/archivist.md`, `.claude/agents/devex-engineer.md`,
+`.claude/skills/kata-release-merge/SKILL.md`, from the archivist+devex agents
+commit `7326f0af0`). Auto-fixed via `format:md:fix`, pure reflow (words
+preserved), pushed `7c2133c26`. `Kata: Dispatch` RED = operational (`fit-wiki`
+not on PATH in the wiki-push step), not a code gate — flagged, not repaired.
+Bump commit `8b7f0fc40`: 6/6 Check legs green before tagging.
+
+**18 npm cuts** from 3 source changes:
+
+- **svctrace→svcspan rename (#2200, `64bd8009e`)** — libmock 0.1.15, librc
+  0.1.40, librpc 0.1.111, libtelemetry 0.1.50, libtype 0.1.85, gear 0.1.22,
+  guide 0.1.53, **svcspan 0.1.50** (first release of new prefix; was
+  `svctrace@v0.1.49`, patch on top).
+- **librag + codegen CLI consolidation (#2220, `29492e343`)** — libcodegen
+  0.1.69, libgraph 0.1.79, libproto 0.1.4, libresource 0.1.118, libutil
+  0.1.100, libvector 0.1.99, **librag 0.1.0** (first release; no dependents).
+- **libharness advisor (#2230 + #1948)** — libharness 1.3.0→**1.4.0** (two
+  `feat`, post-1.0 minor).
+- Plus libcoaligned 0.1.18 (test doctrine), **outpost 3.11.0→3.12.0** minor
+  (Homebrew-on-Linux #2190).
+
+Tags via `Release: Tag` run `29654510145`, pinned `sha=8b7f0fc40` (this env
+cannot `git push` tags). **All 18 `Publish: Package` npm-live** (verified
+`npm view` == target for each).
+
+**Publish failures — all hazard (e) propagation lag, no code fix, tags kept:**
+
+1. librpc@0.1.111 + svcspan@0.1.50 smoke failed: resolved a stale
+   dependency (libtelemetry/librpc) still importing libtype's removed `trace`
+   export against the new libtype@0.1.85 (`span`). Re-ran once deps propagated;
+   svcspan needed librpc@0.1.111 live first (2nd rerun).
+2. gear@0.1.22 + guide@0.1.53 smoke 404'd on `@forwardimpact/svcspan` — the
+   **new package name** took ~2 min to become resolvable after first publish.
+   Re-ran after svcspan propagated. Both green.
+
+**+2 distributed composite Actions** (blob-SHA diff of home dir vs sibling tag):
+
+- **bootstrap → v1.0.16** (`repo=bootstrap sha=691d5484b`; trusted install
+  channels + quieter hooks, `e05e4596f`). `v1` moved.
+- **benchmark → v1.0.5** (`repo=benchmark sha=8cf00b14d`; per-shard summaries,
+  `9694a26d7`). `v1` moved.
+- wiki / harness / kata-agent / kata-interview: home dir **IDENTICAL** to their
+  latest sibling tag — no cut.
+
+**Product binaries — WAITING at macos-signing HUMAN GATE.** gear/guide/outpost
+`Publish: Binaries` arm64 leg flaked once on `bootstrap@v1.0.15` "no install
+channel succeeded for: coaligned" (the very issue bootstrap v1.0.16 fixes, but
+workflows still pin v1.0.15 pending a Dependabot bump). Passed on rerun; runs
+now `waiting` on the `macos-signing` Environment (reviewer @dickolsson,
+`current_user_can_approve=true` but NOT self-approved — signing is a human
+decision). npm packages for all three are live; only the signed binary/Homebrew
+distribution is deferred behind the gate.
+
+**Chainable state.** `range_from=8b5028ad2 range_to=8b7f0fc40`. NOT
+verified-clean: gear/guide/outpost binary+tap assets unpublished behind the
+human signing gate (DUE carry). 0 api_errors.
