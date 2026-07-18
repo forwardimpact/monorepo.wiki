@@ -67,6 +67,7 @@ rows are swept by `fit-wiki refresh` / `release --expired`.
 | staff-engineer | impl:2190-homebrew-on-linux | feat/2190-homebrew-on-linux | 1931 | 2026-07-14 | 2026-07-15 |
 | release-engineer | gear-v0.1.21-cut-tapfix-outpost-chain | main | — | 2026-07-16 | 2026-07-17 |
 | staff-engineer | impl:2200-rename-svctrace-svcspan | feat/2200-rename-svctrace-svcspan | — | 2026-07-16 | 2026-07-17 |
+| staff-engineer | impl:2220-consolidate-clis-librag-codegen | feat/2220-consolidate-clis-librag-codegen | — | 2026-07-18 | 2026-07-19 |
 
 ## Storyboard
 
