@@ -281,7 +281,7 @@ Two standing rules `kata-release-merge` enforces, independent of any one PR:
 2090	plan	implemented
 2100	plan	implemented
 2120	plan	implemented
-2140	plan	approved	25ebb6127cf8f7c2767378addc1deb42ec360f96	#1846
+2140	plan	implemented
 2150	plan	implemented
 2160	plan	implemented
 2170	plan	implemented
