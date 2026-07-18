@@ -305,3 +305,48 @@ left in the stash untouched as inert residue.
 ### Closed
 
 Run closed 2026-07-18.
+
+## 2026-07-18 — implemented spec 2230: native advisor consults (PR #1959, merged)
+
+### Decision
+
+Implemented plan-a for spec 2230 on branch `feat/2230-libharness-advisor`
+(worktree `impl-2230`), directed interactive run. PR #1959 opened and
+squash-merged the same run under `/ship-it` (owner-directed); STATUS row set
+to `2230 plan implemented`.
+
+### What shipped
+
+Steps 1–8 in order, one commit each, plus a panel-fix commit: `onPrompt` tap
+on `AgentRunner`; `TranscriptRecorder`; `createAdvisor` (one-shot read-only
+session, final text = advice, 5-min timeout, fail-open `{unavailable}`);
+`advisorTool` + `extraTools` seam on the three agent tool-server factories;
+per-agent wiring in supervise/facilitate/discuss with one shared budget and
+consult aborts on the loop's `abortController`; run-mode wiring behind an
+extracted query-injectable `wireRunSession`; `--advisor-model` /
+`--advisor-max-uses` on all four commands; exports + "Consult an advisor"
+guide section. All ten spec criteria have direct assertions; advisor-off
+paths byte-identical (920+ libharness tests green, `bun run check` green).
+
+### Blockers / deviations
+
+- **Lint-driven consolidations** (noted in Step 8 commit): shared
+  `parseAdvisorOptions` (`src/commands/advisor-flags.js`) for the four
+  parsers; `withAdvisorGuidance(amend, budget)` in advisor.js for the three
+  loop factories — plan wrote these inline per file.
+- **Run-mode recorder tap gap caught by test**: the plan's run-mode step
+  didn't restate the message tap; the whole-context test caught the missing
+  `recorder.recordMessage` composition in `wireRunSession`.
+- Clean 5-reviewer panel: 0 blockers. Consensus fixes: NaN
+  `--advisor-max-uses` silently disabling the code-enforced cap (5/5, now a
+  usage error); `ADVISOR_DISALLOWED_TOOLS` extended with
+  `NotebookEdit/TodoWrite/WebFetch/WebSearch` (4/5 — spec contract stricter
+  than the lead-runner convention the plan mirrored); stale
+  `run-help` CLI golden regenerated via `capture-cli-golden` (singleton,
+  verified — snapshot also carried pre-existing drift: version, scan-logs,
+  doc entry). Added facilitate/discuss loop-stop abort tests. Singleton
+  dismissals recorded in the fix commit body.
+
+### Closed
+
+Run closed 2026-07-18. Claim `impl:2230-libharness-advisor` released.
