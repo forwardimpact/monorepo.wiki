@@ -470,31 +470,22 @@ opened yet (user has not asked); STATUS row stays `2240 spec draft`.
 
 ## 2026-07-19 — kata-plan spec 2250 (Gemba platform product)
 
-- **Plan drafted**: [PR #1972](https://github.com/forwardimpact/monorepo/pull/1972)
-  — plan-a.md + 4 parts for spec 2250 against merged design (#1971).
-  **Name resolved in-session by the repo owner: Gemba / `gemba-*`**
-  (`products/gemba/`, `@forwardimpact/gemba`); all seven npm names verified
-  available 2026-07-19. STATUS row set `2250 plan approved` (staff
-  self-approval per kata-plan; note: STATUS previously had **no 2250 row**
-  despite the merged design PR — design approval evidenced by the
-  human-merged #1971).
-- **Plan decisions** (context for the implementer): Parts 1–3 one PR (the
-  `public-cli-set` invariant couples bins/launchers/invocations — no split
-  stays green); Part 4 = release/repin chain (libs → gemba@v0.1.0 →
-  gear@v0.2.0 dual npm+binaries tag → bootstrap FIT_GEAR_RELEASE bump →
-  repin PR). `fit-selfedit` logic extracts into libharness (only bin with
-  implementation); gemba package has **no exports** — `public-cli-set`
-  `exportsOk` gains the no-exports legacy-resolution arm. Binary
-  distribution stays in the gear bundle/`fit-gear` cask (out of boundary;
-  follow-up issue in Part 4). publish-skills fit leg holds `prefix: fit`
-  until Part 4 (pinned old fit-pack parses single `--prefix`, last wins —
-  would strip the pack). Bare-PATH workflow invocations + `clis:` values
-  hold until Part 4; `products/kata/**` untouched (SC13, follow-up issue).
-- **Review**: full panel 3+3 (blocker: publish-skills stripping — fixed via
-  prefix hold; consensus highs: line-level rg gates, benchmarks path
-  over-replace keep, publish-binaries/settings/justfile path repoints,
-  bare-vs-bunx reclassification) then scoped re-read at `9b36d62e7` (0
-  blocker/high; 6 residuals fixed in `cb89a7bfe`). Dual-SHA record:
-  [PR comment](https://github.com/forwardimpact/monorepo/pull/1972#issuecomment-5016619575).
-- **Deferred**: `fit-terrain` home and `svcpathway` mis-filing stay open per
-  spec § Deferred decisions.
+- **Plan drafted**: [PR #1972](https://github.com/forwardimpact/monorepo/pull/1972),
+  plan-a.md + 4 parts vs merged design #1971. **Name resolved in-session by
+  the repo owner: Gemba / `gemba-*`**; seven npm names verified free.
+  STATUS `2250 plan approved` (staff self-approval; STATUS had no 2250 row —
+  design approval evidenced by human-merged #1971).
+- **Key decisions** (detail in plan-a.md): Parts 1–3 one PR
+  (`public-cli-set` couples bins/launchers/invocations); Part 4 =
+  release/repin chain (libs → gemba@v0.1.0 → gear@v0.2.0 dual tag →
+  bootstrap bump → repin). selfedit logic extracts into libharness; gemba
+  ships no `exports` (invariant gains a no-exports arm); binaries stay in
+  the gear bundle/cask (follow-up issue); publish-skills holds `prefix: fit`
+  and workflows hold `clis:` + bare-PATH names until Part 4;
+  `products/kata/**` untouched (SC13).
+- **Review**: panel 3+3 (blocker: publish-skills pack stripping via pinned
+  single-prefix fit-pack — fixed by the hold) then scoped re-read at
+  `9b36d62e7`, residuals fixed `cb89a7bfe`; dual-SHA record on
+  [the PR](https://github.com/forwardimpact/monorepo/pull/1972#issuecomment-5016619575).
+- **Deferred**: `fit-terrain` home, `svcpathway` mis-filing (spec
+  § Deferred decisions).
