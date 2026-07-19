@@ -420,3 +420,72 @@ distribution is deferred behind the gate.
 **Chainable state.** `range_from=8b5028ad2 range_to=8b7f0fc40`. NOT
 verified-clean: gear/guide/outpost binary+tap assets unpublished behind the
 human signing gate (DUE carry). 0 api_errors.
+
+## 2026-07-19
+
+### Decision
+
+Cut 5 packages closing the spec-2240 grading skew: libharness released as
+2.0.0 (major — breaking published CLI surface despite the `feat` commit type),
+libwiki/gear carry the `^2.0.0` range bumps, map and svcembedding ship their
+fixes. All 5 npm-live with a clean-env `--gate` proof; gear/map binaries wait
+at the human macos-signing gate, and the `FIT_GEAR_RELEASE`→bootstrap→repin
+chain is recorded as the follow-up once v0.1.23 assets exist.
+
+### Full-sweep — post-2240 handover (user-invoked)
+
+**Pre-flight:**
+6/6 `Check:` gates green at `527bea777`. Red `Publish: Skills` outpost-skills
+leg pre-exists (pinned `FIT_GEAR_RELEASE=gear@v0.1.14` binaries lack
+`fit-pack --all`; #1936-chain residual), not a content gate.
+
+**Sweep: 3 changed dirs → CUT 5 packages**, commit `75df76f10`
+(`8b7f0fc40..75df76f10`):
+
+- **libharness 1.4.0→2.0.0 MAJOR** — commit `527bea777` is `feat` without `!`,
+  but spec 2240 breaks two published surfaces: `fit-benchmark invariants`
+  renamed to `grade` (no alias) and result records now require a `grade` object
+  (old ledgers fail validation by design). Major chosen over the mechanical
+  feat→minor read; semver honesty on npm outweighs the commit-type proxy.
+- **libwiki 0.2.34→0.2.35** + **gear 0.1.22→0.1.23** — `^1.0.0`→`^2.0.0`
+  cross-workspace range bumps (skill Step 5 major rule; also keeps bun
+  workspace resolution local). gear cut doubles as the bundle refresh shipping
+  post-2240 `fit-trace assert --gate/--weight` + `fit-benchmark grade`
+  binaries (zero `products/gear/` diff — artifact-scope trigger, per the
+  W29-gear-cask lesson).
+- **map 0.15.63→0.15.64**, **svcembedding 0.1.2→0.1.3** — routine fixes.
+
+`bun run check` green. `wiki:fix` red pre-exists on clean main (stash-verified;
+improvement-coach W24-part33 heading grammar) — outside diff, untouched.
+
+Tags via `Release: Tag` runs `29683998126` / `29684108411` / `29684214921`,
+all pinned `sha=75df76f10`, tiered producer-first: libharness npm-live
+verified **before** tagging gear (meta-package resolves `^2.0.0` at publish).
+
+**Publish outcomes:** 5/5 scoped packages npm-live (`npm view` == target:
+libharness 2.0.0, libwiki 0.2.35, map 0.15.64, svcembedding 0.1.3, gear
+0.1.23). Bare launcher `fit-map` E403 "too similar to is-map" re-hit — #1724
+standing class, not a cut blocker, commented on the issue.
+
+**Skew-closure proof (clean env):**
+`npx -y -p @forwardimpact/libharness@2.0.0 fit-trace assert x --gate --exists package.json`
+→ `{"test":"x","pass":true,"gate":true}`. Benchmark CI installing published
+libharness no longer silently mis-grades (`|| true`-wrapped hooks). First
+post-2.0.0 scheduled benchmark run starts the fresh score baseline — no
+comparison spans the clean break.
+
+**WAITING — macos-signing HUMAN GATE (reviewer @dickolsson):** gear v0.1.23
+`Publish: Binaries` run `29684222956` (87 build legs green/running) + map
+binaries run `29684116116`. gear@v0.1.23 has no assets until approved.
+
+**Follow-up chain (owed, sequenced, do NOT pre-stage — consumer pinned ahead
+of producer fails closed):** after v0.1.23 assets land → bump
+`FIT_GEAR_RELEASE` default `gear@v0.1.14`→`gear@v0.1.23`
+(`.github/actions/bootstrap/fit-install.sh:71`) → cut bootstrap v1.0.17
+(`Release: Tag repo=bootstrap`) → monorepo repin → re-run `Publish: Skills`
+(outpost leg goes green: v0.1.23 fit-pack has `--all` AND post-2240
+fit-trace, superseding the deferred v0.1.20/v0.1.22 bump).
+
+**Chainable state.** `range_from=8b7f0fc40 range_to=75df76f10`. NOT
+verified-clean: gear/map binary assets behind the human signing gate;
+`Publish: Skills` red until the FIT_GEAR_RELEASE chain lands. 0 api_errors.
