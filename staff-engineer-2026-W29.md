@@ -417,3 +417,44 @@ opened yet (user has not asked); STATUS row stays `2240 spec draft`.
   trade-off; that's a design amendment, not a plan decision (possible future
   design follow-up).
 - **Deferred**: none.
+
+## 2026-07-19 — kata-implement spec 2240 (directed)
+
+- **Spec implemented**: 2240 scored benchmark tasks — row-authoritative
+  grading with a mechanical capability gradient. Branch
+  `feat/2240-scored-benchmark-tasks`, all 13 plan-a steps.
+- **PR opened**: [#1965](https://github.com/forwardimpact/monorepo/pull/1965).
+- **Shape**: new `grade.js` (pure `gradeChecks` + shared
+  `runProducersAndGrade` composition) and hidden-test engine
+  (`tests/` overlay: stage → `node --test` → row → restore); invariants
+  demoted to a pure collector; happy record requires `grade`, carries
+  `hiddenTests` + effective `score`; `fit-benchmark grade` replaces
+  `invariants` (exit mirrors verdict); report gains `meanScore`/`scoreAtK`
+  (exact expected-max estimator, reduces to pass@k on binary); `fit-trace
+  assert --gate/--weight` with emit-then-fail; clean break — 9 family hooks,
+  4+1 fixtures, 13 judge templates, 3 family READMEs, 5 doc surfaces.
+- **Blockers / deviations** (all noted in commits): behavior-free
+  `trace-split.js` + report-helper extractions forced by lint ceilings;
+  root test-selector now excludes `libraries/libharness/test/fixtures/*`
+  (hidden-suite fixture checks are `*.test.js` by convention, one fails by
+  design — it also bun-skips so bare `bun test` stays green); fit-benchmark
+  golden refresh normalized two stale pre-rename lines; `grade` subcommand's
+  `grade.score` carries the effective (health/gate-zeroed) value where
+  runner records keep the raw fraction + top-level effective `score` —
+  documented on the schema and cli reference.
+- **Panel**: 5 technical + 3 devex, 0 blocker/high. Consensus mediums fixed
+  in-branch: docs-typed commit split into typed commits; producer-grade
+  composition deduplicated into `runProducersAndGrade`; emit-then-fail rows
+  keep their authored `--gate`/`--weight` role (an errored gate stays a
+  gate); by-design-failing fixture no longer reddens bare `bun test`;
+  `grade.score` fork documented. Dismissed with rationale: spawn-throw =
+  grader fault by the runtime's no-throw spawn contract; support-file stage
+  failure fails conservatively as grader health; restoration is
+  byte-contract (modes out of scope); stderr capture bounded by the 120 s
+  check timeout; `list-no-filter` stays scored per the design's migration
+  table.
+- **Environment note**: local PATH `fit-trace` (gear binary) predates
+  `--gate` — migrated hooks need the in-repo bin until libharness releases;
+  benchmark CI installs the matching version.
+- **Deferred**: none. Pre-break ledgers abandoned by design; first
+  post-merge scheduled run starts the new baseline.
