@@ -458,3 +458,12 @@ opened yet (user has not asked); STATUS row stays `2240 spec draft`.
   benchmark CI installs the matching version.
 - **Deferred**: none. Pre-break ledgers abandoned by design; first
   post-merge scheduled run starts the new baseline.
+
+## 2026-07-19 — ship-it spec 2240
+
+- PR [#1965](https://github.com/forwardimpact/monorepo/pull/1965)
+  squash-merged to main as `527bea777` (all 18 checks green, including the
+  node gate after the `NODE_TEST_CONTEXT` strip). STATUS row set to
+  `2240 plan implemented`; claim released. Follow-up for release-engineer:
+  cut a libharness release before the next scheduled benchmark run so the
+  migrated hooks resolve a `fit-trace` that knows `--gate`/`--weight`.
