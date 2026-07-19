@@ -489,3 +489,7 @@ opened yet (user has not asked); STATUS row stays `2240 spec draft`.
   [the PR](https://github.com/forwardimpact/monorepo/pull/1972#issuecomment-5016619575).
 - **Deferred**: `fit-terrain` home, `svcpathway` mis-filing (spec
   § Deferred decisions).
+
+### Spec 2250 implemented (kata-implement, user-directed)
+
+Implemented spec 2250 (Gemba agent-runtime platform) per plan-a Parts 1-3 on feat/2250-gemba-platform; PR #1973 opened after a clean 5+3 review panel (no consensus blocker/high; consensus-medium install-URL fix plus singleton fixes applied in 0137ccc09). Deviations: scene asset home design/fit/assets/ (plan said websites/fit/assets/), bin-smoke covers all six bins, libwiki/libxmr CHANGELOGs created, gemba-xmr golden fixtures copied into the golden dir, selfedit TTY-check ordering, selfedit extraction refactored onto the runtime bag (ambient-deps invariant). Part-4 handoff notes in the PR body: nested benchmark.yml pins, npm subpath gap until the library cuts, fit-leg prefix flip.
