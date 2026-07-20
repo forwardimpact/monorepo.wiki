@@ -70,6 +70,7 @@ rows are swept by `fit-wiki refresh` / `release --expired`.
 | staff-engineer | impl:2220-consolidate-clis-librag-codegen | feat/2220-consolidate-clis-librag-codegen | — | 2026-07-18 | 2026-07-19 |
 | staff-engineer | plan:2240 | plan/2240-scored-benchmark-tasks | 1961 | 2026-07-18 | 2026-07-19 |
 | release-engineer | part4:2250-release-repin-chain | main | — | 2026-07-20 | 2026-07-22 |
+| staff-engineer | impl:2260-jidoka-reframe | feat/2260-jidoka-reframe | 1980 | 2026-07-20 | 2026-07-27 |
 
 ## Storyboard
 
