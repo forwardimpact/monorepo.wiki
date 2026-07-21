@@ -65,3 +65,52 @@ main after the 2250 release-cut commit landed, gates re-run green.
 - Known rename window: PR #1980's `check-context` jobs fail on PATH lookup
   (pinned bootstrap installs `coaligned`, branch invokes `jidoka`) until
   the Part 4 repin — expected per plan § Risks, not a regression.
+
+## 2026-07-21 — spec 2260 release train executed (PR #1980 merged)
+
+### What ran
+
+Pre-flight re-verified first-hand (2250 repin PRs #1981/#1982 merged, `clis:`
+gemba-named, installer at gear@v0.2.0). Then, human-approved at each
+outward-facing gate:
+
+- **4.0** — renamed sibling `coaligned-skills` → `jidoka-skills` (v0.1.x tags
+  retained), created `forwardimpact/jidoka`; rebased #1980 onto post-repin
+  main (one conflict: check-context bootstrap pin vs action path), merged
+  (squash, admin past the 3 known window failures). Merge publishes green:
+  `jidoka-skills` tag v0.2.0, action split landed (README + action.yml).
+- **Unplanned enabling fix** — fresh npm advisories (axios, brace-expansion
+  high; body-parser, protobufjs riding) reddened the shared audit gate,
+  blocking every publish. Root-caused to root `overrides` needing bumps
+  (PR #1983, merged; audit green). Two dead ends recorded: `bun update`
+  promotes transitives to direct deps; removing lock entries flips bun to
+  the isolated linker (configVersion 1) and drops workspace links — revert
+  with a clean install if seen again.
+- **4.1** — `libinvariant@v0.2.0`, `jidoka@v0.2.0` (dependency order), gear
+  bump PR #1985 → `gear@v0.3.0` (103 assets, jidoka binaries + .sha256,
+  stamped installer; macos-signing gate human-approved). All npm-live:
+  libinvariant 0.2.0, jidoka 0.2.0, gear 0.3.0. External smoke:
+  `npm exec --package=@forwardimpact/jidoka -- jidoka --version` → 0.2.0.
+- **4.2** — bootstrap pin PR #1986 merged; sibling split green; released
+  bootstrap v1.0.18; `v1` moved (human-approved).
+- **4.3** — repin PR #1987 (27 pins → v1.0.18 SHA): ALL checks green
+  including the three check-context jobs — first CI run installing and
+  invoking jidoka end to end; merged clean (no admin). Post-repin main:
+  Check: Context green. Rename gate on merged main returns only the two
+  designed remainders.
+- **4.6** — scope comment on issue #1979 (jidoka binary joins the gear
+  distribution follow-up).
+
+### Open items (handed off)
+
+- **4.4 deprecations** — `npm deprecate` requires an interactive OTP the
+  session cannot complete; owner runs the two commands (coaligned →
+  @forwardimpact/jidoka pointer; libcoaligned → libinvariant).
+- **4.5 website cutover** — site builds green; deploy dispatch fails only
+  because `forwardimpact/jidoka-pages` does not exist (owner provisions
+  pages repo + `www.jidoka.team` DNS + old-domain disposition — spec
+  § Deferred decisions).
+- **Kata: Dispatch red on main since f8e1f0e4e (pre-2260)** —
+  `gemba-wiki: command not found` in the wiki-push step; 2250-train
+  residue (wiki sibling re-tag class), release-engineer lane — not a 2260
+  regression (fails on 2250-only commits).
