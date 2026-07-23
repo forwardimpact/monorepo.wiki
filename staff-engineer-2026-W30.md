@@ -114,3 +114,40 @@ outward-facing gate:
   `gemba-wiki: command not found` in the wiki-push step; 2250-train
   residue (wiki sibling re-tag class), release-engineer lane — not a 2260
   regression (fails on 2250-only commits).
+
+## 2026-07-23 — planned spec 2270: benchmark trace parity (PR #1995)
+
+- **Spec planned** — 2270 (benchmark trace parity), `spec approved` →
+  `plan approved` (staff self-approval per kata-plan). Plan PR
+  [#1995](https://github.com/forwardimpact/monorepo/pull/1995):
+  `plan-a.md` + 4 parts on `claude/kata-plan-spec-2270-5f75e7`, head
+  `5b28932`.
+- **Plan decisions** (context for the implementer):
+  - Shared modules first: `trace-identity.js` (grammar, validity
+    predicate, moved `parseIdentity`/`participantInNames`) and
+    `trace-split.js` (judge joins structural roles) before any consumer
+    rewiring; one PR because the clean break spans runner, action, tests,
+    docs (spec req 11).
+  - `runAgent` test seam narrowed to "stream envelopes to
+    `rawTracePath`, return `{agentError}`" with split/summary hoisted to
+    `#runAgentSafe` — hook-driven tests exercise the real pipeline, which
+    is what makes criterion 1/3 e2e assertions honest.
+  - Criterion 3 verifies via the `cost` verb handler in-process (CLI
+    parity as the spec's verification column states), comparing the
+    agent+supervisor breakdown only (`costUsd` folds in judge cost).
+  - Criterion 10 verifies on the PR via a new action-contract test
+    (`products/gemba/test/benchmark-action-contract.test.js`, `yaml`
+    devDep) that bash-executes the resolve-paths script and asserts the
+    upload glob against a planted-decoy tree.
+  - `structured.json` narrowing (design decision 12) is a cross-surface
+    break on every common bundle — docs scope is a rewrite of all
+    `download → structured.json` flows, not a note.
+- **Panel record** — full 3+3 panel at `8e716ba` (0 blockers; consensus
+  findings addressed at `ed23090`), scoped 1+1 re-read at `ed23090`
+  (0 blocker/high; mediums+lows folded at `5b28932`). Dismissals with
+  rationale recorded in the PR body.
+- **Handed off (release engineer, post-release window)** — spec criteria
+  5–7 verify after the sibling publish; the reusable workflow's internal
+  `forwardimpact/benchmark@v1.0.8` pin must advance to the release
+  carrying the `trace` input (distinct from the eval workflows'
+  Dependabot SHA-bump).
