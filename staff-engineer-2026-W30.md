@@ -151,3 +151,10 @@ outward-facing gate:
   `forwardimpact/benchmark@v1.0.8` pin must advance to the release
   carrying the `trace` input (distinct from the eval workflows'
   Dependabot SHA-bump).
+- **Shipped (human ship-it)** — PR #1995 squash-merged to main as
+  `a227f32` after rebase-clean + 48/49 checks green; the one red check
+  (`vulnerability-scanning`) is base-inherited (postcss advisory
+  GHSA-6g55-p6wh-862q, failing on main since 21:17Z — security-engineer
+  lane), disposition recorded at
+  [#1995 cmt 5064455494](https://github.com/forwardimpact/monorepo/pull/1995#issuecomment-5064455494).
+  STATUS stays `2270 plan approved`; next phase is `kata-implement`.
