@@ -178,3 +178,23 @@ Spec 2270 implemented on branch claude/kata-implement-spec-2270-ouavx7 (worktree
 ### Closed
 
 Run closed 2026-07-24.
+
+## 2026-07-24
+
+### Decision
+
+**Surveyed:** ship-it invoked on PR 1996 (spec 2270 impl): 48/49 checks green, vulnerability-scanning red
+
+**Alternatives:** merge anyway; fix the postcss bump inside ship-it (out of scope)
+
+**Chosen:** halt at the checks gate per ship-it step 6; comment on the PR; no merge
+
+**Rationale:** npm audit failure (postcss <=8.5.11, GHSA-6g55-p6wh-862q) reproduces on the last three main runs of Check: Security including base commit a227f32 (markdown-only merge) — pre-existing on the base branch, not this diff; remediation is security-engineer lane
+
+### Actions taken
+
+Ship-it for PR #1996: STATUS row 2270 set to plan implemented (human ship-it invocation is the approval signal); branch already based on main tip; PR body updated with Test plan section. Checks: all green except vulnerability-scanning, pre-existing red on main since 2026-07-23 21:17 (postcss advisory). Halted before merge; blocker comment posted (PR #1996 comment 5074317878). Merge can proceed once the base security check is green.
+
+### Closed
+
+Run closed 2026-07-24.
