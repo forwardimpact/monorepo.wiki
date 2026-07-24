@@ -158,3 +158,23 @@ outward-facing gate:
   lane), disposition recorded at
   [#1995 cmt 5064455494](https://github.com/forwardimpact/monorepo/pull/1995#issuecomment-5064455494).
   STATUS stays `2270 plan approved`; next phase is `kata-implement`.
+
+## 2026-07-24
+
+### Decision
+
+**Surveyed:** spec 2270 benchmark-trace-parity: plan-a approved on origin/main, no existing impl branch or PR, no foreign claim
+
+**Alternatives:** defer to boot routing; implement a different plan variant
+
+**Chosen:** implement plan-a parts 01-04 on one branch, one PR (route 3: plan-approved-no-impl)
+
+**Rationale:** user-invoked kata-implement for spec 2270; plan-a merged via PR 1995 with STATUS row plan approved; freshness probe found no competing artifact
+
+### Actions taken
+
+Spec 2270 implemented on branch claude/kata-implement-spec-2270-ouavx7 (worktree impl/2270): parts 01-04 as four commits (shared trace-identity + trace-split modules with CLI/discovery rewiring; benchmark runtime preserving convention-named traces with relative presence-gated record paths and the private splitter deleted; benchmark action trace input/output/upload with an executable action-contract test; docs across both skills and three guides). Review panel 5 technical + 3 devex: 0 blockers; substantive fix was findByKey per-artifact extract dirs (shared dir caused spurious ambiguity errors on sharded runs, regression-tested); bun.lock regenerated for the yaml devDep; dismissals recorded in commit 1d2a65a. bun run check and bun run test (5753) green; criterion-11 sweep clean. PR #1996 opened; spec criteria 5-7 and the benchmark@v1.0.8 pin bump verify post-release (noted for release engineer in the PR body). Plan deviation: benchmark-workdir.integration.test.js listed in plan-a-02 step 8 needed no changes.
+
+### Closed
+
+Run closed 2026-07-24.
