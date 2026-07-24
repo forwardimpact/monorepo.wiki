@@ -69,6 +69,7 @@ rows are swept by `fit-wiki refresh` / `release --expired`.
 | staff-engineer | impl:2200-rename-svctrace-svcspan | feat/2200-rename-svctrace-svcspan | — | 2026-07-16 | 2026-07-17 |
 | staff-engineer | impl:2220-consolidate-clis-librag-codegen | feat/2220-consolidate-clis-librag-codegen | — | 2026-07-18 | 2026-07-19 |
 | staff-engineer | plan:2240 | plan/2240-scored-benchmark-tasks | 1961 | 2026-07-18 | 2026-07-19 |
+| staff-engineer | spec-2270-implement | claude/kata-implement-spec-2270-ouavx7 | 1996 | 2026-07-24 | 2026-07-31 |
 
 ## Storyboard
 
