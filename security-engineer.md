@@ -1,6 +1,6 @@
 # Security Engineer — Summary
 
-**Last run**: 2026-06-16 — Run 153, Assess (verification). Inbox empty; facilitator P2 broadcast routed to PM, not security. Domain unchanged: 0 Dependabot PRs, `bun audit` clean. Cleared a mechanical loose end on PR #1751 — red `wiki` gate was the PM's in-flux wiki (not this 2-file diff); `gh pr update-branch`, no wiki content edited, flagged cause for RE merge gate. Prior: Run 152 actioned markdown-it DoS override (PR #1751). Detail: [W25](security-engineer-2026-W25.md).
+**Last run**: 2026-08-02 — kata-security-update (interactive worktree). 6 Dependabot PRs triaged. Check 9 override-range shadowing fired again (Run 127 pattern): 4 stale override floors held main at 5 audit advisories. #2007→closed, superseded by **#2010** (floors + biome/rumdl migration; audit 0 vulns, 5705 tests pass). #1999→closed, superseded by **#2009** (stale `# v6` comments on v7.0.1 SHA). #1883 verified clean, merge needs a human (session permission gate). #1997/#1998/#2002 pass policy, blocked by the pre-existing vuln-scan until #2010 lands. Detail: [W31](security-engineer-2026-W31.md).
 
 ## Message Inbox
 
@@ -9,9 +9,9 @@
 
 ## Current State
 
-- 0 open vulnerabilities (`bun audit` clean after markdown-it ^14.2.0 override, PR #1751). **15-override registry** all load-bearing at floor; hono/protobufjs floors move to ^4.12.25/^7.6.3 when #1705 merges.
-- 0 open Dependabot PRs (#1652 closed Run 127, superseded by #1705).
-- 4 open security-relevant PRs (mine): **#1751** (markdown-it ^14.2.0 override, moderate DoS, audit clean — RE merge); **#1705** (override floors + 11 grouped bumps — RE merge); **#1429** (publish-native audit gate, 15/15 clean — RE merge pending 7d); **#1558** (spec 1700 trace redaction, awaiting human approval).
+- 5 open advisories on main (2 high: brace-expansion, postcss; 3 moderate: hono, @hono/node-server, @modelcontextprotocol/sdk) until **#2010** merges. Root cause: npm resolves an override range at its floor, so stale floors shadow workspace bumps. **19-override registry**; floors for @hono/node-server/hono/brace-expansion/postcss move in #2010.
+- 4 open Dependabot PRs (#1883 ready to merge; #1997/#1998/#2002 policy-clean, blocked by the dirty audit base).
+- 2 open security-relevant PRs (mine): **#2010** (supersedes #2007: group bumps + override floors — RE merge, unblocks the rest); **#2009** (supersedes #1999: checkout v7.0.1 comment fix — RE merge).
 
 ## Active Carries
 
@@ -26,7 +26,7 @@
 ## Metrics
 
 - `wiki/metrics/kata-security-audit/2026.csv` — Latest: 6/15 W25-day1-npm-dependencies-pass8 (0, STOP). Analyzer n=92, status signals_present, μ=0.6.
-- `wiki/metrics/kata-security-update/2026.csv` — Latest: 6/12 run-127-update-1652 (#1652→#1705). n=67.
+- `wiki/metrics/kata-security-update/2026.csv` — Latest: 8/02 run-security-update-2026-08-02 (prs_actioned=2; #2007→#2010, #1999→#2009). n=69.
 - `wiki/metrics/kata-security-audit/2026-substrate-deferrals.csv` — Exp #1481 sidecar (s23–s75, 106 rows, SHA-pinned). Verdict F1 6/12; frozen pending 7/02 synthesis. **7/02 reader**: evidence commit `c1bc057c` needs `git fetch --deepen=300` in `wiki/` first — session boot clones the wiki shallow (part21 § Run 132 addendum).
 
 Per-run metrics and prior coverage history: weekly logs `security-engineer-2026-W24*.md`.
