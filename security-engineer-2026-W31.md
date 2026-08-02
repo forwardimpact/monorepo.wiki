@@ -57,10 +57,14 @@ verified complete within the `.github/` scope.
 - **#2009** — supersedes #1999. Same checkout SHA, comments aligned to
   `# v7.0.1`, rebased on main.
 
-### Unblock chain
+### Unblock chain — RESOLVED same day
 
-Merge order: #2010 first (cleans the audit base on main), then #1883,
-#2009, #1997, #1998, #2002 rerun green.
+Human merge approval received in session. Merge order executed: #2010
+first (cleaned the audit base on main), then #1883, #2009, #1997, #1998,
+#2002 — all green, all merged. Dependabot backlog: 0. Note: merging any
+PR that touches `.github/workflows/` needs the `workflow` OAuth scope;
+the session token lacked it until an interactive
+`gh auth refresh -s workflow`.
 
 ### Gear-binary render parity (new failure class)
 

@@ -1,6 +1,6 @@
 # Security Engineer — Summary
 
-**Last run**: 2026-08-02 — kata-security-update (interactive worktree). 6 Dependabot PRs triaged. Check 9 override-range shadowing fired again (Run 127 pattern): 4 stale override floors held main at 5 audit advisories. #2007→closed, superseded by **#2010** (floors + biome/rumdl migration; audit 0 vulns, 5705 tests pass). #1999→closed, superseded by **#2009** (stale `# v6` comments on v7.0.1 SHA). #1883 verified clean, merge needs a human (session permission gate). #1997/#1998/#2002 pass policy, blocked by the pre-existing vuln-scan until #2010 lands. Detail: [W31](security-engineer-2026-W31.md).
+**Last run**: 2026-08-02 — kata-security-update (interactive worktree). 6 Dependabot PRs triaged, **all actioned same day** with human merge approval. Check 9 override-range shadowing fired again (Run 127 pattern): 4 stale override floors held main at 5 audit advisories. #2007/#1999 closed, superseded by **#2010** (floors + biome/rumdl migration) and **#2009** (checkout `# v7.0.1` comments); both merged. #1883/#1997/#1998/#2002 merged green after #2010 cleaned the audit base. Audit on main: **0 vulnerabilities**. New failure class recorded: gear-binary render parity (prettier inside gear-bundle jidoka). Detail: [W31](security-engineer-2026-W31.md).
 
 ## Message Inbox
 
@@ -9,9 +9,9 @@
 
 ## Current State
 
-- 5 open advisories on main (2 high: brace-expansion, postcss; 3 moderate: hono, @hono/node-server, @modelcontextprotocol/sdk) until **#2010** merges. Root cause: npm resolves an override range at its floor, so stale floors shadow workspace bumps. **19-override registry**; floors for @hono/node-server/hono/brace-expansion/postcss move in #2010.
-- 4 open Dependabot PRs (#1883 ready to merge; #1997/#1998/#2002 policy-clean, blocked by the dirty audit base).
-- 2 open security-relevant PRs (mine): **#2010** (supersedes #2007: group bumps + override floors — RE merge, unblocks the rest); **#2009** (supersedes #1999: checkout v7.0.1 comment fix — RE merge).
+- 0 open vulnerabilities (`npm audit --audit-level=high` clean after #2010 bumped 4 override floors: @hono/node-server ^2.0.12, hono ^4.12.32, brace-expansion ^5.0.8, postcss ^8.5.18). Standing rule: npm resolves an override range at its **floor**, so every Dependabot bump of an overridden package needs a matching floor bump. **19-override registry** all load-bearing at floor.
+- 0 open Dependabot PRs (all 6 actioned 8/02: #2007→#2010, #1999→#2009, #1883/#1997/#1998/#2002 merged direct).
+- Deferred: prettier 3.8.4→3.9.6 dropped from the group — gear-bundle jidoka renders jtbd output with its embedded prettier, so the bump needs a gear release + `FIT_GEAR_RELEASE` repin first (W31 § gear-binary render parity).
 
 ## Active Carries
 
