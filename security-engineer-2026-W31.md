@@ -62,6 +62,19 @@ verified complete within the `.github/` scope.
 Merge order: #2010 first (cleans the audit base on main), then #1883,
 #2009, #1997, #1998, #2002 rerun green.
 
+### Gear-binary render parity (new failure class)
+
+The first #2010 push failed the `jtbd` gate. Cause: `jidoka jtbd` renders
+`products/README.md` through prettier, and the group bumped prettier
+3.8.4 → 3.9.6, which changed markdown escaping (`kata-\*` → `kata-*`).
+CI runs the **pinned gear-bundle jidoka binary** with its own bundled
+prettier, so the local and CI renders disagree and the gate cannot be
+green on both sides. Resolution: dropped the prettier bump from the group
+(no security advisory; audit stays 0) and restored main's README. A
+prettier bump needs its own chain: bump → gear release →
+`FIT_GEAR_RELEASE` repin. General rule: a repo-local bump of any package
+the gear bundle also embeds in a render path splits local vs CI output.
+
 ### Environment notes
 
 - The `prose` check failed on main between eecc3e51f (2026-08-01) and the
