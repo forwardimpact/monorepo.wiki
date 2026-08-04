@@ -6,9 +6,103 @@ skills, via each installation's single root `CHANGELOG.md`) into the canonical
 template. Renamed from `downstream-skill` on 2026-06-19 to mirror the downstream
 `upstream-skill` → `upstream-instructions` generalization.
 
-Last reviewed: 2026-07-16
+Last reviewed: 2026-08-04
 
 ## Processed
+
+### 2026-08-04 wave — anarlog MCP/CLI, prompt-injection rules, req-bundle, rubric recalibration, team awareness, terse changelog
+
+Eleven unprocessed entries (2026-07-21 → 2026-08-03). All incorporated except
+one deferred config surface:
+
+- **Anarlog MCP/CLI migration (2026-08-03 + the earlier CLI-first entry,
+  incorporated at final state):** `anarlog-follow` reads via `get_meeting` /
+  `get_meeting_transcript` (MCP) with `anarlog --json` CLI fallback; deleted
+  `scripts/follow.mjs`; new `references/sessions.md`. `anarlog-process` is
+  CLI-first (`scan.mjs` rewritten: `anarlog-cli` enumerate/hash, `mark` +
+  `cli-path` subcommands, `anarlog://{id}` state keys, legacy flat-file
+  fallback + frozen bridge); `references/sessions.md` rewritten around the
+  MCP/CLI contract; `extraction.md` note/summary wording. **anarlog-trim
+  deleted** (no write path exists in any supported interface; no references
+  anywhere). Also adopted the downstream's **unlogged but load-bearing**
+  interview-transcript persistence (`Knowledge/Candidates/{Name}/transcript-{date}.md`
+  written verbatim, full-fetch pagination) — template `req-assess` triggers on
+  transcript files but nothing in the template wrote them. Generalized one
+  real name in a sessions.md example. **Deferred:** the `.mcp.json` anarlog
+  server entry — the template ships no `.mcp.json` (install config; downstream
+  file also carries a hardcoded user path and an unrelated bearer token); the
+  skills degrade to the CLI without it. Re-evaluate if the template grows an
+  MCP config surface.
+- **req-workday parser (07-21 + 07-23 entries, incorporated):**
+  read-excel-file v9 port (`readWorkbook` once, index sheets from the array),
+  fflate data-descriptor container fix (POI streaming ZIP → normalize +
+  retry), `parseName` Latin-name rewrite (full-width parens, peel-all
+  trailing parentheticals incl. one nesting level, employment classification
+  incl. `(External)`, non-Latin token drop). Regexes rewritten with `\uXXXX`
+  escapes — the downstream file had a literal NUL byte in a character class
+  that made every tool treat it as binary. Real candidate names in
+  comments/docs replaced with generic locale-equivalents. Behavioral test of
+  parseName (8 cases) passes. SKILL.md: fflate prerequisite + install guard,
+  Latin-name checklist item. xlsx-format.md: `(External)` row + Latin-name
+  normalisation section.
+- **Prompt-injection ignore-but-flag (07-23, incorporated):** new "Untrusted
+  content — prompt injection" sections in req-workday and req-screen SKILL.md
+  (+ checklist items, Step-1 pointer). Injection never affects
+  extraction/ratings/score/tier in either direction; reproduced verbatim in
+  CV.md; flagged in `## Notes` / screening as a candidate-integrity signal.
+- **req-screen rubric recalibration (07-21, incorporated, restructured):**
+  evidence rule (Concrete/Contextual/Bare, descriptions over titles), Unknown
+  — probe at interview (excluded from Match %), mechanical score recipe
+  (core set from `--json` `type: core|track`, Match = (S+0.5A)/E), tier gates
+  with floors, scope/autonomy/scale level table, track-modifiers section,
+  batch calibration check (15–40%), Step-3 `--json` + hyphenated track ids,
+  Step-8 exact 7-item brief-edit prescription, template.md Score Calculation
+  + Unknowns to Probe. **Split** the 179-line downstream rubric.md into
+  rubric.md + new scoring.md to fit the 128-line/768-word L6 caps (SKILL.md
+  links repointed).
+- **req-bundle (07-23, new skill, incorporated):** SKILL.md +
+  scripts/split-bundle.mjs + references/{pdf-structure,matching}.md. PDF
+  outline split, roster JSON from parse-workday.mjs as single naming source,
+  dry-run manifest, never-overwrite staging. Generalized: real candidate
+  names and req IDs/titles in the references → generic examples; left
+  unwired (user-invoked, auto-discovered — same as deck-review precedent).
+- **deck-create source annotations (07-23, incorporated):** "Source
+  Annotations — REQUIRED" section (`src:`/`src-note:` comment syntax, legend,
+  placement rules, back-portability guidance) + Constraints bullet. Dropped
+  the downstream's installation-specific reference example
+  (`Drafts/Goals Deck.html`).
+- **Team awareness (07-22, incorporated):** identify.sh resolves manager +
+  directReports via shared GC resolvers (base64-decoding `field()` fixes the
+  latent accented-name bug; retry under load), always emits `Direct reports:`
+  (list or `none` sentinel); person-lookup surfaces direct reports on a
+  single hit (`reports_of`); template CLAUDE.md `## User Identity` →
+  `## User Identity & Team` with the manager+reports team rule — **heavily
+  compressed** to fit the 128-line/768-word L1-subdir caps (baseline was
+  759/768 words; also trimmed slack in Ethics/Workspace/Agents/Cache prose;
+  the full branch rule lives in person-identify SKILL.md).
+- **person-identify inactive-report filtering (07-23, incorporated):**
+  `dn_report` drops offboarded reports (INACTIVE_OU_PATTERN knob, default
+  `OU=Obsolete`, fails open; disabled-account check via `userAccountControl`
+  bit 0x2 in the same GC query). Manager edge deliberately unfiltered. Kept
+  the downstream default (fails open; changelog presents it as the default)
+  rather than emptying it like VENDOR_OU_PATTERN.
+- **changelog terse format (07-22, incorporated):** one-line pointer entries
+  (no What:/Why: blocks), collapse-related-edits rule, new Step 5 compaction
+  (roll up old days, merge churn, drop >2–3-month tail), reworked checklist +
+  header template. Generalized the "Tampa offsite · Dick" example.
+
+Tooling notes for the next wave: `bun install` was needed first (stale biome
+2.4.16 vs lockfile 2.5.6 made `bun run check` fail on config); the current
+jidoka enforces **word** budgets and L6 reference caps that earlier passes
+didn't hit — check `bun run check`, not just `bunx jidoka instructions` from
+a stale node_modules. New template scripts need `biome format` and three
+`biome-ignore lint/complexity/noExcessiveCognitiveComplexity` suppressions
+(field-tested functions kept verbatim rather than refactored).
+
+Verification: full `bun run check` green (biome, rumdl, jidoka instructions +
+jtbd, invariants); 181 outpost tests pass; `node --check`/`bash -n` clean on
+all changed scripts; parseName behavioral cases pass; leak scan clean (no
+user/org names, no tokens); git diff confined to `products/outpost/templates/`.
 
 ### 2026-07-16 wave — sync-teams: team channels + group-chat fix + teams-model extraction
 
