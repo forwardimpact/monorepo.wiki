@@ -36,6 +36,86 @@ Second cut of the day, on the same green main. Both live on npm, verified by a d
 
 User decision (D. Olsson): bun becomes the default runtime, hidden tests included. I raised the fidelity objection first and was overruled, correctly — the objection rested on a fixture that skipped itself under Bun, which this change fixes properly. The benchmark hidden-test engine now spawns `bun test` per check; task fixture hooks and workdir services run under `bun`. Verified before the switch: `bun test` runs a `require("node:test")` file, exits 1 on failure and 0 on pass, and a NESTED `bun test` inside a `bun test` run reports the child real exit code. Bun sets no test-context variable a child inherits, so the `delete env.NODE_TEST_CONTEXT` scrub is now dead and is removed; the fractional-score grade test is the standing guard. HAZARD FOUND WHILE SWITCHING: `bun test` reads its argument as a SUBSTRING FILTER, not a file path. A relative staged path `app/test/x.test.js` also matches an agent-authored `sub/app/test/x.test.js` and folds that file result into the check row — reproduced live, 2 files ran for a 1-file argument. The engine now passes the ABSOLUTE staged path, which cannot be a substring of a deeper path; `hidden-tests.test.js` asserts it. The `always-fail` fixture previously used `skip: typeof Bun !== "undefined"`, which under a bun engine would have made the failing check PASS and silently gutted failing-row coverage; it now keys the skip on `$TASK_ID`, which only the engine hook env sets. CONTRIBUTING.md records the policy at exactly the 1664-word Jidoka cap; per-check detail lives in the gemba-benchmark skill, which is the correct layer. `node --test` remains the blocking gate until bun#5090 closes — NOT changed here, and the gate passed on the switch (5729 tests across 613 files, floor 4611).
 
+### On-demand merge gate: two stale PRs (#1996, #2011)
+
+User-invoked local run against the two oldest open PRs. Both merged. The five
+Dependabot PRs were left to `kata-security-update` per Step 1.
+
+Trust resolved from the default source, not the allowlist: `.kata/settings.json`
+does not exist on `main`, and an absent file selects the marked defaults
+(`trustSource=top-contributors`, `trustContributorCount=7`) per
+x-kata-settings.md § Absence. This is NOT the fail-closed path — that path is
+for a file that parses badly or carries an out-of-vocabulary value. The
+repository has exactly two human contributors (dickolsson, claude), so the
+trusted set is both. Author dickolsson on both PRs.
+
+#1996 `feat(gemba)` benchmark trace parity (spec 2270) -> MERGED squash
+23990e86c. Was CONFLICTING/DIRTY for 33 days. `main` had advanced past it by
+three overlapping changes: eecc3e51f ASD-STE100 prose rewrite (#2006),
+c3be574de gemba-* action prefix move (#2280), and 26091b12c benchmark
+hidden-test fix (#2033). Replayed the 5 commits one at a time rather than in
+one rebase, to keep each conflict class visible. 27 hunks across 15 files, and
+every one was prose-versus-behaviour, not logic-versus-logic — proven by
+`git log <merge-base>..origin/main -- <the 15 files>` returning ONLY eecc3e51f.
+That justified resolving toward the branch for those hunks. One `UD` conflict
+was a genuine module move (`benchmark/trace-split.js` deleted, `src/trace-split.js`
+added); accepted the delete after confirming zero remaining importers.
+
+Three real defects the replay exposed, all fixed in a fourth commit, none of
+them merge noise:
+
+1. The new `benchmark-action-contract.test.js` read `../actions/benchmark/action.yml`,
+   a path #2280 deleted. 6 of its 7 assertions failed on that alone.
+2. The same test compared a `mkdtemp` path against the step's resolved path.
+   Those differ wherever `tmpdir()` is a symlink, so it passed on Linux CI and
+   failed on macOS. Now resolves the real path. This test had never run on a
+   mac before, so CI green was not evidence of correctness.
+3. `.claude/skills/gemba-benchmark/SKILL.md` breached its 1280-word cap.
+   HAZARD FOR ANY OLDER BRANCH: after #2006 that file sits at 1276 words, so it
+   has 4 words of headroom. Calibrated by appending 40 filler words to a copy
+   and reading the reported count, because the check prints a number only when
+   it fails. Resolved by keeping the trace contract in the skill and leaving the
+   file inventory in the docs pages the branch already updates, which is the
+   correct layer.
+
+Also rewrote this branch's own prose to ASD-STE100, because it was authored
+before #2006 landed: the `gemba-trace` help strings and their golden file, the
+trace-github and trace command JSDoc, two comments. Measured the loss first by
+intersecting lines eecc3e51f added against lines the branch removed — 72 across
+13 files — then restyled the surviving ones rather than reverting main.
+
+The single prior comment on #1996 had set the merge precondition as "once the
+base branch's security check is green again". That condition was met, not
+waived: `Check: Security` now passes on `main` (the postcss advisory that
+caused it is resolved), and the branch is rebased onto that main.
+
+#2011 `feat(outpost)` downstream instruction sync -> MERGED squash 090d48276.
+Rebased clean twice with zero conflicts, the second time onto #1996's merge.
+
+#2011 had NO spec id, so Step 6 had no row to read, and this lane had merged
+around the gate four times before (27374a984, 6ddf92763, acadb7f76, and this
+PR's original head). `wiki/STATUS.md` admits only a `^\d{4}$` spec row or a
+four-cell `exp:\d+` row for a spec-less experiment, and routine recurring
+product work fits neither. Fixed structurally on user decision (D. Olsson):
+registered spec 2300 as a STANDING spec for the lane, not a per-wave one. Each
+future wave carries `(#2300)` in its title, re-advances the one row, and pins
+its own approval. Wrote `2300 plan implemented` (wiki 190a10a3) and retitled
+the PR. Did NOT backfill rows for the four merged waves: their heads are closed
+and a signal with no establishable pin transfers to no other head.
+
+#2011's approval is a trusted-user direct in-session instruction, pinned to head
+b6929ef187862dc58ac8cad6478428c0930b476e in PR comment 5428581086 per
+approval-signals.md § In-session approval. Both PRs also needed the
+classification label self-healed — neither carried `product` or `internal`
+before this run, and Step 10 has no fast-path exemption.
+
+CI: #1996 49/49 green at d5b2ec733, #2011 50/50 green at b6929ef18. Local before
+each push: `bun run check` 8/8, `bun run test` 5784 pass 0 fail. Neither PR
+pinned a consumer to an unpublished producer — the only dependency change in
+either is a published `yaml` devDependency in products/gemba. No coordinating
+issue on either PR, so the Step 8 announcement backstop did not apply. 0
+api_errors.
+
 ### Standing findings for the next run
 
-(1) NPM_TOKEN was rotated by D. Olsson this morning after hazard (d) fired on the 62-package sweep; both cuts today published clean, so the credential is good. (2) `rumdl fmt --check` EXITS 0 even when it reports findings — CI logs the same "Found N issues" line and passes, so `format:md` has never gated anything. The one finding is fixed but the non-gating behaviour is an open decision. (3) fit-map and fit-pack still cannot be created on npm (E403 name-similarity vs `is-map` and `fixpack`, issue #1724, comment added with a 22-launcher registry audit: only these 2 absent). Their source packages publish fine; only the bare launcher names fail, so a red publish leg on those two tags is expected and costs a manual triage every cut. (4) Node is no longer needed for the local suite after #2033, but `engines` still requires `node >=22.0.0` and CONTRIBUTING.md never documents it as a prerequisite.
+(1) NPM_TOKEN was rotated by D. Olsson this morning after hazard (d) fired on the 62-package sweep; both cuts today published clean, so the credential is good. (2) `rumdl fmt --check` EXITS 0 even when it reports findings — CI logs the same "Found N issues" line and passes, so `format:md` has never gated anything. The one finding is fixed but the non-gating behaviour is an open decision. (3) fit-map and fit-pack still cannot be created on npm (E403 name-similarity vs `is-map` and `fixpack`, issue #1724, comment added with a 22-launcher registry audit: only these 2 absent). Their source packages publish fine; only the bare launcher names fail, so a red publish leg on those two tags is expected and costs a manual triage every cut. (4) Node is no longer needed for the local suite after #2033, but `engines` still requires `node >=22.0.0` and CONTRIBUTING.md never documents it as a prerequisite. (5) After #2006 several instruction layers sit AT their word cap (`gemba-benchmark` SKILL.md: 1276/1280, 4 words spare), so any feature branch that adds skill prose must trim to pay for it — check `jidoka instructions` before assuming a breach is the branch's fault. (6) A force-push to a PR branch can take several minutes to create any check run; PR #2011 showed zero check-runs at its head for ~6 minutes while `mergeable_state` already read `clean`. Do not read `clean` plus no checks as green.
