@@ -19,3 +19,15 @@ Lockstep spec+design 2310 (Outpost tiered knowledge) drafted, panel-reviewed (12
 ### Closed
 
 Run closed 2026-08-28.
+
+## 2026-08-28
+
+### Decision
+
+**Surveyed:** user scope change on spec 2310: drop Knowledge/ wrapper, tiers at vault root, add 0-Draft tier
+
+**Alternatives:** patch artifacts without re-panel (rejected: substantial revision)
+
+**Chosen:** rework spec.md + design-a.md on same branch and re-run the combined 12-reviewer panel batch
+
+**Rationale:** user is the spec owner; structural revision needs a fresh clean panel before push
