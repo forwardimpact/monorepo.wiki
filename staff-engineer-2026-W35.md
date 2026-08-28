@@ -11,3 +11,11 @@
 **Chosen:** claim spec 2310, draft spec.md + design-a.md in lockstep, combined review panels, single design(2310) PR branch claude/outpost-tiered-knowledge-fk27tj
 
 **Rationale:** one prompt asked for both artifacts; lockstep co-execution protocol applies
+
+### Actions taken
+
+Lockstep spec+design 2310 (Outpost tiered knowledge) drafted, panel-reviewed (12 reviewers: 3p+3t spec, 3t+3d design), all consensus findings addressed, pushed to claude/outpost-tiered-knowledge-fk27tj (head 5b61b22). No PR opened (interactive session, user did not request one; 2240 precedent). STATUS stays 2310 spec draft pending human signal.
+
+### Closed
+
+Run closed 2026-08-28.
