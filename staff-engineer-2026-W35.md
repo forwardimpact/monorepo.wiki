@@ -31,3 +31,11 @@ Run closed 2026-08-28.
 **Chosen:** rework spec.md + design-a.md on same branch and re-run the combined 12-reviewer panel batch
 
 **Rationale:** user is the spec owner; structural revision needs a fresh clean panel before push
+
+### Actions taken
+
+Spec+design 2310 reworked per user scope change (tiers at vault root, 0-Draft tier 0, Knowledge/ and Drafts/ removed). Second 12-reviewer panel batch clean after fixes: consensus High = rg gates blind to hidden .claude tree (--hidden added, 6 vs 292 matches verified) + Drafts state ledgers homeless (moved to cache); consensus M = Write tier: in every SKILL.md, validate no-path contract, rank-uniqueness criterion, tier audiences, one-home dedupe, STE style. Pushed head on claude/outpost-tiered-knowledge-fk27tj.
+
+### Closed
+
+Run closed 2026-08-28.
