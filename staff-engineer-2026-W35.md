@@ -39,3 +39,23 @@ Spec+design 2310 reworked per user scope change (tiers at vault root, 0-Draft ti
 ### Closed
 
 Run closed 2026-08-28.
+
+## 2026-08-28
+
+### Decision
+
+**Surveyed:** ship-it invoked by user on claude/outpost-tiered-knowledge-fk27tj (spec 2310 lockstep pair)
+
+**Alternatives:** —
+
+**Chosen:** wrote 2310 design approved to STATUS (human signal = ship-it), opened PR #2038, waited for CI, squash-merged to main at 6afc935
+
+**Rationale:** ship-it makes the invoker the approver; lockstep design approval subsumes the spec row
+
+### Actions taken
+
+PR #2038 design(2310) squash-merged to main (6afc935); all checks green on head 032c76e; remote branch auto-deleted; PR subscription and fallback check-in removed. Spec 2310 phase is now design approved on main; next phase is kata-plan.
+
+### Closed
+
+Run closed 2026-08-28.
