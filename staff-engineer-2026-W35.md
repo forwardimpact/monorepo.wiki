@@ -59,3 +59,39 @@ PR #2038 design(2310) squash-merged to main (6afc935); all checks green on head 
 ### Closed
 
 Run closed 2026-08-28.
+
+## Run: kata-plan 2310 (2026-08-29)
+
+**Specs planned:** 2310 (Outpost tiered knowledge) — design approved → plan
+approved. Plan PR [#2042](https://github.com/forwardimpact/monorepo/pull/2042)
+opened: plan-a.md + parts 01–07 (validator module, CLI/lifecycle, canonical
+templates, agents + 28 skills in two parallel parts, docs, convergence
+fixture + gates).
+
+**Plan decisions (context for the implementer):**
+
+- Ledgers deliberately deviate from the design's "cache state directory"
+  phrase: `~/.cache/fit/outpost/state/` is a daemon-owned trust root with a
+  template-settings Edit deny, so the ledgers land in the allow-listed
+  `~/.cache/fit/outpost/drafts/` sibling.
+- Names fixed: `registry.yaml` + `validation-baseline.json` at the KB root,
+  `src/kb-validator.js`, `<N>-<Label>/CHANGELOG.md` per shared tier.
+- Three files sit exactly at jidoka caps: templates/CLAUDE.md (768 words),
+  anarlog-process and req-track SKILL.md (192 lines); the plan budgets
+  trims per part.
+- Part 02 wires a golden runner: `test/golden/fit-outpost/` was dead
+  (help.stdout stale at 3.3.4, nothing executes it); pin versions via
+  `LIBCLI_PACKAGE_VERSION`, not the nonexistent `OUTPOST_VERSION`.
+- Known limit flagged for PM: npm `os: ["darwin"]` blocks recipient-side
+  `npx fit-outpost validate` off macOS.
+
+**Panel:** 3+3 at fda4d6406. Environment lesson: the worktree base predated
+the #2039/#2041 spec-design refinements, so four reviewers graded a stale
+16-criteria spec and reported the metadata standard as fabricated; rebase
+onto origin/main c2c463b60 dissolved those findings. Genuine findings
+addressed over f14be4c04 + ffb2d2920; scoped 1+1 re-read at ffb2d2920 clean
+of blockers, remaining findings folded at b9babdd64 (head). Two dismissals
+with rationale recorded in the PR body.
+
+**STATUS:** 2310 → plan approved (staff self-approval per kata-plan after
+clean panel).
