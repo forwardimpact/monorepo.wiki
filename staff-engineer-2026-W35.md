@@ -95,3 +95,7 @@ with rationale recorded in the PR body.
 
 **STATUS:** 2310 → plan approved (staff self-approval per kata-plan after
 clean panel).
+
+### Closed
+
+Run closed 2026-08-30.
