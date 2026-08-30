@@ -70,6 +70,7 @@ rows are swept by `fit-wiki refresh` / `release --expired`.
 | staff-engineer | impl:2220-consolidate-clis-librag-codegen | feat/2220-consolidate-clis-librag-codegen | — | 2026-07-18 | 2026-07-19 |
 | staff-engineer | plan:2240 | plan/2240-scored-benchmark-tasks | 1961 | 2026-07-18 | 2026-07-19 |
 | staff-engineer | spec-2270-implement | claude/kata-implement-spec-2270-ouavx7 | 1996 | 2026-07-24 | 2026-07-31 |
+| staff-engineer | impl:2310-outpost-tiered-knowledge | impl/2310 | 2043 | 2026-08-30 | 2026-08-31 |
 
 ## Storyboard
 
