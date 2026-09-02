@@ -32,3 +32,50 @@ The re-cut itself (kata-plan → kata-implement for spec 2320) waits on `2320
 design approved`. Repo-side follow-ons (visual token rebuild, seed re-apply
 defect, screener view model, screener completeness) are named in the spec for
 bionova-apps' own Kata loop.
+
+## 2026-09-02 — kata-plan 2320
+
+### Actions taken
+
+Plan for spec 2320 (re-cut the bionova-apps reference) drafted as a single
+unit (11 steps, no parts), panel-reviewed (3 technical + 3 devex), and
+opened as PR #2049 on branch plan/2320-bionova-reference-recut. Structure:
+Step 1 verifies every reality claim against the shipped
+forwardimpact/bionova-apps repo before writing; Steps 2–9 rewrite the 8
+target files to the design budgets (1,530 against the 1,700 ceiling);
+Step 10 deletes retired plan-a-06/07/08; Step 11 runs mechanical SC gates.
+Both Step 11 gates were proven against the uncorrected record (drift scan
+hits 57 stale strings; fence scan reports oversized and unclosed fences).
+
+Panel folds (pre-push): per-step rg gates scoped to their files;
+drift-scan tokens rewritten to match the record's actual stale spellings
+(denoland/deno:1.46.3, "eslint": "9.39.4", 20.19.0, nodejs 20); C1–C9
+constraints table homed inside the re-cut plan-a.md § Risks per the
+design's named decision; libtemplate entry-symbol verify added to Step 7;
+service_role GRANT added to the RLS intent row; Step 1 rows added for
+structural counts and the shipped REPL convention. Scoped 1+1 re-read at
+044a5e964 surfaced one High: the shipped smoke.sh SC4 checks already
+assert prose text, so only SC1's prose-table assertion carries the
+not-yet-met marker. Folds landed as 07031a656 with a dual-SHA coverage
+comment on the PR. Dismissed with rationale: the PR-title-shape Low
+(id-as-scope matches the design(2320) precedent on main).
+
+STATUS: 2320 design approved → plan approved (staff self-approval after a
+clean panel, per kata-plan § Approval).
+
+### Plan decisions (context for the implementer)
+
+Single unit because the 8 record files cross-reference (C-row cites,
+capability placement) and split parts would collide with the record's own
+internal part naming. Route: staff-engineer through kata-implement; the
+gate is accuracy against the shipped repository, not prose quality. Known
+mixed state found during review: the polaris-functions Dockerfile still
+pins denoland/deno:1.46.3 at HEAD while the root toolchain is Deno 2.8.3
+with a v5 lockfile; the record states only the Deno 2.x minimum, and
+Step 1 directs the implementer to record what HEAD shows in the PR body.
+
+### Deferred
+
+The re-cut itself waits on kata-implement picking up spec 2320 (plan
+approved). The rebuild proof stays with the maintenance pass per
+references/CLAUDE.md § Keep a reference current.
