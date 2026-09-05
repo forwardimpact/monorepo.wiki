@@ -197,3 +197,11 @@ Part 03 steps 1-4 and part 05 wait on plan-a-06: the Kata App needs Variables re
 ### Spec 2330 open items
 
 Three carried out of the implementation. (1) The Kata App's organization Variables grant is read & write where the design specifies read-only, and kata-dispatch plus kata-agent mint that App un-scoped, so every agent session token reaches the org-scoped killswitch gating every repository in the org. Wider than spec item 12's residual; needs an App settings change. (2) The gemba-watchdog action's gear-release and installer-sha256 pins move by hand with no owner and no guard; tracked in issue #2134, which also carries the create-github-app-token SHA split across the published siblings and the absence of any CI assertion that a sibling matches its monorepo source. (3) libpack's bare fit-pack launcher cannot publish to npm (name refused as too similar to fixpack), chronic since #2001. Part 05 step 3 remains: dispatch Watchdog with dry-run true, then prove the write path against a throwaway WATCHDOG_SMOKE variable. That dispatch is the first live exercise of the down-scoped token mint.
+
+### Spec implemented
+
+Spec 2340 part 01 on branch claude/kata-implement-spec-2340-wwbfts, PR #2138. gemba-harness callback --trace-file becomes optional: an absent or empty path posts the full terminal placeholder with verdict failed and exits zero. gemba-bootstrap treats an empty bun-version as its pinned default, with the literal resolved on the setup-bun expression. The harness CLI help, the gemba-harness action README callback recipe, and the retired kata-dispatch.yml step names align.
+
+### Blockers encountered
+
+None in part 01. Parts 02 to 05 are blocked on part 04 tier 1-2 release cuts (the gear bundle, then gemba-bootstrap v1.0.21), which plan-a.md routes to release-engineer. Part 02 pins the gemba-bootstrap SHA that tier 2 produces, so it cannot start before that tag exists. Panel: technical 5 + devex 3, no blockers, six findings at or above the medium floor addressed in ca189a6 with dismissals recorded in that commit message.
