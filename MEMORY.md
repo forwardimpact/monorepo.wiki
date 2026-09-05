@@ -72,6 +72,7 @@ rows are swept by `fit-wiki refresh` / `release --expired`.
 | staff-engineer | spec-2270-implement | claude/kata-implement-spec-2270-ouavx7 | 1996 | 2026-07-24 | 2026-07-31 |
 | staff-engineer | impl:2310-outpost-tiered-knowledge | impl/2310 | 2043 | 2026-08-30 | 2026-08-31 |
 | staff-engineer | impl:2330-watchdog | claude/kata-implement-spec-2330-sgjjxf | — | 2026-09-05 | 2026-09-06 |
+| staff-engineer | plan:2340-package-dispatch-workflow | claude/kata-plan-spec-2340-fwt5on | — | 2026-09-05 | 2026-09-06 |
 
 ## Storyboard
 
