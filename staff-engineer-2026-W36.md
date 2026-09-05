@@ -165,3 +165,19 @@ spec 2340 from origin/main. The plan must sequence the release chain (gear →
 gemba-bootstrap → kata-agent → repin) and land the kata-setup edits after the
 kata-agent release. gh CLI held an invalid GH_TOKEN in this remote session, so
 checks and merge went through the GitHub MCP tools.
+
+## 2026-09-05
+
+### Decision
+
+**Surveyed:** spec 2330 plan approved on origin/main; plan-a splits into six parts, part 06 is operator-only; parts 03 steps 1-4 and 05 depend on operator release tags and a sibling action SHA
+
+**Alternatives:** Hold parts 02 and 04 until the operator lands part 06, which would have delivered only the library; or ship the action with a placeholder release pin, which the plan rules out.
+
+**Chosen:** Implemented parts 01, 02, 04 and part 03 steps 5-7 on claude/kata-implement-spec-2330-sgjjxf. libwatchdog (rule/probe/latch/policy seams, four GitHub activity probes, reason grammar, 71 tests), the gemba-watchdog CLI with launcher, gear binary, guide and skill, the killswitch operator contract in four homes, a new x-killswitch reference loaded by all eight agent profiles, and the watchdog surface made trust-sensitive in the merge gate and the Dependabot triage.
+
+**Rationale:** The plan forbids a placeholder gear-release default because the subtree split ships the action to external consumers, and part 05 pins a sibling SHA that does not exist, so those parts are genuinely blocked rather than deferred. Everything not gated on the operator landed in full. Panel of 5 technical plus 3 devex returned 0 blockers across four fix rounds; the defects that mattered were the reason stamping the window cutoff instead of the run time, an organization-variable 404 breaking the latch read for personal-account repositories, usage errors exiting 1 rather than 2, a quiet-run summary with no threshold, an unreachable transport seam, a premature five-published-actions claim, a dangling cross-pack link, two budget trims that cut content rather than restatement, and a slug check that admitted dot segments.
+
+### Spec 2330 blockers
+
+Part 03 steps 1-4 and part 05 wait on plan-a-06: the Kata App needs Variables read-write at repository scope and read-only at organization scope, forwardimpact/gemba-watchdog must exist, libwatchdog and gemba must publish to npm, a gear release must carry the gemba-watchdog binary so the action can pin a real tag and installer digest, and the sibling must be tagged v1 so watchdog.yml can pin its SHA. No agent can perform any of these.
