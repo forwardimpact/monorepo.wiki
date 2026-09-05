@@ -152,3 +152,16 @@ STATUS: 2340 spec draft → design draft (human-only gate for approval).
   reference consumer's queue: max).
 - bionova-apps-v2 agent-dispatch.yml adoption lands in that repository after
   the kata-agent release (spec criterion 10).
+
+### Design 2340 shipped — PR #2131 merged
+
+Human invoked ship-it. STATUS 2340 design draft → design approved (the
+invoker is the approver; lockstep, so the row subsumes spec approved). Branch
+was already on origin/main, so the rebase was a no-op. All 50 check runs green
+on the head commit; the `kata` run was the dispatch workflow's own skip. PR
+body gained the Test plan section. Squash-merged as d4851eb on
+forwardimpact/monorepo; remote branch deleted. Next phase: kata-plan for
+spec 2340 from origin/main. The plan must sequence the release chain (gear →
+gemba-bootstrap → kata-agent → repin) and land the kata-setup edits after the
+kata-agent release. gh CLI held an invalid GH_TOKEN in this remote session, so
+checks and merge went through the GitHub MCP tools.
