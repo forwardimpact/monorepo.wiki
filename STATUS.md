@@ -303,7 +303,7 @@ Two standing rules `kata-release-merge` enforces, independent of any one PR:
 2310	plan	implemented
 2320	plan	implemented
 2330	plan	approved
+2340	plan	approved
 
 exp:1351	approved	65befa559ddff10452ddd2688033f657b39c50ad	#1351
 ```
-2340	design	approved
