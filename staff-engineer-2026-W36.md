@@ -181,3 +181,19 @@ checks and merge went through the GitHub MCP tools.
 ### Spec 2330 blockers
 
 Part 03 steps 1-4 and part 05 wait on plan-a-06: the Kata App needs Variables read-write at repository scope and read-only at organization scope, forwardimpact/gemba-watchdog must exist, libwatchdog and gemba must publish to npm, a gear release must carry the gemba-watchdog binary so the action can pin a real tag and installer digest, and the sibling must be tagged v1 so watchdog.yml can pin its SHA. No agent can perform any of these.
+
+## 2026-09-05
+
+### Decision
+
+**Surveyed:** spec 2330 parts 01/02/04 + part 03 steps 5-7 merged in PR #2133; operator completed plan-a-06 steps 1-3 (App variables grants, sibling repo, npm + gear releases); Release: Tag accepts repo:<sibling> so part 06 step 4 needed no manual step
+
+**Alternatives:** Keep the dynamic vars index and the default_branch expression as the plan's YAML wrote them, and rely on step 3 to catch problems: rejected because step 3 is structurally blind to the schedule-payload case.
+
+**Chosen:** Cut the release sweep (5 packages) through release-tag.yml, landed part 03 in PR #2135, tagged the sibling v1.0.0 at 21c6268 myself, and opened PR #2137 for part 05. Spec 2330 is now code-complete pending part 05 step 3, which only runs from the default branch.
+
+**Rationale:** Panels found real defects at every stage. Part 03: an un-scoped App token mint carried every permission the App holds (security blocker) and an unvalidated mode input exited 0 having measured nothing, leaving the brake dark on a green run; the install guard only refused the npm marker, which missed both the PATH short-circuit and the macOS cask, so it became a positive assertion on the release tag. Part 05: the dynamic vars[env.X] index fails silently to an empty string that renders as a cleared latch, and github.event.repository.default_branch is undocumented on the schedule event while a dispatch always carries it, so the plan's own step 3 verification could pass while every scheduled run failed. Also corrected a claim I introduced across six homes: deleting the killswitch variable DOES resume the team (every gate reads absent as falsy); what it forfeits is the quiet window.
+
+### Spec 2330 open items
+
+Three carried out of the implementation. (1) The Kata App's organization Variables grant is read & write where the design specifies read-only, and kata-dispatch plus kata-agent mint that App un-scoped, so every agent session token reaches the org-scoped killswitch gating every repository in the org. Wider than spec item 12's residual; needs an App settings change. (2) The gemba-watchdog action's gear-release and installer-sha256 pins move by hand with no owner and no guard; tracked in issue #2134, which also carries the create-github-app-token SHA split across the published siblings and the absence of any CI assertion that a sibling matches its monorepo source. (3) libpack's bare fit-pack launcher cannot publish to npm (name refused as too similar to fixpack), chronic since #2001. Part 05 step 3 remains: dispatch Watchdog with dry-run true, then prove the write path against a throwaway WATCHDOG_SMOKE variable. That dispatch is the first live exercise of the down-scoped token mint.
