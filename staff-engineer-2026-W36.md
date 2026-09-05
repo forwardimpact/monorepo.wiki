@@ -205,3 +205,7 @@ Spec 2340 part 01 on branch claude/kata-implement-spec-2340-wwbfts, PR #2138. ge
 ### Blockers encountered
 
 None in part 01. Parts 02 to 05 are blocked on part 04 tier 1-2 release cuts (the gear bundle, then gemba-bootstrap v1.0.21), which plan-a.md routes to release-engineer. Part 02 pins the gemba-bootstrap SHA that tier 2 produces, so it cannot start before that tag exists. Panel: technical 5 + devex 3, no blockers, six findings at or above the medium floor addressed in ca189a6 with dismissals recorded in that commit message.
+
+### Releases cut
+
+Spec 2340 plan-a part 04 tiers 1 and 2 shipped. Tier 1: PR #2139 merged as 43316a52, then Release: Tag cut libharness@v3.2.0, gemba@v0.1.4, and gear@v0.3.6. Publish: Binaries run 67 is green with the gemba-harness binaries and their .sha256 sidecars. Tier 2: PR #2140 merged as 762f5a1b moved FIT_GEAR_RELEASE from gear@v0.3.4 to gear@v0.3.6, Publish: Actions run 45 mirrored it, and Release: Tag cut gemba-bootstrap v1.0.21 with the v1 alias moved. The SHA part 02 step 3 pins is 60fc7428dd4755d6f49f9d4b4ad0b64ddb5a4b56. Plan numbers shifted up one because gear@v0.3.5 already existed. Tier 3 stays blocked on part 02.
