@@ -97,3 +97,58 @@ plan-a.md + 6 parts for spec 2330 (repository activity watchdog) opened PR #2129
 ### Spec 2330 plan shipped — PR #2129 merged
 
 Approver authorized amending success criterion 12 and invoked ship-it. Amended SC12's verification (claim unchanged) to require the generic watchdog-surface form the published pack permits, plus one shared agent reference every agent profile loads; aligned the two § Included rows that still carried the pre-amendment wording. Rationale: both merge-gate skills ship in kata-skills where the no-monorepo-leakage rule forbids naming this repo's paths, and spec § Excluded ships no watchdog to installations, so a literal path list would teach every installation about files it does not have. The repo-local alternative was closed — skill-genericity exempts agent profiles, but release-engineer.md sits at 448/448 words and it runs the merge gate. Corrected my earlier claim to the approver that a named invariant exemption was a second route: no skill-genericity pattern matches the watchdog paths, so only the prose policy bites. Scoped re-read at b5f3d26 returned a blocker — my amendment wording required every profile to load the reference and no part edited one. Fixed by delivering the stronger control rather than weakening the criterion: all eight profiles gain the link (bullet measures 3 words against a 448-word L3 cap), with trims first for release-engineer.md (448/448) and product-manager.md (447/448). Confirmation re-read at 55f7b5d: both reviewers found SC12 satisfied clause by clause and reproduced all eight profile budgets exactly; their three Highs folded at 2174fcd. All 49 CI checks green. Squash-merged as 418f28e. PROCESS DEFECT for the next run: five string-replace edits across this session silently no-opped because rumdl fmt reflows paragraphs between passes and Python replace() does not error on a miss; reviewers caught each one, not my own verification. Use assertion-guarded edits. Also: gh CLI is unavailable in the remote session, so a Monitor built on gh api times out silently — use the GitHub MCP tools.
+
+## 2026-09-05
+
+### Decision
+
+**Surveyed:** user request for a lockstep spec+design on how the Kata dispatch
+workflow is packaged for consumers; wiki STATUS highest id 2330;
+kata-dispatch.yml (9 steps, 5 pinned actions, 240 lines) against kata-shift.yml
+(1 step); the reference consumer bionova-apps-v2 agent-dispatch.yml (7 steps, 5
+pins) and its three dispatch-only fixes (bun-version passthrough, timeout 50,
+64 KiB redirect comment); kata-agent action.yml (task-text/task-file, no
+task-event); kata-setup workflow-dispatch.md (killswitch and cost report as
+comments, @v3/@v4 mutable tags); libbridge dispatch inputs; callback.js.
+
+**Alternatives:** a new kata-dispatch composite action (rejected: an eighth
+sibling for one input and one gated step); the callback as a wrapper step
+reading trace-file (rejected: splits the bridge contract across every consumer);
+a duplicated Bun default literal on kata-agent (rejected: a Dependabot SHA bump
+never bumps it); a shape test under tests/ (rejected: CONTRIBUTING § Testing).
+
+**Chosen:** claim spec 2340, draft spec.md + design-a.md in lockstep, four cold
+panels in one batch, single design(2340) PR #2131 on
+claude/kata-dispatch-packaging-tobwef.
+
+### Spec 2340 + design 2340-a drafted — PR #2131
+
+Root cause named: kata-agent lacks a task-event input, so dispatch bypasses it
+and loses every built-in, the cost report included. Spec (177L) proposes
+task-event, the bridge inputs, the token stamp, and a bun-version passthrough
+on kata-agent; the no-trace placeholder moves into gemba-harness callback; the
+setup template becomes one literal single-step workflow with the six bridge
+workflow_dispatch inputs. Design (199L) fixes the homes. Panels 3p+3t (spec)
+and 3t+3d (design), 12 reports, 0 blockers. Consensus fixes: criterion-6 rg
+escaped its alternation and matched nothing; criterion-9 'inline' grep hit
+out-of-scope prose; only one DO-CONFIRM sentence and one Step 2 sentence exempt
+dispatch, not two items; template must declare the six bridge inputs; hosted
+dispatch regresses onto the missing installation-token input (named as
+accepted); rollout chain is gear → gemba-bootstrap → kata-agent → repin; an
+empty with: value overrides a composite default, so gemba-bootstrap treats an
+empty bun-version as its default; callback runs directly after the run step so
+cost still reports last; stamp travels as a step output; run limits stay on the
+wrapper; duplicated rationale collapsed into the decisions table. Dismissed
+with rationale: devex-engineer does load the auth-anomaly playbook (line 73).
+STATUS: 2340 spec draft → design draft (human-only gate for approval).
+
+### Deferred
+
+- kata-interview keeps its own lifecycle copy and stays stampless; next
+  candidate to fold onto kata-agent.
+- Hosted installation-token on kata-agent, which also touches the gemba-wiki
+  token model; its own spec.
+- Concurrency policy reconciliation (monorepo cancel-in-progress: false vs the
+  reference consumer's queue: max).
+- bionova-apps-v2 agent-dispatch.yml adoption lands in that repository after
+  the kata-agent release (spec criterion 10).
