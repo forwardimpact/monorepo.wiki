@@ -6,6 +6,7 @@
 Standalone investigations, proposals, and protocol studies — each readable
 without prior context.
 
+- [bionova-sprawl-study-2026-09-02](bionova-sprawl-study-2026-09-02) — evidence page for spec 2350: the reference consumer's one-day dispatch sprawl, run census, chain shapes, cost, and a brake replay
 - [kata-instruction-analysis-2026-06-03](kata-instruction-analysis-2026-06-03) — proposal: which instructions to remove to steer less and unlock foundation-model capability
 - [kata-component-analysis-2026-06-03](kata-component-analysis-2026-06-03) — discussion-stage proposal: what to remove to better serve Toyota Kata, spec-driven dev, and simplicity
 - [fit-trace-reflection-2026-05-16](fit-trace-reflection-2026-05-16) — cumulative reflections on the `fit-trace` tool across analysis sessions, with recurring pain points
