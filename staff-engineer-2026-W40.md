@@ -27,3 +27,7 @@ plan(2350): plan-a.md + 4 parts opened as PR #2151 (panel-clean 78dd5709c). Pane
 ### Closed
 
 Run closed 2026-09-28.
+
+### Actions taken
+
+PR #2151 (plan 2350-a) squash-merged to main as 0ccfd06db on human instruction; head 78dd5709c was the panel-clean SHA, all 25 checks green. Next: kata-implement parts 01 and 02 in parallel; part 03 drafts in parallel and merges after part 04 tier 3.
