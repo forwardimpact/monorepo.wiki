@@ -31,3 +31,11 @@ PR #2170 opened (feat(kata-agent) dispatch gate, #2350). Check: Kata Agent green
 ### Closed
 
 Run closed 2026-10-07.
+
+### Actions taken
+
+Planned spec 2360 (kata-plan): PR #2182 (https://github.com/forwardimpact/monorepo/pull/2182), branch plan/2360-watchdog-defaults-setup-sheet, head f71596503. Parts: 01 watchdog 48/8h + event ticks (watchdog-surface human gate), 02 defaults-first kata-setup + sheet + rehearsals, 03 next routine cut carries gemba (sweep) and rides the next gear bump. Four 3+3 panel rounds plus a scoped 1+1 re-read; dual-SHA coverage comment on the PR. STATUS 2360 design approved -> plan approved. Plan decisions for the implementer: timezone drops only [bot] authors plus +0000 when other offsets exist (web merges keep the human offset; 92 of 100 main commits have committer GitHub); default branch falls back to local HEAD then main, no question; watchdog cron becomes {{WATCHDOG_CRON}}; shape rows stay template literals (approver asked to acknowledge). Corrections to the handed brief: the GEMBA_WATCHDOG_REF row is not on main yet (2350 part 03 step 5 adds it); 437b84d is v1.0.1, so 2350 part 03 step 1's v1.0.0 comment is wrong. CI: e2e hung repo-wide at Install Playwright OS dependencies (main runs too); reran once.
+
+### Closed
+
+Run closed 2026-10-07.
