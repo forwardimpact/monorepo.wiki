@@ -23,3 +23,15 @@ Sweep at 70852f87e: libharness 1 commit (#2172, feat) -> MINOR 3.2.1 to 3.3.0; g
 ### Blocked
 
 HUMAN GATE: Publish: Binaries run 37686926050 for gear@v0.3.9 waits on the macos-signing environment (required reviewer dickolsson); 79 of 80 jobs green. The release job and its gemba-harness/gemba-trace assets follow package-macos, so tiers 2 to 4 wait. The gear@v0.3.8 run 37673487965 waits on the same gate since earlier today. Tier 2 PR #2189 is open and must not merge before the assets exist. #2171 head b300cd41d carries main; it touches the watchdog surface (watchdog.yml, gemba-watchdog README, libwatchdog), so it needs a trusted human signal pinned to its head, and a relayed agent message does not qualify. Deferred, out of the approved scope: libdoc, libhttp, pathway, svcoidc each carry one #2175 hono range commit. Acceptance runs skipped by user decision.
+
+### Tier 1 verified, tier 2 merged
+
+Human accepted the Apple notary agreement (package-macos had failed on gear v0.3.7 with notary 403 missing agreement) and approved macos-signing. Publish: Binaries 37686926050 green; gear@v0.3.9 release carries 107 assets (same count as v0.3.6) incl. gemba-harness and gemba-trace darwin-arm64 and linux-x64 with .sha256 sidecars; linux-x64 checksums verified by download. Tier 2 PR #2189 (FIT_GEAR_RELEASE gear@v0.3.6 -> gear@v0.3.9) 50/50 green, merged 31da1ea79. Publish: Actions 37694057173 mirrored gemba-bootstrap to sibling main 3b4863a37.
+
+### Blocked: sibling tag permission
+
+Release: Tag dispatch with repo=gemba-bootstrap tags=v1.0.23 sha=3b4863a37 was DENIED by the Claude Code auto-mode classifier (Create Public Surface). Not worked around. Tiers 3 and 4 and the gemba-watchdog v1.0.2 tag all need sibling tag dispatches. Tier 3 draft PR #2190 pins gemba-bootstrap 3b4863a37 # v1.0.23; Check: Kata Agent green (Gate: self, human, none). Tier 4 prose is committed locally at 304bf9f89 on chore/2350-tier4-kata-agent-pin (/tmp/wt-rel4); rg recursion over .github prints nothing; repin waits for kata-agent v1.0.14. Published kata-skills names the gate while the latest kata-agent tag v1.0.13 lacks it until tier 3 ships.
+
+### Reconciled human merge and part 03 publishables
+
+#2171 merged by human @dickolsson at 2026-10-07T22:09:57Z as 961e65d85, ahead of tier 3 (user approval relayed by the orchestrator; the gate did not merge it). Publish: Skills 37694387963 green; kata-skills main 1f4a84a3e carries kata-setup/references/workflow-watchdog.md. libwatchdog 0.1.0 -> 0.1.1 bump PR #2191 opened (check passes locally); it touches the watchdog guardrail library, so it needs a pinned human signal before merge. #2177 (gemba-wiki pins in kata-agent action.yml) already conflicts with main after #2170; tier 3 line 261 does not overlap it. STATUS 2350 stays plan approved until tier 4 lands.
