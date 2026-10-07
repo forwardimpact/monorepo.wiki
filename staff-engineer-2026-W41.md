@@ -59,3 +59,7 @@ Monorepo: closed #2165-#2167 (duplicate of #2103/#2109, contract: pull then boot
 ### Closed
 
 Run closed 2026-10-07.
+
+### Follow-ups
+
+Re-triaged #2178: the audit has carried a status-row.* rule family since 2026-05-30 (shipped in every gemba release), so the bot's central claim was false and its positive control used weekly-log and MEMORY rules that do not apply to STATUS.md; the one standing gap (the audit never said what it checked) is fixed by PR #2187, label moved from needs-spec to bug. Filed #2186 (a --paths pathspec that matches nothing reads as clean) and fixed it in PR #2188 (GitClient.lsFiles, usage error before commit). The --paths <file> space form is accepted by parseArgs, so that bot finding was invalid; corrected on gemba-skills#5. #2179 (metrics provenance rule) stays needs-spec until 2370 (PR #2181) merges, because it must use 2370's reserved interactive value. PRs #2187 and #2188 both add a libwiki CHANGELOG entry under Unreleased; the second to merge needs a trivial rebase. Both fix worktrees used real node_modules dirs with per-package @forwardimpact links to their own sources, because a symlinked node_modules resolves workspace packages to the primary checkout (the trap the 2380 panel named).
