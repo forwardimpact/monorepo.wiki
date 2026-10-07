@@ -39,3 +39,11 @@ Release: Tag dispatch with repo=gemba-bootstrap tags=v1.0.23 sha=3b4863a37 was D
 ### Blocked: all Release: Tag dispatches
 
 #2191 merged by human @dickolsson as 331cc4c1b (libwatchdog 0.1.1 at that commit; main CI green at parent 961e65d85, 331cc4c1b checks still running). Retried gemba-bootstrap v1.0.23 dispatch: DENIED again by the auto-mode classifier (Auto-Mode Bypass). libwatchdog@v0.1.1 dispatch at 331cc4c1b: DENIED (Create Public Surface), although the tier 1 dispatch on this repo was allowed earlier. Not worked around. Nothing tagged since gear@v0.3.9. STATUS 2350 stays plan approved.
+
+### Tags cut after the permission rule
+
+libwatchdog@v0.1.1 at 331cc4c1b (Release: Tag 37695806658); Publish: Package 37695833684 green; npm latest 0.1.1 by direct registry read after hazard (e) lag. gemba-bootstrap v1.0.23 and v1 at 3b4863a37 (Release: Tag 37695862621); fit-install.sh at the tag defaults to gear@v0.3.9. Tier 2 verified.
+
+### Blocked: tier 3 merge
+
+Merged origin/main into #2190 (head 45bba09cd), marked it ready; 61/61 green incl. Check: Kata Agent gate cases. gh pr merge 2190 DENIED by the auto-mode classifier (Merge Without Review). No merge comment posted. Not worked around. Remaining: merge #2190, kata-agent v1.0.14, tier 4 pins + merge, gemba-watchdog v1.0.2, STATUS 2350 to plan implemented. Acceptance skipped by user decision.
