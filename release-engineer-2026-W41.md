@@ -51,3 +51,7 @@ Merged origin/main into #2190 (head 45bba09cd), marked it ready; 61/61 green inc
 ### Tier 3 cut, tier 4 open
 
 #2190 merged by human @dickolsson as 03e829a25. Publish: Actions 37698121671 mirrored kata-agent to 614ec0667; Release: Tag 37698310845 cut kata-agent v1.0.14 (v1 moved); action.yml at the tag declares dispatch-budget, no app-slug input, pins gemba-bootstrap 3b4863a37 # v1.0.23. gemba-watchdog v1.0.2 (v1 moved) at 3130ca587 from mirror run 37694387939 via Release: Tag 37698215974. Tier 4 PR #2192 head f21e9b126: four workflows pin 614ec0667 # v1.0.14, prose rewritten, rg recursion over .github empty, 50 success + 1 skipped. Merge left to the user (agent merges denied). STATUS 2350 moves to plan implemented after #2192 merges.
+
+### Spec 2350 closed
+
+User merged #2192 (tier 4) as 314c73dc3 and #2194 (part 01 step 6 plan record) as 9efd4e19b. Verified on main: all four kata-*.yml pin kata-agent 614ec0667 # v1.0.14; rg -n --hidden recursion .github prints nothing. STATUS row 2350 moved plan approved -> plan implemented (parts 01-04 merged). ACCEPTANCE SKIPPED BY USER DECISION: KATA_KILLSWITCH=1 stops every dispatch run and the ANTHROPIC_API_KEY secret is invalid, so neither the self-caused nor the human-caused acceptance run can execute; criteria 6 and 7 stay unverified live. Released claims spec-2350-part-01, -02 (staff-engineer) and -03 (technical-writer). Deferred: libdoc, libhttp, pathway, svcoidc one #2175 commit each; #2177 conflicts with main.
