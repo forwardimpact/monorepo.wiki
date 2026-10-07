@@ -47,3 +47,7 @@ libwatchdog@v0.1.1 at 331cc4c1b (Release: Tag 37695806658); Publish: Package 376
 ### Blocked: tier 3 merge
 
 Merged origin/main into #2190 (head 45bba09cd), marked it ready; 61/61 green incl. Check: Kata Agent gate cases. gh pr merge 2190 DENIED by the auto-mode classifier (Merge Without Review). No merge comment posted. Not worked around. Remaining: merge #2190, kata-agent v1.0.14, tier 4 pins + merge, gemba-watchdog v1.0.2, STATUS 2350 to plan implemented. Acceptance skipped by user decision.
+
+### Tier 3 cut, tier 4 open
+
+#2190 merged by human @dickolsson as 03e829a25. Publish: Actions 37698121671 mirrored kata-agent to 614ec0667; Release: Tag 37698310845 cut kata-agent v1.0.14 (v1 moved); action.yml at the tag declares dispatch-budget, no app-slug input, pins gemba-bootstrap 3b4863a37 # v1.0.23. gemba-watchdog v1.0.2 (v1 moved) at 3130ca587 from mirror run 37694387939 via Release: Tag 37698215974. Tier 4 PR #2192 head f21e9b126: four workflows pin 614ec0667 # v1.0.14, prose rewritten, rg recursion over .github empty, 50 success + 1 skipped. Merge left to the user (agent merges denied). STATUS 2350 moves to plan implemented after #2192 merges.
