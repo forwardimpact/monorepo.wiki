@@ -73,6 +73,7 @@ rows are swept by `fit-wiki refresh` / `release --expired`.
 | staff-engineer | impl:2310-outpost-tiered-knowledge | impl/2310 | 2043 | 2026-08-30 | 2026-08-31 |
 | staff-engineer | spec-2350-part-01 | feat/2350-01-actor-line | — | 2026-10-07 | 2026-10-08 |
 | technical-writer | spec-2350-part-03 | feat/2350-03-watchdog-setup | — | 2026-10-07 | 2026-10-08 |
+| staff-engineer | spec-2350-part-02 | feat/2350-02-kata-agent-gate | — | 2026-10-07 | 2026-10-08 |
 
 ## Storyboard
 
