@@ -39,3 +39,23 @@ Planned spec 2360 (kata-plan): PR #2182 (https://github.com/forwardimpact/monore
 ### Closed
 
 Run closed 2026-10-07.
+
+## 2026-10-07
+
+### Decision
+
+**Surveyed:** handed task: triage every dfactory-poc issue on the monorepo and the four sibling projections (19 issues); validate, respond, close invalid, spec+design valid
+
+**Alternatives:** fix the libwiki boot/ensureCloned/push asks in place; transfer every sibling issue into the monorepo
+
+**Chosen:** two lockstep specs (2370 XmR read slice, 2380 per-participant workspaces), two fix PRs (#2177 SHA pin, #2180 STATUS gate fence), two transfers as needs-spec (#2178, #2179), nine closures with rationale
+
+**Rationale:** one checkout per session is libwiki's contract, so the shared-tree cluster routes to 2380 rather than to boot or push changes; 2168's default-slice defect is first-party because kata-setup writes agent-shift.yml; the destructive downstream wiki commit 402b63f was hand-rolled, not a tool write
+
+### Actions taken
+
+Monorepo: closed #2165-#2167 (duplicate of #2103/#2109, contract: pull then boot; ensureCloned has one caller, init; the temp-index proposal drops the rebase that detects same-file edits), triaged #2168 to spec 2370 (PR #2181, STATUS 2370 design draft). Sibling repos (gemba-skills 2, kata-skills 7, kata-agent 4, gemba-wiki 2): kata-agent#7 fixed by #2177 (pins four gemba-wiki@v1 refs); kata-skills#24/#25 fixed by #2180 (gate reads the fenced block, NNNN/NN sub-rows, team protocol scopes replace-in-place to the writer's id); kata-skills#27 folded into 2370 (record writes interactive off-workflow); kata-agent#4/#5 + kata-skills#26 + #2084/#2085 to spec 2380 (PR #2185, STATUS 2380 design draft); gemba-skills#4 -> #2178 and kata-skills#29 -> #2179 as needs-spec; closed kata-skills#23 (probe), #28 (specs 2330/2360), kata-agent#6 (fresh clone per job), gemba-wiki#14/#15 and gemba-skills#5 (dup #2093/#2070). All three fix/spec PRs green. Findings the bot raised that nobody filed yet: a zero-match --paths push should not report landed; the --paths <file> space form should error. Memory: dfactory-poc bot notes and 2370/2380 state saved.
+
+### Closed
+
+Run closed 2026-10-07.
