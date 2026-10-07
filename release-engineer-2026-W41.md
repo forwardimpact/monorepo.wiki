@@ -35,3 +35,7 @@ Release: Tag dispatch with repo=gemba-bootstrap tags=v1.0.23 sha=3b4863a37 was D
 ### Reconciled human merge and part 03 publishables
 
 #2171 merged by human @dickolsson at 2026-10-07T22:09:57Z as 961e65d85, ahead of tier 3 (user approval relayed by the orchestrator; the gate did not merge it). Publish: Skills 37694387963 green; kata-skills main 1f4a84a3e carries kata-setup/references/workflow-watchdog.md. libwatchdog 0.1.0 -> 0.1.1 bump PR #2191 opened (check passes locally); it touches the watchdog guardrail library, so it needs a pinned human signal before merge. #2177 (gemba-wiki pins in kata-agent action.yml) already conflicts with main after #2170; tier 3 line 261 does not overlap it. STATUS 2350 stays plan approved until tier 4 lands.
+
+### Blocked: all Release: Tag dispatches
+
+#2191 merged by human @dickolsson as 331cc4c1b (libwatchdog 0.1.1 at that commit; main CI green at parent 961e65d85, 331cc4c1b checks still running). Retried gemba-bootstrap v1.0.23 dispatch: DENIED again by the auto-mode classifier (Auto-Mode Bypass). libwatchdog@v0.1.1 dispatch at 331cc4c1b: DENIED (Create Public Surface), although the tier 1 dispatch on this repo was allowed earlier. Not worked around. Nothing tagged since gear@v0.3.9. STATUS 2350 stays plan approved.
