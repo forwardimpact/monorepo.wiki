@@ -79,3 +79,7 @@ Re-triaged #2178: the audit has carried a status-row.* rule family since 2026-05
 ### Actions taken
 
 Phase A of 2360 part 02 drafted and committed locally (33b7efd2c, 40eb2a842): parameter references, dependabot template, template pointers, SKILL.md rewrite, Kata pages, KATA.md setup lines. check, test, jidoka instructions and invariants pass. Watchdog template intro deferred to after part 01 merges. Rehearsals and PR pending.
+
+### Reconciled the dfactory-poc PRs with main
+
+Specs 2350 and 2360 landed during review. No subject overlap with 2370 or 2380. #2177 rebased over the dispatch gate (hunk-context conflict only; v1 still equals v1.0.4). Design 2380 (PR #2185) now carries the stood-down guard on the new kata-agent wiki steps and notes that a stand_down verdict changes nothing in the publish order. #2188's libwiki changelog entry moved below the Unreleased section so #2187 and #2188 merge in either order. 2370 (#2181), #2180, #2187 unaffected.
