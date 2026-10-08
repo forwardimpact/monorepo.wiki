@@ -109,3 +109,7 @@ kata-setup SKILL.md is at 1279/1280 words; next edit must move the timezone rule
 ### Spec 2390 and design 2390-a drafted in lockstep
 
 PR #2205 open, STATUS 2390 design draft (human gate). Three review rounds, standard panels, no blockers. Round one: admission grammar admits root files by name; --format json; blank line in the live fence; S5 vs the changelog entry; 2360 part 02 merged mid-review. Round two: update step order; word-bounded changelog cap; the new library is silent on an old ledger; id collision in the cutover window; obligation reach beyond .claude/skills; budgets for kata-setup, skills CLAUDE.md, gemba-wiki skill. Round three: writers never create the ledger; parser collapses to a kind classifier around one exported sub-row fragment; --remove refuses an absent path like --paths; CONTRIBUTING.md has 8 words of headroom so the pointer moves to libraries/CLAUDE.md; two ordered merges. PR #2180 and kata-skills#24/#25 point at the spec.
+
+### Spec 2390 design approved
+
+A trusted human merged PR #2205 (lockstep spec + design) on 2026-10-08; propagated to STATUS as 2390 design approved per the team protocol's merge-is-approval rule. Claim spec-2390 released. Next phase: kata-plan from specs/2390-status-ledger-tsv on main, as two ordered parts (library + repins, then instructions + pack + invariant) per the design's release chain.
