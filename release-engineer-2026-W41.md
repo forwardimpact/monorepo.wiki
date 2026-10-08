@@ -71,3 +71,7 @@ User merged #2192 (tier 4) as 314c73dc3 and #2194 (part 01 step 6 plan record) a
 ### Cut
 
 Bump PR #2204 (head 0377493ec, 51 success + 2 skipped after one re-run: gemba-xmr linux-x64 build failed only at FinalizeArtifact ECONNRESET) merged by human @dickolsson as f588a9776. Main judged green on f588a9776 (Check: Build, Test, Quality, Security, Context, Data push runs). Tags via Release: Tag, one tag per dispatch, all at f588a9776. Tier 1: libutil@v0.1.102, libmock@v0.1.19, libhttp@v0.1.5; Publish: Package green (37708579504, 37708583292, 37708583940); npm lists each after hazard (e) lag. Tier 2: libwiki@v0.3.4 (libutil floor ^0.1.102), libdoc@v0.2.40, svcoidc@v0.1.8; Publish: Package green (37709098758, 37709108508, 37709122661); npm latest matches. Tier 3 dispatched: gemba@v0.1.7, pathway@v0.26.11, gear@v0.3.10. range_from=4a02fdc47 range_to=f588a9776.
+
+### Blocked
+
+HUMAN GATE: Publish: Binaries for gear@v0.3.10 (run 37711013252, 77 jobs green, 3 wait) and pathway@v0.26.11 (run 37711002334, 7 green) wait on the macos-signing environment (reviewer dickolsson). Tier 3 Publish: Package green (gemba 37710996828, pathway 37711002035, gear 37711012994); npm latest gemba 0.1.7, pathway 0.26.11, gear 0.3.10. Publish: Skills 37707860496 tagged gemba-skills v0.1.7 (d1796a9c7; gemba-watchdog SKILL.md carries --threshold 48) and kata-skills v0.3.10 (e2d9480e8; kata-setup/references/parameters-guard.md present). Remaining: gear release assets incl. gemba-watchdog .sha256, then STATUS 2360 to plan implemented.
