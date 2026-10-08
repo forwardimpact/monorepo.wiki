@@ -93,3 +93,19 @@ Phase B of 2360 part 02: merged part 01 (#2199), rehearsed R1-R4 on dickolsson/k
 ### Blockers
 
 kata-setup SKILL.md is at 1279/1280 words; next edit must move the timezone rule to schedules.md first. Throwaway repo dickolsson/kata-setup-rehearsal-2360 needs manual deletion (no delete_repo scope).
+
+## 2026-10-08
+
+### Decision
+
+**Surveyed:** Fix the STATUS gate in place (PR #2180) vs. remove the fence and give installations an update path
+
+**Alternatives:** Merge #2180 (fixes one reader, adds two prose homes); keep STATUS.md prose-free (still markdown to the publish path and the hosted wiki); a version marker (second home for state); a gemba-wiki read command for the gate (more surface)
+
+**Chosen:** Spec 2390: wiki/STATUS.tsv rows only, one grammar home in libwiki with the gate's pattern checked by an invariant, gemba-wiki push --remove, and a kata-setup update procedure driven by references/changelog.md with an obligation in the skills CLAUDE.md
+
+**Rationale:** The fence was the cause: every reader drew it for itself and the grammar had four homes. A rows-only data file enters the library's existing non-markdown path and deletes four special cases. The update path turns future convention changes into one procedure instead of hand migrations.
+
+### Spec 2390 and design 2390-a drafted in lockstep
+
+PR #2205 open, STATUS 2390 design draft (human gate). Three review rounds, standard panels, no blockers. Round one: admission grammar admits root files by name; --format json; blank line in the live fence; S5 vs the changelog entry; 2360 part 02 merged mid-review. Round two: update step order; word-bounded changelog cap; the new library is silent on an old ledger; id collision in the cutover window; obligation reach beyond .claude/skills; budgets for kata-setup, skills CLAUDE.md, gemba-wiki skill. Round three: writers never create the ledger; parser collapses to a kind classifier around one exported sub-row fragment; --remove refuses an absent path like --paths; CONTRIBUTING.md has 8 words of headroom so the pointer moves to libraries/CLAUDE.md; two ordered merges. PR #2180 and kata-skills#24/#25 point at the spec.
