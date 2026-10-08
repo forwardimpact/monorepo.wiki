@@ -75,3 +75,11 @@ Bump PR #2204 (head 0377493ec, 51 success + 2 skipped after one re-run: gemba-xm
 ### Blocked
 
 HUMAN GATE: Publish: Binaries for gear@v0.3.10 (run 37711013252, 77 jobs green, 3 wait) and pathway@v0.26.11 (run 37711002334, 7 green) wait on the macos-signing environment (reviewer dickolsson). Tier 3 Publish: Package green (gemba 37710996828, pathway 37711002035, gear 37711012994); npm latest gemba 0.1.7, pathway 0.26.11, gear 0.3.10. Publish: Skills 37707860496 tagged gemba-skills v0.1.7 (d1796a9c7; gemba-watchdog SKILL.md carries --threshold 48) and kata-skills v0.3.10 (e2d9480e8; kata-setup/references/parameters-guard.md present). Remaining: gear release assets incl. gemba-watchdog .sha256, then STATUS 2360 to plan implemented.
+
+### Spec 2360 delivered
+
+User approved macos-signing on both runs. Publish: Binaries green: gear@v0.3.10 (37711013252) and pathway@v0.26.11 (37711002334). gear@v0.3.10 release carries 107 assets, the same set as v0.3.9, incl. gemba-watchdog-bun-{darwin-arm64,linux-x64} with .sha256; linux-x64 checksum ecc2fa685... verified by download, and the binary embeds the new sizing-rule help. pathway@v0.26.11 carries 10 assets, same as v0.26.10. Plan-a-03 step 3: Publish: Actions 37702428214 and Website: Gemba 37702428531 green on c368938e0; Website: Kata Agent Team 37706842833 green on 4a02fdc47; sibling gemba-watchdog README has 0 yaml fences. STATUS 2360 plan approved -> plan implemented. Released claims spec-2360-plan, -part-01, -part-02 (staff-engineer). Post-cut baseline f588a9776, no carried obligations.
+
+### Closed
+
+Run closed 2026-10-08.

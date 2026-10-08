@@ -309,7 +309,7 @@ Two standing rules `kata-release-merge` enforces, independent of any one PR:
 2340/03	plan	implemented
 2340/04	plan	implemented
 2350	plan	implemented
-2360	plan	approved
+2360	plan	implemented
 2370	design	draft
 2380	design	draft
 
