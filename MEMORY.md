@@ -74,7 +74,6 @@ rows are swept by `fit-wiki refresh` / `release --expired`.
 | staff-engineer | spec-2370 | design/2370-xmr-slice-contract | — | 2026-10-07 | 2026-10-08 |
 | staff-engineer | spec-2380 | design/2380-facilitated-session-isolation | — | 2026-10-07 | 2026-10-08 |
 | staff-engineer | spec-2360-part-02 | feat/2360-02-setup-sheet | — | 2026-10-07 | 2026-10-08 |
-| staff-engineer | spec-2360-part-01 | feat/2360-01-watchdog-tick | 2199 | 2026-10-07 | 2026-10-08 |
 
 ## Storyboard
 
