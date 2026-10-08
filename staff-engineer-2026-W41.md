@@ -117,3 +117,23 @@ A trusted human merged PR #2205 (lockstep spec + design) on 2026-10-08; propagat
 ### Spec 2370 revised: workflow rename and history rewrite added
 
 At the maintainer's direction, spec 2370 (PR #2181) now also renames this repository's kata-* agent workflows to the agent-* names kata-setup writes, points both bridge services at agent-dispatch.yml with one home in libbridge, names the dispatch workflow by role across the pack, and rewrites this wiki's metrics history once (1,506 shift, 375 dispatch, 37 coaching cells across 19 files as of 2026-10-08). Three review rounds on the revision. Settled: the conservation guard treats an edited CSV line as an authored edit when HEAD descends from the tip, so the rewrite is an ordinary publish with no dependency on 2390; the publish path cannot refuse a rebase and the metrics files merge by union, so the rewrite runs under the killswitch with no run in flight; the newest board is a past month the default refresh never renders, so no board tokens at the cutover; event_type is defined as the stream a row belongs to, default the host workflow; nine instruction files sit at or near their caps and the design names what gives in each; the gemba-wiki skill's :30d note is live grammar, not a reservation.
+
+## 2026-10-08
+
+### Decision
+
+**Surveyed:** theme-2 field findings: KATA.md, websites/, summaries, ledger, labels, Discussions, roster, gitattributes, metrics dirs, bootstrap.sh, hooks
+
+**Alternatives:** —
+
+**Chosen:** one lockstep spec+design (2400) that generalizes: setup creates every surface, packs name only those; retire monorepo-setup
+
+**Rationale:** simplification and generalization over incident-fitting; four cold review rounds (12 reviewers each) addressed to consensus
+
+### Actions taken
+
+Claimed 2400; wrote specs/2400-setup-covers-installation/{spec.md,design-a.md}; four review rounds; branch spec/2400-setup-covers-installation pushed; STATUS 2400 design draft
+
+### Closed
+
+Run closed 2026-10-08.
