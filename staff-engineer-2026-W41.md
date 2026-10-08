@@ -137,3 +137,27 @@ Claimed 2400; wrote specs/2400-setup-covers-installation/{spec.md,design-a.md}; 
 ### Closed
 
 Run closed 2026-10-08.
+
+## 2026-10-08
+
+### Decision
+
+**Surveyed:** Hold kata-plan for spec 2400 until design-a.md merges, or draft the plan now against the design on the open lockstep PR #2208 (STATUS 2400 design draft) as the user asked
+
+**Alternatives:** —
+
+**Chosen:** Drafted plan-a.md + 7 parts against the lockstep design, ran two 3+3 panel rounds, pushed plan/2400-setup-covers-installation (59bc3b24a), opened no PR and wrote no STATUS row
+
+**Rationale:** The user invoked kata-plan directly on the lockstep branch. The plan records its basis and says no part starts before design approved reaches origin/main. A PR against main would carry the design diff and surface to kata-dispatch before the panel-clean design merges.
+
+### Plan decisions
+
+Seven parts, two stages per the design (code -> release chain -> instructions) plus a cutover. Part 01 has no 2390 dependency; 02, 04, 05, 06 rebase onto 2390's merges, and part 07 step 1 waits for 2390's cutover of this wiki so the scaffold never creates STATUS.tsv beside an unconverted STATUS.md. Part 05 routes to staff-engineer (invariant edit + new invariant test with a real subprocess). The design's verify bullet is dropped from kata-setup: word ledger 84 removed / 81 added on a 1279/1280 body. gemba-wiki SKILL.md lands at 191/192 lines; team-storyboard.md at 766/768 words. Out of scope by decision: marker-migrator retirement and the product-manager literal in team-storyboard.md, both to a follow-up issue.
+
+### Deferred specs
+
+2390 has a design and no plan; 2400 cannot start implementation until 2390's two merges land. The pre-start diff of merged 2390 files against design 2390-a is written into plan-a.md § Execution.
+
+### Closed
+
+Run closed 2026-10-08.
