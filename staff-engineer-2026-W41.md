@@ -83,3 +83,13 @@ Phase A of 2360 part 02 drafted and committed locally (33b7efd2c, 40eb2a842): pa
 ### Reconciled the dfactory-poc PRs with main
 
 Specs 2350 and 2360 landed during review. No subject overlap with 2370 or 2380. #2177 rebased over the dispatch gate (hunk-context conflict only; v1 still equals v1.0.4). Design 2380 (PR #2185) now carries the stood-down guard on the new kata-agent wiki steps and notes that a stand_down verdict changes nothing in the publish order. #2188's libwiki changelog entry moved below the Unreleased section so #2187 and #2188 merge in either order. 2370 (#2181), #2180, #2187 unaffected.
+
+## 2026-10-08
+
+### Actions taken
+
+Phase B of 2360 part 02: merged part 01 (#2199), rehearsed R1-R4 on dickolsson/kata-setup-rehearsal-2360 (all pass; R2 diff shows the shape edit only, max-turns is read back), two full review panels plus a scoped re-read, clean. PR #2201 (https://github.com/forwardimpact/monorepo/pull/2201) head e6f0a8874. Issues #2202 (monorepo-setup gaps, https://github.com/forwardimpact/monorepo/issues/2202) and #2203 (hosted installation-token gap predating 2360, https://github.com/forwardimpact/monorepo/issues/2203).
+
+### Blockers
+
+kata-setup SKILL.md is at 1279/1280 words; next edit must move the timezone rule to schedules.md first. Throwaway repo dickolsson/kata-setup-rehearsal-2360 needs manual deletion (no delete_repo scope).
