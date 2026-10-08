@@ -161,3 +161,55 @@ Seven parts, two stages per the design (code -> release chain -> instructions) p
 ### Closed
 
 Run closed 2026-10-08.
+
+## 2026-10-09
+
+### Specs planned
+
+2370 (xmr-slice-contract): plan-a.md plus five parts opened as PR #2213. The
+STATUS row stays at `design draft`. The design on origin/main (f82f0f5a6)
+was approved by a human merge, and the plan amends it in six places, so the
+approver signals on the amendments on PR #2213 first. Then `design approved`
+and `plan approved` are written in one wiki commit that cites both signals.
+
+### Plan decisions
+
+Five parts in the spec's release order. Part 01 holds the library change
+(libxmr slice module and read seam, libwiki marker token and in-block
+notices, product-mix flag, gemba goldens with a replay test through the
+capture script's own runCase, which gains a cwd option). Part 02 states the
+rule and the grammar on every published surface and merges right after part
+01 in the same release-engineer session, because npx resolves the checkout
+source once part 01 is on main. Part 03 is the release train (libxmr 4.0.0,
+libwiki and gemba ranges, gear patch, bootstrap default, kata-agent repin,
+this repository's four repins) with two binary probes on a linux-x64 host
+that carries no prior gear binary. Part 04 renames the four agent workflows
+to agent-*.yml, gives the bridges one dispatch home in libbridge, moves the
+pack and prose names, the enumeration topic, and the genericity rule, and
+adds the product-manager's product-mix flag, which waits for part 03 tier 4
+because the bare gemba-wiki on a runner is the gear binary. Part 05 is a
+human operator session: the team protocol says agents never write the
+killswitch, so the one metrics history rewrite runs there with no run in
+flight.
+
+Module homes: slice.js holds the resolution functions; listMetrics moves to
+analyze.js beside analyze; sliceLabel joins format.js as a root export so
+the renderer and the commands print `*` the same way; commands/slice.js is
+deleted. The scripts/test-gate.floor.json count moves in parts 01 and 04.
+Spec erratum recorded on the PR: the second S22 command at spec.md:322 is
+mangled by an unescaped pipe; part 04 carries the full command.
+
+Ten panel rounds (3+3, 60 reports). Catches that changed the plan: the
+token value atom must admit an empty value; refresh has no --wiki-root, so
+the tier 4 probe runs from a scratch cwd; LEGACY_HEADER stays a by-path
+constant; KNOWN_TOKENS needs a per-key placeholder; six out-of-range metric
+rows exist today but none carries an old name at field 7; the help golden
+prints a version seven patches stale and needs the version transform.
+
+### Deferred specs
+
+None. 2380 waits on its human design gate.
+
+### Closed
+
+Run closed 2026-10-09.
