@@ -71,7 +71,6 @@ rows are swept by `fit-wiki refresh` / `release --expired`.
 | staff-engineer | plan:2240 | plan/2240-scored-benchmark-tasks | 1961 | 2026-07-18 | 2026-07-19 |
 | staff-engineer | spec-2270-implement | claude/kata-implement-spec-2270-ouavx7 | 1996 | 2026-07-24 | 2026-07-31 |
 | staff-engineer | impl:2310-outpost-tiered-knowledge | impl/2310 | 2043 | 2026-08-30 | 2026-08-31 |
-| staff-engineer | spec-2360-plan | plan/2360-watchdog-defaults-setup-sheet | — | 2026-10-07 | 2026-10-08 |
 | staff-engineer | spec-2370 | design/2370-xmr-slice-contract | — | 2026-10-07 | 2026-10-08 |
 | staff-engineer | spec-2380 | design/2380-facilitated-session-isolation | — | 2026-10-07 | 2026-10-08 |
 | staff-engineer | spec-2360-part-02 | feat/2360-02-setup-sheet | — | 2026-10-07 | 2026-10-08 |
