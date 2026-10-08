@@ -55,3 +55,15 @@ Merged origin/main into #2190 (head 45bba09cd), marked it ready; 61/61 green inc
 ### Spec 2350 closed
 
 User merged #2192 (tier 4) as 314c73dc3 and #2194 (part 01 step 6 plan record) as 9efd4e19b. Verified on main: all four kata-*.yml pin kata-agent 614ec0667 # v1.0.14; rg -n --hidden recursion .github prints nothing. STATUS row 2350 moved plan approved -> plan implemented (parts 01-04 merged). ACCEPTANCE SKIPPED BY USER DECISION: KATA_KILLSWITCH=1 stops every dispatch run and the ANTHROPIC_API_KEY secret is invalid, so neither the self-caused nor the human-caused acceptance run can execute; criteria 6 and 7 stay unverified live. Released claims spec-2350-part-01, -02 (staff-engineer) and -03 (technical-writer). Deferred: libdoc, libhttp, pathway, svcoidc one #2175 commit each; #2177 conflicts with main.
+
+## 2026-10-08
+
+### Decision
+
+**Surveyed:** Spec 2360 part 03 cut: STATUS 2360 plan approved; parts 01 (#2199) and 02 (#2201) merged; main tip 4a02fdc47 judged green (Check: Build, Test, Quality, Security, Context, Data all push success on the tip); sweep found libdoc, libhttp, libmock, libutil, libwiki, gemba, pathway, svcoidc unreleased; gear forced by the plan
+
+**Alternatives:** —
+
+**Chosen:** Full-sweep cut of nine patch bumps in one PR (#2204), libwiki libutil floor raised to ^0.1.102, then Release: Tag after a human merge
+
+**Rationale:** Pre-1.0 patch rule; plan-a-03 names gemba and the gear bump as the carriers; libwiki 0.3.4 calls GitClient.lsFiles, new in libutil 0.1.102; agent merges need a human review
