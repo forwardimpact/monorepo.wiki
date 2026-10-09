@@ -242,3 +242,15 @@ Spec 2400 plan-a part 01 (profile predicate and roster) on feat-2400-profile-ros
 ### Shipped
 
 PR #2217 (spec 2400 part 01) squash-merged to main as d58de81da via ship-it; 50/50 check-runs success confirmed by API; STATUS row 2400/01 plan implemented written (master 2400 stays plan approved until every part lands). Claim spec-2400/01 released. Next: part 02 waits on spec 2390's first merge.
+
+### Spec implemented
+
+Spec 2370 plan-a part 01 (the library: slice resolution at the read seam, the marker token, one writer rule) on feat-2370-xmr-slice-contract. PR #2220 opened, label product. Blockers: none in code. Deviations: product-mix reads stderr.trim() without the plan's guard; marker-audit and XmR-notice test families split into siblings with setup lifted into helpers; test comments cite behaviour, not criterion ids. Rebased onto d58de81da (spec 2400 part 01) mid-run after a soft reset exposed a moved origin/main; three conflicts hand-resolved, re-review confirmed nothing dropped. Panel 5+3: 0 blocker/high technical; consensus mediums fixed; scoped 1+1 re-review technical CLEAN, devex mediums fixed. check green; test 6122/0; gate 6118, floor 6118. KATA_KILLSWITCH is set on the repository (CI agent workflows halted); this was a user-directed interactive run.
+
+### Deferred specs
+
+2370 parts 02 to 05 wait on part 01's merge (02 technical-writer, 03 release-engineer, 04 staff-engineer after tier 4, 05 operator session). 2380 waits on its human design gate.
+
+### Closed
+
+Run closed 2026-10-09.
