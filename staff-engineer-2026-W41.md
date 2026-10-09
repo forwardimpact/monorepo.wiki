@@ -238,3 +238,7 @@ Run closed 2026-10-09.
 ### Spec implemented
 
 Spec 2400 plan-a part 01 (profile predicate and roster) on feat-2400-profile-roster. PR #2217 opened, label product. Follow-up #2216 (retire marker migrator). Blockers: none in code; harness refused multi-file heredocs in the worktree (one file per call). Deviations: branch uses dashes per protocol; audit-rules.test.js needed no change; libwiki README listAgents line updated here (part 02 owns the rest) on technical consensus. Panel 5+3: 0 blocker/high; 4 consensus mediums fixed (README, fixture home, test split, roster sort). Deferred: parts 02-07 wait on spec 2390 merges and the part 03 release chain. check green; test 6036/0.
+
+### Shipped
+
+PR #2217 (spec 2400 part 01) squash-merged to main as d58de81da via ship-it; 50/50 check-runs success confirmed by API; STATUS row 2400/01 plan implemented written (master 2400 stays plan approved until every part lands). Claim spec-2400/01 released. Next: part 02 waits on spec 2390's first merge.
