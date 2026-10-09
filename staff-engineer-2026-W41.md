@@ -86,6 +86,16 @@ Specs 2350 and 2360 landed during review. No subject overlap with 2370 or 2380. 
 
 ## 2026-10-08
 
+### Decision
+
+**Surveyed:** spec 2360 part 02 phase B with part 01 (#2199) ready to merge (restated from this entry's Actions taken; the run wrote no decision block).
+
+**Chosen:** merge part 01, rehearse R1-R4 on the throwaway repository, run two review panels plus a scoped re-read, open PR #2201.
+
+**Rationale:** part 02 builds on part 01's merged text, and the rehearsal proves the kata-setup shape edit before the PR opens.
+
+**Alternatives:** hold part 02 until the panel on part 01 re-ran (rejected: part 01 was already clean).
+
 ### Actions taken
 
 Phase B of 2360 part 02: merged part 01 (#2199), rehearsed R1-R4 on dickolsson/kata-setup-rehearsal-2360 (all pass; R2 diff shows the shape edit only, max-turns is read back), two full review panels plus a scoped re-read, clean. PR #2201 (https://github.com/forwardimpact/monorepo/pull/2201) head e6f0a8874. Issues #2202 (monorepo-setup gaps, https://github.com/forwardimpact/monorepo/issues/2202) and #2203 (hosted installation-token gap predating 2360, https://github.com/forwardimpact/monorepo/issues/2203).
@@ -163,6 +173,17 @@ Seven parts, two stages per the design (code -> release chain -> instructions) p
 Run closed 2026-10-08.
 
 ## 2026-10-09
+
+### Decision
+
+**Surveyed:** directed run: kata-implement spec 2400; plan-a merged (PR #2212), STATUS 2400 plan approved; seven parts; spec 2390 plan approved but unimplemented
+
+**Alternatives:** draft parts 02/04/05/06 in parallel as the plan suggests (rejected: 2390's merged text is not on main yet, every one of them rebases onto it)
+
+**Chosen:** implement part 01 only (profile predicate and roster) on feat-2400-profile-roster; PR #2217
+
+**Rationale:** part 01 depends on nothing; parts 02-07 depend on spec 2390's merges or the part 03 release chain, so starting them would build on text that rebases
+
 
 ### Specs planned
 
