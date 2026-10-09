@@ -213,3 +213,7 @@ None. 2380 waits on its human design gate.
 ### Closed
 
 Run closed 2026-10-09.
+
+### Spec implemented
+
+Spec 2400 plan-a part 01 (profile predicate and roster) on feat-2400-profile-roster. PR #2217 opened, label product. Follow-up #2216 (retire marker migrator). Blockers: none in code; harness refused multi-file heredocs in the worktree (one file per call). Deviations: branch uses dashes per protocol; audit-rules.test.js needed no change; libwiki README listAgents line updated here (part 02 owns the rest) on technical consensus. Panel 5+3: 0 blocker/high; 4 consensus mediums fixed (README, fixture home, test split, roster sort). Deferred: parts 02-07 wait on spec 2390 merges and the part 03 release chain. check green; test 6036/0.
