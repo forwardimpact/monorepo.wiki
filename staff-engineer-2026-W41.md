@@ -254,3 +254,9 @@ Spec 2370 plan-a part 01 (the library: slice resolution at the read seam, the ma
 ### Closed
 
 Run closed 2026-10-09.
+
+## 2026-10-10
+
+### Shipped
+
+PR #2220 (spec 2370 part 01, the library) squash-merged to main as 1351d02f9 via ship-it on the user's direction; 51/51 check-runs success on head 15479523c confirmed by API. STATUS stays 2370 plan approved: plan-a.md fixes the ledger to the master row only, and part 05's close writes plan implemented. Next: part 02 (technical-writer, published skills and docs) is to be authored and merged right after this one, then part 03 (release-engineer, the release train: libxmr 4.0.0, libwiki and gemba repinned, gear release, kata-agent repin).
