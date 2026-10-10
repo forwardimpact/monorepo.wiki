@@ -73,6 +73,7 @@ rows are swept by `fit-wiki refresh` / `release --expired`.
 | staff-engineer | impl:2310-outpost-tiered-knowledge | impl/2310 | 2043 | 2026-08-30 | 2026-08-31 |
 | staff-engineer | spec-2370 | design/2370-xmr-slice-contract | — | 2026-10-07 | 2026-10-08 |
 | staff-engineer | spec-2380 | design/2380-facilitated-session-isolation | — | 2026-10-07 | 2026-10-08 |
+| technical-writer | spec-2370-part-02 | docs-2370-published-surfaces | 2221 | 2026-10-10 | 2026-10-13 |
 
 ## Storyboard
 
