@@ -260,3 +260,37 @@ Run closed 2026-10-09.
 ### Shipped
 
 PR #2220 (spec 2370 part 01, the library) squash-merged to main as 1351d02f9 via ship-it on the user's direction; 51/51 check-runs success on head 15479523c confirmed by API. STATUS stays 2370 plan approved: plan-a.md fixes the ledger to the master row only, and part 05's close writes plan implemented. Next: part 02 (technical-writer, published skills and docs) is to be authored and merged right after this one, then part 03 (release-engineer, the release train: libxmr 4.0.0, libwiki and gemba repinned, gear release, kata-agent repin).
+
+## 2026-10-11
+
+### Specs written
+
+Spec 2420, the benchmark measures the agent-under-test, lockstep with design
+2420-a. PR #2222 (https://github.com/forwardimpact/monorepo/pull/2222), branch
+design-2420-benchmark-measures-the-agent, head 3f9e3388a. STATUS 2420 spec
+draft → design draft. Two panel rounds (3p+3t on the spec, 3t+3d on the
+design), 0 blockers. Row 2410 belongs to another local session
+(spec-2410-agent-backed-commands), so this spec claimed 2420.
+
+### Design decisions
+
+- Read-only roles get an SDK `tools` allowlist and the four deny-lists go.
+  Skill stays only on the facilitator and discuss lead, whose profiles declare
+  protocol skills. The judge keeps Bash. The agent-under-test is unchanged.
+- Quiescence is the terminal condition, checked at every turn end: one
+  reminder per idle episode, then `lead_idle`. A lead error throws
+  `LeadSessionError`. The watchdog aborts and awaits within the termination
+  grace.
+- Completeness is agent-lane assistant usage, not the result-event cost sum,
+  because an ended session can cut the agent's final turn. Incomplete cells
+  fail with `agentError.reason`; the producers run and the judge does not.
+- A present invariants hook with zero rows is unhealthy. Seven hooks and the
+  jidoka README move from `fit-trace` to `gemba-trace`.
+- Rollout: Part D lands on merge; Parts A to C wait for libharness and gear
+  releases and the bootstrap, benchmark, and workflow repins.
+
+### Deferred
+
+- The `fit-wiki` family invokes a renamed CLI and depends on a package that no
+  longer ships that bin. `Eval: Wiki` needs its own change.
+- `gemba-wiki pull` prints a stack trace in bootstrap when no GH_TOKEN exists.
